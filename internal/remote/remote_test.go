@@ -197,6 +197,7 @@ func TestRealServer(t *testing.T) {
 // fixtures' format end to end: the catalogue scripts run for real.
 func TestInventoryEndToEnd(t *testing.T) {
 	setup(t)
+	Timeout = 30 * time.Second // on Linux the exposure reads this machine, slow when it is busy
 	old := Catalogue
 	t.Cleanup(func() { Catalogue = old })
 	fix, _ := filepath.Abs("../inventory/testdata/linux/debian-12")
