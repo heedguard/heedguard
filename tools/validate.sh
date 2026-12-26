@@ -1,9 +1,20 @@
 #!/usr/bin/env bash
 # Every test and check. Usage: tools/validate.sh
+# On Linux it leaves out the app, which only builds on a Mac, and the resource budgets.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 step() { printf '\n== %s\n' "$*"; }
+
+step "workflows: actions pinned by commit, no pull_request_target"
+if grep -rnE '^[^#]*\buses:' .github/workflows | grep -vE 'uses: [A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@[0-9a-f]{40} # v[0-9]'; then
+  echo "pin the action to a commit, with its version in a comment" >&2
+  exit 1
+fi
+if grep -rnE '^[^#]*pull_request_target' .github/workflows; then
+  echo "pull_request_target gives a fork's pull request the repo's permissions" >&2
+  exit 1
+fi
 
 step "tools: unit tests"
 PYTHONDONTWRITEBYTECODE=1 python3 -I -m unittest discover -s tools/tests -q
@@ -19,10 +30,13 @@ if [[ -f go.mod ]]; then
   go vet ./...
   go test ./...  # includes the detection corpus, testdata/corpus
 
-  step "go: resource budgets"
-  # Scan and update of the reference corpus in a child process each, against
-  # the budgets of internal/budget. About 10 s.
-  HEEDGUARD_BUDGET=1 go test -count=1 -run '^TestBudgets$' -v ./internal/cli | grep -E 'budget_test|^(ok|FAIL|---)'
+  if [[ "$(uname -s)" == Darwin ]]; then
+    step "go: resource budgets"
+    # Scan and update of the reference corpus in a child process each, against
+    # the budgets of internal/budget. About 10 s. On a Mac only: they are a
+    # Mac's budgets, and on Linux a child's peak memory starts at its parent's.
+    HEEDGUARD_BUDGET=1 go test -count=1 -run '^TestBudgets$' -v ./internal/cli | grep -E 'budget_test|^(ok|FAIL|---)'
+  fi
 
   step "go: dependencies"
   go mod verify
@@ -61,9 +75,13 @@ if [[ -f app/Package.swift ]]; then
     echo "an interface string outside the catalog: use L(\"key\") and add the key to Localizable.xcstrings" >&2
     exit 1
   fi
-  step "swift: build and tests"
-  swift build --package-path app
-  swift test --package-path app
+  if [[ "$(uname -s)" == Darwin ]]; then
+    step "swift: build and tests"
+    swift build --package-path app
+    swift test --package-path app
+  else
+    step "swift: not built, it needs a Mac"
+  fi
 fi
 
 # The website: heedguard.com.
