@@ -86,11 +86,13 @@ build() {
   lipo -create -output "$app/Contents/MacOS/heedguard" "$out/tmp/heedguard-arm64" "$out/tmp/heedguard-amd64"
 
   # App: SwiftPM release build, both architectures. Reproducible from any
-  # folder with the same Xcode: the linker leaves out the debug map,
-  # which names every object file by its absolute path, and the compiler
-  # writes the sources' folder as /heedguard.
+  # folder with the same Xcode, wherever it is installed: the linker leaves out
+  # the debug map, which names every object file by its absolute path, and
+  # the path of Xcode (tools/ld.sh), and the compiler writes the sources'
+  # folder as /heedguard.
   swift build --package-path app -c release --arch arm64 --arch x86_64 --product HeedGuard \
-    --scratch-path "$out/tmp/swift" -Xlinker -S -Xswiftc -file-prefix-map -Xswiftc "$PWD=/heedguard" >/dev/null
+    --scratch-path "$out/tmp/swift" -Xlinker -S -Xswiftc -file-prefix-map -Xswiftc "$PWD=/heedguard" \
+    -Xswiftc -Xclang-linker -Xswiftc "--ld-path=$PWD/tools/ld.sh" >/dev/null
   products="$(swift build --package-path app -c release --arch arm64 --arch x86_64 \
     --scratch-path "$out/tmp/swift" --show-bin-path)"
   # The app's executable is HeedGuardApp: on a case-insensitive volume,
@@ -99,9 +101,16 @@ build() {
   for b in "$products"/*.bundle; do
     [[ -e "$b" ]] && cp -R "$b" "$app/Contents/Resources/"
   done
+  # The macOS that built it, which is not the same everywhere.
+  for p in "$app/Contents/Resources/"*.bundle/Contents/Info.plist; do
+    plutil -remove BuildMachineOSBuild "$p"
+  done
   for bin in HeedGuardApp heedguard; do
     archs="$(lipo -archs "$app/Contents/MacOS/$bin")"
     [[ "$archs" == *arm64* && "$archs" == *x86_64* ]] || { echo "$bin is not universal: $archs" >&2; exit 1; }
+    # Captured first: grep -q would close the pipe early and pipefail fail it.
+    commands="$(otool -l "$app/Contents/MacOS/$bin")"
+    [[ "$commands" != */XcodeDefault.xctoolchain/* ]] || { echo "$bin names the folder of Xcode" >&2; exit 1; }
   done
 
   # The build number only grows: the count of commits on main, after the ones

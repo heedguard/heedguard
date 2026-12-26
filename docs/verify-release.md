@@ -35,7 +35,7 @@ If they do not match, please [tell us in private](../SECURITY.md).
 
 ## Build it yourself
 
-This does not need to trust GitHub either. The app and the engine build reproducibly: the same commit and the same Xcode give the same bytes, from any folder. Build the release's tag without a signature and compare:
+This does not need to trust GitHub either. The app and the engine build reproducibly: the same commit and the same Xcode give the same bytes, from any folder and wherever Xcode is installed. Build the release's tag without a signature and compare:
 
 ```bash
 git clone https://github.com/heedguard/heedguard && cd heedguard
