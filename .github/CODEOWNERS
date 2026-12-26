@@ -1,0 +1,18 @@
+# What needs a code owner's review: whoever changes these can change what users run.
+
+# Workflows, templates and this file.
+/.github/ @sgmonda
+
+# How releases, the cask and the checks are made.
+/tools/ @sgmonda
+/app/bundle/ @sgmonda
+
+# Third-party code.
+/go.mod @sgmonda
+/go.sum @sgmonda
+/vendor/ @sgmonda
+/app/Package.swift @sgmonda
+
+# What goes to Claude, and how.
+/app/Sources/HeedGuardKit/SendToClaude.swift @sgmonda
+/app/Sources/HeedGuard/ClaudeView.swift @sgmonda

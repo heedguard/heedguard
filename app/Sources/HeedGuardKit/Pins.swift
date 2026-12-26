@@ -1,0 +1,37 @@
+import Foundation
+
+extension PanelText {
+    /// What installs a runtime's version again once it is removed:
+    /// the Volta tools pinned to it, which its command installs again, and
+    /// the projects whose package.json names it, which only the user can
+    /// change. nil when nothing asks for it.
+    public func pins(_ loc: FindingDetail.Location) -> String? {
+        let pins = loc.pinnedBy ?? []
+        let tools = pins.filter { $0.kind == "volta-tool" }.compactMap { p -> String? in
+            guard let name = p.name else { return nil }
+            return p.version.map { "\(name) \($0)" } ?? name
+        }
+        let projects = pins.filter { $0.kind == "volta-project" }.map { tildePath($0.path) }
+        let leftovers = pins.filter { $0.kind == "volta-leftover" }.compactMap { p -> String? in
+            guard let name = p.name else { return nil }
+            return p.version.map { "\(name) \($0)" } ?? name
+        }
+        var out: [String] = []
+        // With a command, the projects go first: they must change before
+        // it, or it does not last.
+        if loc.command != nil, !projects.isEmpty { out.append(l("pins.projects_first", list(projects))) }
+        if !tools.isEmpty {
+            out.append(loc.command == nil ? l("pins.tools_manual", list(tools)) : l("pins.tools", list(tools)))
+        }
+        if loc.command == nil, !projects.isEmpty { out.append(l("pins.projects", list(projects))) }
+        if !leftovers.isEmpty {
+            out.append(loc.command == nil ? l("pins.leftover_manual", list(leftovers)) : l("pins.leftover", list(leftovers)))
+        }
+        // Whatever the location says of it, the manager goes on asking for
+        // the version it has as default.
+        for p in pins where p.kind == "runtime-default" {
+            if let name = p.name { out.append(l("pins.default", name, tildePath(p.path))) }
+        }
+        return out.isEmpty ? nil : out.joined(separator: " ")
+    }
+}

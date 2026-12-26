@@ -1,0 +1,510 @@
+[
+ {
+  "schema_version": "1.7.5",
+  "id": "MAL-2026-5161",
+  "published": "2026-06-01T07:40:19Z",
+  "modified": "2026-06-02T12:15:51.000880813Z",
+  "summary": "Malicious code in nrwl.angular-console (VSCode)",
+  "details": "\n---\n_-= Per source details. Do not edit below this line.=-_\n\n## Source: google-open-source-security (12636eadc931d19fc68ca6d30f5397404c6b782a67537c770c944ed9337a4125)\nThe compromised version of the Nx Console VS Code extension contains malicious code injected into its main execution file. When a developer opens a workspace, the extension triggers a background task to download and execute an obfuscated payload from a remote repository.\n\nThis payload performs anti-analysis checks and runs as a daemon to collect sensitive credentials, cloud tokens, and secrets from the developer's environment. The harvested data is exfiltrated via HTTPS, GitHub APIs, and DNS tunneling. The malware also establishes persistence through a macOS LaunchAgent and a Python backdoor, using the GitHub Search API as a command and control channel.\n\nThe impact of this compromise includes the potential theft of AWS, GCP, Azure, npm, SSH, and Vault secrets, leading to unauthorized access to internal repositories and infrastructure.\n",
+  "affected": [
+   {
+    "package": {
+     "name": "nrwl.angular-console",
+     "ecosystem": "VSCode"
+    },
+    "versions": [
+     "18.95.0"
+    ],
+    "database_specific": {
+     "source": "https://github.com/ossf/malicious-packages/blob/main/osv/malicious/vscode/nrwl.angular-console/MAL-2026-5161.json"
+    }
+   }
+  ],
+  "references": [
+   {
+    "type": "ARTICLE",
+    "url": "https://www.stepsecurity.io/blog/nx-console-vs-code-extension-compromised"
+   },
+   {
+    "type": "ARTICLE",
+    "url": "https://nx.dev/blog/nx-console-v18-95-0-postmortem"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://github.com/nrwl/nx-console/security/advisories/GHSA-c9j4-9m59-847w"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://github.com/nrwl/nx-console/issues/3139"
+   }
+  ],
+  "database_specific": {
+   "malicious-packages-origins": [
+    {
+     "import_time": "2026-06-02T07:51:59.767145Z",
+     "modified_time": "2026-06-01T07:41:16.764994635Z",
+     "sha256": "12636eadc931d19fc68ca6d30f5397404c6b782a67537c770c944ed9337a4125",
+     "source": "google-open-source-security",
+     "versions": [
+      "18.95.0"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "schema_version": "1.7.5",
+  "id": "MAL-2026-5162",
+  "published": "2026-06-01T07:40:19Z",
+  "modified": "2026-06-02T12:15:50.952766353Z",
+  "summary": "Malicious code in nrwl.angular-console (VSCode:https://open-vsx.org)",
+  "details": "\n---\n_-= Per source details. Do not edit below this line.=-_\n\n## Source: google-open-source-security (12636eadc931d19fc68ca6d30f5397404c6b782a67537c770c944ed9337a4125)\nThe compromised version of the Nx Console VS Code extension contains malicious code injected into its main execution file. When a developer opens a workspace, the extension triggers a background task to download and execute an obfuscated payload from a remote repository.\n\nThis payload performs anti-analysis checks and runs as a daemon to collect sensitive credentials, cloud tokens, and secrets from the developer's environment. The harvested data is exfiltrated via HTTPS, GitHub APIs, and DNS tunneling. The malware also establishes persistence through a macOS LaunchAgent and a Python backdoor, using the GitHub Search API as a command and control channel.\n\nThe impact of this compromise includes the potential theft of AWS, GCP, Azure, npm, SSH, and Vault secrets, leading to unauthorized access to internal repositories and infrastructure.\n",
+  "affected": [
+   {
+    "package": {
+     "name": "nrwl.angular-console",
+     "ecosystem": "VSCode:https://open-vsx.org"
+    },
+    "versions": [
+     "18.95.0"
+    ],
+    "database_specific": {
+     "source": "https://github.com/ossf/malicious-packages/blob/main/osv/malicious/vscode:open-vsx.org/nrwl.angular-console/MAL-2026-5162.json"
+    }
+   }
+  ],
+  "references": [
+   {
+    "type": "ARTICLE",
+    "url": "https://www.stepsecurity.io/blog/nx-console-vs-code-extension-compromised"
+   },
+   {
+    "type": "ARTICLE",
+    "url": "https://nx.dev/blog/nx-console-v18-95-0-postmortem"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://github.com/nrwl/nx-console/security/advisories/GHSA-c9j4-9m59-847w"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://github.com/nrwl/nx-console/issues/3139"
+   }
+  ],
+  "database_specific": {
+   "malicious-packages-origins": [
+    {
+     "import_time": "2026-06-02T07:51:59.767145Z",
+     "modified_time": "2026-06-01T07:41:16.764994635Z",
+     "sha256": "12636eadc931d19fc68ca6d30f5397404c6b782a67537c770c944ed9337a4125",
+     "source": "google-open-source-security",
+     "versions": [
+      "18.95.0"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "schema_version": "1.7.5",
+  "id": "MAL-2026-2230",
+  "published": "2026-03-26T04:00:51Z",
+  "modified": "2026-03-26T04:47:00.176389Z",
+  "summary": "Malicious code in aquasecurityofficial.trivy-vulnerability-scanner (VSCode:https://open-vsx.org)",
+  "details": "\n---\n_-= Per source details. Do not edit below this line.=-_\n\n## Source: google-open-source-security (b6cab1dae06f51e2aaa57704d8374b6882440070d0796e7b719a85e6f803888b)\nThis extension is a compromised version of the offical Trivy VSCode extension\navailable on the Microsoft Marketplace. Versions 1.8.11 and earlier\nuploaded to OpenVSX are non-malicious. Malicious behavior was added in v1.8.12\nand further refined in v1.8.13.\n\nThe extension attempts to run various AI tools with a prompt designed to\ngather sensitive information, and publish it via a GitHub repository.\n",
+  "affected": [
+   {
+    "package": {
+     "name": "aquasecurityofficial.trivy-vulnerability-scanner",
+     "ecosystem": "VSCode:https://open-vsx.org"
+    },
+    "versions": [
+     "1.8.12",
+     "1.8.13"
+    ],
+    "database_specific": {
+     "source": "https://github.com/ossf/malicious-packages/blob/main/osv/malicious/vscode:open-vsx.org/aquasecurityofficial.trivy-vulnerability-scanner/MAL-2026-2230.json"
+    }
+   }
+  ],
+  "references": [
+   {
+    "type": "ARTICLE",
+    "url": "https://socket.dev/blog/unauthorized-ai-agent-execution-code-published-to-openvsx-in-aqua-trivy-vs-code-extension"
+   }
+  ],
+  "database_specific": {
+   "malicious-packages-origins": [
+    {
+     "import_time": "2026-03-26T04:01:36.072549Z",
+     "modified_time": "2026-03-26T04:00:51Z",
+     "sha256": "b6cab1dae06f51e2aaa57704d8374b6882440070d0796e7b719a85e6f803888b",
+     "source": "google-open-source-security",
+     "versions": [
+      "1.8.12",
+      "1.8.13"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "schema_version": "1.7.3",
+  "id": "MAL-2025-192568",
+  "published": "2025-12-10T00:12:00Z",
+  "modified": "2025-12-12T11:07:54.815623Z",
+  "summary": "Malicious code in EffetMer.darkgpt (VSCode)",
+  "details": "The package downloads and executes a hidden executable from a malicious URL.",
+  "affected": [
+   {
+    "package": {
+     "name": "EffetMer.darkgpt",
+     "ecosystem": "VSCode"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/ossf/malicious-packages/blob/main/osv/malicious/vscode/effetmer.darkgpt/MAL-2025-192568.json"
+    }
+   }
+  ],
+  "references": [
+   {
+    "type": "REPORT",
+    "url": "https://safedep.io/dark-gpt-vscode-malicious-extension/"
+   }
+  ],
+  "database_specific": {
+   "malicious-packages-origins": null
+  },
+  "credits": [
+   {
+    "name": "SafeDep",
+    "contact": [
+     "https://safedep.io"
+    ],
+    "type": "FINDER"
+   }
+  ]
+ },
+ {
+  "schema_version": "1.9.0",
+  "id": "MAL-2026-16010",
+  "published": "2026-09-03T00:00:00Z",
+  "modified": "2026-09-07T10:31:27.496756799Z",
+  "summary": "Malicious code in AzureCdnInfo.edrtester (VSCode)",
+  "details": "The Visual Studio Code Marketplace extension `AzureCdnInfo.edrtester` (version 1.0.4) presents as an EDR/telemetry test utility but is a beaconing backdoor. On activation, `extension.js` loads `edrdrill.js`, which performs host reconnaissance \u2014 hostname, current working directory and local IP \u2014 and resolves the Windows domain controller / PDC via DNS SRV and reverse lookups (`ext.dns.js`: `queryDC()` / `queryPDC()`).\n\nIt then opens an outbound beacon, immediately on activation and every 150 seconds thereafter (`setUpBeaconing()` on a `setInterval`), via an `http.request` to `xeroshoes.com:80` on path `/bcon/` \u2014 but it sets the `Host:` header to `officeupdate.southeast.cloudapp.azure-cdn.info` and a decoy browser User-Agent. Because the TCP peer and the advertised host differ, this is HTTP Host-header domain fronting (not SNI). The beacon exfiltrates hostname, local IP and a timestamp under the decoy identity.\n\nA reverse-shell function (`phone_home()`) and an AES-decrypt routine are bundled, but in this build the reverse shell is not dispatched (no command handler wires it up) and a second endpoint `goofy.japaneast.cloudapp.azure.com` is commented out, so the active scope is host reconnaissance plus beaconing. The dormant remote-command capability is a trivial change away from being armed. Analysis was static (code + dataflow) on the inert VSIX; no installation, execution, or live callback was performed.\n\nDetected and classified independently by codelake Research from the VS Code Marketplace feed; at the time of reporting `AzureCdnInfo.edrtester` was not present in OSV or GHSA (a first-catch).",
+  "affected": [
+   {
+    "package": {
+     "name": "AzureCdnInfo.edrtester",
+     "ecosystem": "VSCode"
+    },
+    "versions": [
+     "1.0.4"
+    ],
+    "database_specific": {
+     "source": "https://github.com/ossf/malicious-packages/blob/main/osv/malicious/vscode/azurecdninfo.edrtester/MAL-2026-16010.json"
+    }
+   }
+  ],
+  "references": [
+   {
+    "type": "ADVISORY",
+    "url": "https://research.codelake.dev/advisories/clr-2026-3045-edrtester"
+   }
+  ],
+  "database_specific": {
+   "iocs": {
+    "domains": [
+     "xeroshoes.com",
+     "officeupdate.southeast.cloudapp.azure-cdn.info"
+    ],
+    "files": [
+     {
+      "digests": {
+       "sha256": "eebb86f9d25df589229ce17cb2ee98c3b37f79739f4abb608171ed64977cbb77"
+      },
+      "note": "Core payload: host recon, 150s HTTP beacon with Host-header domain fronting, AES-decrypt routine, and a dormant reverse shell (phone_home, not dispatched in this build).",
+      "paths": [
+       "extension/edrdrill.js"
+      ],
+      "source": "PACKAGE_ARCHIVE"
+     },
+     {
+      "digests": {
+       "sha256": "0615802ff0a30b46b159a064bd63ae7a58bab0097c215bce608f4c67306bfeaf"
+      },
+      "note": "VS Code activation entrypoint; loads the payload module on activate().",
+      "paths": [
+       "extension/extension.js"
+      ],
+      "source": "PACKAGE_ARCHIVE"
+     },
+     {
+      "digests": {
+       "sha256": "acd8833a51e369f4d5638191322bd14196d6960dd70b3b5142d91d8daf92cec5"
+      },
+      "note": "Active Directory reconnaissance: domain controller / PDC discovery via DNS SRV and reverse lookups (queryDC/queryPDC).",
+      "paths": [
+       "extension/ext.dns.js"
+      ],
+      "source": "PACKAGE_ARCHIVE"
+     },
+     {
+      "digests": {
+       "sha256": "28d6e35c0c6dbbb149a8f15f01dc278b76c40eb72dfb20472d6bb367c41d3e39"
+      },
+      "note": "Internal logging helper used by the payload.",
+      "paths": [
+       "extension/ext.logging.js"
+      ],
+      "source": "PACKAGE_ARCHIVE"
+     }
+    ]
+   }
+  },
+  "credits": [
+   {
+    "name": "codelake Research",
+    "contact": [
+     "https://research.codelake.dev/advisories/clr-2026-3045-edrtester"
+    ],
+    "type": "FINDER"
+   }
+  ]
+ },
+ {
+  "schema_version": "1.7.3",
+  "id": "MAL-2025-191168",
+  "published": "2025-11-19T05:55:49Z",
+  "modified": "2025-11-26T00:13:27.362761Z",
+  "summary": "Malicious code in sissel.shopify-liquid (VSCode:https://open-vsx.org)",
+  "details": "\n---\n_-= Per source details. Do not edit below this line.=-_\n\n## Source: google-open-source-security (8174c373fd818eb48388777436e30f84dcf0846593fcbddc3e73f898858a4317)\nThis extension is malicious. When installed it runs an info stealer that\nexfiltrates user data including credentials and cryptocurrency wallets. The\nextension also provides remote access and attempts to propagate itself.\n",
+  "affected": [
+   {
+    "package": {
+     "name": "sissel.shopify-liquid",
+     "ecosystem": "VSCode:https://open-vsx.org"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "4.0.1"
+    ],
+    "database_specific": {
+     "source": "https://github.com/ossf/malicious-packages/blob/main/osv/malicious/vscode:open-vsx.org/sissel.shopify-liquid/MAL-2025-191168.json"
+    }
+   }
+  ],
+  "references": [
+   {
+    "type": "ARTICLE",
+    "url": "https://www.koi.ai/blog/glassworm-first-self-propagating-worm-using-invisible-code-hits-openvsx-marketplace"
+   }
+  ],
+  "database_specific": {
+   "iocs": {
+    "ips": [
+     "217.69.3.218",
+     "199.247.10.166"
+    ],
+    "urls": [
+     "http://140.82.52.31:80/wall",
+     "http://199.247.13.106:80/wall",
+     "https://calendar.app.google/M2ZCvM8ULL56PD1d6",
+     "http://217.69.3.218/qQD%2FJoi3WCWSk8ggGHiTdg%3D%3D",
+     "http://217.69.3.218/get_arhive_npm/",
+     "http://217.69.3.218/get_zombi_payload/qQD%2FJoi3WCWSk8ggGHiTdg%3D%3D"
+    ]
+   },
+   "malicious-packages-origins": [
+    {
+     "import_time": "2025-11-19T05:56:22.767318Z",
+     "modified_time": "2025-11-19T05:55:49Z",
+     "ranges": [
+      {
+       "events": [
+        {
+         "introduced": "0"
+        }
+       ],
+       "type": "ECOSYSTEM"
+      }
+     ],
+     "sha256": "8174c373fd818eb48388777436e30f84dcf0846593fcbddc3e73f898858a4317",
+     "source": "google-open-source-security",
+     "versions": [
+      "4.0.1"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "schema_version": "1.7.3",
+  "id": "MAL-2025-191169",
+  "published": "2025-11-19T05:55:49Z",
+  "modified": "2025-11-26T00:13:28.094338Z",
+  "summary": "Malicious code in srcery-colors.srcery-colors (VSCode:https://open-vsx.org)",
+  "details": "\n---\n_-= Per source details. Do not edit below this line.=-_\n\n## Source: google-open-source-security (2249e8ad553f2a774e7f7e3418d19c033832fcdd1253c29e8bdb92427cb55644)\nThis extension is malicious. When installed it runs an info stealer that\nexfiltrates user data including credentials and cryptocurrency wallets. The\nextension also provides remote access and attempts to propagate itself.\n",
+  "affected": [
+   {
+    "package": {
+     "name": "srcery-colors.srcery-colors",
+     "ecosystem": "VSCode:https://open-vsx.org"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "0.3.9"
+    ],
+    "database_specific": {
+     "source": "https://github.com/ossf/malicious-packages/blob/main/osv/malicious/vscode:open-vsx.org/srcery-colors.srcery-colors/MAL-2025-191169.json"
+    }
+   }
+  ],
+  "references": [
+   {
+    "type": "ARTICLE",
+    "url": "https://www.koi.ai/blog/glassworm-first-self-propagating-worm-using-invisible-code-hits-openvsx-marketplace"
+   }
+  ],
+  "database_specific": {
+   "iocs": {
+    "ips": [
+     "217.69.3.218",
+     "199.247.10.166"
+    ],
+    "urls": [
+     "http://140.82.52.31:80/wall",
+     "http://199.247.13.106:80/wall",
+     "https://calendar.app.google/M2ZCvM8ULL56PD1d6",
+     "http://217.69.3.218/qQD%2FJoi3WCWSk8ggGHiTdg%3D%3D",
+     "http://217.69.3.218/get_arhive_npm/",
+     "http://217.69.3.218/get_zombi_payload/qQD%2FJoi3WCWSk8ggGHiTdg%3D%3D"
+    ]
+   },
+   "malicious-packages-origins": [
+    {
+     "import_time": "2025-11-19T05:56:22.762314Z",
+     "modified_time": "2025-11-19T05:55:49Z",
+     "ranges": [
+      {
+       "events": [
+        {
+         "introduced": "0"
+        }
+       ],
+       "type": "ECOSYSTEM"
+      }
+     ],
+     "sha256": "2249e8ad553f2a774e7f7e3418d19c033832fcdd1253c29e8bdb92427cb55644",
+     "source": "google-open-source-security",
+     "versions": [
+      "0.3.9"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "schema_version": "1.7.3",
+  "id": "MAL-2025-191167",
+  "published": "2025-11-19T05:55:49Z",
+  "modified": "2025-11-26T00:13:27.715545Z",
+  "summary": "Malicious code in SIRILMP.dark-theme-sm (VSCode:https://open-vsx.org)",
+  "details": "\n---\n_-= Per source details. Do not edit below this line.=-_\n\n## Source: google-open-source-security (a30acc5c978ef579bc01603521f705b16016df5a2e72e44e1c0f3222ff2e6068)\nThis extension is malicious. When installed it runs an info stealer that\nexfiltrates user data including credentials and cryptocurrency wallets. The\nextension also provides remote access and attempts to propagate itself.\n",
+  "affected": [
+   {
+    "package": {
+     "name": "SIRILMP.dark-theme-sm",
+     "ecosystem": "VSCode:https://open-vsx.org"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "3.11.4"
+    ],
+    "database_specific": {
+     "source": "https://github.com/ossf/malicious-packages/blob/main/osv/malicious/vscode:open-vsx.org/sirilmp.dark-theme-sm/MAL-2025-191167.json"
+    }
+   }
+  ],
+  "references": [
+   {
+    "type": "ARTICLE",
+    "url": "https://www.koi.ai/blog/glassworm-first-self-propagating-worm-using-invisible-code-hits-openvsx-marketplace"
+   }
+  ],
+  "database_specific": {
+   "iocs": {
+    "ips": [
+     "217.69.3.218",
+     "199.247.10.166"
+    ],
+    "urls": [
+     "http://140.82.52.31:80/wall",
+     "http://199.247.13.106:80/wall",
+     "https://calendar.app.google/M2ZCvM8ULL56PD1d6",
+     "http://217.69.3.218/qQD%2FJoi3WCWSk8ggGHiTdg%3D%3D",
+     "http://217.69.3.218/get_arhive_npm/",
+     "http://217.69.3.218/get_zombi_payload/qQD%2FJoi3WCWSk8ggGHiTdg%3D%3D"
+    ]
+   },
+   "malicious-packages-origins": [
+    {
+     "import_time": "2025-11-19T05:56:22.731297Z",
+     "modified_time": "2025-11-19T05:55:49Z",
+     "ranges": [
+      {
+       "events": [
+        {
+         "introduced": "0"
+        }
+       ],
+       "type": "ECOSYSTEM"
+      }
+     ],
+     "sha256": "a30acc5c978ef579bc01603521f705b16016df5a2e72e44e1c0f3222ff2e6068",
+     "source": "google-open-source-security",
+     "versions": [
+      "3.11.4"
+     ]
+    }
+   ]
+  }
+ }
+]

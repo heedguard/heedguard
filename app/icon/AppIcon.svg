@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- App icon (BRAND §6.4): macOS tile, 824 pt on a 1024 pt canvas. tools/icon.sh renders it.
+       Corners a little fuller than macOS's own mask: where the tile falls short, macOS fills in grey. -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27708F"/><stop offset="1" stop-color="#20637E"/></linearGradient></defs>
+  <rect fill="url(#g)" x="100" y="100" width="824" height="824" rx="185"/>
+  <path fill="none" stroke="#ECEEF0" stroke-width="88" stroke-linejoin="miter" d="M454 306H306V718H454M570 306H718V718H570"/>
+  <circle cx="512" cy="512" r="84" fill="#7CC4DE"/>
+</svg>

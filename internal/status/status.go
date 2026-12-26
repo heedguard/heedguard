@@ -1,0 +1,346 @@
+// Package status turns findings.json into the exit code and the readable
+// output of `heedguard status`.
+package status
+
+import (
+	"fmt"
+	"io"
+	"path/filepath"
+	"slices"
+	"sort"
+	"strings"
+	"time"
+
+	"github.com/heedguard/heedguard/internal/advisories"
+	"github.com/heedguard/heedguard/internal/contract"
+	"github.com/heedguard/heedguard/internal/fix"
+	"github.com/heedguard/heedguard/internal/level"
+	"github.com/heedguard/heedguard/internal/wrap"
+)
+
+// Exit codes of status.
+const (
+	OK            = 0
+	Warnings      = 1
+	Urgent        = 2
+	Error         = 3
+	Stale         = 4
+	NotVerifiable = 5
+)
+
+// Staleness limits.
+const (
+	ScanMaxAge       = 48 * time.Hour
+	AdvisoriesMaxAge = 24 * time.Hour
+)
+
+// IsStale says whether the data is too old to trust at now: no scan yet, a
+// scan over 48 h old or advisories over 24 h old.
+func IsStale(f *contract.Findings, now time.Time) bool {
+	if f == nil || f.Scan.FinishedAt.IsZero() || now.Sub(f.Scan.FinishedAt) > ScanMaxAge {
+		return true
+	}
+	return f.Advisories.UpdatedAt.IsZero() || now.Sub(f.Advisories.UpdatedAt) > AdvisoriesMaxAge
+}
+
+// Code is the exit code for a findings file (nil: no scan yet), with the
+// icon's precedence: urgent, then stale, then warnings, then, with strict,
+// not verifiable. Errors (3) are the caller's.
+func Code(f *contract.Findings, now time.Time, strict bool) int {
+	switch {
+	case f != nil && f.Summary.Verdict == "urgent":
+		return Urgent
+	case IsStale(f, now):
+		return Stale
+	case f.Summary.Verdict == "warning":
+		return Warnings
+	case strict && len(f.NotVerifiable) > 0:
+		return NotVerifiable
+	}
+	return OK
+}
+
+var messages = map[string]string{
+	"none":             "No scan yet. Run: heedguard update && heedguard scan",
+	"urgent":           "Urgent: %s",
+	"warning":          "Needs attention: %s",
+	"clear":            "All clear",
+	"n_urgent":         "%d urgent",
+	"n_warning":        "%d warnings",
+	"n_warning_one":    "%d warning",
+	"n_background":     "%d that do not move the icon",
+	"n_test_data":      "%d in test data",
+	"n_not_verifiable": "%d not verifiable",
+	"n_info":           "%d informational",
+	"n_muted":          "%d muted",
+	"n_accepted":       "%d accepted",
+	"n_resolved":       "%d resolved in 30 days",
+	"scanned":          "Last scan %s · advisories %s · %d packages",
+	"never":            "never",
+	"stale":            "Data is out of date: what follows is the last known state. Run: heedguard update && heedguard scan",
+	"server_error":     "Not read %s since %s: %s",
+	"fix":              "fix",
+	"run_on":           "run it on %s",
+	"no_command":       "no command: %s",
+	"nv":               "Not verifiable: %d (heedguard status --json lists them)",
+	"more":             "… and %d more",
+	"pending":          "pending confirmation in the app",
+	"withdrawn":        "release withdrawn: do not use it",
+	"alma":             "AlmaLinux advisory, same RHEL fix",
+	"info_hint":        "%d more open findings that do not move the icon (informational, known before the first scan, in inactive repos or in test data): heedguard status --json lists them",
+}
+
+// counts are the headline's urgent and warning counts, as the app's
+// verdict has them: the open findings that move the icon. The
+// open urgents and warnings that do not (known before the first scan, or in
+// inactive repos) are counted apart, so the two never disagree, and so
+// are those only in test data, of any level.
+type counts struct{ urgent, warning, background, testData, testInfo int }
+
+func headline(f *contract.Findings) counts {
+	var c counts
+	for _, fd := range f.Findings {
+		if fd.State != "open" && !(fd.Decision != nil && fd.Decision.PendingConfirmation) {
+			continue
+		}
+		switch {
+		case slices.Contains(fd.LevelReasons, level.ReasonTestData):
+			if fd.State == "open" {
+				c.testData++
+				if fd.Level == level.Info {
+					c.testInfo++
+				}
+			}
+		case fd.Level != level.Urgent && fd.Level != level.Warning:
+		case !fd.CountsForIcon:
+			if fd.State == "open" {
+				c.background++
+			}
+		case fd.Level == level.Urgent:
+			c.urgent++
+		default:
+			c.warning++
+		}
+	}
+	return c
+}
+
+// ShortID is the finding ID cut to 6 characters after "F-": the CLI
+// accepts any unique prefix of at least 4.
+func ShortID(id string) string {
+	if len(id) > 8 {
+		return id[:8]
+	}
+	return id
+}
+
+// Print writes the readable status: the verdict, when the data was read,
+// and the open findings that count for the icon, by site.
+func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
+	m := messages
+	if f == nil {
+		fmt.Fprintln(w, m["none"])
+		return
+	}
+	c := f.Summary.Counts
+	h := headline(f)
+	var parts []string
+	for _, p := range []struct {
+		key string
+		n   int
+	}{{"n_urgent", h.urgent}, {"n_warning", h.warning}, {"n_background", h.background}, {"n_info", c.Info - h.testInfo}, {"n_test_data", h.testData},
+		{"n_not_verifiable", len(f.NotVerifiable)}, {"n_muted", c.Muted}, {"n_accepted", c.Accepted}, {"n_resolved", c.Resolved}} {
+		if p.n > 0 {
+			key := p.key
+			if p.n == 1 && m[key+"_one"] != "" {
+				key += "_one"
+			}
+			parts = append(parts, fmt.Sprintf(m[key], p.n))
+		}
+	}
+	counts := strings.Join(parts, " · ")
+	// Every line goes through wrap, so that the output fits in 80 columns.
+	say := func(first, text string, hang int) { fmt.Fprint(w, wrap.Text(first, text, hang)) }
+	switch f.Summary.Verdict {
+	case "urgent":
+		say("", fmt.Sprintf(m["urgent"], counts), 2)
+	case "warning":
+		say("", fmt.Sprintf(m["warning"], counts), 2)
+	default:
+		if counts != "" {
+			say("", m["clear"]+" · "+counts, 2)
+		} else {
+			say("", m["clear"], 2)
+		}
+	}
+	when := func(t time.Time) string {
+		if t.IsZero() {
+			return m["never"]
+		}
+		return t.Local().Format("2006-01-02 15:04")
+	}
+	say("", fmt.Sprintf(m["scanned"], when(f.Scan.FinishedAt), when(f.Advisories.UpdatedAt), f.Summary.Packages), 2)
+	if IsStale(f, now) {
+		say("", m["stale"], 2)
+	}
+	// Servers not read in this scan, with why.
+	for _, mc := range f.Scan.Machines {
+		if mc.Kind != "server" || mc.Status == "ok" {
+			continue
+		}
+		// scanned_at is its last full read, or its first failed one.
+		say("", fmt.Sprintf(m["server_error"], mc.Name, when(mc.ScannedAt), mc.Error), 2)
+	}
+
+	sites := map[string]contract.Site{}
+	for _, s := range f.Sites {
+		sites[s.ID] = s
+	}
+	bySite := map[string][]contract.Finding{}
+	info := 0
+	for _, fd := range f.Findings {
+		if fd.State != "open" && !(fd.Decision != nil && fd.Decision.PendingConfirmation) {
+			continue
+		}
+		if !fd.CountsForIcon {
+			if fd.State == "open" {
+				info++
+			}
+			continue
+		}
+		site := ""
+		if len(fd.Locations) > 0 {
+			site = fd.Locations[0].Site
+		}
+		bySite[site] = append(bySite[site], fd)
+	}
+	ids := make([]string, 0, len(bySite))
+	for id := range bySite {
+		ids = append(ids, id)
+	}
+	worst := func(fs []contract.Finding) int {
+		r := 99
+		for _, f := range fs {
+			r = min(r, level.Rank(f.Level))
+		}
+		return r
+	}
+	sort.Slice(ids, func(i, j int) bool {
+		a, b := bySite[ids[i]], bySite[ids[j]]
+		if worst(a) != worst(b) {
+			return worst(a) < worst(b)
+		}
+		return sites[ids[i]].Path < sites[ids[j]].Path
+	})
+	for _, id := range ids {
+		fs := bySite[id]
+		sort.SliceStable(fs, func(i, j int) bool { return level.Rank(fs[i].Level) < level.Rank(fs[j].Level) })
+		s := sites[id]
+		fmt.Fprintln(w)
+		fixLabel := m["fix"]
+		if s.Kind == "server" {
+			say(s.Kind+" ", s.Name+" ("+s.Path+")", 4)
+			fixLabel = fmt.Sprintf(m["run_on"], s.Name)
+		} else {
+			say(s.Kind+" ", shorten(s.Path, home), 4)
+		}
+		if s.Command != nil {
+			fmt.Fprint(w, command("  "+fixLabel+": ", s.Command, 6))
+		}
+		for i, fd := range fs {
+			if i == 20 {
+				say("  ", fmt.Sprintf(m["more"], len(fs)-20), 4)
+				break
+			}
+			ver := ""
+			if len(fd.Locations) > 0 {
+				ver = fd.Locations[0].Version
+			}
+			adv := ""
+			if len(fd.Aliases) > 0 {
+				adv = pickAlias(fd.Aliases)
+			}
+			if slices.Contains(fd.LevelReasons, level.ReasonWithdrawnRelease) {
+				adv = m["withdrawn"]
+			}
+			head := fmt.Sprintf("  %-7s %s  ", strings.ToUpper(fd.Level), ShortID(fd.ID))
+			rest := fmt.Sprintf("%s %s  %s", fd.Package, ver, adv)
+			if fromAlma(fd) {
+				rest += "  (" + m["alma"] + ")"
+			}
+			if fd.Decision != nil && fd.Decision.PendingConfirmation {
+				rest += "  (" + m["pending"] + ")"
+			}
+			say(head, strings.TrimRight(rest, " "), 10)
+			if s.Command == nil && len(fd.Locations) > 0 {
+				if cmd := fd.Locations[0].Command; cmd != nil {
+					fmt.Fprint(w, command("          "+m["fix"]+": ", cmd, 12))
+					if n := fd.Locations[0].CommandNote; n != "" {
+						say("          ", n, 12)
+					}
+				} else if why := fd.Locations[0].CommandUnavailable; why != "" {
+					say("          ", fmt.Sprintf(m["no_command"], why), 12)
+				}
+			}
+		}
+	}
+	if info > 0 {
+		fmt.Fprintln(w)
+		say("", fmt.Sprintf(m["info_hint"], info), 2)
+	}
+	if n := len(f.NotVerifiable); n > 0 {
+		fmt.Fprintln(w)
+		say("", fmt.Sprintf(m["nv"], n), 2)
+	}
+}
+
+// command prints a fix whole: a shell command with backslash continuations,
+// a text to paste into a file wrapped only at its spaces.
+func command(first string, c *contract.Command, hang int) string {
+	if fix.IsShell(c.Template) {
+		return wrap.Shell(first, c.Text, hang)
+	}
+	return wrap.Paste(first, c.Text, hang)
+}
+
+// fromAlma reports whether every advisory of a finding is AlmaLinux's,
+// taken for a Rocky Linux package Rocky published none for.
+func fromAlma(fd contract.Finding) bool {
+	for _, a := range fd.Advisories {
+		if a.Source != advisories.BackfillSource {
+			return false
+		}
+	}
+	return len(fd.Advisories) > 0
+}
+
+// pickAlias shows a CVE when the group has one, else the first ID.
+func pickAlias(aliases []string) string {
+	for _, a := range aliases {
+		if strings.HasPrefix(a, "CVE-") {
+			return a
+		}
+	}
+	return aliases[0]
+}
+
+func shorten(p, home string) string {
+	if home != "" && (p == home || strings.HasPrefix(p, home+string(filepath.Separator))) {
+		return "~" + p[len(home):]
+	}
+	return p
+}
+
+// Fix prints a fix command as Print does, for other subcommands.
+func Fix(first string, c *contract.Command, hang int) string { return command(first, c, hang) }
+
+// Shorten writes a path under home with ~.
+func Shorten(p, home string) string { return shorten(p, home) }
+
+// Alias picks the alias to show for a group, as Print does.
+func Alias(aliases []string) string {
+	if len(aliases) == 0 {
+		return ""
+	}
+	return pickAlias(aliases)
+}

@@ -1,0 +1,14 @@
+{
+  "lockfileVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "corpus-bun",
+      "dependencies": {
+        "ua-parser-js": "0.7.29",
+      },
+    },
+  },
+  "packages": {
+    "ua-parser-js": ["ua-parser-js@0.7.29", "", {}, "sha512-x"],
+  }
+}

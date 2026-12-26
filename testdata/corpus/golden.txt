@@ -1,0 +1,1319 @@
+AlmaLinux:9 bash 5.1.8-4.el9 alma-9:rpm ALSA-2023:0340 direct/production
+AlmaLinux:9 bzip2-libs 1.0.8-8.el9 alma-9:rpm ALSA-2025:0925 direct/production
+AlmaLinux:9 ca-certificates 2022.2.54-90.2.el9_0 alma-9:rpm ALSA-2026:88459 direct/production
+AlmaLinux:9 coreutils-single 8.32-31.el9 alma-9:rpm ALSA-2026:28911 direct/production
+AlmaLinux:9 coreutils-single 8.32-31.el9 alma-9:rpm ALSA-2026:66403 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2022:8299 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:0333 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:1701 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:2478 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:2650 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:4354 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:5763 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:6679 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:6745 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2024:1129 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2024:5529 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2026:100686 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2026:1350 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2026:55439 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2026:69126 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2026:80511 direct/production
+AlmaLinux:9 curl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2026:92907 direct/production
+AlmaLinux:9 file-libs 5.39-8.el9 alma-9:rpm ALSA-2024:2512 direct/production
+AlmaLinux:9 gawk 5.1.0-6.el9 alma-9:rpm ALSA-2026:73512 direct/production
+AlmaLinux:9 glib2 2.68.4-5.el9 alma-9:rpm ALSA-2023:6631 direct/production
+AlmaLinux:9 glib2 2.68.4-5.el9 alma-9:rpm ALSA-2024:6464 direct/production
+AlmaLinux:9 glib2 2.68.4-5.el9 alma-9:rpm ALSA-2025:11140 direct/production
+AlmaLinux:9 glib2 2.68.4-5.el9 alma-9:rpm ALSA-2026:0936 direct/production
+AlmaLinux:9 glib2 2.68.4-5.el9 alma-9:rpm ALSA-2026:109517 direct/production
+AlmaLinux:9 glib2 2.68.4-5.el9 alma-9:rpm ALSA-2026:15971 direct/production
+AlmaLinux:9 glib2 2.68.4-5.el9 alma-9:rpm ALSA-2026:19361 direct/production
+AlmaLinux:9 glib2 2.68.4-5.el9 alma-9:rpm ALSA-2026:42089 direct/production
+AlmaLinux:9 glib2 2.68.4-5.el9 alma-9:rpm ALSA-2026:55440 direct/production
+AlmaLinux:9 glib2 2.68.4-5.el9 alma-9:rpm ALSA-2026:64800 direct/production
+AlmaLinux:9 glib2 2.68.4-5.el9 alma-9:rpm ALSA-2026:98452 direct/production
+AlmaLinux:9 glibc 2.34-28.el9_0.2 alma-9:rpm ALSA-2023:5453 direct/production
+AlmaLinux:9 glibc 2.34-28.el9_0.2 alma-9:rpm ALSA-2024:3339 direct/production
+AlmaLinux:9 glibc 2.34-28.el9_0.2 alma-9:rpm ALSA-2025:4244 direct/production
+AlmaLinux:9 glibc 2.34-28.el9_0.2 alma-9:rpm ALSA-2025:8655 direct/production
+AlmaLinux:9 glibc 2.34-28.el9_0.2 alma-9:rpm ALSA-2025:9877 direct/production
+AlmaLinux:9 glibc 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:110819 direct/production
+AlmaLinux:9 glibc 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:20597 direct/production
+AlmaLinux:9 glibc 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:2786 direct/production
+AlmaLinux:9 glibc 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:33226 direct/production
+AlmaLinux:9 glibc 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:42952 direct/production
+AlmaLinux:9 glibc 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:79281 direct/production
+AlmaLinux:9 glibc 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:95618 direct/production
+AlmaLinux:9 glibc 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:98512 direct/production
+AlmaLinux:9 glibc-common 2.34-28.el9_0.2 alma-9:rpm ALSA-2023:5453 direct/production
+AlmaLinux:9 glibc-common 2.34-28.el9_0.2 alma-9:rpm ALSA-2024:3339 direct/production
+AlmaLinux:9 glibc-common 2.34-28.el9_0.2 alma-9:rpm ALSA-2025:4244 direct/production
+AlmaLinux:9 glibc-common 2.34-28.el9_0.2 alma-9:rpm ALSA-2025:8655 direct/production
+AlmaLinux:9 glibc-common 2.34-28.el9_0.2 alma-9:rpm ALSA-2025:9877 direct/production
+AlmaLinux:9 glibc-common 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:110819 direct/production
+AlmaLinux:9 glibc-common 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:20597 direct/production
+AlmaLinux:9 glibc-common 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:2786 direct/production
+AlmaLinux:9 glibc-common 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:33226 direct/production
+AlmaLinux:9 glibc-common 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:42952 direct/production
+AlmaLinux:9 glibc-common 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:79281 direct/production
+AlmaLinux:9 glibc-common 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:98512 direct/production
+AlmaLinux:9 glibc-minimal-langpack 2.34-28.el9_0.2 alma-9:rpm ALSA-2023:5453 direct/production
+AlmaLinux:9 glibc-minimal-langpack 2.34-28.el9_0.2 alma-9:rpm ALSA-2024:3339 direct/production
+AlmaLinux:9 glibc-minimal-langpack 2.34-28.el9_0.2 alma-9:rpm ALSA-2025:4244 direct/production
+AlmaLinux:9 glibc-minimal-langpack 2.34-28.el9_0.2 alma-9:rpm ALSA-2025:8655 direct/production
+AlmaLinux:9 glibc-minimal-langpack 2.34-28.el9_0.2 alma-9:rpm ALSA-2025:9877 direct/production
+AlmaLinux:9 glibc-minimal-langpack 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:110819 direct/production
+AlmaLinux:9 glibc-minimal-langpack 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:20597 direct/production
+AlmaLinux:9 glibc-minimal-langpack 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:2786 direct/production
+AlmaLinux:9 glibc-minimal-langpack 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:33226 direct/production
+AlmaLinux:9 glibc-minimal-langpack 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:42952 direct/production
+AlmaLinux:9 glibc-minimal-langpack 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:79281 direct/production
+AlmaLinux:9 glibc-minimal-langpack 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:95618 direct/production
+AlmaLinux:9 glibc-minimal-langpack 2.34-28.el9_0.2 alma-9:rpm ALSA-2026:98512 direct/production
+AlmaLinux:9 gmp 1:6.2.0-10.el9 alma-9:rpm ALSA-2023:6661 direct/production
+AlmaLinux:9 gnupg2 2.3.3-2.el9_0 alma-9:rpm ALSA-2026:0719 direct/production
+AlmaLinux:9 gnutls 3.7.6-12.el9_0 alma-9:rpm ALSA-2023:1141 direct/production
+AlmaLinux:9 gnutls 3.7.6-12.el9_0 alma-9:rpm ALSA-2024:0533 direct/production
+AlmaLinux:9 gnutls 3.7.6-12.el9_0 alma-9:rpm ALSA-2024:1879 direct/production
+AlmaLinux:9 gnutls 3.7.6-12.el9_0 alma-9:rpm ALSA-2024:2570 direct/production
+AlmaLinux:9 gnutls 3.7.6-12.el9_0 alma-9:rpm ALSA-2025:16116 direct/production
+AlmaLinux:9 gnutls 3.7.6-12.el9_0 alma-9:rpm ALSA-2025:7076 direct/production
+AlmaLinux:9 gnutls 3.7.6-12.el9_0 alma-9:rpm ALSA-2026:20612 direct/production
+AlmaLinux:9 gnutls 3.7.6-12.el9_0 alma-9:rpm ALSA-2026:4188 direct/production
+AlmaLinux:9 krb5-libs 1.19.1-15.el9_0 alma-9:rpm ALSA-2022:8637 direct/production
+AlmaLinux:9 krb5-libs 1.19.1-15.el9_0 alma-9:rpm ALSA-2023:2570 direct/production
+AlmaLinux:9 krb5-libs 1.19.1-15.el9_0 alma-9:rpm ALSA-2023:6699 direct/production
+AlmaLinux:9 krb5-libs 1.19.1-15.el9_0 alma-9:rpm ALSA-2024:6166 direct/production
+AlmaLinux:9 krb5-libs 1.19.1-15.el9_0 alma-9:rpm ALSA-2024:9331 direct/production
+AlmaLinux:9 krb5-libs 1.19.1-15.el9_0 alma-9:rpm ALSA-2024:9474 direct/production
+AlmaLinux:9 krb5-libs 1.19.1-15.el9_0 alma-9:rpm ALSA-2025:7067 direct/production
+AlmaLinux:9 krb5-libs 1.19.1-15.el9_0 alma-9:rpm ALSA-2025:9430 direct/production
+AlmaLinux:9 krb5-libs 1.19.1-15.el9_0 alma-9:rpm ALSA-2026:19357 direct/production
+AlmaLinux:9 krb5-libs 1.19.1-15.el9_0 alma-9:rpm ALSA-2026:99715 direct/production
+AlmaLinux:9 libacl 2.3.1-3.el9 alma-9:rpm ALSA-2026:42736 direct/production
+AlmaLinux:9 libarchive 3.5.3-2.el9_0 alma-9:rpm ALSA-2023:2532 direct/production
+AlmaLinux:9 libarchive 3.5.3-2.el9_0 alma-9:rpm ALSA-2025:14130 direct/production
+AlmaLinux:9 libarchive 3.5.3-2.el9_0 alma-9:rpm ALSA-2025:9431 direct/production
+AlmaLinux:9 libarchive 3.5.3-2.el9_0 alma-9:rpm ALSA-2026:5080 direct/production
+AlmaLinux:9 libarchive 3.5.3-2.el9_0 alma-9:rpm ALSA-2026:52674 direct/production
+AlmaLinux:9 libarchive 3.5.3-2.el9_0 alma-9:rpm ALSA-2026:8510 direct/production
+AlmaLinux:9 libattr 2.5.1-3.el9 alma-9:rpm ALSA-2026:60226 direct/production
+AlmaLinux:9 libblkid 2.37.4-3.el9 alma-9:rpm ALSA-2026:1913 direct/production
+AlmaLinux:9 libblkid 2.37.4-3.el9 alma-9:rpm ALSA-2026:98519 direct/production
+AlmaLinux:9 libcap 2.48-8.el9 alma-9:rpm ALSA-2023:5071 direct/production
+AlmaLinux:9 libcap 2.48-8.el9 alma-9:rpm ALSA-2026:12441 direct/production
+AlmaLinux:9 libcap 2.48-8.el9 alma-9:rpm ALSA-2026:19346 direct/production
+AlmaLinux:9 libcom_err 1.46.5-2.el9 alma-9:rpm ALSA-2022:8361 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2022:8299 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:0333 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:1701 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:2478 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:2650 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:4354 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:5763 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:6679 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2023:6745 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2024:1129 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2024:5529 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2026:100686 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2026:1350 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2026:55439 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2026:69126 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2026:80511 direct/production
+AlmaLinux:9 libcurl-minimal 7.76.1-14.el9_0.5 alma-9:rpm ALSA-2026:92907 direct/production
+AlmaLinux:9 libevent 2.1.12-6.el9 alma-9:rpm ALSA-2026:67910 direct/production
+AlmaLinux:9 libgcc 11.2.1-9.4.el9.alma alma-9:rpm ALSA-2025:1346 direct/production
+AlmaLinux:9 libgcc 11.2.1-9.4.el9.alma alma-9:rpm ALSA-2026:98475 direct/production
+AlmaLinux:9 libgcc 11.2.1-9.4.el9.alma alma-9:rpm ALSA-2026:98524 direct/production
+AlmaLinux:9 libgcrypt 1.10.0-5.el9_0 alma-9:rpm ALSA-2024:9404 direct/production
+AlmaLinux:9 libgcrypt 1.10.0-5.el9_0 alma-9:rpm ALSA-2026:50147 direct/production
+AlmaLinux:9 libksba 1.5.1-5.el9_0 alma-9:rpm ALSA-2023:0626 direct/production
+AlmaLinux:9 libmodulemd 2.13.0-2.el9 alma-9:rpm ALSA-2026:106120 direct/production
+AlmaLinux:9 libmount 2.37.4-3.el9 alma-9:rpm ALSA-2026:1913 direct/production
+AlmaLinux:9 libmount 2.37.4-3.el9 alma-9:rpm ALSA-2026:98519 direct/production
+AlmaLinux:9 libnghttp2 1.43.0-5.el9 alma-9:rpm ALSA-2023:5838 direct/production
+AlmaLinux:9 libnghttp2 1.43.0-5.el9 alma-9:rpm ALSA-2023:6746 direct/production
+AlmaLinux:9 libnghttp2 1.43.0-5.el9 alma-9:rpm ALSA-2024:3501 direct/production
+AlmaLinux:9 libnghttp2 1.43.0-5.el9 alma-9:rpm ALSA-2026:54662 direct/production
+AlmaLinux:9 libnghttp2 1.43.0-5.el9 alma-9:rpm ALSA-2026:7668 direct/production
+AlmaLinux:9 libsmartcols 2.37.4-3.el9 alma-9:rpm ALSA-2026:1913 direct/production
+AlmaLinux:9 libsmartcols 2.37.4-3.el9 alma-9:rpm ALSA-2026:98519 direct/production
+AlmaLinux:9 libsolv 0.7.20-2.el9 alma-9:rpm ALSA-2026:39315 direct/production
+AlmaLinux:9 libstdc++ 11.2.1-9.4.el9.alma alma-9:rpm ALSA-2025:1346 direct/production
+AlmaLinux:9 libstdc++ 11.2.1-9.4.el9.alma alma-9:rpm ALSA-2026:98475 direct/production
+AlmaLinux:9 libstdc++ 11.2.1-9.4.el9.alma alma-9:rpm ALSA-2026:98524 direct/production
+AlmaLinux:9 libtasn1 4.16.0-7.el9 alma-9:rpm ALSA-2023:0343 direct/production
+AlmaLinux:9 libtasn1 4.16.0-7.el9 alma-9:rpm ALSA-2025:7077 direct/production
+AlmaLinux:9 libtasn1 4.16.0-7.el9 alma-9:rpm ALSA-2026:28253 direct/production
+AlmaLinux:9 libuuid 2.37.4-3.el9 alma-9:rpm ALSA-2026:1913 direct/production
+AlmaLinux:9 libuuid 2.37.4-3.el9 alma-9:rpm ALSA-2026:98519 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2023:0338 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2023:4349 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2023:7747 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2024:2679 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2025:10699 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2025:12447 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2025:13428 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2025:1350 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2025:22376 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2025:2679 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2026:28254 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2026:39317 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2026:61247 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2026:71585 direct/production
+AlmaLinux:9 libxml2 2.9.13-1.el9_0.1 alma-9:rpm ALSA-2026:98468 direct/production
+AlmaLinux:9 libzstd 1.5.1-2.el9 alma-9:rpm ALSA-2026:109348 direct/production
+AlmaLinux:9 lua-libs 5.4.2-4.el9 alma-9:rpm ALSA-2022:7329 direct/production
+AlmaLinux:9 lua-libs 5.4.2-4.el9 alma-9:rpm ALSA-2023:0957 direct/production
+AlmaLinux:9 lua-libs 5.4.2-4.el9 alma-9:rpm ALSA-2023:2582 direct/production
+AlmaLinux:9 ncurses-base 6.2-8.20210508.el9 alma-9:rpm ALSA-2023:6698 direct/production
+AlmaLinux:9 ncurses-libs 6.2-8.20210508.el9 alma-9:rpm ALSA-2023:6698 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2023:0946 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2023:2523 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2023:3722 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2024:0310 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2024:2447 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2024:6783 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2024:9333 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2025:1330 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2025:21255 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2026:111466 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2026:1473 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2026:19218 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2026:22312 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2026:25239 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2026:67165 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2026:77396 direct/production
+AlmaLinux:9 openssl-libs 1:3.0.1-43.el9_0 alma-9:rpm ALSA-2026:98484 direct/production
+AlmaLinux:9 p11-kit 0.24.1-2.el9 alma-9:rpm ALSA-2026:18599 direct/production
+AlmaLinux:9 p11-kit 0.24.1-2.el9 alma-9:rpm ALSA-2026:49667 direct/production
+AlmaLinux:9 p11-kit-trust 0.24.1-2.el9 alma-9:rpm ALSA-2026:18599 direct/production
+AlmaLinux:9 p11-kit-trust 0.24.1-2.el9 alma-9:rpm ALSA-2026:49667 direct/production
+AlmaLinux:9 pcre2 10.37-5.el9_0 alma-9:rpm ALSA-2026:81532 direct/production
+AlmaLinux:9 pcre2-syntax 10.37-5.el9_0 alma-9:rpm ALSA-2026:81532 direct/production
+AlmaLinux:9 rpm 4.16.1.3-12.el9_0 alma-9:rpm ALSA-2024:0463 direct/production
+AlmaLinux:9 rpm 4.16.1.3-12.el9_0 alma-9:rpm ALSA-2026:111400 direct/production
+AlmaLinux:9 rpm 4.16.1.3-12.el9_0 alma-9:rpm ALSA-2026:99593 direct/production
+AlmaLinux:9 rpm-libs 4.16.1.3-12.el9_0 alma-9:rpm ALSA-2024:0463 direct/production
+AlmaLinux:9 rpm-libs 4.16.1.3-12.el9_0 alma-9:rpm ALSA-2026:111400 direct/production
+AlmaLinux:9 rpm-libs 4.16.1.3-12.el9_0 alma-9:rpm ALSA-2026:99593 direct/production
+AlmaLinux:9 sqlite-libs 3.34.1-5.el9 alma-9:rpm ALSA-2023:0339 direct/production
+AlmaLinux:9 sqlite-libs 3.34.1-5.el9 alma-9:rpm ALSA-2024:0465 direct/production
+AlmaLinux:9 sqlite-libs 3.34.1-5.el9 alma-9:rpm ALSA-2025:11992 direct/production
+AlmaLinux:9 sqlite-libs 3.34.1-5.el9 alma-9:rpm ALSA-2025:20936 direct/production
+AlmaLinux:9 sqlite-libs 3.34.1-5.el9 alma-9:rpm ALSA-2026:104830 direct/production
+AlmaLinux:9 sqlite-libs 3.34.1-5.el9 alma-9:rpm ALSA-2026:58936 direct/production
+AlmaLinux:9 systemd-libs 250-6.el9_0.1 alma-9:rpm ALSA-2023:0336 direct/production
+AlmaLinux:9 systemd-libs 250-6.el9_0.1 alma-9:rpm ALSA-2023:0954 direct/production
+AlmaLinux:9 systemd-libs 250-6.el9_0.1 alma-9:rpm ALSA-2024:2463 direct/production
+AlmaLinux:9 systemd-libs 250-6.el9_0.1 alma-9:rpm ALSA-2025:22660 direct/production
+AlmaLinux:9 systemd-libs 250-6.el9_0.1 alma-9:rpm ALSA-2026:13677 direct/production
+AlmaLinux:9 systemd-libs 250-6.el9_0.1 alma-9:rpm ALSA-2026:19213 direct/production
+AlmaLinux:9 xz-libs 5.2.5-8.el9_0 alma-9:rpm ALSA-2026:89749 direct/production
+AlmaLinux:9 xz-libs 5.2.5-8.el9_0 alma-9:rpm ALSA-2026:98486 direct/production
+AlmaLinux:9 zlib 1.2.11-31.el9_0.1 alma-9:rpm ALSA-2022:7314 direct/production
+Alpine:v3.18 busybox 1.36.0-r9 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2022-48174 direct/production
+Alpine:v3.18 busybox 1.36.0-r9 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2023-42363 direct/production
+Alpine:v3.18 busybox 1.36.0-r9 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2023-42364 direct/production
+Alpine:v3.18 busybox 1.36.0-r9 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2023-42365 direct/production
+Alpine:v3.18 busybox 1.36.0-r9 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2023-42366 direct/production
+Alpine:v3.18 musl 1.2.4-r0 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2025-26519 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2023-2650 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2023-2975 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2023-3446 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2023-3817 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2023-5363 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2023-5678 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2023-6129 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2023-6237 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2024-0727 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2024-13176 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2024-2511 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2024-4603 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2024-4741 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2024-5535 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2024-6119 direct/production
+Alpine:v3.18 openssl 3.1.0-r4 alpine-3.18:/lib/apk/db/installed ALPINE-CVE-2024-9143 direct/production
+CPython python 3.12.14 runtimes/.pyenv/versions/3.12.14 PSF-2025-2
+CPython python 3.12.4 runtimes/.pyenv/versions/3.12.4 PSF-2025-2
+CPython python 3.12.4 runtimes/.pyenv/versions/3.12.4 PSF-2026-10
+Debian:12 apt 2.6.1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-109518 direct/production
+Debian:12 apt 2.6.1 debian-12:/var/lib/dpkg/status DLA-4880-1 direct/production
+Debian:12 dpkg 1.21.22 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-6297 direct/production
+Debian:12 dpkg 1.21.22 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-2219 direct/production
+Debian:12 gcc-12 12.2.0-14 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-4039 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-4527 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-4806 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-4911 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-6246 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-6779 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-6780 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2024-2961 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2024-33599 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2024-33600 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2024-33601 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2024-33602 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-0395 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-15281 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-4802 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-8058 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-0861 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-0915 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-115819 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-121758 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-126765 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-136270 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-4046 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-4437 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-4438 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-5450 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DLA-4975-1 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DSA-5514-1 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DSA-5611-1 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DSA-5673-1 direct/production
+Debian:12 glibc 2.36-9 debian-12:/var/lib/dpkg/status DSA-5678-1 direct/production
+Debian:12 gnupg2 2.2.40-1.1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-68973 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-5981 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2024-0553 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2024-0567 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2024-12243 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2024-28834 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2024-28835 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-14831 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-32988 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-32989 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-32990 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-6395 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-9820 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-33845 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-33846 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-3833 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-42009 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-42010 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-42011 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-42012 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-42013 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-42014 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-42015 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-5260 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-5419 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DSA-5867-1 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DSA-5962-1 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DSA-6140-1 direct/production
+Debian:12 gnutls28 3.7.9-2 debian-12:/var/lib/dpkg/status DSA-6281-1 direct/production
+Debian:12 libcap2 1:2.66-4 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-1390 direct/production
+Debian:12 libcap2 1:2.66-4 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-4878 direct/production
+Debian:12 libgcrypt20 1.10.1-3 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-41989 direct/production
+Debian:12 libgcrypt20 1.10.1-3 debian-12:/var/lib/dpkg/status DSA-6294-1 direct/production
+Debian:12 libtasn1-6 4.19.0-2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2024-12133 direct/production
+Debian:12 libtasn1-6 4.19.0-2 debian-12:/var/lib/dpkg/status DSA-5863-1 direct/production
+Debian:12 libzstd 1.5.4+dfsg2-5 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-124851 direct/production
+Debian:12 libzstd 1.5.4+dfsg2-5 debian-12:/var/lib/dpkg/status DLA-4946-1 direct/production
+Debian:12 pam 1.5.2-6 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2024-22365 direct/production
+Debian:12 pam 1.5.2-6 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-6020 direct/production
+Debian:12 pam 1.5.2-6 debian-12:/var/lib/dpkg/status DLA-4941-1 direct/production
+Debian:12 pcre2 10.42-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-103111 direct/production
+Debian:12 pcre2 10.42-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-86145 direct/production
+Debian:12 pcre2 10.42-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-89156 direct/production
+Debian:12 pcre2 10.42-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-89157 direct/production
+Debian:12 pcre2 10.42-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-89158 direct/production
+Debian:12 pcre2 10.42-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-89160 direct/production
+Debian:12 pcre2 10.42-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-89161 direct/production
+Debian:12 pcre2 10.42-1 debian-12:/var/lib/dpkg/status DLA-4772-1 direct/production
+Debian:12 pcre2 10.42-1 debian-12:/var/lib/dpkg/status DLA-4816-1 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-31484 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-47038 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2024-56406 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-15649 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-40909 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-12087 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-13221 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-19487 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-42496 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-42497 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-48959 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-48962 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-57432 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-57433 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-7010 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-7017 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-8376 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DLA-4821-1 direct/production
+Debian:12 perl 5.36.0-7 debian-12:/var/lib/dpkg/status DSA-5902-1 direct/production
+Debian:12 sed 4.9-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-5958 direct/production
+Debian:12 shadow 1:4.13+dfsg1-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-29383 direct/production
+Debian:12 shadow 1:4.13+dfsg1-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-4641 direct/production
+Debian:12 systemd 252.6-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-50387 direct/production
+Debian:12 systemd 252.6-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-50868 direct/production
+Debian:12 systemd 252.6-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-7008 direct/production
+Debian:12 systemd 252.6-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-4598 direct/production
+Debian:12 systemd 252.6-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-29111 direct/production
+Debian:12 systemd 252.6-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-40225 direct/production
+Debian:12 systemd 252.6-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-40226 direct/production
+Debian:12 systemd 252.6-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-4105 direct/production
+Debian:12 systemd 252.6-1 debian-12:/var/lib/dpkg/status DSA-5931-1 direct/production
+Debian:12 tar 1.34+dfsg-1.2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2022-48303 direct/production
+Debian:12 tar 1.34+dfsg-1.2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-39804 direct/production
+Debian:12 tzdata 2023c-5 debian-12:/var/lib/dpkg/status DLA-4792-1 direct/production
+Debian:12 tzdata 2023c-5 debian-12:/var/lib/dpkg/status DLA-4854-1 direct/production
+Debian:12 tzdata 2023c-5 debian-12:/var/lib/dpkg/status DLA-4867-1 direct/production
+Debian:12 util-linux 2.38.1-5 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2024-28085 direct/production
+Debian:12 util-linux 2.38.1-5 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-13595 direct/production
+Debian:12 util-linux 2.38.1-5 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-27456 direct/production
+Debian:12 util-linux 2.38.1-5 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-53613 direct/production
+Debian:12 util-linux 2.38.1-5 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-53615 direct/production
+Debian:12 util-linux 2.38.1-5 debian-12:/var/lib/dpkg/status DLA-4976-1 direct/production
+Debian:12 util-linux 2.38.1-5 debian-12:/var/lib/dpkg/status DSA-5650-1 direct/production
+Debian:12 xz-utils 5.4.1-0.2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2025-31115 direct/production
+Debian:12 xz-utils 5.4.1-0.2 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-34743 direct/production
+Debian:12 xz-utils 5.4.1-0.2 debian-12:/var/lib/dpkg/status DLA-4783-1 direct/production
+Debian:12 xz-utils 5.4.1-0.2 debian-12:/var/lib/dpkg/status DSA-5895-1 direct/production
+Debian:12 zlib 1:1.2.13.dfsg-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2023-45853 direct/production
+Debian:12 zlib 1:1.2.13.dfsg-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-27171 direct/production
+Debian:12 zlib 1:1.2.13.dfsg-1 debian-12:/var/lib/dpkg/status DEBIAN-CVE-2026-85091 direct/production
+Debian:12 zlib 1:1.2.13.dfsg-1 debian-12:/var/lib/dpkg/status DLA-4951-1 direct/production
+Go github.com/dgrijalva/jwt-go 3.2.0+incompatible go/go.mod GHSA-w73w-5m7g-f7qc direct/production
+Go github.com/dgrijalva/jwt-go 3.2.0+incompatible go/go.mod GO-2020-0017 direct/production
+Go github.com/gin-gonic/gin 1.6.3 go/go.mod GHSA-2c4m-59x9-fr2g direct/production
+Go github.com/gin-gonic/gin 1.6.3 go/go.mod GHSA-3vp4-m3rf-835h direct/production
+Go github.com/gin-gonic/gin 1.6.3 go/go.mod GHSA-h395-qcrw-5vmq direct/production
+Go github.com/gin-gonic/gin 1.6.3 go/go.mod GO-2021-0052 direct/production
+Go github.com/gin-gonic/gin 1.6.3 go/go.mod GO-2023-1737 direct/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-3vm4-22fp-5rfm transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-45gg-vh54-h5m9 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-45x7-px36-x8w8 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-5cgq-3rg8-m6cv transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-78mq-xcr3-xm33 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-89gr-r52h-f8rx transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-8c26-wmh5-6g9v transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-9m57-25v3-79x9 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-f5wc-c3c7-36mc transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-f6x5-jh6r-wrfv transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-gwc9-m7rh-j2ww transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-hcg3-q754-cr77 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-j5w8-q4qc-rx2x transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-jppx-rxg9-jmrx transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-q4h4-gmj2-qvw2 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-qpw4-5x99-6vjp transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-rm3j-f69w-wqmq transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-v778-237x-gjrc transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-vgwf-h737-ff37 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-w879-237q-wc7r transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GHSA-x527-x647-q7gg transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2021-0227 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2021-0356 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2022-0968 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2023-2402 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2024-2961 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2024-3321 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2025-3487 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2025-4116 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2025-4134 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2025-4135 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-5005 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-5006 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-5013 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-5014 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-5015 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-5016 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-5017 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-5018 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-5019 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-5020 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-5021 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-5033 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-5932 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-6303 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-6354 transitive/production
+Go golang.org/x/crypto 0.0.0-20200622213623-75b288015ac9 go/go.mod GO-2026-6355 transitive/production
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2024-2598
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2024-2599
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2024-2600
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2024-2609
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2024-2610
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2024-2687
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2024-2824
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2024-2887
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2024-2888
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2024-2963
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2024-3105
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2024-3106
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2024-3107
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-3373
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-3420
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-3447
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-3503
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-3563
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-3750
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-3751
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-3849
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-3956
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-4006
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-4007
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-4008
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-4009
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-4010
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-4011
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-4012
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-4013
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-4014
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-4015
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-4155
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2025-4175
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4337
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4340
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4341
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4342
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4403
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4601
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4602
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4603
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4864
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4865
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4869
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4870
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4918
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4946
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4947
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4970
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4971
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4976
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4977
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4980
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4981
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4982
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4986
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-5026
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-5037
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-5038
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-5039
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-5856
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-5972
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6088
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6089
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6090
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6091
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6218
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6599
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6600
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6603
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6604
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6605
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6607
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6608
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6609
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6610
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6611
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6612
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6613
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6617
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6809
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6859
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-7037
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-7039
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-7049
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-7051
+Go stdlib 1.22.0 runtimes/sdk/go1.22.0 GO-2026-7052
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2024-2825
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2025-3828
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4338
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4339
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4433
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4867
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4868
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4871
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4978
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4979
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-4984
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6179
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6180
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6601
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6602
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6848
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6849
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6850
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6851
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6852
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6853
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6854
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6855
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6856
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6857
+Go toolchain 1.22.0 runtimes/sdk/go1.22.0 GO-2026-6858
+Homebrew git 2.45.0 homebrew/Cellar/git/2.45.0/INSTALL_RECEIPT.json BREW-git-CVE-2018-1000021
+Homebrew git 2.45.0 homebrew/Cellar/git/2.45.0/INSTALL_RECEIPT.json BREW-git-CVE-2024-32002
+Homebrew git 2.45.0 homebrew/Cellar/git/2.45.0/INSTALL_RECEIPT.json BREW-git-CVE-2024-32004
+Homebrew git 2.45.0 homebrew/Cellar/git/2.45.0/INSTALL_RECEIPT.json BREW-git-CVE-2024-32020
+Homebrew git 2.45.0 homebrew/Cellar/git/2.45.0/INSTALL_RECEIPT.json BREW-git-CVE-2024-32021
+Homebrew git 2.45.0 homebrew/Cellar/git/2.45.0/INSTALL_RECEIPT.json BREW-git-CVE-2024-32465
+Homebrew git 2.45.0 homebrew/Cellar/git/2.45.0/INSTALL_RECEIPT.json BREW-git-CVE-2024-50349
+Homebrew git 2.45.0 homebrew/Cellar/git/2.45.0/INSTALL_RECEIPT.json BREW-git-CVE-2024-52005
+Homebrew git 2.45.0 homebrew/Cellar/git/2.45.0/INSTALL_RECEIPT.json BREW-git-CVE-2024-52006
+Homebrew git 2.45.0 homebrew/Cellar/git/2.45.0/INSTALL_RECEIPT.json BREW-git-CVE-2025-40918
+Homebrew git 2.45.0 homebrew/Cellar/git/2.45.0/INSTALL_RECEIPT.json BREW-git-CVE-2025-48384
+Homebrew git 2.45.0 homebrew/Cellar/git/2.45.0/INSTALL_RECEIPT.json BREW-git-CVE-2025-48385
+Node node 22.10.0 runtimes/.nvm/versions/node/v22.10.0 NSWG-CORE-201
+Node node 22.10.0 runtimes/.nvm/versions/node/v22.10.0 NSWG-CORE-204
+PyPI httpie 2.6.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA GHSA-6pc9-xqrg-wfqw
+PyPI httpie 2.6.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA GHSA-8r96-8889-qg2x
+PyPI httpie 2.6.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA GHSA-9w4w-cpc8-h2fq
+PyPI httpie 2.6.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA PYSEC-2022-167
+PyPI httpie 2.6.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA PYSEC-2022-34
+PyPI httpie 2.6.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA PYSEC-2023-242
+PyPI jinja2 2.10 pypi/req/requirements.txt GHSA-462w-v97r-4m45 unknown/production
+PyPI jinja2 2.10 pypi/req/requirements.txt GHSA-cpwx-vrp4-4pq7 unknown/production
+PyPI jinja2 2.10 pypi/req/requirements.txt GHSA-g3rq-g295-4j3m unknown/production
+PyPI jinja2 2.10 pypi/req/requirements.txt GHSA-h5c8-rqwp-cp95 unknown/production
+PyPI jinja2 2.10 pypi/req/requirements.txt GHSA-h75v-3vvj-5mfj unknown/production
+PyPI jinja2 2.10 pypi/req/requirements.txt GHSA-q2x7-8rv6-6q7h unknown/production
+PyPI jinja2 2.10 pypi/req/requirements.txt PYSEC-2019-217 unknown/production
+PyPI jinja2 2.10 pypi/req/requirements.txt PYSEC-2021-66 unknown/production
+PyPI jinja2 2.10 pypi/req/requirements.txt PYSEC-2026-1471 unknown/production
+PyPI jinja2 2.10 pypi/req/requirements.txt PYSEC-2026-1473 unknown/production
+PyPI jinja2 2.10 pypi/req/requirements.txt PYSEC-2026-1474 unknown/production
+PyPI jinja2 2.10 pypi/req/requirements.txt PYSEC-2026-1475 unknown/production
+PyPI jinja2 2.11.2 pypi/pipenv/Pipfile.lock GHSA-cpwx-vrp4-4pq7 direct/production
+PyPI jinja2 2.11.2 pypi/pipenv/Pipfile.lock GHSA-g3rq-g295-4j3m direct/production
+PyPI jinja2 2.11.2 pypi/pipenv/Pipfile.lock GHSA-h5c8-rqwp-cp95 direct/production
+PyPI jinja2 2.11.2 pypi/pipenv/Pipfile.lock GHSA-h75v-3vvj-5mfj direct/production
+PyPI jinja2 2.11.2 pypi/pipenv/Pipfile.lock GHSA-q2x7-8rv6-6q7h direct/production
+PyPI jinja2 2.11.2 pypi/pipenv/Pipfile.lock PYSEC-2021-66 direct/production
+PyPI jinja2 2.11.2 pypi/pipenv/Pipfile.lock PYSEC-2026-1471 direct/production
+PyPI jinja2 2.11.2 pypi/pipenv/Pipfile.lock PYSEC-2026-1473 direct/production
+PyPI jinja2 2.11.2 pypi/pipenv/Pipfile.lock PYSEC-2026-1474 direct/production
+PyPI jinja2 2.11.2 pypi/pipenv/Pipfile.lock PYSEC-2026-1475 direct/production
+PyPI pyyaml 5.1.2 pypi/poetry/poetry.lock GHSA-3pqx-4fqf-j49f direct/production
+PyPI pyyaml 5.1.2 pypi/poetry/poetry.lock GHSA-6757-jp84-gxfx direct/production
+PyPI pyyaml 5.1.2 pypi/poetry/poetry.lock GHSA-8q59-q68h-6hv4 direct/production
+PyPI pyyaml 5.1.2 pypi/poetry/poetry.lock PYSEC-2020-176 direct/production
+PyPI pyyaml 5.1.2 pypi/poetry/poetry.lock PYSEC-2020-96 direct/production
+PyPI pyyaml 5.1.2 pypi/poetry/poetry.lock PYSEC-2021-142 direct/production
+PyPI pyyaml 5.2b1 pypi/uv/uv.lock GHSA-3pqx-4fqf-j49f direct/production
+PyPI pyyaml 5.2b1 pypi/uv/uv.lock GHSA-6757-jp84-gxfx direct/production
+PyPI pyyaml 5.2b1 pypi/uv/uv.lock GHSA-8q59-q68h-6hv4 direct/production
+PyPI pyyaml 5.2b1 pypi/uv/uv.lock PYSEC-2020-96 direct/production
+PyPI pyyaml 5.2b1 pypi/uv/uv.lock PYSEC-2021-142 direct/production
+PyPI requests 2.19.1 pypi/req/requirements.txt GHSA-9hjg-9r4m-mvj7 unknown/production
+PyPI requests 2.19.1 pypi/req/requirements.txt GHSA-9wx4-h78v-vm56 unknown/production
+PyPI requests 2.19.1 pypi/req/requirements.txt GHSA-gc5v-m9x4-r6x2 unknown/production
+PyPI requests 2.19.1 pypi/req/requirements.txt GHSA-j8r2-6x86-q33q unknown/production
+PyPI requests 2.19.1 pypi/req/requirements.txt GHSA-x84v-xcm2-53pg unknown/production
+PyPI requests 2.19.1 pypi/req/requirements.txt PYSEC-2018-28 unknown/production
+PyPI requests 2.19.1 pypi/req/requirements.txt PYSEC-2023-74 unknown/production
+PyPI requests 2.19.1 pypi/req/requirements.txt PYSEC-2026-1872 unknown/production
+PyPI requests 2.19.1 pypi/req/requirements.txt PYSEC-2026-1873 unknown/production
+PyPI requests 2.19.1 pypi/req/requirements.txt PYSEC-2026-2275 unknown/production
+PyPI requests 2.25.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA GHSA-9hjg-9r4m-mvj7
+PyPI requests 2.25.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA GHSA-9wx4-h78v-vm56
+PyPI requests 2.25.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA GHSA-gc5v-m9x4-r6x2
+PyPI requests 2.25.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA GHSA-j8r2-6x86-q33q
+PyPI requests 2.25.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA PYSEC-2023-74
+PyPI requests 2.25.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA PYSEC-2026-1872
+PyPI requests 2.25.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA PYSEC-2026-1873
+PyPI requests 2.25.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA PYSEC-2026-2275
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-2xpw-w6gg-jr37
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-34jh-p97f-mpxf
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-38jv-5279-wg99
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-5phf-pp7p-vc2r
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-8988-9cw3-xx77
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-g4mx-q9vg-27p4
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-gm62-xv2j-4w53
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-pq67-6m6q-mj2v
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-q2q7-5pp4-w6pg
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-qccp-gfcp-xxvc
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-v845-jxx5-vc9f
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-vxq7-64xx-v4gw
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA PYSEC-2021-108
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA PYSEC-2021-59
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA PYSEC-2023-192
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA PYSEC-2023-212
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA PYSEC-2026-141
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA PYSEC-2026-1994
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA PYSEC-2026-1995
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA PYSEC-2026-1996
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA PYSEC-2026-1998
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA PYSEC-2026-1999
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA PYSEC-2026-4175
+PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA PYSEC-2026-4177
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock GHSA-2xpw-w6gg-jr37 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock GHSA-34jh-p97f-mpxf direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock GHSA-38jv-5279-wg99 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock GHSA-8988-9cw3-xx77 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock GHSA-g4mx-q9vg-27p4 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock GHSA-gm62-xv2j-4w53 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock GHSA-pq67-6m6q-mj2v direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock GHSA-q2q7-5pp4-w6pg direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock GHSA-qccp-gfcp-xxvc direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock GHSA-v845-jxx5-vc9f direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock GHSA-vxq7-64xx-v4gw direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock PYSEC-2021-108 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock PYSEC-2023-192 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock PYSEC-2023-212 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock PYSEC-2026-141 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock PYSEC-2026-1994 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock PYSEC-2026-1995 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock PYSEC-2026-1996 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock PYSEC-2026-1998 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock PYSEC-2026-1999 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock PYSEC-2026-4175 direct/production
+PyPI urllib3 1.26.4 pypi/poetry/poetry.lock PYSEC-2026-4177 direct/production
+Rocky Linux:9 acl 2.3.1-3.el9 rocky-9:rpm RLSA-2026:42736 direct/production
+Rocky Linux:9 bash 5.1.8-4.el9 rocky-9:rpm RLSA-2023:0340 direct/production
+Rocky Linux:9 bzip2-libs 1.0.8-8.el9 rocky-9:rpm ALSA-2025:0925 direct/production
+Rocky Linux:9 ca-certificates 2020.2.50-94.el9 rocky-9:rpm RLSA-2026:88459 direct/production
+Rocky Linux:9 coreutils-single 8.32-31.el9 rocky-9:rpm ALSA-2026:28911 direct/production
+Rocky Linux:9 coreutils-single 8.32-31.el9 rocky-9:rpm ALSA-2026:66403 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2023:1701 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2023:2478 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2023:2650 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2023:4354 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2023:6679 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2024:1129 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2024:5529 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm RLSA-2022:6157 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm RLSA-2022:8299 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm RLSA-2023:0333 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm RLSA-2023:5763 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm RLSA-2026:100686 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm RLSA-2026:1350 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm RLSA-2026:55439 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm RLSA-2026:69126 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm RLSA-2026:80511 direct/production
+Rocky Linux:9 curl 7.76.1-14.el9_0.4 rocky-9:rpm RLSA-2026:92907 direct/production
+Rocky Linux:9 dbus 1:1.12.20-5.el9 rocky-9:rpm RLSA-2023:0335 direct/production
+Rocky Linux:9 dbus 1:1.12.20-5.el9 rocky-9:rpm RLSA-2023:4569 direct/production
+Rocky Linux:9 dbus-broker 28-5.el9 rocky-9:rpm RLSA-2022:6608 direct/production
+Rocky Linux:9 dbus-broker 28-5.el9 rocky-9:rpm RLSA-2026:61355 direct/production
+Rocky Linux:9 dbus-common 1:1.12.20-5.el9 rocky-9:rpm ALSA-2023:0335 direct/production
+Rocky Linux:9 dbus-common 1:1.12.20-5.el9 rocky-9:rpm ALSA-2023:4569 direct/production
+Rocky Linux:9 expat 2.2.10-12.el9_0.2 rocky-9:rpm ALSA-2024:1530 direct/production
+Rocky Linux:9 expat 2.2.10-12.el9_0.2 rocky-9:rpm ALSA-2024:9541 direct/production
+Rocky Linux:9 expat 2.2.10-12.el9_0.2 rocky-9:rpm RLSA-2022:6838 direct/production
+Rocky Linux:9 expat 2.2.10-12.el9_0.2 rocky-9:rpm RLSA-2023:0337 direct/production
+Rocky Linux:9 expat 2.2.10-12.el9_0.2 rocky-9:rpm RLSA-2024:6754 direct/production
+Rocky Linux:9 expat 2.2.10-12.el9_0.2 rocky-9:rpm RLSA-2025:22175 direct/production
+Rocky Linux:9 expat 2.2.10-12.el9_0.2 rocky-9:rpm RLSA-2025:3531 direct/production
+Rocky Linux:9 expat 2.2.10-12.el9_0.2 rocky-9:rpm RLSA-2026:100679 direct/production
+Rocky Linux:9 expat 2.2.10-12.el9_0.2 rocky-9:rpm RLSA-2026:23230 direct/production
+Rocky Linux:9 expat 2.2.10-12.el9_0.2 rocky-9:rpm RLSA-2026:64812 direct/production
+Rocky Linux:9 expat 2.2.10-12.el9_0.2 rocky-9:rpm RLSA-2026:72663 direct/production
+Rocky Linux:9 expat 2.2.10-12.el9_0.2 rocky-9:rpm RLSA-2026:88247 direct/production
+Rocky Linux:9 expat 2.2.10-12.el9_0.2 rocky-9:rpm RLSA-2026:98478 direct/production
+Rocky Linux:9 file-libs 5.39-8.el9 rocky-9:rpm ALSA-2024:2512 direct/production
+Rocky Linux:9 gawk 5.1.0-6.el9 rocky-9:rpm RLSA-2026:73512 direct/production
+Rocky Linux:9 glib2 2.68.4-5.el9 rocky-9:rpm ALSA-2023:6631 direct/production
+Rocky Linux:9 glib2 2.68.4-5.el9 rocky-9:rpm RLSA-2024:6464 direct/production
+Rocky Linux:9 glib2 2.68.4-5.el9 rocky-9:rpm RLSA-2025:11140 direct/production
+Rocky Linux:9 glib2 2.68.4-5.el9 rocky-9:rpm RLSA-2026:0936 direct/production
+Rocky Linux:9 glib2 2.68.4-5.el9 rocky-9:rpm RLSA-2026:109517 direct/production
+Rocky Linux:9 glib2 2.68.4-5.el9 rocky-9:rpm RLSA-2026:15971 direct/production
+Rocky Linux:9 glib2 2.68.4-5.el9 rocky-9:rpm RLSA-2026:19361 direct/production
+Rocky Linux:9 glib2 2.68.4-5.el9 rocky-9:rpm RLSA-2026:42089 direct/production
+Rocky Linux:9 glib2 2.68.4-5.el9 rocky-9:rpm RLSA-2026:55440 direct/production
+Rocky Linux:9 glib2 2.68.4-5.el9 rocky-9:rpm RLSA-2026:64800 direct/production
+Rocky Linux:9 glib2 2.68.4-5.el9 rocky-9:rpm RLSA-2026:98452 direct/production
+Rocky Linux:9 glibc 2.34-28.el9_0 rocky-9:rpm ALSA-2023:5453 direct/production
+Rocky Linux:9 glibc 2.34-28.el9_0 rocky-9:rpm RLSA-2024:3339 direct/production
+Rocky Linux:9 glibc 2.34-28.el9_0 rocky-9:rpm RLSA-2025:12748 direct/production
+Rocky Linux:9 glibc 2.34-28.el9_0 rocky-9:rpm RLSA-2025:4244 direct/production
+Rocky Linux:9 glibc 2.34-28.el9_0 rocky-9:rpm RLSA-2025:8655 direct/production
+Rocky Linux:9 glibc 2.34-28.el9_0 rocky-9:rpm RLSA-2025:9877 direct/production
+Rocky Linux:9 glibc 2.34-28.el9_0 rocky-9:rpm RLSA-2026:110819 direct/production
+Rocky Linux:9 glibc 2.34-28.el9_0 rocky-9:rpm RLSA-2026:20597 direct/production
+Rocky Linux:9 glibc 2.34-28.el9_0 rocky-9:rpm RLSA-2026:2786 direct/production
+Rocky Linux:9 glibc 2.34-28.el9_0 rocky-9:rpm RLSA-2026:33226 direct/production
+Rocky Linux:9 glibc 2.34-28.el9_0 rocky-9:rpm RLSA-2026:42952 direct/production
+Rocky Linux:9 glibc 2.34-28.el9_0 rocky-9:rpm RLSA-2026:79281 direct/production
+Rocky Linux:9 glibc 2.34-28.el9_0 rocky-9:rpm RLSA-2026:95618 direct/production
+Rocky Linux:9 glibc 2.34-28.el9_0 rocky-9:rpm RLSA-2026:98512 direct/production
+Rocky Linux:9 glibc-common 2.34-28.el9_0 rocky-9:rpm ALSA-2023:5453 direct/production
+Rocky Linux:9 glibc-common 2.34-28.el9_0 rocky-9:rpm ALSA-2024:3339 direct/production
+Rocky Linux:9 glibc-common 2.34-28.el9_0 rocky-9:rpm ALSA-2025:4244 direct/production
+Rocky Linux:9 glibc-common 2.34-28.el9_0 rocky-9:rpm ALSA-2025:8655 direct/production
+Rocky Linux:9 glibc-common 2.34-28.el9_0 rocky-9:rpm ALSA-2025:9877 direct/production
+Rocky Linux:9 glibc-common 2.34-28.el9_0 rocky-9:rpm ALSA-2026:20597 direct/production
+Rocky Linux:9 glibc-common 2.34-28.el9_0 rocky-9:rpm ALSA-2026:2786 direct/production
+Rocky Linux:9 glibc-common 2.34-28.el9_0 rocky-9:rpm ALSA-2026:33226 direct/production
+Rocky Linux:9 glibc-common 2.34-28.el9_0 rocky-9:rpm ALSA-2026:42952 direct/production
+Rocky Linux:9 glibc-common 2.34-28.el9_0 rocky-9:rpm ALSA-2026:79281 direct/production
+Rocky Linux:9 glibc-common 2.34-28.el9_0 rocky-9:rpm RLSA-2026:110819 direct/production
+Rocky Linux:9 glibc-common 2.34-28.el9_0 rocky-9:rpm RLSA-2026:98512 direct/production
+Rocky Linux:9 glibc-minimal-langpack 2.34-28.el9_0 rocky-9:rpm ALSA-2023:5453 direct/production
+Rocky Linux:9 glibc-minimal-langpack 2.34-28.el9_0 rocky-9:rpm ALSA-2024:3339 direct/production
+Rocky Linux:9 glibc-minimal-langpack 2.34-28.el9_0 rocky-9:rpm ALSA-2025:4244 direct/production
+Rocky Linux:9 glibc-minimal-langpack 2.34-28.el9_0 rocky-9:rpm ALSA-2025:8655 direct/production
+Rocky Linux:9 glibc-minimal-langpack 2.34-28.el9_0 rocky-9:rpm ALSA-2025:9877 direct/production
+Rocky Linux:9 glibc-minimal-langpack 2.34-28.el9_0 rocky-9:rpm ALSA-2026:20597 direct/production
+Rocky Linux:9 glibc-minimal-langpack 2.34-28.el9_0 rocky-9:rpm ALSA-2026:2786 direct/production
+Rocky Linux:9 glibc-minimal-langpack 2.34-28.el9_0 rocky-9:rpm ALSA-2026:33226 direct/production
+Rocky Linux:9 glibc-minimal-langpack 2.34-28.el9_0 rocky-9:rpm ALSA-2026:42952 direct/production
+Rocky Linux:9 glibc-minimal-langpack 2.34-28.el9_0 rocky-9:rpm ALSA-2026:79281 direct/production
+Rocky Linux:9 glibc-minimal-langpack 2.34-28.el9_0 rocky-9:rpm RLSA-2026:110819 direct/production
+Rocky Linux:9 glibc-minimal-langpack 2.34-28.el9_0 rocky-9:rpm RLSA-2026:98512 direct/production
+Rocky Linux:9 gmp 1:6.2.0-10.el9 rocky-9:rpm RLSA-2023:6661 direct/production
+Rocky Linux:9 gnupg2 2.3.3-1.el9 rocky-9:rpm RLSA-2022:6602 direct/production
+Rocky Linux:9 gnupg2 2.3.3-1.el9 rocky-9:rpm RLSA-2026:0719 direct/production
+Rocky Linux:9 gnutls 3.7.3-9.el9 rocky-9:rpm ALSA-2024:0533 direct/production
+Rocky Linux:9 gnutls 3.7.3-9.el9 rocky-9:rpm RLSA-2022:6854 direct/production
+Rocky Linux:9 gnutls 3.7.3-9.el9 rocky-9:rpm RLSA-2023:1141 direct/production
+Rocky Linux:9 gnutls 3.7.3-9.el9 rocky-9:rpm RLSA-2024:2570 direct/production
+Rocky Linux:9 gnutls 3.7.3-9.el9 rocky-9:rpm RLSA-2025:16116 direct/production
+Rocky Linux:9 gnutls 3.7.3-9.el9 rocky-9:rpm RLSA-2025:7076 direct/production
+Rocky Linux:9 gnutls 3.7.3-9.el9 rocky-9:rpm RLSA-2026:20612 direct/production
+Rocky Linux:9 gnutls 3.7.3-9.el9 rocky-9:rpm RLSA-2026:4188 direct/production
+Rocky Linux:9 gzip 1.10-9.el9_0 rocky-9:rpm RLSA-2026:61623 direct/production
+Rocky Linux:9 krb5-libs 1.19.1-15.el9_0 rocky-9:rpm ALSA-2022:8637 direct/production
+Rocky Linux:9 krb5-libs 1.19.1-15.el9_0 rocky-9:rpm ALSA-2023:2570 direct/production
+Rocky Linux:9 krb5-libs 1.19.1-15.el9_0 rocky-9:rpm ALSA-2023:6699 direct/production
+Rocky Linux:9 krb5-libs 1.19.1-15.el9_0 rocky-9:rpm ALSA-2024:6166 direct/production
+Rocky Linux:9 krb5-libs 1.19.1-15.el9_0 rocky-9:rpm ALSA-2024:9331 direct/production
+Rocky Linux:9 krb5-libs 1.19.1-15.el9_0 rocky-9:rpm ALSA-2024:9474 direct/production
+Rocky Linux:9 krb5-libs 1.19.1-15.el9_0 rocky-9:rpm ALSA-2025:7067 direct/production
+Rocky Linux:9 krb5-libs 1.19.1-15.el9_0 rocky-9:rpm ALSA-2025:9430 direct/production
+Rocky Linux:9 krb5-libs 1.19.1-15.el9_0 rocky-9:rpm ALSA-2026:19357 direct/production
+Rocky Linux:9 krb5-libs 1.19.1-15.el9_0 rocky-9:rpm RLSA-2026:99715 direct/production
+Rocky Linux:9 libacl 2.3.1-3.el9 rocky-9:rpm ALSA-2026:42736 direct/production
+Rocky Linux:9 libarchive 3.5.3-2.el9_0 rocky-9:rpm ALSA-2023:2532 direct/production
+Rocky Linux:9 libarchive 3.5.3-2.el9_0 rocky-9:rpm RLSA-2025:14130 direct/production
+Rocky Linux:9 libarchive 3.5.3-2.el9_0 rocky-9:rpm RLSA-2025:9431 direct/production
+Rocky Linux:9 libarchive 3.5.3-2.el9_0 rocky-9:rpm RLSA-2026:5080 direct/production
+Rocky Linux:9 libarchive 3.5.3-2.el9_0 rocky-9:rpm RLSA-2026:52674 direct/production
+Rocky Linux:9 libarchive 3.5.3-2.el9_0 rocky-9:rpm RLSA-2026:8510 direct/production
+Rocky Linux:9 libattr 2.5.1-3.el9 rocky-9:rpm ALSA-2026:60226 direct/production
+Rocky Linux:9 libblkid 2.37.4-3.el9 rocky-9:rpm ALSA-2026:1913 direct/production
+Rocky Linux:9 libblkid 2.37.4-3.el9 rocky-9:rpm RLSA-2026:97522 direct/production
+Rocky Linux:9 libblkid 2.37.4-3.el9 rocky-9:rpm RLSA-2026:98519 direct/production
+Rocky Linux:9 libbrotli 1.0.9-6.el9 rocky-9:rpm ALSA-2026:2042 direct/production
+Rocky Linux:9 libbrotli 1.0.9-6.el9 rocky-9:rpm ALSA-2026:90495 direct/production
+Rocky Linux:9 libcap 2.48-8.el9 rocky-9:rpm ALSA-2023:5071 direct/production
+Rocky Linux:9 libcap 2.48-8.el9 rocky-9:rpm RLSA-2026:12441 direct/production
+Rocky Linux:9 libcap 2.48-8.el9 rocky-9:rpm RLSA-2026:19346 direct/production
+Rocky Linux:9 libcom_err 1.46.5-2.el9 rocky-9:rpm ALSA-2022:8361 direct/production
+Rocky Linux:9 libcurl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2022:6157 direct/production
+Rocky Linux:9 libcurl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2022:8299 direct/production
+Rocky Linux:9 libcurl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2023:0333 direct/production
+Rocky Linux:9 libcurl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2023:1701 direct/production
+Rocky Linux:9 libcurl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2023:2478 direct/production
+Rocky Linux:9 libcurl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2023:2650 direct/production
+Rocky Linux:9 libcurl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2023:4354 direct/production
+Rocky Linux:9 libcurl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2023:5763 direct/production
+Rocky Linux:9 libcurl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2023:6679 direct/production
+Rocky Linux:9 libcurl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2023:6745 direct/production
+Rocky Linux:9 libcurl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2024:1129 direct/production
+Rocky Linux:9 libcurl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2024:5529 direct/production
+Rocky Linux:9 libcurl 7.76.1-14.el9_0.4 rocky-9:rpm ALSA-2026:1350 direct/production
+Rocky Linux:9 libcurl 7.76.1-14.el9_0.4 rocky-9:rpm RLSA-2026:100686 direct/production
+Rocky Linux:9 libeconf 0.4.1-2.el9 rocky-9:rpm RLSA-2023:4347 direct/production
+Rocky Linux:9 libfdisk 2.37.4-3.el9 rocky-9:rpm ALSA-2026:1913 direct/production
+Rocky Linux:9 libfdisk 2.37.4-3.el9 rocky-9:rpm RLSA-2026:97522 direct/production
+Rocky Linux:9 libfdisk 2.37.4-3.el9 rocky-9:rpm RLSA-2026:98519 direct/production
+Rocky Linux:9 libgcc 11.2.1-9.4.el9 rocky-9:rpm ALSA-2025:1346 direct/production
+Rocky Linux:9 libgcc 11.2.1-9.4.el9 rocky-9:rpm ALSA-2026:98475 direct/production
+Rocky Linux:9 libgcc 11.2.1-9.4.el9 rocky-9:rpm RLSA-2026:98524 direct/production
+Rocky Linux:9 libgcrypt 1.10.0-4.el9_0 rocky-9:rpm RLSA-2024:9404 direct/production
+Rocky Linux:9 libgcrypt 1.10.0-4.el9_0 rocky-9:rpm RLSA-2026:50147 direct/production
+Rocky Linux:9 libksba 1.5.1-4.el9 rocky-9:rpm RLSA-2022:7090 direct/production
+Rocky Linux:9 libksba 1.5.1-4.el9 rocky-9:rpm RLSA-2023:0626 direct/production
+Rocky Linux:9 libmodulemd 2.13.0-2.el9 rocky-9:rpm RLSA-2026:106120 direct/production
+Rocky Linux:9 libmount 2.37.4-3.el9 rocky-9:rpm ALSA-2026:1913 direct/production
+Rocky Linux:9 libmount 2.37.4-3.el9 rocky-9:rpm RLSA-2026:97522 direct/production
+Rocky Linux:9 libmount 2.37.4-3.el9 rocky-9:rpm RLSA-2026:98519 direct/production
+Rocky Linux:9 libnghttp2 1.43.0-5.el9 rocky-9:rpm ALSA-2023:5838 direct/production
+Rocky Linux:9 libnghttp2 1.43.0-5.el9 rocky-9:rpm ALSA-2023:6746 direct/production
+Rocky Linux:9 libnghttp2 1.43.0-5.el9 rocky-9:rpm ALSA-2024:3501 direct/production
+Rocky Linux:9 libnghttp2 1.43.0-5.el9 rocky-9:rpm ALSA-2026:54662 direct/production
+Rocky Linux:9 libnghttp2 1.43.0-5.el9 rocky-9:rpm ALSA-2026:7668 direct/production
+Rocky Linux:9 libsmartcols 2.37.4-3.el9 rocky-9:rpm ALSA-2026:1913 direct/production
+Rocky Linux:9 libsmartcols 2.37.4-3.el9 rocky-9:rpm RLSA-2026:97522 direct/production
+Rocky Linux:9 libsmartcols 2.37.4-3.el9 rocky-9:rpm RLSA-2026:98519 direct/production
+Rocky Linux:9 libsolv 0.7.20-2.el9 rocky-9:rpm RLSA-2026:39315 direct/production
+Rocky Linux:9 libssh 0.9.6-3.el9 rocky-9:rpm ALSA-2023:6643 direct/production
+Rocky Linux:9 libssh 0.9.6-3.el9 rocky-9:rpm RLSA-2024:2504 direct/production
+Rocky Linux:9 libssh 0.9.6-3.el9 rocky-9:rpm RLSA-2025:18275 direct/production
+Rocky Linux:9 libssh 0.9.6-3.el9 rocky-9:rpm RLSA-2025:20943 direct/production
+Rocky Linux:9 libssh 0.9.6-3.el9 rocky-9:rpm RLSA-2025:23483 direct/production
+Rocky Linux:9 libssh 0.9.6-3.el9 rocky-9:rpm RLSA-2026:18683 direct/production
+Rocky Linux:9 libssh 0.9.6-3.el9 rocky-9:rpm RLSA-2026:62217 direct/production
+Rocky Linux:9 libssh-config 0.9.6-3.el9 rocky-9:rpm ALSA-2023:6643 direct/production
+Rocky Linux:9 libssh-config 0.9.6-3.el9 rocky-9:rpm ALSA-2024:2504 direct/production
+Rocky Linux:9 libssh-config 0.9.6-3.el9 rocky-9:rpm ALSA-2025:18275 direct/production
+Rocky Linux:9 libssh-config 0.9.6-3.el9 rocky-9:rpm ALSA-2025:20943 direct/production
+Rocky Linux:9 libssh-config 0.9.6-3.el9 rocky-9:rpm ALSA-2025:23483 direct/production
+Rocky Linux:9 libssh-config 0.9.6-3.el9 rocky-9:rpm ALSA-2026:18683 direct/production
+Rocky Linux:9 libssh-config 0.9.6-3.el9 rocky-9:rpm ALSA-2026:62217 direct/production
+Rocky Linux:9 libstdc++ 11.2.1-9.4.el9 rocky-9:rpm ALSA-2025:1346 direct/production
+Rocky Linux:9 libstdc++ 11.2.1-9.4.el9 rocky-9:rpm ALSA-2026:98475 direct/production
+Rocky Linux:9 libstdc++ 11.2.1-9.4.el9 rocky-9:rpm RLSA-2026:98524 direct/production
+Rocky Linux:9 libtasn1 4.16.0-7.el9 rocky-9:rpm RLSA-2023:0343 direct/production
+Rocky Linux:9 libtasn1 4.16.0-7.el9 rocky-9:rpm RLSA-2025:7077 direct/production
+Rocky Linux:9 libtasn1 4.16.0-7.el9 rocky-9:rpm RLSA-2026:28253 direct/production
+Rocky Linux:9 libuuid 2.37.4-3.el9 rocky-9:rpm ALSA-2026:1913 direct/production
+Rocky Linux:9 libuuid 2.37.4-3.el9 rocky-9:rpm RLSA-2026:97522 direct/production
+Rocky Linux:9 libuuid 2.37.4-3.el9 rocky-9:rpm RLSA-2026:98519 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm ALSA-2023:4349 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm ALSA-2023:7747 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm ALSA-2025:1350 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm RLSA-2023:0338 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm RLSA-2024:2679 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm RLSA-2025:10699 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm RLSA-2025:12447 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm RLSA-2025:13428 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm RLSA-2025:22376 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm RLSA-2025:2679 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm RLSA-2026:28254 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm RLSA-2026:39317 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm RLSA-2026:61247 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm RLSA-2026:71585 direct/production
+Rocky Linux:9 libxml2 2.9.13-1.el9_0.1 rocky-9:rpm RLSA-2026:98468 direct/production
+Rocky Linux:9 libzstd 1.5.1-2.el9 rocky-9:rpm RLSA-2026:109348 direct/production
+Rocky Linux:9 lua-libs 5.4.2-4.el9 rocky-9:rpm ALSA-2022:7329 direct/production
+Rocky Linux:9 lua-libs 5.4.2-4.el9 rocky-9:rpm ALSA-2023:0957 direct/production
+Rocky Linux:9 lua-libs 5.4.2-4.el9 rocky-9:rpm ALSA-2023:2582 direct/production
+Rocky Linux:9 ncurses-base 6.2-8.20210508.el9 rocky-9:rpm ALSA-2023:6698 direct/production
+Rocky Linux:9 ncurses-libs 6.2-8.20210508.el9 rocky-9:rpm ALSA-2023:6698 direct/production
+Rocky Linux:9 nettle 3.7.3-2.el9 rocky-9:rpm RLSA-2022:6854 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2022:6224 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2023:2523 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2023:3722 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2024:0310 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2024:2447 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2022:7288 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2023:0946 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2024:6783 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2024:9333 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2025:1330 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2025:21255 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2026:111466 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2026:1473 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2026:19218 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2026:22312 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2026:25239 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2026:67165 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2026:77396 direct/production
+Rocky Linux:9 openssl 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2026:98484 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2022:6224 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2022:7288 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2023:0946 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2023:2523 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2023:3722 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2024:0310 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2024:2447 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2024:6783 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2024:9333 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2025:1330 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2025:21255 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2026:1473 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2026:19218 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2026:22312 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2026:25239 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2026:67165 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm ALSA-2026:77396 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2026:111466 direct/production
+Rocky Linux:9 openssl-libs 1:3.0.1-23.el9_0 rocky-9:rpm RLSA-2026:98484 direct/production
+Rocky Linux:9 p11-kit 0.24.1-2.el9 rocky-9:rpm RLSA-2026:18599 direct/production
+Rocky Linux:9 p11-kit 0.24.1-2.el9 rocky-9:rpm RLSA-2026:49667 direct/production
+Rocky Linux:9 p11-kit-trust 0.24.1-2.el9 rocky-9:rpm ALSA-2026:18599 direct/production
+Rocky Linux:9 p11-kit-trust 0.24.1-2.el9 rocky-9:rpm ALSA-2026:49667 direct/production
+Rocky Linux:9 pam 1.5.1-9.el9 rocky-9:rpm ALSA-2024:11250 direct/production
+Rocky Linux:9 pam 1.5.1-9.el9 rocky-9:rpm ALSA-2024:2438 direct/production
+Rocky Linux:9 pam 1.5.1-9.el9 rocky-9:rpm RLSA-2024:10244 direct/production
+Rocky Linux:9 pam 1.5.1-9.el9 rocky-9:rpm RLSA-2025:15099 direct/production
+Rocky Linux:9 pam 1.5.1-9.el9 rocky-9:rpm RLSA-2025:9526 direct/production
+Rocky Linux:9 pam 1.5.1-9.el9 rocky-9:rpm RLSA-2026:64815 direct/production
+Rocky Linux:9 pcre2 10.37-5.el9_0 rocky-9:rpm RLSA-2026:81532 direct/production
+Rocky Linux:9 pcre2-syntax 10.37-5.el9_0 rocky-9:rpm ALSA-2026:81532 direct/production
+Rocky Linux:9 rpm 4.16.1.3-12.el9_0 rocky-9:rpm ALSA-2024:0463 direct/production
+Rocky Linux:9 rpm 4.16.1.3-12.el9_0 rocky-9:rpm RLSA-2026:111400 direct/production
+Rocky Linux:9 rpm 4.16.1.3-12.el9_0 rocky-9:rpm RLSA-2026:99593 direct/production
+Rocky Linux:9 rpm-libs 4.16.1.3-12.el9_0 rocky-9:rpm ALSA-2024:0463 direct/production
+Rocky Linux:9 rpm-libs 4.16.1.3-12.el9_0 rocky-9:rpm RLSA-2026:111400 direct/production
+Rocky Linux:9 rpm-libs 4.16.1.3-12.el9_0 rocky-9:rpm RLSA-2026:99593 direct/production
+Rocky Linux:9 shadow-utils 2:4.9-3.el9 rocky-9:rpm ALSA-2023:6632 direct/production
+Rocky Linux:9 shadow-utils 2:4.9-3.el9 rocky-9:rpm RLSA-2025:20559 direct/production
+Rocky Linux:9 sqlite-libs 3.34.1-5.el9 rocky-9:rpm ALSA-2023:0339 direct/production
+Rocky Linux:9 sqlite-libs 3.34.1-5.el9 rocky-9:rpm ALSA-2024:0465 direct/production
+Rocky Linux:9 sqlite-libs 3.34.1-5.el9 rocky-9:rpm ALSA-2025:11992 direct/production
+Rocky Linux:9 sqlite-libs 3.34.1-5.el9 rocky-9:rpm ALSA-2025:20936 direct/production
+Rocky Linux:9 sqlite-libs 3.34.1-5.el9 rocky-9:rpm ALSA-2026:58936 direct/production
+Rocky Linux:9 sqlite-libs 3.34.1-5.el9 rocky-9:rpm RLSA-2026:104830 direct/production
+Rocky Linux:9 systemd 250-6.el9_0 rocky-9:rpm RLSA-2023:0336 direct/production
+Rocky Linux:9 systemd 250-6.el9_0 rocky-9:rpm RLSA-2023:0954 direct/production
+Rocky Linux:9 systemd 250-6.el9_0 rocky-9:rpm RLSA-2024:2463 direct/production
+Rocky Linux:9 systemd 250-6.el9_0 rocky-9:rpm RLSA-2025:22660 direct/production
+Rocky Linux:9 systemd 250-6.el9_0 rocky-9:rpm RLSA-2026:13677 direct/production
+Rocky Linux:9 systemd 250-6.el9_0 rocky-9:rpm RLSA-2026:19213 direct/production
+Rocky Linux:9 systemd-libs 250-6.el9_0 rocky-9:rpm ALSA-2023:0336 direct/production
+Rocky Linux:9 systemd-libs 250-6.el9_0 rocky-9:rpm ALSA-2023:0954 direct/production
+Rocky Linux:9 systemd-libs 250-6.el9_0 rocky-9:rpm ALSA-2024:2463 direct/production
+Rocky Linux:9 systemd-libs 250-6.el9_0 rocky-9:rpm ALSA-2025:22660 direct/production
+Rocky Linux:9 systemd-libs 250-6.el9_0 rocky-9:rpm ALSA-2026:13677 direct/production
+Rocky Linux:9 systemd-libs 250-6.el9_0 rocky-9:rpm ALSA-2026:19213 direct/production
+Rocky Linux:9 systemd-pam 250-6.el9_0 rocky-9:rpm ALSA-2023:0336 direct/production
+Rocky Linux:9 systemd-pam 250-6.el9_0 rocky-9:rpm ALSA-2023:0954 direct/production
+Rocky Linux:9 systemd-pam 250-6.el9_0 rocky-9:rpm ALSA-2024:2463 direct/production
+Rocky Linux:9 systemd-pam 250-6.el9_0 rocky-9:rpm ALSA-2025:22660 direct/production
+Rocky Linux:9 systemd-pam 250-6.el9_0 rocky-9:rpm ALSA-2026:13677 direct/production
+Rocky Linux:9 systemd-pam 250-6.el9_0 rocky-9:rpm ALSA-2026:19213 direct/production
+Rocky Linux:9 systemd-rpm-macros 250-6.el9_0 rocky-9:rpm ALSA-2023:0336 direct/production
+Rocky Linux:9 systemd-rpm-macros 250-6.el9_0 rocky-9:rpm ALSA-2023:0954 direct/production
+Rocky Linux:9 systemd-rpm-macros 250-6.el9_0 rocky-9:rpm ALSA-2024:2463 direct/production
+Rocky Linux:9 systemd-rpm-macros 250-6.el9_0 rocky-9:rpm ALSA-2025:22660 direct/production
+Rocky Linux:9 systemd-rpm-macros 250-6.el9_0 rocky-9:rpm ALSA-2026:13677 direct/production
+Rocky Linux:9 systemd-rpm-macros 250-6.el9_0 rocky-9:rpm ALSA-2026:19213 direct/production
+Rocky Linux:9 util-linux 2.37.4-3.el9 rocky-9:rpm RLSA-2026:1913 direct/production
+Rocky Linux:9 util-linux 2.37.4-3.el9 rocky-9:rpm RLSA-2026:97522 direct/production
+Rocky Linux:9 util-linux 2.37.4-3.el9 rocky-9:rpm RLSA-2026:98519 direct/production
+Rocky Linux:9 util-linux-core 2.37.4-3.el9 rocky-9:rpm ALSA-2026:1913 direct/production
+Rocky Linux:9 util-linux-core 2.37.4-3.el9 rocky-9:rpm RLSA-2026:97522 direct/production
+Rocky Linux:9 util-linux-core 2.37.4-3.el9 rocky-9:rpm RLSA-2026:98519 direct/production
+Rocky Linux:9 xz-libs 5.2.5-8.el9_0 rocky-9:rpm ALSA-2026:89749 direct/production
+Rocky Linux:9 xz-libs 5.2.5-8.el9_0 rocky-9:rpm ALSA-2026:98486 direct/production
+Rocky Linux:9 zlib 1.2.11-31.el9_0.1 rocky-9:rpm RLSA-2022:7314 direct/production
+RubyGems crass 1.0.6 bundler/Gemfile.lock GHSA-6jxj-px6v-747w transitive/production
+RubyGems crass 1.0.6 bundler/Gemfile.lock GHSA-6wmf-3r64-vcwv transitive/production
+RubyGems crass 1.0.6 bundler/Gemfile.lock GHSA-8vfg-2r28-hvhj transitive/production
+RubyGems crass 1.0.6 bundler/Gemfile.lock GHSA-pq4g-8rxf-4g29 transitive/production
+RubyGems crass 1.0.6 bundler/Gemfile.lock GHSA-wwpr-jff3-395c transitive/production
+RubyGems loofah 2.19.1 bundler/Gemfile.lock GHSA-345x-3rq2-jfrm direct/production
+RubyGems loofah 2.19.1 bundler/Gemfile.lock GHSA-9wjq-cp2p-hrgf direct/production
+RubyGems loofah 2.19.1 bundler/Gemfile.lock GHSA-m3x9-938q-5767 direct/production
+RubyGems loofah 2.19.1 bundler/Gemfile.lock GHSA-mf2j-8f84-cc9q direct/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-2qc6-mcvw-92cw transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-353f-x4gh-cqq8 transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-3w22-6jfg-527w transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-4p39-36wj-23h4 transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-5prr-v3j2-97mh transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-5v8h-3h3q-446p transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-5w6v-399v-w3cc transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-8678-w3jw-xfc2 transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-9cv2-cfxc-v4v2 transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-c4rq-3m3g-8wgx transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-cgx6-hpwq-fhv5 transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-crjr-9rc5-ghw8 transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-gx8x-g87m-h5q6 transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-jc36-42cf-vqwj transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-mrxw-mxhj-p664 transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-p67v-3w7g-wjg7 transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-phwj-rprq-35pp transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-pxvg-2qj5-37jq transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-r95h-9x8f-r3f7 transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-v2fc-qm4h-8hqv transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-v6gp-9mmm-c6p5 transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-v995-44v6-5fqm transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-vvfq-8hwr-qm4m transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-wfpw-mmfh-qq69 transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-wjv4-x9w8-wm3h transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-wx95-c6cv-8532 transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-xc9x-jj77-9p9j transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-xh29-r2w5-wx8m transitive/production
+RubyGems nokogiri 1.13.3 bundler/Gemfile.lock GHSA-xxx9-3xcr-gjj3 transitive/production
+RubyGems puma 5.6.2 bundler/Gemfile.lock GHSA-2vqw-3mp8-cgmx direct/development
+RubyGems puma 5.6.2 bundler/Gemfile.lock GHSA-68xg-gqqm-vgj8 direct/development
+RubyGems puma 5.6.2 bundler/Gemfile.lock GHSA-9hf4-67fc-4vf4 direct/development
+RubyGems puma 5.6.2 bundler/Gemfile.lock GHSA-c2f4-cvqm-65w2 direct/development
+RubyGems puma 5.6.2 bundler/Gemfile.lock GHSA-h99w-9q5r-gjq9 direct/development
+RubyGems puma 5.6.2 bundler/Gemfile.lock GHSA-qpgp-93vx-g8v8 direct/development
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-22f2-v57c-j9cx direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-3h57-hmj3-gj3p direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-54rr-7fvw-6x8f direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-5v64-555j-wjxm direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-625h-95r8-8xpm direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-65f5-mfpf-vfhj direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-6xw4-3v39-52mm direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-7g2v-jj9q-g3rg direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-7mqq-6cf9-v2qp direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-7wqh-767x-r66v direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-8cgq-6mh2-7j6v direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-8vqr-qjwx-82mw direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-93pm-5p5f-3ghx direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-c6qg-cjj8-47qp direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-f7cc-57h7-qrcg direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-frgv-948x-h96g direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-gjh7-p2fx-99vx direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-h2jq-g4cq-5ppq direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-hxqx-xwvh-44m2 direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-mhj6-xc86-54m8 direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-mxw3-3hh2-x2mh direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-p543-xpfm-54cp direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-p8x9-v4hv-2w4g direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-q2ww-5357-x388 direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-q4qf-9j86-f5mh direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-qv7j-4883-hwh7 direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-r243-pfwh-7rpx direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-r657-rxjc-j557 direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-rqv2-275x-2jq5 direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-v569-hp3g-36wr direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-vgpv-f759-9wx3 direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-vpfw-47h7-xj4g direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-w9pc-fmgc-vxvw direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-whrj-4476-wvmp direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-wpv5-97wm-hp9c direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-wq4h-7r42-5hrr direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-wvg4-6p58-3gh3 direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-x8cg-fq8g-mxfx direct/production
+RubyGems rack 2.2.3 bundler/Gemfile.lock GHSA-xj5v-6v4g-jfw6 direct/production
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-22f2-v57c-j9cx
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-3h57-hmj3-gj3p
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-54rr-7fvw-6x8f
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-5v64-555j-wjxm
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-625h-95r8-8xpm
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-65f5-mfpf-vfhj
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-6xw4-3v39-52mm
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-7g2v-jj9q-g3rg
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-7mqq-6cf9-v2qp
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-7wqh-767x-r66v
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-8cgq-6mh2-7j6v
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-8vqr-qjwx-82mw
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-93pm-5p5f-3ghx
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-c6qg-cjj8-47qp
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-f7cc-57h7-qrcg
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-frgv-948x-h96g
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-gjh7-p2fx-99vx
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-h2jq-g4cq-5ppq
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-hxqx-xwvh-44m2
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-mhj6-xc86-54m8
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-mxw3-3hh2-x2mh
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-p543-xpfm-54cp
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-p8x9-v4hv-2w4g
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-q2ww-5357-x388
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-q4qf-9j86-f5mh
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-qv7j-4883-hwh7
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-r243-pfwh-7rpx
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-r657-rxjc-j557
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-rqv2-275x-2jq5
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-v569-hp3g-36wr
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-vgpv-f759-9wx3
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-vpfw-47h7-xj4g
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-w9pc-fmgc-vxvw
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-whrj-4476-wvmp
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-wpv5-97wm-hp9c
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-wq4h-7r42-5hrr
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-wvg4-6p58-3gh3
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-x8cg-fq8g-mxfx
+RubyGems rack 2.2.3 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec GHSA-xj5v-6v4g-jfw6
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-22f2-v57c-j9cx direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-3h57-hmj3-gj3p direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-54rr-7fvw-6x8f direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-5v64-555j-wjxm direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-625h-95r8-8xpm direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-65f5-mfpf-vfhj direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-6xw4-3v39-52mm direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-7g2v-jj9q-g3rg direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-7mqq-6cf9-v2qp direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-7wqh-767x-r66v direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-8cgq-6mh2-7j6v direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-8vqr-qjwx-82mw direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-93pm-5p5f-3ghx direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-c6qg-cjj8-47qp direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-f7cc-57h7-qrcg direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-frgv-948x-h96g direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-gjh7-p2fx-99vx direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-h2jq-g4cq-5ppq direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-mhj6-xc86-54m8 direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-mxw3-3hh2-x2mh direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-p543-xpfm-54cp direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-p8x9-v4hv-2w4g direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-q2ww-5357-x388 direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-q4qf-9j86-f5mh direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-qv7j-4883-hwh7 direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-r243-pfwh-7rpx direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-r657-rxjc-j557 direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-rqv2-275x-2jq5 direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-v569-hp3g-36wr direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-vgpv-f759-9wx3 direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-vpfw-47h7-xj4g direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-w9pc-fmgc-vxvw direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-whrj-4476-wvmp direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-wpv5-97wm-hp9c direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-wvg4-6p58-3gh3 direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-x8cg-fq8g-mxfx direct/production
+RubyGems rack 2.2.3.1 bundler/boundary/Gemfile.lock GHSA-xj5v-6v4g-jfw6 direct/production
+RubyGems rexml 3.3.9 bundler/boundary/Gemfile.lock GHSA-c2f4-jgmc-q2r5 direct/production
+RubyGems rexml 3.3.9 globals/rubies/ruby-3.1.0/lib/ruby/gems/3.1.0/specifications/rexml-3.3.9.gemspec GHSA-c2f4-jgmc-q2r5
+Safari Safari 26.6 apps/Safari.app SOFA-Safari-26.6.1
+Safari Safari 26.6 apps/Safari.app SOFA-Safari-27.0
+Safari Safari 26.6 apps/Safari.app SOFA-Safari-27.2
+Ubuntu:noble apt 2.7.14build2 ubuntu-noble:/var/lib/dpkg/status USN-8996-1 direct/production
+Ubuntu:noble bsdutils 1:2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8091-1 direct/production
+Ubuntu:noble bsdutils 1:2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8702-1 direct/production
+Ubuntu:noble bsdutils 1:2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-9444-1 direct/production
+Ubuntu:noble coreutils 9.4-3ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8697-1 direct/production
+Ubuntu:noble diffutils 1:3.10-1build1 ubuntu-noble:/var/lib/dpkg/status USN-8692-1 direct/production
+Ubuntu:noble dpkg 1.22.6ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-7768-1 direct/production
+Ubuntu:noble dpkg 1.22.6ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8249-1 direct/production
+Ubuntu:noble gpgv 2.4.4-2ubuntu17 ubuntu-noble:/var/lib/dpkg/status USN-7412-1 direct/production
+Ubuntu:noble gpgv 2.4.4-2ubuntu17 ubuntu-noble:/var/lib/dpkg/status USN-7412-2 direct/production
+Ubuntu:noble gpgv 2.4.4-2ubuntu17 ubuntu-noble:/var/lib/dpkg/status USN-7946-1 direct/production
+Ubuntu:noble gpgv 2.4.4-2ubuntu17 ubuntu-noble:/var/lib/dpkg/status USN-8720-1 direct/production
+Ubuntu:noble gzip 1.12-1ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-8512-1 direct/production
+Ubuntu:noble libapt-pkg6.0t64 2.7.14build2 ubuntu-noble:/var/lib/dpkg/status USN-8996-1 direct/production
+Ubuntu:noble libattr1 1:2.5.2-1build1 ubuntu-noble:/var/lib/dpkg/status USN-8691-1 direct/production
+Ubuntu:noble libblkid1 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8091-1 direct/production
+Ubuntu:noble libblkid1 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8702-1 direct/production
+Ubuntu:noble libblkid1 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-9444-1 direct/production
+Ubuntu:noble libbz2-1.0 1.0.8-5.1 ubuntu-noble:/var/lib/dpkg/status USN-8685-1 direct/production
+Ubuntu:noble libc-bin 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-6737-2 direct/production
+Ubuntu:noble libc-bin 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-6804-1 direct/production
+Ubuntu:noble libc-bin 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-7259-1 direct/production
+Ubuntu:noble libc-bin 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-7634-1 direct/production
+Ubuntu:noble libc-bin 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-7760-1 direct/production
+Ubuntu:noble libc-bin 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-8005-1 direct/production
+Ubuntu:noble libc-bin 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-8611-1 direct/production
+Ubuntu:noble libc-bin 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-8737-2 direct/production
+Ubuntu:noble libc-bin 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-9065-1 direct/production
+Ubuntu:noble libc-bin 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-9730-1 direct/production
+Ubuntu:noble libc6 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-6737-2 direct/production
+Ubuntu:noble libc6 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-6804-1 direct/production
+Ubuntu:noble libc6 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-7259-1 direct/production
+Ubuntu:noble libc6 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-7634-1 direct/production
+Ubuntu:noble libc6 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-7760-1 direct/production
+Ubuntu:noble libc6 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-8005-1 direct/production
+Ubuntu:noble libc6 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-8611-1 direct/production
+Ubuntu:noble libc6 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-8737-2 direct/production
+Ubuntu:noble libc6 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-9065-1 direct/production
+Ubuntu:noble libc6 2.39-0ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-9730-1 direct/production
+Ubuntu:noble libcap2 1:2.66-5ubuntu2 ubuntu-noble:/var/lib/dpkg/status USN-7287-1 direct/production
+Ubuntu:noble libcap2 1:2.66-5ubuntu2 ubuntu-noble:/var/lib/dpkg/status USN-8193-1 direct/production
+Ubuntu:noble libgcrypt20 1.10.3-2build1 ubuntu-noble:/var/lib/dpkg/status USN-8319-1 direct/production
+Ubuntu:noble libgcrypt20 1.10.3-2build1 ubuntu-noble:/var/lib/dpkg/status USN-8711-1 direct/production
+Ubuntu:noble libgnutls30t64 3.8.3-1.1ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-6733-2 direct/production
+Ubuntu:noble libgnutls30t64 3.8.3-1.1ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-7281-1 direct/production
+Ubuntu:noble libgnutls30t64 3.8.3-1.1ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-7635-1 direct/production
+Ubuntu:noble libgnutls30t64 3.8.3-1.1ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-8043-1 direct/production
+Ubuntu:noble libgnutls30t64 3.8.3-1.1ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-8284-1 direct/production
+Ubuntu:noble liblzma5 5.6.1+really5.4.5-1 ubuntu-noble:/var/lib/dpkg/status USN-7414-1 direct/production
+Ubuntu:noble liblzma5 5.6.1+really5.4.5-1 ubuntu-noble:/var/lib/dpkg/status USN-8362-1 direct/production
+Ubuntu:noble liblzma5 5.6.1+really5.4.5-1 ubuntu-noble:/var/lib/dpkg/status USN-8945-1 direct/production
+Ubuntu:noble libmount1 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8091-1 direct/production
+Ubuntu:noble libmount1 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8702-1 direct/production
+Ubuntu:noble libmount1 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-9444-1 direct/production
+Ubuntu:noble libncursesw6 6.4+20240113-1ubuntu2 ubuntu-noble:/var/lib/dpkg/status USN-8709-1 direct/production
+Ubuntu:noble libp11-kit0 0.25.3-4ubuntu2 ubuntu-noble:/var/lib/dpkg/status USN-8687-1 direct/production
+Ubuntu:noble libpam-modules 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-7580-1 direct/production
+Ubuntu:noble libpam-modules 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-7761-1 direct/production
+Ubuntu:noble libpam-modules 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-8601-1 direct/production
+Ubuntu:noble libpam-modules 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-8688-1 direct/production
+Ubuntu:noble libpam-modules-bin 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-7580-1 direct/production
+Ubuntu:noble libpam-modules-bin 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-7761-1 direct/production
+Ubuntu:noble libpam-modules-bin 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-8601-1 direct/production
+Ubuntu:noble libpam-modules-bin 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-8688-1 direct/production
+Ubuntu:noble libpam-runtime 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-7580-1 direct/production
+Ubuntu:noble libpam-runtime 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-7761-1 direct/production
+Ubuntu:noble libpam-runtime 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-8601-1 direct/production
+Ubuntu:noble libpam-runtime 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-8688-1 direct/production
+Ubuntu:noble libpam0g 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-7580-1 direct/production
+Ubuntu:noble libpam0g 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-7761-1 direct/production
+Ubuntu:noble libpam0g 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-8601-1 direct/production
+Ubuntu:noble libpam0g 1.5.3-5ubuntu5 ubuntu-noble:/var/lib/dpkg/status USN-8688-1 direct/production
+Ubuntu:noble libpcre2-8-0 10.42-4ubuntu2 ubuntu-noble:/var/lib/dpkg/status USN-8974-1 direct/production
+Ubuntu:noble libsmartcols1 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8091-1 direct/production
+Ubuntu:noble libsmartcols1 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8702-1 direct/production
+Ubuntu:noble libsmartcols1 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-9444-1 direct/production
+Ubuntu:noble libssl3t64 3.0.13-0ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-6663-3 direct/production
+Ubuntu:noble libssl3t64 3.0.13-0ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-6937-1 direct/production
+Ubuntu:noble libssl3t64 3.0.13-0ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-6986-1 direct/production
+Ubuntu:noble libssl3t64 3.0.13-0ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-7278-1 direct/production
+Ubuntu:noble libssl3t64 3.0.13-0ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-7786-1 direct/production
+Ubuntu:noble libssl3t64 3.0.13-0ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-7980-1 direct/production
+Ubuntu:noble libssl3t64 3.0.13-0ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-8155-1 direct/production
+Ubuntu:noble libssl3t64 3.0.13-0ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-8414-1 direct/production
+Ubuntu:noble libssl3t64 3.0.13-0ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-8625-1 direct/production
+Ubuntu:noble libssl3t64 3.0.13-0ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-8678-1 direct/production
+Ubuntu:noble libssl3t64 3.0.13-0ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-8847-1 direct/production
+Ubuntu:noble libssl3t64 3.0.13-0ubuntu3 ubuntu-noble:/var/lib/dpkg/status USN-9466-1 direct/production
+Ubuntu:noble libsystemd0 255.4-1ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-7559-1 direct/production
+Ubuntu:noble libsystemd0 255.4-1ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-8119-1 direct/production
+Ubuntu:noble libsystemd0 255.4-1ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-8402-1 direct/production
+Ubuntu:noble libsystemd0 255.4-1ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-8626-1 direct/production
+Ubuntu:noble libtasn1-6 4.19.0-3build1 ubuntu-noble:/var/lib/dpkg/status USN-7275-2 direct/production
+Ubuntu:noble libtasn1-6 4.19.0-3build1 ubuntu-noble:/var/lib/dpkg/status USN-7954-1 direct/production
+Ubuntu:noble libtinfo6 6.4+20240113-1ubuntu2 ubuntu-noble:/var/lib/dpkg/status USN-8709-1 direct/production
+Ubuntu:noble libudev1 255.4-1ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-7559-1 direct/production
+Ubuntu:noble libudev1 255.4-1ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-8119-1 direct/production
+Ubuntu:noble libudev1 255.4-1ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-8402-1 direct/production
+Ubuntu:noble libudev1 255.4-1ubuntu8 ubuntu-noble:/var/lib/dpkg/status USN-8626-1 direct/production
+Ubuntu:noble libuuid1 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8091-1 direct/production
+Ubuntu:noble libuuid1 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8702-1 direct/production
+Ubuntu:noble libuuid1 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-9444-1 direct/production
+Ubuntu:noble libzstd1 1.5.5+dfsg2-2build1 ubuntu-noble:/var/lib/dpkg/status USN-9627-1 direct/production
+Ubuntu:noble mount 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8091-1 direct/production
+Ubuntu:noble mount 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8702-1 direct/production
+Ubuntu:noble mount 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-9444-1 direct/production
+Ubuntu:noble ncurses-base 6.4+20240113-1ubuntu2 ubuntu-noble:/var/lib/dpkg/status USN-8709-1 direct/production
+Ubuntu:noble ncurses-bin 6.4+20240113-1ubuntu2 ubuntu-noble:/var/lib/dpkg/status USN-8709-1 direct/production
+Ubuntu:noble perl-base 5.38.2-3.2build2 ubuntu-noble:/var/lib/dpkg/status USN-7434-1 direct/production
+Ubuntu:noble perl-base 5.38.2-3.2build2 ubuntu-noble:/var/lib/dpkg/status USN-7678-1 direct/production
+Ubuntu:noble perl-base 5.38.2-3.2build2 ubuntu-noble:/var/lib/dpkg/status USN-8684-1 direct/production
+Ubuntu:noble perl-base 5.38.2-3.2build2 ubuntu-noble:/var/lib/dpkg/status USN-8736-2 direct/production
+Ubuntu:noble perl-base 5.38.2-3.2build2 ubuntu-noble:/var/lib/dpkg/status USN-9006-1 direct/production
+Ubuntu:noble sed 4.9-2build1 ubuntu-noble:/var/lib/dpkg/status USN-8229-1 direct/production
+Ubuntu:noble tar 1.35+dfsg-3build1 ubuntu-noble:/var/lib/dpkg/status USN-8477-1 direct/production
+Ubuntu:noble tar 1.35+dfsg-3build1 ubuntu-noble:/var/lib/dpkg/status USN-8477-2 direct/production
+Ubuntu:noble tar 1.35+dfsg-3build1 ubuntu-noble:/var/lib/dpkg/status USN-8477-3 direct/production
+Ubuntu:noble tar 1.35+dfsg-3build1 ubuntu-noble:/var/lib/dpkg/status USN-8510-1 direct/production
+Ubuntu:noble tar 1.35+dfsg-3build1 ubuntu-noble:/var/lib/dpkg/status USN-9755-1 direct/production
+Ubuntu:noble util-linux 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8091-1 direct/production
+Ubuntu:noble util-linux 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-8702-1 direct/production
+Ubuntu:noble util-linux 2.39.3-9ubuntu6 ubuntu-noble:/var/lib/dpkg/status USN-9444-1 direct/production
+Ubuntu:noble zlib1g 1:1.3.dfsg-3.1ubuntu2 ubuntu-noble:/var/lib/dpkg/status USN-8706-1 direct/production
+Ubuntu:noble zlib1g 1:1.3.dfsg-3.1ubuntu2 ubuntu-noble:/var/lib/dpkg/status USN-8954-1 direct/production
+VSCode nrwl.angular-console 18.95.0 runtimes/.vscode/extensions/nrwl.angular-console-18.95.0 MAL-2026-5161 malicious
+VSCode open-vsx.org/sissel.shopify-liquid 4.0.1 runtimes/.cursor/extensions/sissel.shopify-liquid-4.0.1 MAL-2025-191168 malicious
+VSMarketplace rufp.rufp-plugin 0.2.1 runtimes/.vscode/extensions/rufp.rufp-plugin-0.2.1 VSM-rufp.rufp-plugin
+VSMarketplace sternisha.simple-light-pink-theme 1.0.0 runtimes/.vscode/extensions/sternisha.simple-light-pink-theme-1.0.0 MAL-VSM-sternisha.simple-light-pink-theme malicious
+crates.io crossbeam-deque 0.8.0 cargo/Cargo.lock GHSA-pqqp-xmhj-wgcw transitive/production
+crates.io crossbeam-deque 0.8.0 cargo/Cargo.lock RUSTSEC-2021-0093 transitive/production
+crates.io mdbook 0.4.4 globals/cargo/.crates2.json RUSTSEC-2021-0001
+crates.io regex 1.5.4 cargo/Cargo.lock GHSA-m5pq-gvj9-9vr8 direct/development
+crates.io regex 1.5.4 cargo/Cargo.lock RUSTSEC-2022-0013 direct/development
+crates.io smallvec 1.6.0 cargo/Cargo.lock GHSA-43w2-9j62-hq99 direct/production
+crates.io smallvec 1.6.0 cargo/Cargo.lock RUSTSEC-2021-0003 direct/production
+macOS macOS 26.7.1 system/SystemVersion.plist SOFA-macOS-26.7.2
+macOS macOS 26.7.1 system/SystemVersion.plist SOFA-macOS-26.7.3
+npm @babel/traverse 8.0.0-alpha.2 npm/lock/package-lock.json GHSA-67hx-6x53-jw92 direct/development
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-3g43-6gmg-66jw direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-3p68-rc4w-qgx5 direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-43fc-jf86-j433 direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-4w2v-q235-vp99 direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-5c9x-8gcm-mpgx direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-62hf-57xw-28j9 direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-6chq-wfr3-2hj9 direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-7q8q-rj6j-mhjq direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-898c-q2cr-xwhg direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-cph5-m8f7-6c5x direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-fvcv-3m26-pcqx direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-hfxv-24rg-xrqf direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-j5f8-grm9-p9fc direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-jr5f-v2jv-69x6 direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-m7pr-hjqh-92cm direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-mmx7-hfxf-jppx direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-p92q-9vqr-4j8v direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-pf86-5x62-jrwf direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-pjwm-pj3p-43mv direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-pmwg-cvhr-8vh7 direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-vf2m-468p-8v99 direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-w9j2-pvgh-6h63 direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-wf5p-g6vw-rhxx direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-xhjh-pmcv-23jw direct/production
+npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-xx6v-rp6x-q39c direct/production
+npm event-stream 3.3.6 npm/malicious/package-lock.json GHSA-mh6f-8j2x-4483 direct/production malicious
+npm flatmap-stream 0.1.1 npm/malicious/package-lock.json GHSA-9x64-5r7x-2q53 transitive/production malicious
+npm flatmap-stream 0.1.1 npm/malicious/package-lock.json GHSA-mh6f-8j2x-4483 transitive/production malicious
+npm flatmap-stream 0.1.1 npm/malicious/package-lock.json MAL-2025-20690 transitive/production malicious
+npm lodash 4.17.11 npm/boundary/package-lock.json GHSA-29mw-wpgm-hmr9 direct/production
+npm lodash 4.17.11 npm/boundary/package-lock.json GHSA-35jh-r3h4-6jhm direct/production
+npm lodash 4.17.11 npm/boundary/package-lock.json GHSA-jf85-cpcp-j695 direct/production
+npm lodash 4.17.11 npm/boundary/package-lock.json GHSA-p6mc-m468-83gw direct/production
+npm lodash 4.17.11 npm/boundary/package-lock.json GHSA-r5fr-rjxr-66jc direct/production
+npm lodash 4.17.11 npm/boundary/package-lock.json GHSA-xxjr-mmjv-4gpg direct/production
+npm lodash 4.17.15 npm/lock/package-lock.json GHSA-29mw-wpgm-hmr9 direct/production
+npm lodash 4.17.15 npm/lock/package-lock.json GHSA-35jh-r3h4-6jhm direct/production
+npm lodash 4.17.15 npm/lock/package-lock.json GHSA-p6mc-m468-83gw direct/production
+npm lodash 4.17.15 npm/lock/package-lock.json GHSA-r5fr-rjxr-66jc direct/production
+npm lodash 4.17.15 npm/lock/package-lock.json GHSA-xxjr-mmjv-4gpg direct/production
+npm minimist 1.2.5 npm/lock/package-lock.json GHSA-xvch-5gv4-984h transitive/production
+npm node-fetch 2.6.0 npm/yarn/yarn.lock GHSA-r683-j2x4-v87g direct/production
+npm node-fetch 2.6.0 npm/yarn/yarn.lock GHSA-w7rc-rwvf-8q5r direct/production
+npm node-fetch 3.0.0-beta.5 npm/yarn/yarn.lock GHSA-w7rc-rwvf-8q5r transitive/production
+npm ua-parser-js 0.7.29 npm/bun/bun.lock GHSA-pjwm-rvh2-c87w direct/production malicious

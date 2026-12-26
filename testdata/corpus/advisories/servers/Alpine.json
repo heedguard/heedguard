@@ -1,0 +1,3898 @@
+[
+ {
+  "id": "ALPINE-CVE-2016-8859",
+  "modified": "2026-12-03T23:30:49.070416356Z",
+  "published": "2017-02-13T18:59:00.753Z",
+  "upstream": [
+   "CVE-2016-8859"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.15-r4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2017-15873",
+  "modified": "2026-12-03T23:31:18.001934867Z",
+  "published": "2017-10-24T20:29:00.28Z",
+  "upstream": [
+   "CVE-2017-15873"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.27.2-r4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2017-15874",
+  "modified": "2026-12-03T23:31:34.068151639Z",
+  "published": "2017-10-24T20:29:00.327Z",
+  "upstream": [
+   "CVE-2017-15874"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.27.2-r4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2017-16544",
+  "modified": "2026-12-03T23:31:25.884944037Z",
+  "published": "2017-11-20T15:29:00.387Z",
+  "upstream": [
+   "CVE-2017-16544"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.27.2-r4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2018-0734",
+  "modified": "2026-12-03T23:30:09.60166692Z",
+  "published": "2018-10-30T12:29:00.257Z",
+  "upstream": [
+   "CVE-2018-0734"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "nodejs",
+     "purl": "pkg:apk/alpine/nodejs?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "10.14.0-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "nodejs-current",
+     "purl": "pkg:apk/alpine/nodejs-current?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "11.3.0-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.0"
+       },
+       {
+        "fixed": "1.1.1a-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1a-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2018-0735",
+  "modified": "2026-12-03T23:32:00.826735135Z",
+  "published": "2018-10-29T13:29:00.263Z",
+  "upstream": [
+   "CVE-2018-0735"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "nodejs",
+     "purl": "pkg:apk/alpine/nodejs?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "10.14.0-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "nodejs-current",
+     "purl": "pkg:apk/alpine/nodejs-current?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "11.3.0-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.0"
+       },
+       {
+        "fixed": "1.1.1a-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1a-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2018-1000500",
+  "modified": "2026-12-03T23:30:09.64033266Z",
+  "published": "2018-06-26T16:29:00.353Z",
+  "upstream": [
+   "CVE-2018-1000500"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.3-r2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2018-20679",
+  "modified": "2026-12-03T23:32:25.391948711Z",
+  "published": "2019-01-09T16:29:00.273Z",
+  "upstream": [
+   "CVE-2018-20679"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.29.3-r10"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2018-25032",
+  "modified": "2026-12-03T23:32:25.523777413Z",
+  "published": "2022-03-25T09:15:08.187Z",
+  "upstream": [
+   "CVE-2018-25032"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "mariadb",
+     "purl": "pkg:apk/alpine/mariadb?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "10.6.0"
+       },
+       {
+        "fixed": "10.6.9-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "minizip",
+     "purl": "pkg:apk/alpine/minizip?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.12-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.2.2.2"
+       },
+       {
+        "fixed": "1.2.11-r4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2019-14697",
+  "modified": "2026-12-03T23:32:28.086315416Z",
+  "published": "2019-08-06T16:15:11.72Z",
+  "upstream": [
+   "CVE-2019-14697"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0.9.12"
+       },
+       {
+        "fixed": "1.1.23-r2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2019-1543",
+  "modified": "2026-12-03T23:32:28.15237468Z",
+  "published": "2019-03-06T21:29:00.247Z",
+  "upstream": [
+   "CVE-2019-1543"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "file",
+     "purl": "pkg:apk/alpine/file?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "5.36-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1b-r1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1b-r1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2019-1547",
+  "modified": "2026-12-03T23:32:28.146135753Z",
+  "published": "2019-09-10T17:15:11.75Z",
+  "upstream": [
+   "CVE-2019-1547"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1d-r1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2019-1549",
+  "modified": "2026-12-03T23:32:28.144322418Z",
+  "published": "2019-09-10T17:15:11.813Z",
+  "upstream": [
+   "CVE-2019-1549"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1d-r1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2019-1551",
+  "modified": "2026-12-03T23:32:28.219086151Z",
+  "published": "2019-12-06T18:15:12.84Z",
+  "upstream": [
+   "CVE-2019-1551"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1d-r3"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2019-1563",
+  "modified": "2026-12-03T23:32:56.988851677Z",
+  "published": "2019-09-10T17:15:11.89Z",
+  "upstream": [
+   "CVE-2019-1563"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1d-r1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1d-r1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2019-5747",
+  "modified": "2026-12-03T23:32:39.740521508Z",
+  "published": "2019-01-09T16:29:00.353Z",
+  "upstream": [
+   "CVE-2019-5747"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.30.1-r2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2020-1967",
+  "modified": "2026-12-03T23:30:35.550843532Z",
+  "published": "2020-04-21T14:15:11.287Z",
+  "upstream": [
+   "CVE-2020-1967"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.1d"
+       },
+       {
+        "fixed": "1.1.1g-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1g-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2020-1971",
+  "modified": "2026-12-03T23:32:31.493898773Z",
+  "published": "2020-12-08T16:15:11.73Z",
+  "upstream": [
+   "CVE-2020-1971"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "libressl",
+     "purl": "pkg:apk/alpine/libressl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "3.1.5-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1i-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1i-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2020-28928",
+  "modified": "2026-12-03T23:32:33.465431898Z",
+  "published": "2020-11-24T18:15:12.207Z",
+  "upstream": [
+   "CVE-2020-28928"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.2_pre2-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-23839",
+  "modified": "2026-12-03T23:32:34.714246313Z",
+  "published": "2021-02-16T17:15:13.19Z",
+  "upstream": [
+   "CVE-2021-23839"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.0.2s"
+       },
+       {
+        "fixed": "1.1.1j-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1j-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-23840",
+  "modified": "2026-12-03T23:32:34.72336444Z",
+  "published": "2021-02-16T17:15:13.3Z",
+  "upstream": [
+   "CVE-2021-23840"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1j-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1j-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-23841",
+  "modified": "2026-12-03T23:32:34.825595851Z",
+  "published": "2021-02-16T17:15:13.377Z",
+  "upstream": [
+   "CVE-2021-23841"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1j-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1j-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-28831",
+  "modified": "2026-12-03T23:32:35.349911585Z",
+  "published": "2021-03-19T05:15:13.15Z",
+  "upstream": [
+   "CVE-2021-28831"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.32.0"
+       },
+       {
+        "fixed": "1.33.0-r5"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-30139",
+  "modified": "2026-12-03T23:32:35.880994687Z",
+  "published": "2021-04-21T16:15:08.83Z",
+  "upstream": [
+   "CVE-2021-30139"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "2.12.0"
+       },
+       {
+        "fixed": "2.12.5-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-3449",
+  "modified": "2026-12-03T23:32:36.928416944Z",
+  "published": "2021-03-25T15:15:13.45Z",
+  "upstream": [
+   "CVE-2021-3449"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1k-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1k-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "synapse",
+     "purl": "pkg:apk/alpine/synapse?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.30.1-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-3450",
+  "modified": "2026-12-03T23:32:36.835179797Z",
+  "published": "2021-03-25T15:15:13.56Z",
+  "upstream": [
+   "CVE-2021-3450"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.1h"
+       },
+       {
+        "fixed": "1.1.1k-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1k-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-36159",
+  "modified": "2026-12-03T23:32:37.241713978Z",
+  "published": "2021-08-03T14:15:08.233Z",
+  "upstream": [
+   "CVE-2021-36159"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "apk-tools",
+     "purl": "pkg:apk/alpine/apk-tools?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.12.6-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-3711",
+  "modified": "2026-12-03T23:32:37.265386808Z",
+  "published": "2021-08-24T15:15:09.133Z",
+  "upstream": [
+   "CVE-2021-3711"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1l-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1l-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-3712",
+  "modified": "2026-12-03T23:32:37.290888394Z",
+  "published": "2021-08-24T15:15:09.533Z",
+  "upstream": [
+   "CVE-2021-3712"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.1.1"
+       },
+       {
+        "fixed": "1.1.1l-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1l-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-4044",
+  "modified": "2026-12-03T23:32:59.288786922Z",
+  "published": "2021-12-14T19:15:07.807Z",
+  "upstream": [
+   "CVE-2021-4044"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "3.0.1-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-42374",
+  "modified": "2026-12-03T23:32:38.386981191Z",
+  "published": "2021-11-15T21:15:07.54Z",
+  "upstream": [
+   "CVE-2021-42374"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.27.0"
+       },
+       {
+        "fixed": "1.34.0-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-42375",
+  "modified": "2026-12-03T23:32:37.948247693Z",
+  "published": "2021-11-15T21:15:07.593Z",
+  "upstream": [
+   "CVE-2021-42375"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.34.0-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-42378",
+  "modified": "2026-12-03T23:32:41.840203618Z",
+  "published": "2021-11-15T21:15:07.753Z",
+  "upstream": [
+   "CVE-2021-42378"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.16.0"
+       },
+       {
+        "fixed": "1.34.0-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-42379",
+  "modified": "2026-12-03T23:32:37.943220885Z",
+  "published": "2021-11-15T21:15:07.807Z",
+  "upstream": [
+   "CVE-2021-42379"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.18.0"
+       },
+       {
+        "fixed": "1.34.0-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-42380",
+  "modified": "2026-12-03T23:32:41.935351012Z",
+  "published": "2021-11-15T21:15:07.857Z",
+  "upstream": [
+   "CVE-2021-42380"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.28.0"
+       },
+       {
+        "fixed": "1.34.0-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-42381",
+  "modified": "2026-12-03T23:32:59.283115068Z",
+  "published": "2021-11-15T21:15:07.913Z",
+  "upstream": [
+   "CVE-2021-42381"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.21.0"
+       },
+       {
+        "fixed": "1.34.0-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-42382",
+  "modified": "2026-12-03T23:32:37.876454051Z",
+  "published": "2021-11-15T21:15:07.963Z",
+  "upstream": [
+   "CVE-2021-42382"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.26.0"
+       },
+       {
+        "fixed": "1.34.0-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-42383",
+  "modified": "2026-12-03T23:32:38.033498217Z",
+  "published": "2021-11-15T21:15:08.017Z",
+  "upstream": [
+   "CVE-2021-42383"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.34.0-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-42384",
+  "modified": "2026-12-03T23:32:37.839783639Z",
+  "published": "2021-11-15T21:15:08.07Z",
+  "upstream": [
+   "CVE-2021-42384"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.18.0"
+       },
+       {
+        "fixed": "1.34.0-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-42385",
+  "modified": "2026-12-03T23:32:37.913703171Z",
+  "published": "2021-11-15T21:15:08.123Z",
+  "upstream": [
+   "CVE-2021-42385"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.16.0"
+       },
+       {
+        "fixed": "1.34.0-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2021-42386",
+  "modified": "2026-12-03T23:32:38.424245422Z",
+  "published": "2021-11-15T21:15:08.173Z",
+  "upstream": [
+   "CVE-2021-42386"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.16.0"
+       },
+       {
+        "fixed": "1.34.0-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-0778",
+  "modified": "2026-12-03T23:32:59.669046048Z",
+  "published": "2022-03-15T17:15:08.513Z",
+  "upstream": [
+   "CVE-2022-0778"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "libressl",
+     "purl": "pkg:apk/alpine/libressl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "3.4.3-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "libretls",
+     "purl": "pkg:apk/alpine/libretls?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "3.5.1-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openjdk11",
+     "purl": "pkg:apk/alpine/openjdk11?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "11.0.15_p10-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.2-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1n-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-1343",
+  "modified": "2026-12-03T23:32:42.473148436Z",
+  "published": "2022-05-03T16:15:18.873Z",
+  "upstream": [
+   "CVE-2022-1343"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.3-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-1434",
+  "modified": "2026-12-03T23:32:42.433669356Z",
+  "published": "2022-05-03T16:15:18.917Z",
+  "upstream": [
+   "CVE-2022-1434"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.3-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-1473",
+  "modified": "2026-12-03T23:32:42.493812845Z",
+  "published": "2022-05-03T16:15:18.957Z",
+  "upstream": [
+   "CVE-2022-1473"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.3-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-2097",
+  "modified": "2026-12-03T23:32:59.944468478Z",
+  "published": "2022-07-05T11:15:08.34Z",
+  "upstream": [
+   "CVE-2022-2097"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.5-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1q-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-28391",
+  "modified": "2026-12-03T23:32:50.321694338Z",
+  "published": "2022-04-03T21:15:08.207Z",
+  "upstream": [
+   "CVE-2022-28391"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.35.0-r7"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-30065",
+  "modified": "2026-12-03T23:32:44.585675499Z",
+  "published": "2022-05-18T15:15:10.24Z",
+  "upstream": [
+   "CVE-2022-30065"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.35.0-r17"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-3358",
+  "modified": "2026-12-03T23:32:44.823381668Z",
+  "published": "2022-10-11T15:15:10.233Z",
+  "upstream": [
+   "CVE-2022-3358"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.6-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-3602",
+  "modified": "2026-12-03T23:32:43.728979247Z",
+  "published": "2022-11-01T18:15:10.983Z",
+  "upstream": [
+   "CVE-2022-3602"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "nodejs",
+     "purl": "pkg:apk/alpine/nodejs?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "18.12.1-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.7-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-37434",
+  "modified": "2026-12-03T23:32:44.945486349Z",
+  "published": "2022-08-05T07:15:07.24Z",
+  "upstream": [
+   "CVE-2022-37434"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "zlib",
+     "purl": "pkg:apk/alpine/zlib?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.12-r2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "zlib-ng",
+     "purl": "pkg:apk/alpine/zlib-ng?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.0.6-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-3786",
+  "modified": "2026-12-03T23:32:50.232133968Z",
+  "published": "2022-11-01T18:15:11.047Z",
+  "upstream": [
+   "CVE-2022-3786"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "nodejs",
+     "purl": "pkg:apk/alpine/nodejs?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "18.12.1-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.7-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-3996",
+  "modified": "2026-12-03T23:32:45.180168324Z",
+  "published": "2022-12-13T16:15:22.007Z",
+  "upstream": [
+   "CVE-2022-3996"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.7-r2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-4203",
+  "modified": "2026-12-03T23:30:29.072372299Z",
+  "published": "2023-02-24T15:15:11.98Z",
+  "upstream": [
+   "CVE-2022-4203"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.8-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-4304",
+  "modified": "2026-12-03T23:33:02.257883406Z",
+  "published": "2023-02-08T20:15:23.887Z",
+  "upstream": [
+   "CVE-2022-4304"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.8-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1t-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-4450",
+  "modified": "2026-12-03T23:33:02.328725501Z",
+  "published": "2023-02-08T20:15:23.973Z",
+  "upstream": [
+   "CVE-2022-4450"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.8-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1t-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2022-48174",
+  "modified": "2026-12-03T23:33:02.508964895Z",
+  "published": "2023-08-22T19:16:31.08Z",
+  "upstream": [
+   "CVE-2022-48174"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.36.1-r1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-0215",
+  "modified": "2026-12-03T23:30:18.625247407Z",
+  "published": "2023-02-08T20:15:24.107Z",
+  "upstream": [
+   "CVE-2023-0215"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.8-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1t-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-0216",
+  "modified": "2026-12-03T23:32:45.536059066Z",
+  "published": "2023-02-08T20:15:24.16Z",
+  "upstream": [
+   "CVE-2023-0216"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.8-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-0217",
+  "modified": "2026-12-03T23:32:50.479931075Z",
+  "published": "2023-02-08T20:15:24.213Z",
+  "upstream": [
+   "CVE-2023-0217"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.8-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-0286",
+  "modified": "2026-12-03T23:31:06.081817328Z",
+  "published": "2023-02-08T20:15:24.267Z",
+  "upstream": [
+   "CVE-2023-0286"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.8-r0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1t-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-0401",
+  "modified": "2026-12-03T23:32:45.657486043Z",
+  "published": "2023-02-08T20:15:24.323Z",
+  "upstream": [
+   "CVE-2023-0401"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.0.8-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-0464",
+  "modified": "2026-12-03T23:32:45.662706593Z",
+  "published": "2023-03-22T17:15:13.13Z",
+  "upstream": [
+   "CVE-2023-0464"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.0-r1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1t-r1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-0465",
+  "modified": "2026-12-03T23:32:45.674197944Z",
+  "published": "2023-03-28T15:15:06.82Z",
+  "upstream": [
+   "CVE-2023-0465"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.0-r2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1t-r2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-1255",
+  "modified": "2026-12-03T23:32:45.723952348Z",
+  "published": "2023-04-20T17:15:06.883Z",
+  "upstream": [
+   "CVE-2023-1255"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.0-r4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-2650",
+  "modified": "2026-12-03T23:32:50.577417494Z",
+  "published": "2023-05-30T14:15:09.683Z",
+  "upstream": [
+   "CVE-2023-2650"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.1-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-2975",
+  "modified": "2026-12-03T23:33:02.895388923Z",
+  "published": "2023-07-14T12:15:09.023Z",
+  "upstream": [
+   "CVE-2023-2975"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.1-r2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-3446",
+  "modified": "2026-12-03T23:32:46.14015058Z",
+  "published": "2023-07-19T12:15:10.003Z",
+  "upstream": [
+   "CVE-2023-3446"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "3.1.1-r3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl1.1-compat",
+     "purl": "pkg:apk/alpine/openssl1.1-compat?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.1u-r1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-3817",
+  "modified": "2026-12-03T23:33:03.007284494Z",
+  "published": "2023-07-31T16:15:10.497Z",
+  "upstream": [
+   "CVE-2023-3817"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.2-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-42363",
+  "modified": "2026-12-03T23:33:03.013080827Z",
+  "published": "2023-11-27T22:15:07.94Z",
+  "upstream": [
+   "CVE-2023-42363"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.36.1-r7"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-42364",
+  "modified": "2026-12-03T23:32:51.007360107Z",
+  "published": "2023-11-27T23:15:07.313Z",
+  "upstream": [
+   "CVE-2023-42364"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.36.1-r7"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-42365",
+  "modified": "2026-12-03T23:33:03.002936002Z",
+  "published": "2023-11-27T23:15:07.373Z",
+  "upstream": [
+   "CVE-2023-42365"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.36.1-r7"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-42366",
+  "modified": "2026-12-03T23:33:02.916552876Z",
+  "published": "2023-11-27T23:15:07.42Z",
+  "upstream": [
+   "CVE-2023-42366"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "busybox",
+     "purl": "pkg:apk/alpine/busybox?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.36.1-r6"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-5363",
+  "modified": "2026-12-03T23:33:03.185146874Z",
+  "published": "2023-10-25T18:17:43.613Z",
+  "upstream": [
+   "CVE-2023-5363"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.4-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-5678",
+  "modified": "2026-12-03T23:33:03.16492657Z",
+  "published": "2023-11-06T16:15:42.67Z",
+  "upstream": [
+   "CVE-2023-5678"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.4-r1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-6129",
+  "modified": "2026-12-03T23:33:03.350378593Z",
+  "published": "2024-01-09T17:15:12.147Z",
+  "upstream": [
+   "CVE-2023-6129"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.4-r3"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2023-6237",
+  "modified": "2026-12-03T23:32:47.194878276Z",
+  "published": "2024-04-25T07:15:45.27Z",
+  "upstream": [
+   "CVE-2023-6237"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.4-r4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2024-0727",
+  "modified": "2026-12-03T23:32:51.142237848Z",
+  "published": "2024-01-26T09:15:07.637Z",
+  "upstream": [
+   "CVE-2024-0727"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.4-r5"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2024-13176",
+  "modified": "2026-12-03T23:32:47.262171718Z",
+  "published": "2025-01-20T14:15:26.247Z",
+  "upstream": [
+   "CVE-2024-13176"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.8-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2024-2511",
+  "modified": "2026-12-03T23:32:47.531816178Z",
+  "published": "2024-04-08T14:15:07.66Z",
+  "upstream": [
+   "CVE-2024-2511"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.4-r6"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2024-4603",
+  "modified": "2026-12-03T23:32:44.378504751Z",
+  "published": "2024-05-16T16:15:10.643Z",
+  "upstream": [
+   "CVE-2024-4603"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.5-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2024-4741",
+  "modified": "2026-12-03T23:32:48.197177857Z",
+  "published": "2024-11-13T11:15:04.48Z",
+  "upstream": [
+   "CVE-2024-4741"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.6-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2024-5535",
+  "modified": "2026-12-03T23:31:00.579759388Z",
+  "published": "2024-06-27T11:15:24.447Z",
+  "upstream": [
+   "CVE-2024-5535"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.6-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2024-6119",
+  "modified": "2026-12-03T23:33:04.124129043Z",
+  "published": "2024-09-03T16:15:07.177Z",
+  "upstream": [
+   "CVE-2024-6119"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.7-r0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2024-9143",
+  "modified": "2026-12-03T23:32:48.362479419Z",
+  "published": "2024-10-16T17:15:18.13Z",
+  "upstream": [
+   "CVE-2024-9143"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "openssl",
+     "purl": "pkg:apk/alpine/openssl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.1.0"
+       },
+       {
+        "fixed": "3.1.7-r1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALPINE-CVE-2025-26519",
+  "modified": "2026-12-03T23:33:04.678967588Z",
+  "published": "2025-02-14T04:15:09.05Z",
+  "upstream": [
+   "CVE-2025-26519"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Alpine:v3.18",
+     "name": "musl",
+     "purl": "pkg:apk/alpine/musl?arch=source"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0.9.13"
+       },
+       {
+        "fixed": "1.2.4-r3"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

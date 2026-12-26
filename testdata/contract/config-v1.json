@@ -1,0 +1,15 @@
+{
+  "kind": "config",
+  "schema_version": 1,
+  "watched_folders": [
+    { "path": "/Users/ana/code", "exclude": ["fixtures"] }
+  ],
+  "servers": [
+    { "alias": "web-01", "mode": "agentless", "deploy_paths": ["/srv/www"] },
+    { "alias": "staging-02", "mode": "cli", "deploy_paths": ["/srv/api"], "allow_prompts": true }
+  ],
+  "schedule": { "advisories_on_power": "2h", "advisories_on_battery": "6h", "scan": "24h" },
+  "triage": { "enabled": false, "model": "claude-sonnet-5-5", "daily_cap": 20 },
+  "send_to_claude": { "target": "desktop" },
+  "checks": { "app_versions": true }
+}

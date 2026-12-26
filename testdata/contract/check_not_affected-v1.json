@@ -1,0 +1,40 @@
+{
+  "kind": "check",
+  "schema_version": 1,
+  "engine_version": "0.1.0",
+  "query": {
+    "type": "advisory",
+    "advisory": "CVE-2026-90009"
+  },
+  "stale": false,
+  "scan_at": "2026-12-09T09:31:04Z",
+  "advisories_at": "2026-12-09T09:14:02Z",
+  "known": true,
+  "records": [
+    {
+      "id": "GHSA-example-0009",
+      "ecosystem": "npm",
+      "packages": [
+        "lodash"
+      ]
+    }
+  ],
+  "installed": [],
+  "findings": [],
+  "not_verifiable": [],
+  "answer": {
+    "result": "not_affected",
+    "reason": "version",
+    "installed": [
+      {
+        "machine": "local",
+        "ecosystem": "npm",
+        "package": "lodash",
+        "version": "4.17.21"
+      }
+    ],
+    "only_fixed": [
+      "web-01"
+    ]
+  }
+}

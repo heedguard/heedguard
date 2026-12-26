@@ -1,0 +1,137 @@
+{
+  "kind": "findings",
+  "schema_version": 1,
+  "engine_version": "0.1.0",
+  "generated_at": "2026-12-09T09:42:07Z",
+  "scan": {
+    "started_at": "2026-12-09T09:30:41Z",
+    "finished_at": "2026-12-09T09:31:04Z",
+    "machines": [
+      { "id": "local", "name": "mbp-estudio", "kind": "mac", "scanned_at": "2026-12-09T09:31:04Z", "packages": 2203, "status": "ok" },
+      { "id": "web-01", "name": "web-01", "kind": "server", "scanned_at": "2026-12-09T09:30:58Z", "packages": 412, "status": "ok", "distro": "Debian GNU/Linux 12 (bookworm)" },
+      { "id": "staging-02", "name": "staging-02", "kind": "server", "scanned_at": "2026-12-08T09:30:55Z", "packages": 538, "status": "unreachable", "error": "it cannot be reached right now. HeedGuard will try again at the next scan.", "error_code": "unreachable", "distro": "Ubuntu 24.04.3 LTS" }
+    ]
+  },
+  "advisories": {
+    "updated_at": "2026-12-09T09:14:02Z",
+    "sources": [
+      { "name": "osv-npm", "newest_modified": "2026-12-09T08:58:11Z", "records": 234326 },
+      { "name": "osv-Debian", "newest_modified": "2026-12-09T08:40:00Z", "records": 61204 },
+      { "name": "cisa-kev", "newest_modified": "2026-12-08T20:48:33Z", "records": 1825 }
+    ]
+  },
+  "baseline_at": "2026-11-02T10:05:00Z",
+  "summary": {
+    "verdict": "urgent",
+    "packages": 3153,
+    "counts": { "urgent": 2, "warning": 1, "info": 1, "not_verifiable": 2, "muted": 1, "accepted": 0, "resolved": 1 }
+  },
+  "sites": [
+    {
+      "id": "s1", "machine": "local", "kind": "repo", "path": "/Users/ana/code/tienda-web", "name": "tienda-web", "active": true,
+      "worktrees": ["/Users/ana/code/tienda-web/.claude/worktrees/fix-cart"],
+      "command": { "template": "npm-update", "text": "cd -- '/Users/ana/code/tienda-web' && npm update", "fixes": 3 }
+    },
+    { "id": "s2", "machine": "local", "kind": "repo", "path": "/Users/ana/code/old-landing", "name": "old-landing", "active": false, "muted_until": "2027-01-31" },
+    { "id": "s3", "machine": "web-01", "kind": "server", "path": "/var/lib/dpkg/status", "name": "web-01",
+      "command": { "template": "apt-upgrade", "text": "sudo apt-get update && sudo apt-get install --only-upgrade 'libssl3' 'openssl'", "fixes": 1 } },
+    { "id": "s4", "machine": "staging-02", "kind": "repo", "path": "/srv/api", "name": "api" }
+  ],
+  "findings": [
+    {
+      "id": "F-7KQ2M9X4BD", "kind": "malicious", "ecosystem": "npm", "package": "colrs-term",
+      "advisories": [ { "id": "MAL-2026-99901", "source": "osv", "modified": "2026-12-09T08:51:00Z" } ],
+      "aliases": ["MAL-2026-99901"],
+      "level": "urgent", "level_reasons": ["malicious"],
+      "fix": { "status": "available" },
+      "state": "open", "new": true, "counts_for_icon": true, "executed": true,
+      "first_seen": "2026-12-09T09:31:04Z", "last_seen": "2026-12-09T09:31:04Z",
+      "locations": [
+        { "machine": "local", "site": "s1", "path": "/Users/ana/code/tienda-web/package-lock.json", "version": "2.1.4",
+          "relation": "direct", "scope": "production", "fix_kind": "direct",
+          "command": { "template": "npm-uninstall", "text": "cd -- '/Users/ana/code/tienda-web' && npm uninstall colrs-term" } }
+      ]
+    },
+    {
+      "id": "F-3HV8RT0QNM", "kind": "advisory", "ecosystem": "Debian", "package": "libssl3",
+      "advisories": [ { "id": "DSA-6101-1", "source": "osv", "modified": "2026-12-08T11:00:00Z" } ],
+      "aliases": ["CVE-2026-90002", "DSA-6101-1"],
+      "level": "urgent", "level_reasons": ["critical", "exposed"],
+      "severity": { "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", "cvss_score": 9.8, "text": "CRITICAL", "from": "CVE-2026-90002" },
+      "fix": { "status": "available", "versions": ["3.0.15-1~deb12u1"] },
+      "state": "open", "new": true, "counts_for_icon": true,
+      "first_seen": "2026-12-09T09:30:58Z", "last_seen": "2026-12-09T09:30:58Z",
+      "locations": [
+        { "machine": "web-01", "site": "s3", "path": "/var/lib/dpkg/status", "version": "3.0.13-1~deb12u1", "fixed": "3.0.15-1~deb12u1",
+          "relation": "unknown", "scope": "production", "fix_kind": "direct",
+          "command": { "template": "apt-upgrade", "text": "sudo apt-get update && sudo apt-get install --only-upgrade 'libssl3' 'openssl'" } }
+      ]
+    },
+    {
+      "id": "F-9ZC1WE5YPA", "kind": "advisory", "ecosystem": "npm", "package": "undici",
+      "advisories": [ { "id": "GHSA-ab12-cd34-ef56", "source": "osv", "modified": "2026-12-05T17:20:00Z" } ],
+      "aliases": ["CVE-2026-90003", "GHSA-ab12-cd34-ef56"],
+      "level": "warning", "level_reasons": ["high"],
+      "severity": { "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H", "cvss_score": 7.5, "text": "HIGH", "from": "GHSA-ab12-cd34-ef56" },
+      "fix": { "status": "available", "versions": ["6.21.1"] },
+      "state": "open", "new": true, "counts_for_icon": true,
+      "first_seen": "2026-12-06T09:30:00Z", "last_seen": "2026-12-09T09:31:04Z",
+      "locations": [
+        { "machine": "local", "site": "s1", "path": "/Users/ana/code/tienda-web/package-lock.json", "version": "6.19.2", "fixed": "6.21.1",
+          "relation": "transitive", "scope": "production", "fix_kind": "regenerate",
+          "command": { "template": "npm-update-package", "text": "cd -- '/Users/ana/code/tienda-web' && npm update undici" } },
+        { "machine": "local", "site": "s2", "path": "/Users/ana/code/old-landing/pnpm-lock.yaml", "version": "6.19.2", "fixed": "6.21.1",
+          "relation": "transitive", "scope": "development", "fix_kind": "unknown",
+          "command_unavailable": "pnpm v9.0 lockfiles do not record transitive ranges",
+          "command_unavailable_reasons": [ { "code": "lockfile_ranges", "args": ["pnpm v9.0"] } ] }
+      ]
+    },
+    {
+      "id": "F-0M4T6GH2KS", "kind": "posture", "check": "H-07", "machine": "web-01",
+      "aliases": [],
+      "level": "warning", "level_reasons": ["posture"],
+      "state": "muted", "decision": { "id": "D-5W2N8C3JQR", "action": "mute", "until": "2026-12-31" },
+      "new": false, "counts_for_icon": false,
+      "first_seen": "2026-11-02T10:05:00Z", "last_seen": "2026-12-09T09:30:58Z",
+      "locations": [
+        { "machine": "web-01", "site": "s3", "path": "/etc/apt/apt.conf.d", "fix_kind": "direct",
+          "command": { "template": "apt-unattended-upgrades", "text": "sudo apt-get install unattended-upgrades && sudo dpkg-reconfigure -plow unattended-upgrades" } }
+      ]
+    },
+    {
+      "id": "F-6PB3XD8VWE", "kind": "advisory", "ecosystem": "PyPI", "package": "python-multipart",
+      "advisories": [ { "id": "GHSA-xy98-zz76-ww54", "source": "osv", "modified": "2026-12-01T10:00:00Z" } ],
+      "aliases": ["CVE-2026-90004", "GHSA-xy98-zz76-ww54"],
+      "level": "info", "level_reasons": [],
+      "fix": { "status": "none_published" },
+      "state": "open", "new": true, "counts_for_icon": false,
+      "first_seen": "2026-12-02T09:30:00Z", "last_seen": "2026-12-09T09:30:55Z",
+      "locations": [
+        { "machine": "staging-02", "site": "s4", "path": "/srv/api/poetry.lock", "version": "0.0.20",
+          "relation": "direct", "scope": "production", "fix_kind": "none" }
+      ]
+    },
+    {
+      "id": "F-2RJ7KA1FTW", "kind": "advisory", "ecosystem": "npm", "package": "path-to-regexp",
+      "advisories": [
+        { "id": "GHSA-37ch-88jc-xwx2", "source": "osv", "modified": "2026-05-02T10:00:00Z" },
+        { "id": "GHSA-9wv6-86v2-598j", "source": "osv", "modified": "2026-05-02T10:00:00Z" }
+      ],
+      "aliases": ["CVE-2024-45296", "CVE-2026-4867", "GHSA-37ch-88jc-xwx2", "GHSA-9wv6-86v2-598j"],
+      "level": "warning", "level_reasons": ["high"],
+      "fix": { "status": "available", "versions": ["0.1.12"] },
+      "state": "resolved", "resolved_at": "2026-12-08T09:31:00Z",
+      "resolution": { "kind": "upgraded", "detail": "0.1.7 → 0.1.12" },
+      "new": false, "counts_for_icon": false,
+      "first_seen": "2026-11-02T10:05:00Z", "last_seen": "2026-12-07T09:31:00Z",
+      "locations": [
+        { "machine": "local", "site": "s1", "path": "/Users/ana/code/tienda-web/package-lock.json", "version": "0.1.12",
+          "relation": "transitive", "scope": "production", "fix_kind": "regenerate" }
+      ]
+    }
+  ],
+  "not_verifiable": [
+    { "machine": "web-01", "check": "sshd_effective_config", "reason": "requires_root" },
+    { "machine": "staging-02", "check": "sshd_effective_config", "reason": "requires_root" }
+  ]
+}

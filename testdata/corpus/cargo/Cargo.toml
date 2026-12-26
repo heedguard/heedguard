@@ -1,0 +1,13 @@
+[package]
+name = "corpus"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+smallvec = "1.6"
+rayon = "1.5"
+old-deque = { package = "crossbeam-deque", version = "0.7" }
+time = { git = "https://github.com/time-rs/time", tag = "v0.1.43" }
+
+[dev-dependencies]
+regex = "1.5"

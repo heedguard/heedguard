@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>dev.heedguard.app</string>
+  <key>CFBundleName</key><string>HeedGuard</string>
+  <key>CFBundleDisplayName</key><string>HeedGuard</string>
+  <key>CFBundleExecutable</key><string>HeedGuardApp</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>@VERSION@</string>
+  <key>CFBundleVersion</key><string>@VERSION@</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key><array><string>en</string><string>es</string></array>
+  <key>LSApplicationCategoryType</key><string>public.app-category.developer-tools</string>
+  <key>LSMinimumSystemVersion</key><string>13.0</string>
+  <key>LSUIElement</key><true/>
+  <!-- What macOS shows when it asks for a protected folder;
+       translated in <lang>.lproj/InfoPlist.strings. -->
+  <key>NSDocumentsFolderUsageDescription</key><string>The lockfiles of your repos in this folder are read.</string>
+  <key>NSDesktopFolderUsageDescription</key><string>The lockfiles of your repos in this folder are read.</string>
+  <key>NSDownloadsFolderUsageDescription</key><string>The lockfiles of your repos in this folder are read.</string>
+  <key>NSRemovableVolumesUsageDescription</key><string>The lockfiles of your repos in this folder are read.</string>
+  <key>NSNetworkVolumesUsageDescription</key><string>The lockfiles of your repos in this folder are read.</string>
+  <key>NSHumanReadableCopyright</key><string>Copyright 2026 Sergio García Mondaray. Apache-2.0.</string>
+</dict>
+</plist>

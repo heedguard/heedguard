@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability in HeedGuard
+    url: https://github.com/heedguard/heedguard/security/advisories/new
+    about: Privately, never in a public issue.

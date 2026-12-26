@@ -1,0 +1,51 @@
+[
+ {
+  "identifier": {
+   "id": "Nrwl.angular-console"
+  },
+  "version": "18.95.0",
+  "relativeLocation": "nrwl.angular-console-18.95.0"
+ },
+ {
+  "identifier": {
+   "id": "aquasecurityofficial.trivy-vulnerability-scanner"
+  },
+  "version": "1.8.11",
+  "relativeLocation": "aquasecurityofficial.trivy-vulnerability-scanner-1.8.11"
+ },
+ {
+  "identifier": {
+   "id": "sternisha.simple-light-pink-theme"
+  },
+  "version": "1.0.0",
+  "relativeLocation": "sternisha.simple-light-pink-theme-1.0.0"
+ },
+ {
+  "identifier": {
+   "id": "rufp.rufp-plugin"
+  },
+  "version": "0.2.1",
+  "relativeLocation": "rufp.rufp-plugin-0.2.1"
+ },
+ {
+  "identifier": {
+   "id": "dbaeumer.vscode-eslint"
+  },
+  "version": "3.0.10",
+  "relativeLocation": "dbaeumer.vscode-eslint-3.0.10"
+ },
+ {
+  "identifier": {
+   "id": "srcery-colors.srcery-colors"
+  },
+  "version": "0.3.9",
+  "relativeLocation": "srcery-colors.srcery-colors-0.3.9"
+ },
+ {
+  "identifier": {
+   "id": "SIRILMP.dark-theme-sm"
+  },
+  "version": "3.11.4",
+  "relativeLocation": "sirilmp.dark-theme-sm-3.11.4"
+ }
+]

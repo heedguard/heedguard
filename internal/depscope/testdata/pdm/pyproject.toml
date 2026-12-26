@@ -1,0 +1,6 @@
+[project]
+name = "app"
+dependencies = ["click>=8"]
+
+[tool.pdm.dev-dependencies]
+dev = ["pytest>=8"]

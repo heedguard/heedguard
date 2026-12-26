@@ -1,0 +1,6 @@
+/* Purpose of the folder access requests. */
+"NSDocumentsFolderUsageDescription" = "The lockfiles of your repos in this folder are read.";
+"NSDesktopFolderUsageDescription" = "The lockfiles of your repos in this folder are read.";
+"NSDownloadsFolderUsageDescription" = "The lockfiles of your repos in this folder are read.";
+"NSRemovableVolumesUsageDescription" = "The lockfiles of your repos in this folder are read.";
+"NSNetworkVolumesUsageDescription" = "The lockfiles of your repos in this folder are read.";

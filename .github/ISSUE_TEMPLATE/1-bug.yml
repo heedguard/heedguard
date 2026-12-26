@@ -1,0 +1,43 @@
+name: Bug
+description: Something fails, or a finding is wrong or missing
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste your inventory.** Issues are public, and `findings.json`, the activity log and the full output of `heedguard status` list the vulnerable software of your machines. Copy only the lines about this bug, and remove server names, users and private paths. Check screenshots too.
+
+        A vulnerability in HeedGuard itself is [reported privately](https://github.com/heedguard/heedguard/security/advisories/new).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce it
+      description: The steps, or the smallest lockfile that shows it.
+    validations:
+      required: true
+  - type: input
+    id: finding
+    attributes:
+      label: Advisory and package
+      description: Only if a finding is wrong or missing.
+      placeholder: CVE-2024-3094, xz-utils 5.6.0 (Debian)
+  - type: input
+    id: version
+    attributes:
+      label: HeedGuard version
+      description: The output of `heedguard version`.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: macOS version, and Apple silicon or Intel
+      description: For a server, its distribution and version too.
+    validations:
+      required: true

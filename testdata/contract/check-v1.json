@@ -1,0 +1,87 @@
+{
+  "kind": "check",
+  "schema_version": 1,
+  "engine_version": "0.1.0",
+  "query": {
+    "type": "advisory",
+    "advisory": "CVE-2026-90002"
+  },
+  "stale": false,
+  "scan_at": "2026-12-09T09:31:04Z",
+  "advisories_at": "2026-12-09T09:14:02Z",
+  "known": true,
+  "records": [
+    {
+      "id": "DSA-6101-1",
+      "ecosystem": "Debian:12",
+      "packages": [
+        "openssl"
+      ]
+    }
+  ],
+  "installed": [],
+  "findings": [
+    {
+      "id": "F-3HV8RT0QNM",
+      "kind": "advisory",
+      "ecosystem": "Debian",
+      "package": "libssl3",
+      "advisories": [
+        {
+          "id": "DSA-6101-1",
+          "source": "osv",
+          "modified": "2026-12-08T11:00:00Z"
+        }
+      ],
+      "aliases": [
+        "CVE-2026-90002",
+        "DSA-6101-1"
+      ],
+      "level": "urgent",
+      "level_reasons": [
+        "critical",
+        "exposed"
+      ],
+      "severity": {
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "cvss_score": 9.8,
+        "text": "CRITICAL",
+        "from": "CVE-2026-90002"
+      },
+      "fix": {
+        "status": "available",
+        "versions": [
+          "3.0.15-1~deb12u1"
+        ]
+      },
+      "state": "open",
+      "new": true,
+      "counts_for_icon": true,
+      "first_seen": "2026-12-09T09:30:58Z",
+      "last_seen": "2026-12-09T09:30:58Z",
+      "locations": [
+        {
+          "machine": "web-01",
+          "site": "s3",
+          "path": "/var/lib/dpkg/status",
+          "version": "3.0.13-1~deb12u1",
+          "relation": "unknown",
+          "scope": "production",
+          "fix_kind": "direct",
+          "command": {
+            "template": "apt-upgrade",
+            "text": "sudo apt-get update && sudo apt-get install --only-upgrade 'libssl3' 'openssl'"
+          }
+        }
+      ]
+    }
+  ],
+  "not_verifiable": [],
+  "answer": {
+    "result": "affected",
+    "reason": "findings",
+    "machines": [
+      "web-01"
+    ]
+  }
+}

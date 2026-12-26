@@ -1,0 +1,1 @@
+{"installs": {"mdbook 0.4.4 (registry+https://github.com/rust-lang/crates.io-index)": {"version_req": null, "bins": ["mdbook"]}, "time 0.1.43 (git+https://github.com/time-rs/time?tag=v0.1.43#abcdef0123456789abcdef0123456789abcdef01)": {"version_req": null, "bins": ["time"]}}}

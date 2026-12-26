@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "http-client": {"command": "npx", "args": ["-y", "axios@1.14.1"]},
+    "fetcher": {"command": "uvx", "args": ["requests==2.19.1"]},
+    "latest": {"command": "npx", "args": ["-y", "some-mcp-server@latest"]},
+    "local": {"command": "node", "args": ["/opt/servers/index.js"]}
+  }
+}

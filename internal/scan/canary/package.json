@@ -1,0 +1,8 @@
+{
+  "name": "heedguard-canary",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@heedguard-canary/canary": "0.0.0-canary.1"
+  }
+}

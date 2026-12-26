@@ -1,0 +1,21 @@
+# Updates come as pull requests that a person reviews: nothing merges by itself.
+# A new version waits 7 days, so that a compromised one has time to be found.
+# The wait does not apply to security updates.
+version: 2
+updates:
+  - package-ecosystem: gomod  # it updates vendor/ too
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "build(deps)"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "ci(deps)"

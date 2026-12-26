@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- The engine's LaunchAgent, registered by the app with SMAppService.
+     Every 15 minutes, `run` decides what is due (internal/schedule).
+     launchd does not expand ~, so stderr cannot go to the user's log folder
+     here. -->
+<dict>
+  <key>Label</key><string>dev.heedguard.agent</string>
+  <key>BundleProgram</key><string>Contents/MacOS/heedguard</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>heedguard</string>
+    <string>run</string>
+  </array>
+  <key>AssociatedBundleIdentifiers</key><string>dev.heedguard.app</string>
+  <key>StartInterval</key><integer>900</integer>
+  <key>RunAtLoad</key><true/>
+  <key>ProcessType</key><string>Background</string>
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>10</integer>
+</dict>
+</plist>

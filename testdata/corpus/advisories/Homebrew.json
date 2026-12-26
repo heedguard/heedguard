@@ -1,0 +1,1739 @@
+{
+ "advisories": {
+  "git": [
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "1.7.3.4"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2010-3906",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "upstream": [
+     "CVE-2010-3906"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.2.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2014-9390",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2014-9390",
+     "GHSA-6vvc-c2m3-cjf3",
+     "PYSEC-2020-217"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.8.1"
+         },
+         {
+          "fixed": "1.9.3"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2014-9938",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2014-9938"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.7.4"
+         },
+         {
+          "fixed": "2.6.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2015-7545",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2015-7545"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.7.4"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2016-2315",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2016-2315"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.7.4"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2016-2324",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2016-2324"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.14.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2017-1000117",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2017-1000117"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.14.2"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2017-14867",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2017-14867"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.13.0"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2017-8386",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2017-8386"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.55.0"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2018-1000021",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T20:03:53Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2018-1000021"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "2.2.1"
+         },
+         {
+          "fixed": "2.17.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2018-11233",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2018-11233"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.7.10"
+         },
+         {
+          "fixed": "2.17.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2018-11235",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2018-11235"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.19.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2018-17456",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2018-17456"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "2.13.2"
+         },
+         {
+          "fixed": "2.19.2"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2018-19486",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2018-19486"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.7.0"
+         },
+         {
+          "fixed": "2.24.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2019-1348",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2019-1348"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.24.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2019-1353",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2019-1353"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.7.10"
+         },
+         {
+          "fixed": "2.24.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2019-1387",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2019-1387"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "2.20.0"
+         },
+         {
+          "fixed": "2.24.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2019-19604",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2019-19604"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.7.9"
+         },
+         {
+          "fixed": "2.26.2"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2020-11008",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2020-11008"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.7.9"
+         },
+         {
+          "fixed": "2.26.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2020-5260",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2020-5260",
+     "BIT-git-2020-5260",
+     "GHSA-qm7j-c969-7j4q"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "2.14.2"
+         },
+         {
+          "fixed": "2.30.2"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2021-21300",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2021-21300",
+     "GHSA-8prw-h3cq-mghm"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.30.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2021-40330",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2021-40330"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.39.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2022-23521",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2022-23521",
+     "GHSA-c738-c5qq-xg89"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.35.2"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2022-24765",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2022-24765",
+     "BIT-git-2022-24765",
+     "GHSA-vw2c-22j4-2fh2"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "2.35.2"
+         },
+         {
+          "fixed": "2.37.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2022-29187",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2022-29187",
+     "GHSA-j342-m5hw-rr3v"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.38.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2022-39253",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2022-39253",
+     "GHSA-3wp6-j8xr-qw85"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.7.4"
+         },
+         {
+          "fixed": "2.38.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2022-39260",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2022-39260",
+     "GHSA-rjr6-wcq6-83p6"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.8.3"
+         },
+         {
+          "fixed": "2.39.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2022-41903",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2022-41903",
+     "GHSA-475x-2q3q-hvwq"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "2.1.0"
+         },
+         {
+          "fixed": "2.39.2"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2023-22490",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2023-22490"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.39.2"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2023-23946",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2023-23946",
+     "GHSA-r87m-v37r-cwfh"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.40.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2023-25652",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2023-25652",
+     "GHSA-2hvf-7c8p-28fx"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.40.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2023-29007",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2023-29007",
+     "GHSA-v48j-4xgg-4844"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "2.7.0"
+         },
+         {
+          "fixed": "2.45.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2024-32002",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2024-32002",
+     "BIT-git-2024-32002",
+     "GHSA-8h77-4q3w-gfgv"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "2.17.0"
+         },
+         {
+          "fixed": "2.45.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2024-32004",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2024-32004",
+     "BIT-git-2024-32004",
+     "GHSA-xfc6-vwr8-r389"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.45.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2024-32020",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:L/A:L",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2024-32020",
+     "BIT-git-2024-32020",
+     "GHSA-5rfh-556j-fhgj"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.45.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2024-32021",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:L/A:L",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2024-32021",
+     "BIT-git-2024-32021",
+     "GHSA-mvxm-9j2h-qjx7"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "2.17.0"
+         },
+         {
+          "fixed": "2.45.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2024-32465",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:P/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2024-32465",
+     "BIT-git-2024-32465",
+     "GHSA-vm9j-46j9-qvq4"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.7.9"
+         },
+         {
+          "fixed": "2.48.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2024-50349",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:A/VC:N/VI:L/VA:N/SC:L/SI:L/SA:N",
+      "type": "CVSS_V4"
+     }
+    ],
+    "upstream": [
+     "CVE-2024-50349",
+     "BIT-git-2024-50349",
+     "GHSA-hmg8-h7qf-7cxr"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.55.0"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2024-52005",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "type": "CVSS_V4"
+     }
+    ],
+    "upstream": [
+     "CVE-2024-52005",
+     "BIT-git-2024-52005",
+     "GHSA-7jjc-gg6m-3329"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.7.9"
+         },
+         {
+          "fixed": "2.48.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2024-52006",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "type": "CVSS_V4"
+     }
+    ],
+    "upstream": [
+     "CVE-2024-52006",
+     "BIT-git-2024-52006"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.7.0"
+         },
+         {
+          "fixed": "2.25.0_1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2025-27613",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:N/I:L/A:N",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2025-27613",
+     "GHSA-f3cw-xrj3-wr2v"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "0"
+         },
+         {
+          "fixed": "2.55.0"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2025-40918",
+    "modified": "2026-08-13T09:29:00Z",
+    "published": "2026-08-13T09:29:00Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2025-40918"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.6.3.1"
+         },
+         {
+          "fixed": "2.25.0_1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2025-46835",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T20:03:53Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:L",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2025-46835",
+     "GHSA-xfx7-68v4-v8fg"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "1.7.8"
+         },
+         {
+          "fixed": "2.50.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2025-48384",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2025-48384",
+     "BIT-git-2025-48384",
+     "GHSA-vwqx-4fm8-6qc9"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "2.38.0"
+         },
+         {
+          "fixed": "2.50.1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2025-48385",
+    "modified": "2026-11-13T08:44:03Z",
+    "published": "2026-10-15T03:31:21Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "type": "CVSS_V4"
+     }
+    ],
+    "upstream": [
+     "CVE-2025-48385",
+     "BIT-git-2025-48385",
+     "GHSA-m98c-vgpc-9655"
+    ]
+   },
+   {
+    "affected": [
+     {
+      "package": {
+       "ecosystem": "Homebrew",
+       "name": "git",
+       "purl": "pkg:brew/git"
+      },
+      "ranges": [
+       {
+        "events": [
+         {
+          "introduced": "2.52.0_1"
+         }
+        ],
+        "type": "ECOSYSTEM"
+       }
+      ]
+     }
+    ],
+    "id": "BREW-git-CVE-2026-86219",
+    "modified": "2026-10-14T19:38:51Z",
+    "published": "2026-10-14T19:38:51Z",
+    "schema_version": "1.7.3",
+    "severity": [
+     {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+     }
+    ],
+    "upstream": [
+     "CVE-2026-86219"
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "count": 46,
+  "schema_version": "1.7.3"
+ }
+}
