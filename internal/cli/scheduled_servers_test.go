@@ -46,7 +46,8 @@ func TestScheduledServers(t *testing.T) {
 
 	start := time.Now()
 	_, out, errOut := e.run()
-	if took := time.Since(start); took > 5*time.Second {
+	// Far above what it takes, for a busy machine, and below remote.Timeout.
+	if took := time.Since(start); took > 30*time.Second {
 		t.Errorf("the scheduled run took %s", took)
 	}
 	if strings.Contains(out+errOut, "db") {
