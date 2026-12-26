@@ -1,0 +1,40 @@
+import Foundation
+
+/// What a finding means and why it has its level. The sentences are
+/// ours, from the String Catalog, picked by the finding's kind and level
+/// reasons. Nothing of the advisory's own text is shown.
+extension PanelText {
+    /// Every reason of `level_reasons` (docs/file-formats.md), gravest
+    /// first: the order of the sentences. Each has its "explain." key.
+    static let explainedReasons = [
+        "malicious", "withdrawn_release", "kev", "exposed", "critical", "high", "unscored",
+        "eol", "posture", "outdated", "lowered_development", "test_data",
+    ]
+
+    /// One sentence or two per reason, then what to do while there is no
+    /// simple fix. Nil for a finding that is no longer there, and when
+    /// nothing is known of it: a reason newer than the app is left out.
+    public func explanation(_ f: FindingsDocument.Finding) -> String? {
+        guard f.state != "resolved", f.state != "withdrawn" else { return nil }
+        var parts = Self.explainedReasons.filter(f.levelReasons.contains).map { reason in
+            guard reason == "malicious" else { return l("explain.\(reason)") }
+            if f.past { return l("explain.malicious_past") }
+            if f.executed { return l("explain.malicious_executed") }
+            // A hijacked release with a clean one above it.
+            return f.fix?.versions?.isEmpty == false ? l("explain.malicious_update") : l("explain.malicious")
+        }
+        // What to do with a malicious package is said above.
+        if f.kind == "advisory" {
+            let kev = f.levelReasons.contains("kev")
+            switch f.fix?.status {
+            case "none_published": parts.append(kev ? l("explain.no_fix_kev") : l("explain.no_fix"))
+            case "depends_on" where f.fix?.blocked == true: parts.append(kev ? l("explain.depends_on_kev") : l("explain.depends_on"))
+            case "available" where f.levelReasons.allSatisfy { $0 == "test_data" }:
+                // No reason of its own: moderate or low.
+                parts.insert(l("explain.moderate"), at: 0)
+            default: break
+            }
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: " ")
+    }
+}

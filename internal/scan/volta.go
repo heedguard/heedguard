@@ -1,0 +1,43 @@
+package scan
+
+import (
+	"path/filepath"
+
+	"github.com/heedguard/heedguard/internal/inventory"
+	"github.com/heedguard/heedguard/internal/walk"
+)
+
+// voltaPins tells each Node release Volta installed what asks for it
+// again: the tools pinned to it and the projects whose package.json
+// names it. It also keeps the default release and the installed ones, so
+// that a fix does not lower the default.
+func (in *Input) voltaPins(voltaHome string, cands map[string]walk.Candidate) {
+	var manifests []string
+	for p := range cands {
+		if filepath.Base(p) == "package.json" {
+			manifests = append(manifests, p)
+		}
+	}
+	pins := inventory.VoltaPins(voltaHome, manifests)
+	def, installed := inventory.VoltaNodes(voltaHome)
+	for i := range in.Packages {
+		p := &in.Packages[i]
+		if p.Source == "runtime" && p.Manager == "volta" && p.Machine == "" {
+			p.PinnedBy = pins[p.Version]
+			p.Default, p.Installed = def, installed
+		}
+	}
+}
+
+// defaultPins tells each runtime of the other version managers that it is
+// their default version.
+func (in *Input) defaultPins(env inventory.Env) {
+	defaults := inventory.RuntimeDefaults(env)
+	runtimes := map[string]string{"Node": "node", "CPython": "python", "Go": "go"}
+	for i := range in.Packages {
+		p := &in.Packages[i]
+		if p.Source == "runtime" && p.Manager != "volta" && p.Machine == "" {
+			p.PinnedBy = inventory.PinsOfDefault(defaults, p.Manager, runtimes[p.Ecosystem], p.Version)
+		}
+	}
+}

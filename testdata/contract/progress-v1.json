@@ -1,0 +1,11 @@
+{
+  "kind": "progress",
+  "schema_version": 1,
+  "pid": 4242,
+  "command": "scan",
+  "phase": "servers",
+  "done": 1,
+  "total": 2,
+  "started_at": "2026-12-14T21:30:00Z",
+  "phase_at": "2026-12-14T21:30:04Z"
+}

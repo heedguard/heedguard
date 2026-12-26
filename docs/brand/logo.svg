@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="300" height="64" role="img" aria-label="HeedGuard">
+  <!-- The name is live text in the system font (BRAND §6.3): Apple's license does not allow shipping its font's outlines. -->
+  <style>
+    .b { stroke: #1F5F7A } .d { fill: #1F5F7A } .t { fill: #1C1E21 }
+    @media (prefers-color-scheme: dark) { .b { stroke: #ECEEF0 } .d { fill: #7CC4DE } .t { fill: #ECEEF0 } }
+  </style>
+  <g transform="translate(4 8) scale(.096) translate(-262 -262)">
+    <path class="b" fill="none" stroke-width="88" stroke-linejoin="miter" d="M454 306H306V718H454M570 306H718V718H570"/>
+    <circle class="d" cx="512" cy="512" r="84"/>
+  </g>
+  <text class="t" x="68" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="600">HeedGuard</text>
+</svg>

@@ -1,0 +1,18 @@
+source "https://rubygems.org"
+
+gem "rails", "~> 7.0"
+gem 'puma', '>= 5.0' # web server
+gem "rubocop", require: false, group: :development
+
+group :development, :test do
+  gem "rspec-rails"
+  platforms :mri do
+    gem "debug"
+  end
+end
+
+group :production do
+  gem "pg"
+end
+
+gem "mygem", path: "vendor/mygem"

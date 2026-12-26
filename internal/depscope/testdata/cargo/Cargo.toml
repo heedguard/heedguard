@@ -1,0 +1,16 @@
+[workspace]
+members = ["crates/*"]
+
+[package]
+name = "app"
+version = "0.1.0"
+
+[dependencies]
+serde = "1"
+http = { version = "0.2", package = "http" }
+
+[dev-dependencies]
+insta = "1.30"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

@@ -1,0 +1,23 @@
+{
+  "kind": "inventory",
+  "schema_version": 1,
+  "engine_version": "0.1.0",
+  "collected_at": "2026-12-09T05:02:11Z",
+  "host": { "name": "staging-02", "os": { "name": "Ubuntu", "version": "24.04" }, "arch": "amd64" },
+  "roots": [
+    { "source": "dpkg", "path": "/var/lib/dpkg/status" },
+    { "source": "poetry.lock", "path": "/srv/api", "note": "deploy path" }
+  ],
+  "packages": [
+    { "ecosystem": "PyPI", "name": "python-multipart", "version": "0.0.20", "source": "poetry.lock",
+      "locations": ["/srv/api/poetry.lock"], "relation": "direct", "scope": "production" },
+    { "ecosystem": "Ubuntu", "name": "postgresql-16", "version": "16.9-0ubuntu0.24.04.1", "source": "dpkg",
+      "locations": ["dpkg"] }
+  ],
+  "rejected": [
+    { "source": "poetry.lock", "location": "/srv/api/poetry.lock", "reason": "package name has control characters" }
+  ],
+  "not_verifiable": [
+    { "check": "sshd_effective_config", "reason": "requires_root" }
+  ]
+}

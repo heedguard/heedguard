@@ -1,0 +1,214 @@
+package cli
+
+import (
+	"errors"
+	"flag"
+	"fmt"
+	"github.com/heedguard/heedguard/internal/progress"
+	"io"
+	"os"
+	"os/exec"
+
+	"github.com/heedguard/heedguard/internal/advisories"
+	"github.com/heedguard/heedguard/internal/config"
+	"github.com/heedguard/heedguard/internal/contract"
+	"github.com/heedguard/heedguard/internal/scan"
+	"github.com/heedguard/heedguard/internal/schedule"
+	"github.com/heedguard/heedguard/internal/store"
+	"github.com/heedguard/heedguard/internal/wrap"
+)
+
+// Seams for the tests.
+var (
+	readPower = func() schedule.Power {
+		batt, err := exec.Command("/usr/bin/pmset", "-g", "batt").Output()
+		if err != nil {
+			return schedule.Power{Percent: -1}
+		}
+		settings, _ := exec.Command("/usr/bin/pmset", "-g").Output()
+		return schedule.ParsePower(string(batt), string(settings))
+	}
+	newAgent = schedule.NewAgent
+)
+
+// runCmd is what the LaunchAgent calls every few minutes:
+// it updates the advisories and scans when each is due, by the schedule
+// in config.json and the power source. Most calls find nothing due and
+// return at once. Another run holding the lock is not an error: this one
+// leaves the work to it.
+func runCmd(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("run", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	if err := fs.Parse(args); err != nil || fs.NArg() > 0 {
+		fmt.Fprintln(stderr, "usage: heedguard run")
+		return ExitError
+	}
+	if a, err := newAgent(); err == nil {
+		a.TrimErrLog()
+	}
+	fail := func(err error) int {
+		fmt.Fprintln(stderr, "heedguard run:", err)
+		return ExitError
+	}
+	st, err := openStore()
+	if err != nil {
+		return fail(err)
+	}
+	end := progress.Begin(st.Paths.Data, "run")
+	defer end()
+	cfg, err := config.Load(st)
+	if err != nil {
+		return fail(err)
+	}
+	var state contract.State
+	if err := st.ReadJSON(store.StateFile, contract.KindState, &state); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return fail(err)
+	}
+	now := clock()
+	power := readPower()
+	plan := schedule.Decide(cfg, state, power, now)
+	if plan.Skipped != "" {
+		fmt.Fprintln(stdout, "scan due but not started:", plan.Skipped)
+	}
+	code := ExitOK
+	var changed map[string][]string
+	run := advisories.RunID(now)
+	if plan.Update {
+		if err := schedule.MarkAttempt(st, "update", now); errors.Is(err, store.ErrBusy) {
+			fmt.Fprintln(stdout, "another HeedGuard run is in progress; leaving the work to it")
+			return ExitOK
+		} else if err != nil {
+			return fail(err)
+		}
+		in, err := scan.LoadHeader(st.Paths.Cache)
+		if err != nil {
+			return fail(err)
+		}
+		list := advisories.Known()
+		if in != nil {
+			list = in.Ecosystems()
+		}
+		var c int
+		// A scan right after matches everything, so the update does not.
+		c, changed = doUpdate(st, in, list, run, !plan.Scan, stdout, stderr)
+		code = max(code, c)
+	}
+	if plan.Scan {
+		if err := schedule.MarkAttempt(st, "scan", clock()); errors.Is(err, store.ErrBusy) {
+			fmt.Fprintln(stdout, "another HeedGuard run is in progress; leaving the work to it")
+			return code
+		} else if err != nil {
+			return fail(err)
+		}
+		code = max(code, doScan(st, true, true, changed, stdout, stderr))
+	}
+	if plan.Update {
+		// The first download is large: only on power.
+		end()
+		syncCVEs(st, run, power.Known && !power.OnBattery && !power.LowPower, stdout, stderr)
+	}
+	return code
+}
+
+// scheduleCmd removes or shows the LaunchAgent of the command-line beta. The app runs the
+// engine with an agent of its own.
+func scheduleCmd(args []string, stdout, stderr io.Writer) int {
+	usage := func() int {
+		fmt.Fprintln(stderr, "usage: heedguard schedule uninstall|retire|status")
+		return ExitError
+	}
+	if len(args) != 1 {
+		return usage()
+	}
+	a, err := newAgent()
+	if err != nil {
+		fmt.Fprintln(stderr, "heedguard schedule:", err)
+		return ExitError
+	}
+	switch args[0] {
+	case "uninstall":
+		if err := a.Uninstall(); err != nil {
+			fmt.Fprintln(stderr, "heedguard schedule:", err)
+			return ExitError
+		}
+		fmt.Fprintln(stdout, "Removed the background task of the command-line version. The app has its own.")
+	case "retire":
+		return retireAgent(a, stdout, stderr)
+	case "status":
+		s := a.Status()
+		switch {
+		case !s.Installed && !s.Loaded:
+			fmt.Fprintln(stdout, "The background task of the command-line version is not installed. The app has its own.")
+		case !s.Loaded:
+			fmt.Fprint(stdout, wrap.Text("", fmt.Sprintf("Installed but not loaded by launchd: %s. Remove it with: heedguard schedule uninstall", a.PlistPath()), 2))
+		default:
+			fmt.Fprint(stdout, wrap.Text("Installed and loaded: ", a.PlistPath(), 2))
+			if s.Program != "" {
+				fmt.Fprint(stdout, wrap.Text("Runs: ", s.Program, 2))
+			}
+			if s.LastExit != "" {
+				fmt.Fprintln(stdout, "Last exit code:", s.LastExit)
+			}
+		}
+		st, err := openStore()
+		if err == nil {
+			var state contract.State
+			if st.ReadJSON(store.StateFile, contract.KindState, &state) == nil {
+				if state.LastUpdateAt != nil {
+					fmt.Fprintln(stdout, "Advisories updated:", state.LastUpdateAt.Local().Format("2006-01-02 15:04"))
+				}
+				if state.LastScanAt != nil {
+					fmt.Fprintln(stdout, "Last scan:", state.LastScanAt.Local().Format("2006-01-02 15:04"))
+				}
+			}
+		}
+	default:
+		return usage()
+	}
+	return ExitOK
+}
+
+// retireAgent removes the agent of the command-line beta once the app's own agent runs
+// the engine: two agents would scan twice, and the beta's one runs
+// a binary outside the bundle that nothing updates. It is quiet when there
+// is nothing to remove; otherwise it logs the removal in the activity log
+// and says what it removed. The app and the cask run it, never the user.
+func retireAgent(a *schedule.Agent, stdout, stderr io.Writer) int {
+	fail := func(err error) int {
+		fmt.Fprintln(stderr, "heedguard schedule:", err)
+		return ExitError
+	}
+	s := a.Status()
+	if !s.Installed && !s.Loaded {
+		return ExitOK
+	}
+	st, err := openStore()
+	if err != nil {
+		return fail(err)
+	}
+	// Under the lock, so that the log line and a run of the old agent do
+	// not cross; busy means try again at the next launch.
+	if err := st.Lock(); err != nil {
+		return fail(err)
+	}
+	defer st.Unlock()
+	if err := a.Uninstall(); err != nil {
+		return fail(err)
+	}
+	now := clock()
+	line := contract.Activity{
+		Header: contract.Header{Kind: contract.KindActivity, SchemaVersion: contract.Versions[contract.KindActivity]},
+		At:     now.UTC(), Run: advisories.RunID(now), Type: "config", Key: "schedule.phase1_agent",
+		Change: "removed", Detail: s.Program,
+		Origin: &contract.Origin{Via: "app", Interactive: false},
+	}
+	if err := st.AppendActivity(now.Local().Format("2006-01-02"), line); err != nil {
+		return fail(err)
+	}
+	msg := "Removed the LaunchAgent of the command-line beta (" + schedule.Label + ")"
+	if s.Program != "" {
+		msg += ", which ran " + s.Program
+	}
+	fmt.Fprint(stdout, wrap.Text("", msg+". The app's own agent runs HeedGuard from now on.", 2))
+	return ExitOK
+}

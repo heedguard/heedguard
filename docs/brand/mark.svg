@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="262 262 500 500" role="img" aria-label="HeedGuard">
+  <style>
+    .b { stroke: #1F5F7A } .d { fill: #1F5F7A } .t { fill: #1C1E21 }
+    @media (prefers-color-scheme: dark) { .b { stroke: #ECEEF0 } .d { fill: #7CC4DE } .t { fill: #ECEEF0 } }
+  </style>
+  <path class="b" fill="none" stroke-width="88" stroke-linejoin="miter" d="M454 306H306V718H454M570 306H718V718H570"/>
+    <circle class="d" cx="512" cy="512" r="84"/>
+</svg>

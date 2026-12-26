@@ -1,0 +1,387 @@
+import Foundation
+
+/// "Send to Claude": one message with the finding and all
+/// its locations, each with its path and its template command, built only
+/// from the engine's structured fields, never from third-party free text.
+/// Only the desktop app is sent to, and the link carries no folder:
+/// the user picks it in Claude, so no folder is trusted for them.
+public struct ClaudeSend: Sendable, Equatable {
+    /// The message a link carries at most (the desktop app cuts it
+    /// past 14,336; a shorter one can be read before sending).
+    public static let linkMax = 4000
+    /// Anthropic's team, which must sign the app that opens each link.
+    public static let teamID = "Q6L2SF6YDW"
+
+    public struct Place: Sendable, Equatable, Identifiable {
+        public let id: Int
+        public let machine: String
+        public let path: String?
+        public let version: String?
+        public let fixed: String?
+        public let fixedMajor: Bool
+        public let command: String?
+        /// Why there is no command: codes, and arguments as inline code.
+        let unavailableReasons: [FindingsDocument.Reason]?
+        let noteReasons: [FindingsDocument.Reason]?
+        /// What installs the version again once it is removed: Volta
+        /// tools ("name version") and projects, as inline code.
+        let pinTools: [String]
+        let pinProjects: [String]
+        /// A pnpm tool from before Volta ran pnpm.
+        let pinLeftovers: [String]
+        /// Version managers whose default version it is, with their file.
+        let pinDefaults: [[String]]
+    }
+
+    public let finding: FindingsDocument.Finding
+    public let places: [Place]
+    /// Test data, told apart: it is not to be fixed.
+    public let testPlaces: [Place]
+
+    /// A malicious package's repo may bring config hostile to the agent:
+    /// its context is only copied.
+    public var copyOnly: Bool { finding.kind == "malicious" }
+
+    public init(_ f: FindingsDocument.Finding) { self.init(f, on: nil) }
+
+    /// Only the places on one machine, for a group.
+    init(_ f: FindingsDocument.Finding, on machine: String?) {
+        finding = f
+        func list(_ ls: [FindingsDocument.Location]) -> [Place] { ls.enumerated().map { i, l in
+            Place(id: i, machine: l.machine, path: l.path.flatMap { ClaudeSend.clean($0) }, version: l.version.flatMap { ClaudeSend.clean($0) },
+                  fixed: l.fixed.flatMap { ClaudeSend.clean($0) }, fixedMajor: l.fixedMajor == true,
+                  command: l.command.flatMap { ClaudeSend.clean($0.text) },
+                  unavailableReasons: l.command == nil ? ClaudeSend.clean(l.unavailableReasons) : nil,
+                  noteReasons: ClaudeSend.clean(l.noteReasons),
+                  pinTools: (l.pinnedBy ?? []).filter { $0.kind == "volta-tool" }.compactMap { p in
+                      p.name.flatMap { ClaudeSend.clean($0, max: 214) }.map { ClaudeSend.code($0 + (p.version.flatMap { ClaudeSend.clean($0, max: 64) }.map { " " + $0 } ?? "")) }
+                  },
+                  pinProjects: (l.pinnedBy ?? []).filter { $0.kind == "volta-project" }.compactMap { ClaudeSend.clean($0.path).map { ClaudeSend.code(tildePath($0)) } },
+                  pinLeftovers: (l.pinnedBy ?? []).filter { $0.kind == "volta-leftover" }.compactMap { p in
+                      p.name.flatMap { ClaudeSend.clean($0, max: 214) }.map { ClaudeSend.code($0 + (p.version.flatMap { ClaudeSend.clean($0, max: 64) }.map { " " + $0 } ?? "")) }
+                  },
+                  pinDefaults: (l.pinnedBy ?? []).filter { $0.kind == "runtime-default" }.compactMap { p in
+                      guard let name = p.name.flatMap({ ClaudeSend.clean($0, max: 64) }), let path = ClaudeSend.clean(p.path) else { return nil }
+                      return [name, ClaudeSend.code(tildePath(path))]
+                  })
+        } }
+        places = list(f.places(on: machine) + f.pastPlaces(on: machine))
+        testPlaces = list(f.testPlaces(on: machine))
+    }
+
+    /// Reasons whose arguments, which hold names and paths, can be sent;
+    /// nil when one is anomalous.
+    static func clean(_ reasons: [FindingsDocument.Reason]?) -> [FindingsDocument.Reason]? {
+        guard let reasons else { return nil }
+        var out: [FindingsDocument.Reason] = []
+        for r in reasons {
+            let args = (r.args ?? []).compactMap { ClaudeSend.clean($0).map(ClaudeSend.code) }
+            guard args.count == (r.args ?? []).count else { return nil }
+            out.append(FindingsDocument.Reason(code: r.code, args: args))
+        }
+        return out
+    }
+
+    /// A field from outside, as text that cannot pass for an instruction's
+    /// structure: no control or bidirectional characters, no more than 300
+    /// characters. Nil when it is anomalous: it is not sent.
+    static func clean(_ s: String, max: Int = 300) -> String? {
+        let bidi: ClosedRange<UInt32> = 0x202A...0x202E
+        let isolates: ClosedRange<UInt32> = 0x2066...0x2069
+        for u in s.unicodeScalars {
+            if u.properties.generalCategory == .control || u.properties.generalCategory == .format
+                || u.properties.generalCategory == .lineSeparator || u.properties.generalCategory == .paragraphSeparator
+                || bidi.contains(u.value) || isolates.contains(u.value) {
+                return nil
+            }
+        }
+        return s.isEmpty || s.count > max ? nil : s
+    }
+
+    /// Inline code that a value cannot close: the fence is longer than any
+    /// run of backticks in it (CommonMark), padded when it starts or ends
+    /// with one.
+    static func code(_ s: String) -> String {
+        let fence = String(repeating: "`", count: longestRun(of: "`", in: s) + 1)
+        let pad = s.hasPrefix("`") || s.hasSuffix("`") ? " " : ""
+        return fence + pad + s + pad + fence
+    }
+
+    /// A shell code block, its fence longer than any run of backticks in it.
+    static func block(_ s: String, indent: String) -> String {
+        let fence = String(repeating: "`", count: max(3, longestRun(of: "`", in: s) + 1))
+        return [fence + "sh", s, fence].map { indent + $0 }.joined(separator: "\n")
+    }
+
+    private static func longestRun(of c: Character, in s: String) -> Int {
+        var best = 0, run = 0
+        for ch in s { run = ch == c ? run + 1 : 0; best = Swift.max(best, run) }
+        return best
+    }
+
+    /// Advisory IDs, those that matter first, at most five, and how many
+    /// more there are; anomalous ones left out.
+    var identifiers: (shown: [String], more: Int) {
+        let ids = finding.identifiers.filter { ClaudeSend.clean($0) != nil && $0.count <= 64 }
+        return (Array(ids.prefix(5)), Swift.max(0, ids.count - 5))
+    }
+
+    /// The link that opens a new session in the desktop app with the
+    /// message written, not sent, and no folder.
+    public static func url(message: String) -> URL? {
+        let allowed = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
+        guard let q = message.addingPercentEncoding(withAllowedCharacters: allowed) else { return nil }
+        return URL(string: "claude://code/new?q=\(q)")
+    }
+}
+
+/// "Send to Claude" for a site's group: the command of the site and
+/// every finding of the group, with the same rules as one finding.
+public struct ClaudeGroup: Sendable, Equatable {
+    /// A site's command joins many: longer than any other field.
+    static let commandMax = 20_000
+
+    public let group: SiteGroup
+    let sends: [ClaudeSend]
+
+    public init(_ g: SiteGroup) {
+        group = g
+        sends = (g.fixed + g.left).map { ClaudeSend($0.finding, on: $0.machine) }
+    }
+
+    /// As for one finding: the repo may be hostile to the agent.
+    public var copyOnly: Bool { sends.contains { $0.copyOnly } }
+}
+
+/// What a message is about.
+public enum ClaudeSubject: Sendable, Equatable {
+    case finding(ClaudeSend)
+    case group(ClaudeGroup)
+
+    public var copyOnly: Bool {
+        switch self {
+        case .finding(let s): s.copyOnly
+        case .group(let g): g.copyOnly
+        }
+    }
+
+    /// Their IDs, for the log.
+    public var findings: [String] {
+        switch self {
+        case .finding(let s): [s.finding.id]
+        case .group(let g): g.sends.map(\.finding.id)
+        }
+    }
+}
+
+/// The message a link carries and what did not fit in it.
+public struct ClaudeLink: Sendable, Equatable {
+    public let text: String
+    /// Locations, or findings of a group, left out.
+    public let cut: Int
+    /// The group's command did not fit either.
+    public let withoutCommand: Bool
+}
+
+extension PanelText {
+    public func claudePrompt(_ s: ClaudeSubject) -> String {
+        switch s {
+        case .finding(let f): claudePrompt(f)
+        case .group(let g): groupMessage(g, max: nil).text
+        }
+    }
+
+    public func claudeLink(_ s: ClaudeSubject) -> ClaudeLink {
+        switch s {
+        case .finding(let f):
+            let m = claudeLink(f)
+            return ClaudeLink(text: m.text, cut: m.cut, withoutCommand: false)
+        case .group(let g): return groupMessage(g, max: ClaudeSend.linkMax)
+        }
+    }
+
+    /// What the link leaves out, for the preview.
+    public func claudeCut(_ s: ClaudeSubject, _ link: ClaudeLink) -> String? {
+        var parts: [String] = []
+        if link.withoutCommand { parts.append(l("claude.cut_command")) }
+        if link.cut > 0 {
+            if case .group = s { parts.append(l("claude.cut_findings", link.cut)) } else { parts.append(l("claude.cut", link.cut)) }
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: " ")
+    }
+
+    func groupMessage(_ c: ClaudeGroup, max: Int?) -> ClaudeLink {
+        let g = c.group
+        var head = [c.copyOnly ? l("claude.intro_malicious") : l("claude.intro_group"), ""]
+        var site = ClaudeSend.clean(g.site.path).map { ClaudeSend.code(tildePath($0)) } ?? l("claude.path_hidden")
+        if g.machine != "local" { site = l("claude.on_server", site, ClaudeSend.clean(g.machine).map(ClaudeSend.code) ?? "?") }
+        head += ["- " + l("claude.site", site), ""]
+        // What it covers is said with the command, before the findings.
+        var name = g.site.name
+        name = ClaudeSend.clean(name).map(ClaudeSend.code) ?? "?"
+        var command: [String] = []
+        if let text = g.command.flatMap({ ClaudeSend.clean($0, max: ClaudeGroup.commandMax) }) {
+            command = [l("claude.group_command", g.fixed.count, g.rows.count), "", ClaudeSend.block(text, indent: ""), ""]
+            if g.more > 0 { command += [l("claude.group_more", g.more, name), ""] }
+        }
+        // A heading of its own: after the last place it would read as
+        // part of it.
+        let tail = ["", l("claude.ask_heading"), "", c.copyOnly ? l("claude.ask_malicious") : l("claude.ask_group")]
+        let count = [l("claude.findings", c.sends.count), ""]
+        var withoutCommand = false
+        func size(_ ls: [String]) -> Int { ls.joined(separator: "\n").count + 1 }
+        // Half of a link at most is command: the findings matter too.
+        if let max, size(command) > max / 2 {
+            command = [l("claude.command_left_out"), ""]
+            withoutCommand = true
+        }
+        var used = size(head + command + count + tail)
+        var body: [String] = []
+        var cut = 0
+        for (i, s) in c.sends.enumerated() {
+            let item = groupItem(s, index: i + 1, covered: i < g.fixed.count)
+            if let max, used + item.count + 1 > max - 120 {
+                cut = c.sends.count - i
+                break
+            }
+            body.append(item)
+            used += item.count + 1
+        }
+        if cut > 0 { body.append(l("claude.more_findings", cut)) }
+        var text = (head + command + count + body + tail).joined(separator: "\n")
+        while text.contains("\n\n\n") { text = text.replacingOccurrences(of: "\n\n\n", with: "\n\n") }
+        return ClaudeLink(text: text, cut: cut, withoutCommand: withoutCommand)
+    }
+
+    /// "CVE-…, GHSA-… and 264 more".
+    private func identifiers(_ s: ClaudeSend) -> String {
+        let ids = s.identifiers
+        let shown = ids.shown.joined(separator: ", ")
+        return ids.more == 0 ? shown : l("claude.more_ids", shown, ids.more)
+    }
+
+    /// A finding of a group: what, its advisories, and its places with
+    /// their versions; its own command only when the group's leaves it.
+    private func groupItem(_ s: ClaudeSend, index: Int, covered: Bool) -> String {
+        let f = s.finding
+        let name = [f.ecosystem.flatMap { ClaudeSend.clean($0) }, (f.package ?? f.check).flatMap { ClaudeSend.clean($0) }.map(ClaudeSend.code)]
+            .compactMap { $0 }.joined(separator: " ")
+        var what = [name, identifiers(s)].filter { !$0.isEmpty }
+        if let sv = f.severity?.text, ["CRITICAL", "HIGH", "MODERATE", "LOW"].contains(sv) { what.append(l("severity.\(sv)")) }
+        what.append(ClaudeSend.code(f.id))
+        // A heading, not a numbered list: nothing is indented, so the
+        // code blocks need no spaces before their fences.
+        var lines = ["### \(index). " + what.joined(separator: " · "), ""]
+        for p in s.places {
+            lines.append("- " + whereIs(p))
+            if let note = note(p.noteReasons, or: nil) { lines += ["", note, ""] }
+            guard !covered else { continue }
+            if let cmd = p.command {
+                lines += ["", ClaudeSend.block(cmd, indent: ""), ""]
+            } else if let why = why(p.unavailableReasons) {
+                lines += ["", why, ""]
+            }
+        }
+        if !covered { lines += ["", l("claude.not_covered")] }
+        lines.append("")
+        return lines.joined(separator: "\n")
+    }
+}
+
+extension PanelText {
+    /// The whole message, every place with its command: "Copy prompt".
+    public func claudePrompt(_ s: ClaudeSend) -> String {
+        claudeMessage(s, max: nil).text
+    }
+
+    /// The message a link carries: the places while they fit in
+    /// `ClaudeSend.linkMax`. `cut` says how many were left out.
+    public func claudeLink(_ s: ClaudeSend) -> (text: String, cut: Int) {
+        claudeMessage(s, max: ClaudeSend.linkMax)
+    }
+
+    func claudeMessage(_ s: ClaudeSend, max: Int?) -> (text: String, cut: Int) {
+        let f = s.finding
+        let malicious = f.kind == "malicious"
+        var head: [String] = [malicious ? l("claude.intro_malicious") : l("claude.intro"), ""]
+        // Markdown: a list of fields, names and versions as code.
+        var fields = [l("claude.finding", ClaudeSend.code(f.id))]
+        let eco = f.ecosystem.flatMap { ClaudeSend.clean($0) }
+        if let name = (f.package ?? f.check).flatMap { ClaudeSend.clean($0) } {
+            fields.append(l("claude.package", ([eco].compactMap { $0 } + [ClaudeSend.code(name)]).joined(separator: " ")))
+        }
+        if let what = ClaudeSend.clean(title(f)) { fields.append(l("claude.what", what)) }
+        let ids = identifiers(s)
+        if !ids.isEmpty { fields.append(l("claude.advisory", ids)) }
+        if let sv = f.severity?.text, ["CRITICAL", "HIGH", "MODERATE", "LOW"].contains(sv) {
+            fields.append(l("claude.severity", l("severity.\(sv)")))
+        }
+        if f.fix?.status == "available" {
+            switch FixedVersion(f.places(), of: f.fix) {
+            case .one(let v):
+                if let v = ClaudeSend.clean(v) { fields.append(l("claude.fixed_in", ClaudeSend.code(v))) }
+            case .varies: fields.append(l("claude.fixed_varies"))
+            case .none: break
+            }
+        }
+        head += fields.map { "- " + $0 } + [""]
+        let order = s.places
+        var tail: [String] = []
+        if !s.testPlaces.isEmpty {
+            // Few: they are context, and a link has little room.
+            tail += ["", l("claude.test_data", s.testPlaces.count), ""]
+            tail += s.testPlaces.prefix(5).map { "- " + whereIs($0) }
+            if s.testPlaces.count > 5 { tail.append("- …") }
+        }
+        tail += ["", l("claude.ask_heading"), "", f.past ? l("claude.ask_malicious_past") : malicious ? l("claude.ask_malicious") : l("claude.ask")]
+        var body: [String] = []
+        var used = 0
+        var cut = 0
+        let fixed = (head + [l("claude.locations", s.places.count), ""] + tail).joined(separator: "\n").count
+        for (i, p) in order.enumerated() {
+            let block = place(p, index: i + 1) + "\n"
+            if let m = max, fixed + used + block.count + 1 > m - 120 {
+                cut = order.count - i
+                break
+            }
+            body.append(block)
+            used += block.count + 1
+        }
+        var lines = head + [l("claude.locations", s.places.count), ""] + body
+        if cut > 0 { lines.append(l("claude.more_locations", cut)) }
+        lines += tail
+        var text = lines.joined(separator: "\n")
+        while text.contains("\n\n\n") { text = text.replacingOccurrences(of: "\n\n\n", with: "\n\n") }
+        if let m = max, text.count > m { text = String(text.prefix(m - 1)) + "…" }
+        return (text, cut)
+    }
+
+    private func place(_ p: ClaudeSend.Place, index: Int) -> String {
+        // A heading, not a numbered list: nothing is indented, so the
+        // code block needs no spaces before its fences, which some
+        // renderers do not take.
+        var s = "### \(index). \(whereIs(p))"
+        // A project that pins the version brings it back: said first.
+        if p.command != nil, !p.pinProjects.isEmpty { s += "\n\n" + l("pins.projects_first", list(p.pinProjects)) }
+        if let c = p.command { s += "\n\n" + ClaudeSend.block(c, indent: "") }
+        if p.command == nil, let why = why(p.unavailableReasons) { s += "\n\n" + why }
+        if let note = note(p.noteReasons, or: nil) { s += "\n\n" + note }
+        // Without a folder, these say where to look.
+        if !p.pinTools.isEmpty { s += "\n\n" + l(p.command == nil ? "pins.tools_manual" : "pins.tools", list(p.pinTools)) }
+        if p.command == nil, !p.pinProjects.isEmpty { s += "\n\n" + l("pins.projects", list(p.pinProjects)) }
+        if !p.pinLeftovers.isEmpty { s += "\n\n" + l(p.command == nil ? "pins.leftover_manual" : "pins.leftover", list(p.pinLeftovers)) }
+        for d in p.pinDefaults { s += "\n\n" + l("pins.default", d[0], d[1]) }
+        return s
+    }
+
+    /// A place's path, server and versions.
+    private func whereIs(_ p: ClaudeSend.Place) -> String {
+        var where_ = p.path.map { ClaudeSend.code(tildePath($0)) } ?? l("claude.path_hidden")
+        if p.machine != "local" { where_ = l("claude.on_server", where_, ClaudeSend.clean(p.machine).map(ClaudeSend.code) ?? "?") }
+        if let v = p.version {
+            let fix = p.fixed.map { " → \($0)" + (p.fixedMajor ? ", " + l("location.major") : "") } ?? ""
+            where_ += " (\(v)\(fix))"
+        }
+        return where_
+    }
+}

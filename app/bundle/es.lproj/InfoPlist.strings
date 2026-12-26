@@ -1,0 +1,6 @@
+/* Purpose of the folder access requests. */
+"NSDocumentsFolderUsageDescription" = "De esta carpeta se leen los lockfiles de tus repos.";
+"NSDesktopFolderUsageDescription" = "De esta carpeta se leen los lockfiles de tus repos.";
+"NSDownloadsFolderUsageDescription" = "De esta carpeta se leen los lockfiles de tus repos.";
+"NSRemovableVolumesUsageDescription" = "De esta carpeta se leen los lockfiles de tus repos.";
+"NSNetworkVolumesUsageDescription" = "De esta carpeta se leen los lockfiles de tus repos.";

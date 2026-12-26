@@ -1,0 +1,25 @@
+lockfileVersion: '6.0'
+
+dependencies:
+  a:
+    specifier: ^1.0.0
+    version: 1.2.0
+
+devDependencies:
+  t:
+    specifier: ^5.0.0
+    version: 5.0.0
+
+packages:
+  /a@1.2.0:
+    resolution: {integrity: sha512-a}
+    dev: false
+    dependencies:
+      shared: 1.0.0
+  /t@5.0.0:
+    resolution: {integrity: sha512-t}
+    dev: true
+    dependencies:
+      shared: 1.0.0
+  /shared@1.0.0:
+    resolution: {integrity: sha512-s}

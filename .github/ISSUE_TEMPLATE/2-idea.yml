@@ -1,0 +1,20 @@
+name: Idea
+description: Something HeedGuard could do, or do better
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        HeedGuard only reads, and detection uses no LLM: ideas that need either to change will not be accepted.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you were trying to know or do, and what got in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you propose
+      description: For a new check, say where its data would come from.

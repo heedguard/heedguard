@@ -1,0 +1,13 @@
+{
+  "kind": "ssh_hosts",
+  "schema_version": 1,
+  "aliases": ["backup-01", "db-01", "staging-02", "web-01"],
+  "host": {
+    "alias": "db-01",
+    "host_name": "10.0.0.7",
+    "user": "inventario",
+    "port": "2222",
+    "via": "ProxyJump bastion",
+    "prompts": ["its SSH agent is 1Password's, which asks to approve each use"]
+  }
+}

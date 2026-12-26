@@ -1,0 +1,116 @@
+import HeedGuardKit
+import SwiftUI
+
+/// What the header needs besides the panel: which row is busy, how far it
+/// is, and whether the buttons can run something.
+struct HeaderRun {
+    var part: RunPart?
+    var progress: EngineProgress?
+    var enabled = true
+}
+
+/// The verdict and, always on a line of their own, the counts: the header
+/// is as high with one of them as with all.
+struct Headline: View {
+    let panel: Panel
+    let text: PanelText
+
+    var body: some View {
+        let line = text.headline(panel)
+        VStack(alignment: .leading, spacing: 2) {
+            Text(line.verdict).font(.headline).lineLimit(1)
+            if !line.counts.isEmpty {
+                Text(line.counts).font(.callout).foregroundStyle(.secondary)
+                    .lineLimit(1).minimumScaleFactor(0.75).frame(height: 16).help(line.counts)
+            }
+        }
+    }
+}
+
+/// The rows under the verdict: when the last scan and
+/// the last update of the advisories were, each with its button. While one
+/// runs, its row says which part it is at. Every row is one line high, so
+/// nothing below moves from one phase to the next.
+struct StatusRows: View {
+    let panel: Panel
+    let text: PanelText
+    let now: Date
+    let run: HeaderRun
+    let scan: () -> Void
+    let update: () -> Void
+
+    var body: some View {
+        let scanned = text.scanLine(panel, now: now)
+        let database = text.advisoriesLine(panel, now: now)
+        VStack(alignment: .leading, spacing: 1) {
+            StatusRow(symbol: "laptopcomputer", line: scanned, busy: busy(.scan), enabled: run.enabled,
+                      action: L("action.scan_now"), short: L("action.scan_now"), keys: "⌘R", modifiers: .command, primary: scanned.stale, run: scan)
+            StatusRow(symbol: "cylinder.split.1x2", line: database, busy: busy(.advisories), enabled: run.enabled,
+                      action: L("action.update_database"), short: L("action.update_short"), keys: "⇧⌘R", modifiers: [.command, .shift],
+                      primary: database.stale && !scanned.stale, run: update)
+        }
+    }
+
+    private func busy(_ part: RunPart) -> String? {
+        run.part == part ? text.busyLine(part, run.progress) : nil
+    }
+}
+
+private struct StatusRow: View {
+    let symbol: String
+    let line: StatusLine
+    /// What to say instead while it runs.
+    let busy: String?
+    let enabled: Bool
+    /// The button's name, and its words when the row is out of date.
+    let action: String
+    let short: String
+    /// The shortcut, on R, as text and as its modifiers.
+    let keys: String
+    let modifiers: EventModifiers
+    /// One primary button at most.
+    let primary: Bool
+    let run: () -> Void
+    /// With Reduce motion the text alone says it is working.
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: symbol).frame(width: 18).foregroundStyle(.secondary).accessibilityHidden(true)
+            Text(busy ?? line.text)
+                .fontWeight(line.stale && busy == nil ? .semibold : .regular)
+                .foregroundStyle(line.stale && busy == nil ? .primary : .secondary)
+                .monospacedDigit()
+                .lineLimit(1).truncationMode(.middle).minimumScaleFactor(0.8)
+                .help(busy == nil ? line.exact ?? "" : "")
+            Spacer(minLength: 4)
+            button
+        }
+        .font(.callout)
+        .frame(height: 20)
+    }
+
+    @ViewBuilder private var button: some View {
+        if busy != nil {
+            // The shortcut's button goes away with it: one run at a time.
+            if reduceMotion {
+                Image(systemName: "ellipsis").frame(width: 24, height: 20).foregroundStyle(.secondary).accessibilityHidden(true)
+            } else {
+                ProgressView().controlSize(.small).scaleEffect(0.8).frame(width: 24, height: 20).accessibilityHidden(true)
+            }
+        } else if line.stale {
+            let b = Button(short, action: run).keyboardShortcut("r", modifiers: modifiers).controlSize(.small).disabled(!enabled)
+                .accessibilityLabel(action).help(L("action.with_keys", action, keys))
+            if primary { b.buttonStyle(.borderedProminent) } else { b.buttonStyle(.bordered) }
+        } else {
+            Button(action: run) {
+                Image(systemName: "arrow.clockwise").frame(width: 24, height: 20).contentShape(Rectangle())
+            }
+            .keyboardShortcut("r", modifiers: modifiers)
+            .buttonStyle(.borderless)
+            .modifier(Hover(shape: .icon, pointer: enabled))
+            .disabled(!enabled)
+            .accessibilityLabel(action).help(L("action.with_keys", action, keys))
+        }
+    }
+}

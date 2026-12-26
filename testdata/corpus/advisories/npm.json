@@ -1,0 +1,4945 @@
+[
+ {
+  "id": "GHSA-29mw-wpgm-hmr9",
+  "modified": "2025-09-29T21:12:31.102523Z",
+  "published": "2022-01-06T20:30:46Z",
+  "aliases": [
+   "CVE-2020-28500"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash",
+     "purl": "pkg:npm/lodash"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.17.21"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash-es",
+     "purl": "pkg:npm/lodash-es"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.17.21"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash.trimend",
+     "purl": "pkg:npm/lodash.trimend"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "last_affected": "4.5.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash.trim",
+     "purl": "pkg:npm/lodash.trim"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "last_affected": "4.5.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "RubyGems",
+     "name": "lodash-rails",
+     "purl": "pkg:gem/lodash-rails"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.17.21"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "4.0.0",
+     "4.11.2",
+     "4.12.0",
+     "4.13.1",
+     "4.14.1",
+     "4.15.0",
+     "4.16.1",
+     "4.16.3",
+     "4.16.4",
+     "4.16.6",
+     "4.17.10",
+     "4.17.11",
+     "4.17.14",
+     "4.17.15",
+     "4.17.2",
+     "4.17.4",
+     "4.17.5",
+     "4.3.0",
+     "4.5.1",
+     "4.6.1"
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-35jh-r3h4-6jhm",
+  "modified": "2026-10-17T02:55:38.085813876Z",
+  "published": "2021-05-06T16:05:51Z",
+  "aliases": [
+   "CVE-2021-23337"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash",
+     "purl": "pkg:npm/lodash"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.17.21"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash-es",
+     "purl": "pkg:npm/lodash-es"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.17.21"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash.template",
+     "purl": "pkg:npm/lodash.template"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "last_affected": "4.5.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash-template",
+     "purl": "pkg:npm/lodash-template"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "last_affected": "1.0.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "RubyGems",
+     "name": "lodash-rails",
+     "purl": "pkg:gem/lodash-rails"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.17.21"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "0.10.0",
+     "0.7.0",
+     "0.8.1",
+     "0.8.2",
+     "0.9.0",
+     "0.9.1",
+     "0.9.2",
+     "1.0.0.rc.1",
+     "1.0.0.rc.2",
+     "1.0.0.rc.3",
+     "1.0.1",
+     "1.1.0",
+     "1.1.1",
+     "1.2.0",
+     "1.2.1",
+     "1.3.1",
+     "2.0.0",
+     "2.1.0",
+     "2.2.0",
+     "2.2.1",
+     "2.3.0",
+     "2.4.0",
+     "2.4.1",
+     "3.1.0",
+     "3.10.0",
+     "3.10.1",
+     "3.2.0",
+     "3.3.0",
+     "3.3.1",
+     "3.3.1.1",
+     "3.4.0",
+     "3.5.0",
+     "3.6.0",
+     "3.7.0",
+     "3.9.3",
+     "4.0.0",
+     "4.11.2",
+     "4.12.0",
+     "4.13.1",
+     "4.14.1",
+     "4.15.0",
+     "4.16.1",
+     "4.16.3",
+     "4.16.4",
+     "4.16.6",
+     "4.17.10",
+     "4.17.11",
+     "4.17.14",
+     "4.17.15",
+     "4.17.2",
+     "4.17.4",
+     "4.17.5",
+     "4.3.0",
+     "4.5.1",
+     "4.6.1"
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-35jp-ww65-95wh",
+  "modified": "2026-09-10T03:51:04.268287831Z",
+  "published": "2026-05-29T16:04:00Z",
+  "aliases": [
+   "CVE-2026-44494"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.16.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-394c-5j6w-4xmx",
+  "modified": "2025-01-14T08:56:58.344848Z",
+  "published": "2022-02-09T22:46:53Z",
+  "aliases": [
+   "CVE-2020-7793"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "ua-parser-js",
+     "purl": "pkg:npm/ua-parser-js"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.7.23"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-3g43-6gmg-66jw",
+  "modified": "2026-09-10T03:51:04.440180855Z",
+  "published": "2026-05-29T16:07:31Z",
+  "aliases": [
+   "CVE-2026-44495"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.19.0"
+       },
+       {
+        "fixed": "0.31.1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-3p68-rc4w-qgx5",
+  "modified": "2026-09-10T03:50:42.452672741Z",
+  "published": "2026-04-09T17:32:19Z",
+  "aliases": [
+   "CVE-2025-62718"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+   },
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.31.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-3pq3-5fj3-cg6v",
+  "modified": "2026-09-30T15:15:04.067807024Z",
+  "published": "2026-09-30T15:02:14Z",
+  "aliases": [
+   "CVE-2026-101898"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:H/SI:H/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.13.0"
+       },
+       {
+        "fixed": "1.20.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-3w6x-2g7m-8v23",
+  "modified": "2026-09-10T03:50:45.398396828Z",
+  "published": "2026-05-05T00:19:33Z",
+  "aliases": [
+   "CVE-2026-42044"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.2"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-42h9-826w-cgv3",
+  "modified": "2026-09-10T03:51:10.187294734Z",
+  "published": "2026-07-20T17:58:59Z",
+  "aliases": [
+   "CVE-2026-67313"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.28.0"
+       },
+       {
+        "fixed": "0.33.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.18.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-42xw-2xvc-qx8m",
+  "modified": "2023-11-08T04:00:54.287876Z",
+  "published": "2019-05-29T18:04:45Z",
+  "aliases": [
+   "CVE-2019-10742"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.18.1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-43fc-jf86-j433",
+  "modified": "2026-09-10T03:50:34.100599628Z",
+  "published": "2026-02-09T17:46:14Z",
+  "aliases": [
+   "CVE-2026-25639"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.13.5"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.30.3"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-445q-vr5w-6q77",
+  "modified": "2026-09-10T03:50:45.396631689Z",
+  "published": "2026-05-05T00:40:45Z",
+  "aliases": [
+   "CVE-2026-42037"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-44g4-m2mj-wpvx",
+  "modified": "2026-09-30T15:45:41.069795706Z",
+  "published": "2026-09-30T15:32:30Z",
+  "aliases": [
+   "CVE-2026-101899"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:H/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.15.0"
+       },
+       {
+        "fixed": "1.20.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-4hjh-wcwx-xvwj",
+  "modified": "2026-09-10T03:50:27.860875468Z",
+  "published": "2025-09-11T21:07:55Z",
+  "aliases": [
+   "CVE-2025-58754"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.12.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.28.0"
+       },
+       {
+        "fixed": "0.30.2"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-4hqw-qxg8-jxx2",
+  "modified": "2026-09-30T15:46:17.701967512Z",
+  "published": "2026-09-30T15:34:46Z",
+  "aliases": [
+   "CVE-2026-101900"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:L/SI:H/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.12.0"
+       },
+       {
+        "fixed": "1.20.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-4w2v-q235-vp99",
+  "modified": "2026-09-10T03:49:13.774730802Z",
+  "published": "2021-01-04T20:59:40Z",
+  "aliases": [
+   "CVE-2020-28168"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.21.1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-4xc9-xhrj-v574",
+  "modified": "2025-08-12T21:55:35.778975Z",
+  "published": "2019-02-07T18:16:48Z",
+  "aliases": [
+   "CVE-2018-16487"
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash",
+     "purl": "pkg:npm/lodash"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.17.11"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "RubyGems",
+     "name": "lodash-rails",
+     "purl": "pkg:gem/lodash-rails"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.17.11"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "0.10.0",
+     "0.7.0",
+     "0.8.1",
+     "0.8.2",
+     "0.9.0",
+     "0.9.1",
+     "0.9.2",
+     "1.0.0.rc.1",
+     "1.0.0.rc.2",
+     "1.0.0.rc.3",
+     "1.0.1",
+     "1.1.0",
+     "1.1.1",
+     "1.2.0",
+     "1.2.1",
+     "1.3.1",
+     "2.0.0",
+     "2.1.0",
+     "2.2.0",
+     "2.2.1",
+     "2.3.0",
+     "2.4.0",
+     "2.4.1",
+     "3.1.0",
+     "3.10.0",
+     "3.10.1",
+     "3.2.0",
+     "3.3.0",
+     "3.3.1",
+     "3.3.1.1",
+     "3.4.0",
+     "3.5.0",
+     "3.6.0",
+     "3.7.0",
+     "3.9.3",
+     "4.0.0",
+     "4.11.2",
+     "4.12.0",
+     "4.13.1",
+     "4.14.1",
+     "4.15.0",
+     "4.16.1",
+     "4.16.3",
+     "4.16.4",
+     "4.16.6",
+     "4.17.10",
+     "4.17.2",
+     "4.17.4",
+     "4.17.5",
+     "4.3.0",
+     "4.5.1",
+     "4.6.1"
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-542g-h47m-68v8",
+  "modified": "2026-09-30T15:15:04.061469672Z",
+  "published": "2026-09-30T15:01:07Z",
+  "aliases": [
+   "CVE-2026-101901"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.13.0"
+       },
+       {
+        "fixed": "1.20.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-5c9x-8gcm-mpgx",
+  "modified": "2026-09-10T03:50:45.707956373Z",
+  "published": "2026-05-05T00:33:25Z",
+  "aliases": [
+   "CVE-2026-42034"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.31.1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-62hf-57xw-28j9",
+  "modified": "2026-09-10T03:50:45.703789635Z",
+  "published": "2026-05-05T00:34:32Z",
+  "aliases": [
+   "CVE-2026-42039"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   },
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.31.1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-654m-c8p4-x5fp",
+  "modified": "2026-09-10T03:50:45.767891933Z",
+  "published": "2026-05-29T15:51:02Z",
+  "aliases": [
+   "CVE-2026-44489"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.15.2"
+       },
+       {
+        "fixed": "1.16.0"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "1.15.2"
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "LOW"
+  }
+ },
+ {
+  "id": "GHSA-662x-fhqg-9p8v",
+  "modified": "2025-01-14T08:57:11.858219Z",
+  "published": "2021-05-07T16:18:19Z",
+  "aliases": [
+   "CVE-2020-7733"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "ua-parser-js",
+     "purl": "pkg:npm/ua-parser-js"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.7.22"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-67hx-6x53-jw92",
+  "modified": "2026-09-10T03:50:03.372029556Z",
+  "published": "2023-10-16T13:55:36Z",
+  "aliases": [
+   "CVE-2023-45133"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "@babel/traverse",
+     "purl": "pkg:npm/%40babel/traverse"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "7.23.2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "@babel/traverse",
+     "purl": "pkg:npm/%40babel/traverse"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "8.0.0-alpha.0"
+       },
+       {
+        "fixed": "8.0.0-alpha.4"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "babel-traverse",
+     "purl": "pkg:npm/babel-traverse"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "CRITICAL"
+  }
+ },
+ {
+  "id": "GHSA-6chq-wfr3-2hj9",
+  "modified": "2026-09-10T03:51:04.772235088Z",
+  "published": "2026-05-05T00:25:47Z",
+  "aliases": [
+   "CVE-2026-42035"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.31.1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-777c-7fjr-54vf",
+  "modified": "2026-09-10T03:50:48.738717543Z",
+  "published": "2026-06-04T14:21:37Z",
+  "aliases": [
+   "CVE-2026-44488"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.7.0"
+       },
+       {
+        "fixed": "1.16.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-78cj-fxph-m83p",
+  "modified": "2023-11-08T04:05:24.127561Z",
+  "published": "2021-05-06T16:11:13Z",
+  "aliases": [
+   "CVE-2021-27292"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "ua-parser-js",
+     "purl": "pkg:npm/ua-parser-js"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.7.14"
+       },
+       {
+        "fixed": "0.7.24"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-7q8q-rj6j-mhjq",
+  "modified": "2026-09-10T03:51:10.872027953Z",
+  "published": "2026-07-20T22:37:31Z",
+  "aliases": [
+   "CVE-2026-67319"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:L/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.8.0"
+       },
+       {
+        "fixed": "0.33.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.18.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-898c-q2cr-xwhg",
+  "modified": "2026-09-10T03:51:04.811379218Z",
+  "published": "2026-05-29T15:54:57Z",
+  "aliases": [
+   "CVE-2026-44490"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.16.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.32.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-8hc4-vh64-cxmj",
+  "modified": "2026-09-10T03:50:17.335771859Z",
+  "published": "2024-08-12T15:30:49Z",
+  "aliases": [
+   "CVE-2024-39338"
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.3.2"
+       },
+       {
+        "fixed": "1.7.4"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-9fr6-4gfg-395g",
+  "modified": "2026-09-30T15:30:03.718390401Z",
+  "published": "2026-09-30T15:12:49Z",
+  "aliases": [
+   "CVE-2026-101902"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:H/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.27.2"
+       },
+       {
+        "fixed": "0.34.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.20.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-9h5v-pfqq-x599",
+  "modified": "2026-06-15T20:41:40.397379Z",
+  "published": "2026-06-15T20:15:02Z",
+  "aliases": [
+   "CVE-2026-48125"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "ua-parser-js",
+     "purl": "pkg:npm/ua-parser-js"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "2.0.1"
+       },
+       {
+        "fixed": "2.0.10"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-9x64-5r7x-2q53",
+  "modified": "2021-10-01T13:30:04Z",
+  "published": "2020-09-01T21:21:32Z",
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "flatmap-stream",
+     "purl": "pkg:npm/flatmap-stream"
+    },
+    "versions": [
+     "0.1.1"
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "CRITICAL",
+   "cwe_ids": [
+    "CWE-506"
+   ],
+   "github_reviewed": true
+  }
+ },
+ {
+  "id": "GHSA-c29m-xwm3-cm6r",
+  "modified": "2026-09-30T15:15:04.064301486Z",
+  "published": "2026-09-30T15:03:21Z",
+  "aliases": [
+   "CVE-2026-101903"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.16.1"
+       },
+       {
+        "fixed": "1.20.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-cph5-m8f7-6c5x",
+  "modified": "2026-09-10T03:49:08.788547249Z",
+  "published": "2021-09-01T18:23:02Z",
+  "aliases": [
+   "CVE-2021-3749"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.21.2"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-f23m-r3pf-42rh",
+  "modified": "2026-11-03T15:45:08.465610798Z",
+  "published": "2026-04-01T23:50:27Z",
+  "aliases": [
+   "CVE-2026-2950"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash",
+     "purl": "pkg:npm/lodash"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.17.23"
+       },
+       {
+        "fixed": "4.18.1"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "4.17.23"
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash-es",
+     "purl": "pkg:npm/lodash-es"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.17.23"
+       },
+       {
+        "fixed": "4.18.1"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "4.17.23"
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash-amd",
+     "purl": "pkg:npm/lodash-amd"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.17.23"
+       },
+       {
+        "fixed": "4.18.1"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "4.17.23"
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash.unset",
+     "purl": "pkg:npm/lodash.unset"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.18.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash.omit",
+     "purl": "pkg:npm/lodash.omit"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.18.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-f4gw-2p7v-4548",
+  "modified": "2026-09-10T03:50:51.811859543Z",
+  "published": "2026-07-20T22:20:18Z",
+  "aliases": [
+   "CVE-2026-67315"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:H/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.15.0"
+       },
+       {
+        "fixed": "1.18.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.31.0"
+       },
+       {
+        "fixed": "0.33.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-fhg7-m89q-25r3",
+  "modified": "2025-10-17T16:52:22Z",
+  "published": "2023-01-24T15:36:32Z",
+  "aliases": [
+   "CVE-2022-25927"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "ua-parser-js",
+     "purl": "pkg:npm/ua-parser-js"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.7.30"
+       },
+       {
+        "fixed": "0.7.33"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "ua-parser-js",
+     "purl": "pkg:npm/ua-parser-js"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.8.0"
+       },
+       {
+        "fixed": "1.0.33"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-fvcv-3m26-pcqx",
+  "modified": "2026-09-10T03:50:44.273401032Z",
+  "published": "2026-04-10T19:47:16Z",
+  "aliases": [
+   "CVE-2026-40175"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.31.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-fvqr-27wr-82fm",
+  "modified": "2025-08-12T21:55:16.003066Z",
+  "published": "2018-07-26T15:14:52Z",
+  "aliases": [
+   "CVE-2018-3721"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash",
+     "purl": "pkg:npm/lodash"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.17.5"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "RubyGems",
+     "name": "lodash-rails",
+     "purl": "pkg:gem/lodash-rails"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.17.5"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "0.10.0",
+     "0.7.0",
+     "0.8.1",
+     "0.8.2",
+     "0.9.0",
+     "0.9.1",
+     "0.9.2",
+     "1.0.0.rc.1",
+     "1.0.0.rc.2",
+     "1.0.0.rc.3",
+     "1.0.1",
+     "1.1.0",
+     "1.1.1",
+     "1.2.0",
+     "1.2.1",
+     "1.3.1",
+     "2.0.0",
+     "2.1.0",
+     "2.2.0",
+     "2.2.1",
+     "2.3.0",
+     "2.4.0",
+     "2.4.1",
+     "3.1.0",
+     "3.10.0",
+     "3.10.1",
+     "3.2.0",
+     "3.3.0",
+     "3.3.1",
+     "3.3.1.1",
+     "3.4.0",
+     "3.5.0",
+     "3.6.0",
+     "3.7.0",
+     "3.9.3",
+     "4.0.0",
+     "4.11.2",
+     "4.12.0",
+     "4.13.1",
+     "4.14.1",
+     "4.15.0",
+     "4.16.1",
+     "4.16.3",
+     "4.16.4",
+     "4.16.6",
+     "4.17.2",
+     "4.17.4",
+     "4.3.0",
+     "4.5.1",
+     "4.6.1"
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-gcfj-64vw-6mp9",
+  "modified": "2026-09-10T03:50:52.06153385Z",
+  "published": "2026-07-20T22:40:07Z",
+  "aliases": [
+   "CVE-2026-67320"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.31.1"
+       },
+       {
+        "fixed": "0.33.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.15.2"
+       },
+       {
+        "fixed": "1.18.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-hcpx-6fm6-wx23",
+  "modified": "2026-09-08T17:45:04.244507616Z",
+  "published": "2026-07-20T22:38:04Z",
+  "aliases": [
+   "CVE-2026-67321"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.31.1"
+       },
+       {
+        "fixed": "0.33.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.15.1"
+       },
+       {
+        "fixed": "1.18.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-hfxv-24rg-xrqf",
+  "modified": "2026-09-10T03:50:49.732285826Z",
+  "published": "2026-06-04T14:24:06Z",
+  "aliases": [
+   "CVE-2026-44496"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.16.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.32.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-j5f8-grm9-p9fc",
+  "modified": "2026-09-10T03:50:50.017253448Z",
+  "published": "2026-06-04T14:15:01Z",
+  "aliases": [
+   "CVE-2026-44486"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.16.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.32.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-j8rh-479h-cp32",
+  "modified": "2026-09-30T15:46:18.108444439Z",
+  "published": "2026-09-30T15:35:14Z",
+  "aliases": [
+   "CVE-2026-101904"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:L/SI:H/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.20.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-jf85-cpcp-j695",
+  "modified": "2026-09-10T03:47:55.238868631Z",
+  "published": "2019-07-10T19:45:23Z",
+  "aliases": [
+   "CVE-2019-10744",
+   "SNYK-JS-LODASH-450202"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash",
+     "purl": "pkg:npm/lodash"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.17.12"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash-es",
+     "purl": "pkg:npm/lodash-es"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.17.14"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash-amd",
+     "purl": "pkg:npm/lodash-amd"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.17.13"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash.defaultsdeep",
+     "purl": "pkg:npm/lodash.defaultsdeep"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.6.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "RubyGems",
+     "name": "lodash-rails",
+     "purl": "pkg:gem/lodash-rails"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.17.12"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "0.10.0",
+     "0.7.0",
+     "0.8.1",
+     "0.8.2",
+     "0.9.0",
+     "0.9.1",
+     "0.9.2",
+     "1.0.0.rc.1",
+     "1.0.0.rc.2",
+     "1.0.0.rc.3",
+     "1.0.1",
+     "1.1.0",
+     "1.1.1",
+     "1.2.0",
+     "1.2.1",
+     "1.3.1",
+     "2.0.0",
+     "2.1.0",
+     "2.2.0",
+     "2.2.1",
+     "2.3.0",
+     "2.4.0",
+     "2.4.1",
+     "3.1.0",
+     "3.10.0",
+     "3.10.1",
+     "3.2.0",
+     "3.3.0",
+     "3.3.1",
+     "3.3.1.1",
+     "3.4.0",
+     "3.5.0",
+     "3.6.0",
+     "3.7.0",
+     "3.9.3",
+     "4.0.0",
+     "4.11.2",
+     "4.12.0",
+     "4.13.1",
+     "4.14.1",
+     "4.15.0",
+     "4.16.1",
+     "4.16.3",
+     "4.16.4",
+     "4.16.6",
+     "4.17.10",
+     "4.17.11",
+     "4.17.2",
+     "4.17.4",
+     "4.17.5",
+     "4.3.0",
+     "4.5.1",
+     "4.6.1"
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "CRITICAL"
+  }
+ },
+ {
+  "id": "GHSA-jqh4-m9w3-8hp9",
+  "modified": "2026-09-10T03:50:52.448472902Z",
+  "published": "2026-07-20T22:27:12Z",
+  "aliases": [
+   "CVE-2026-67317"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.7.0"
+       },
+       {
+        "fixed": "1.18.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-jr5f-v2jv-69x6",
+  "modified": "2026-09-10T03:50:56.787685282Z",
+  "published": "2025-03-07T15:16:00Z",
+  "aliases": [
+   "CVE-2025-27152"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:P"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.8.2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.30.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-m7pr-hjqh-92cm",
+  "modified": "2026-09-10T03:51:06.293033204Z",
+  "published": "2026-05-05T00:40:17Z",
+  "aliases": [
+   "CVE-2026-42038"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.31.1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-m8m8-qj5v-23w3",
+  "modified": "2026-09-30T15:46:18.253717573Z",
+  "published": "2026-09-30T15:32:51Z",
+  "aliases": [
+   "CVE-2026-101905"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.15.2"
+       },
+       {
+        "fixed": "1.20.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-mghh-pgcx-3jjj",
+  "modified": "2026-09-30T15:15:04.048176303Z",
+  "published": "2026-09-30T15:03:02Z",
+  "aliases": [
+   "CVE-2026-101906"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.15.0"
+       },
+       {
+        "fixed": "1.20.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-mh6f-8j2x-4483",
+  "modified": "2021-09-15T20:08:26Z",
+  "published": "2018-11-26T23:58:21Z",
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "event-stream",
+     "purl": "pkg:npm/event-stream"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "3.3.6"
+       },
+       {
+        "fixed": "4.0.0"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "3.3.6"
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "flatmap-stream",
+     "purl": "pkg:npm/flatmap-stream"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "CRITICAL",
+   "cwe_ids": [
+    "CWE-506"
+   ],
+   "github_reviewed": true
+  }
+ },
+ {
+  "id": "GHSA-mmx7-hfxf-jppx",
+  "modified": "2026-09-10T03:50:52.753640421Z",
+  "published": "2026-07-20T22:25:07Z",
+  "aliases": [
+   "CVE-2026-67316"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.18.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.33.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-mwf2-3pr3-8698",
+  "modified": "2026-09-10T03:50:12.26099119Z",
+  "published": "2026-07-20T22:37:03Z",
+  "aliases": [
+   "CVE-2026-67318"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.13.0"
+       },
+       {
+        "fixed": "1.18.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-p6mc-m468-83gw",
+  "modified": "2025-08-12T21:56:17.174859Z",
+  "published": "2020-07-15T19:15:48Z",
+  "aliases": [
+   "CVE-2020-8203"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash",
+     "purl": "pkg:npm/lodash"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "3.7.0"
+       },
+       {
+        "fixed": "4.17.19"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash-es",
+     "purl": "pkg:npm/lodash-es"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "3.7.0"
+       },
+       {
+        "fixed": "4.17.20"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash.pick",
+     "purl": "pkg:npm/lodash.pick"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "last_affected": "4.4.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash.set",
+     "purl": "pkg:npm/lodash.set"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "3.7.0"
+       },
+       {
+        "last_affected": "4.3.2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash.setwith",
+     "purl": "pkg:npm/lodash.setwith"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "last_affected": "4.3.2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash.update",
+     "purl": "pkg:npm/lodash.update"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "last_affected": "4.10.2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash.updatewith",
+     "purl": "pkg:npm/lodash.updatewith"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "last_affected": "4.10.2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "RubyGems",
+     "name": "lodash-rails",
+     "purl": "pkg:gem/lodash-rails"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "3.7.0"
+       },
+       {
+        "fixed": "4.17.19"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "3.10.0",
+     "3.10.1",
+     "3.7.0",
+     "3.9.3",
+     "4.0.0",
+     "4.11.2",
+     "4.12.0",
+     "4.13.1",
+     "4.14.1",
+     "4.15.0",
+     "4.16.1",
+     "4.16.3",
+     "4.16.4",
+     "4.16.6",
+     "4.17.10",
+     "4.17.11",
+     "4.17.14",
+     "4.17.15",
+     "4.17.2",
+     "4.17.4",
+     "4.17.5",
+     "4.3.0",
+     "4.5.1",
+     "4.6.1"
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-p92q-9vqr-4j8v",
+  "modified": "2026-09-10T03:51:09.218790313Z",
+  "published": "2026-06-04T14:19:53Z",
+  "aliases": [
+   "CVE-2026-44487"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.16.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.32.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-pf86-5x62-jrwf",
+  "modified": "2026-09-10T03:51:06.658921258Z",
+  "published": "2026-05-05T00:26:29Z",
+  "aliases": [
+   "CVE-2026-42033"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.31.1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-pjwm-pj3p-43mv",
+  "modified": "2026-09-10T03:51:06.693575938Z",
+  "published": "2026-05-29T15:59:30Z",
+  "aliases": [
+   "CVE-2026-44492"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.15.0"
+       },
+       {
+        "fixed": "1.16.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.32.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-pjwm-rvh2-c87w",
+  "modified": "2026-07-15T22:30:43.045853758Z",
+  "published": "2021-10-22T20:38:14Z",
+  "aliases": [
+   "CVE-2021-4229"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "ua-parser-js",
+     "purl": "pkg:npm/ua-parser-js"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.7.29"
+       },
+       {
+        "fixed": "0.7.30"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "0.7.29"
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "ua-parser-js",
+     "purl": "pkg:npm/ua-parser-js"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.8.0"
+       },
+       {
+        "fixed": "0.8.1"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "0.8.0"
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "ua-parser-js",
+     "purl": "pkg:npm/ua-parser-js"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.0.1"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "1.0.0"
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH",
+   "cwe_ids": [
+    "CWE-506"
+   ],
+   "github_reviewed": true
+  }
+ },
+ {
+  "id": "GHSA-pmv8-rq9r-6j72",
+  "modified": "2026-09-10T03:51:11.689184227Z",
+  "published": "2026-07-20T17:48:18Z",
+  "aliases": [
+   "CVE-2026-67312"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.28.0"
+       },
+       {
+        "fixed": "0.33.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.18.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-pmwg-cvhr-8vh7",
+  "modified": "2026-09-10T03:51:06.691311805Z",
+  "published": "2026-05-05T00:20:58Z",
+  "aliases": [
+   "CVE-2026-42043"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.31.1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-q8qp-cvcw-x6jj",
+  "modified": "2026-09-10T03:50:55.280623838Z",
+  "published": "2026-05-05T00:18:38Z",
+  "aliases": [
+   "CVE-2026-42264"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.2"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-qj83-cq47-w5f8",
+  "modified": "2026-09-10T03:51:02.81755272Z",
+  "published": "2026-04-08T15:51:48Z",
+  "aliases": [
+   "CVE-2026-39865"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.13.0"
+       },
+       {
+        "fixed": "1.13.2"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-r4gj-5m52-g5wh",
+  "modified": "2026-09-30T15:45:41.46646436Z",
+  "published": "2026-09-30T15:31:58Z",
+  "aliases": [
+   "CVE-2026-101907"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:H/SI:H/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.17.0"
+       },
+       {
+        "fixed": "1.20.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-r5fr-rjxr-66jc",
+  "modified": "2026-10-17T02:56:15.633068434Z",
+  "published": "2026-04-01T23:51:12Z",
+  "aliases": [
+   "CVE-2026-4800"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash",
+     "purl": "pkg:npm/lodash"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.18.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash-es",
+     "purl": "pkg:npm/lodash-es"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.18.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash-amd",
+     "purl": "pkg:npm/lodash-amd"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.18.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash.template",
+     "purl": "pkg:npm/lodash.template"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.18.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-r683-j2x4-v87g",
+  "modified": "2023-11-08T04:07:30.211593Z",
+  "published": "2022-01-21T23:55:52Z",
+  "aliases": [
+   "CVE-2022-0235"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "node-fetch",
+     "purl": "pkg:npm/node-fetch"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.1.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "node-fetch",
+     "purl": "pkg:npm/node-fetch"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.6.7"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-vf2m-468p-8v99",
+  "modified": "2026-09-10T03:50:47.671121168Z",
+  "published": "2026-05-05T00:26:57Z",
+  "aliases": [
+   "CVE-2026-42036"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.31.1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-vh66-26gq-q6x8",
+  "modified": "2026-09-30T15:30:04.43849782Z",
+  "published": "2026-09-30T15:13:16Z",
+  "aliases": [
+   "CVE-2026-101908"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:L/SI:H/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.7.0"
+       },
+       {
+        "fixed": "1.20.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-vh95-rmgr-6w4m",
+  "modified": "2026-03-13T22:11:31.390433Z",
+  "published": "2020-04-03T21:48:32Z",
+  "aliases": [
+   "CVE-2020-7598"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "minimist",
+     "purl": "pkg:npm/minimist"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.2.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "minimist",
+     "purl": "pkg:npm/minimist"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.2.3"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-vp56-6g26-6827",
+  "modified": "2023-11-08T04:08:52.815695Z",
+  "published": "2022-08-02T00:00:25Z",
+  "aliases": [
+   "CVE-2022-2596"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "node-fetch",
+     "purl": "pkg:npm/node-fetch"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "3.0.0"
+       },
+       {
+        "fixed": "3.2.10"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-w7rc-rwvf-8q5r",
+  "modified": "2026-07-08T06:00:29.567074454Z",
+  "published": "2020-09-10T17:46:21Z",
+  "aliases": [
+   "CVE-2020-15168"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:N/I:N/A:L"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "node-fetch",
+     "purl": "pkg:npm/node-fetch"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "2.0.0"
+       },
+       {
+        "fixed": "2.6.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "node-fetch",
+     "purl": "pkg:npm/node-fetch"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "3.0.0-beta.1"
+       },
+       {
+        "fixed": "3.0.0-beta.9"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "LOW"
+  }
+ },
+ {
+  "id": "GHSA-w9j2-pvgh-6h63",
+  "modified": "2026-09-10T03:50:47.772907977Z",
+  "published": "2026-05-05T00:21:39Z",
+  "aliases": [
+   "CVE-2026-42041"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.31.1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-wf5p-g6vw-rhxx",
+  "modified": "2026-09-10T03:49:47.742398623Z",
+  "published": "2023-11-08T21:30:37Z",
+  "aliases": [
+   "CVE-2023-45857"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.6.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.8.1"
+       },
+       {
+        "fixed": "0.28.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-x5rq-j2xg-h7qm",
+  "modified": "2026-09-10T03:48:25.206281974Z",
+  "published": "2019-07-19T16:13:07Z",
+  "aliases": [
+   "CVE-2019-1010266",
+   "SNYK-JS-LODASH-73639"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash",
+     "purl": "pkg:npm/lodash"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.7.0"
+       },
+       {
+        "fixed": "4.17.11"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash-es",
+     "purl": "pkg:npm/lodash-es"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.7.0"
+       },
+       {
+        "fixed": "4.17.11"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash-amd",
+     "purl": "pkg:npm/lodash-amd"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.7.0"
+       },
+       {
+        "fixed": "4.17.11"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "RubyGems",
+     "name": "lodash-rails",
+     "purl": "pkg:gem/lodash-rails"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "4.7.0"
+       },
+       {
+        "fixed": "4.17.11"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "4.11.2",
+     "4.12.0",
+     "4.13.1",
+     "4.14.1",
+     "4.15.0",
+     "4.16.1",
+     "4.16.3",
+     "4.16.4",
+     "4.16.6",
+     "4.17.10",
+     "4.17.2",
+     "4.17.4",
+     "4.17.5"
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-x97p-jq2g-jp4f",
+  "modified": "2026-09-30T15:15:04.052506341Z",
+  "published": "2026-09-30T15:02:45Z",
+  "aliases": [
+   "CVE-2026-101909"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0.28.0"
+       },
+       {
+        "fixed": "0.34.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.15.1"
+       },
+       {
+        "fixed": "1.20.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "HIGH"
+  }
+ },
+ {
+  "id": "GHSA-xhjh-pmcv-23jw",
+  "modified": "2026-09-10T03:50:48.032269033Z",
+  "published": "2026-05-05T00:18:03Z",
+  "aliases": [
+   "CVE-2026-42040"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.31.1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "LOW"
+  }
+ },
+ {
+  "id": "GHSA-xj6q-8x83-jv6g",
+  "modified": "2026-09-10T03:51:12.57180317Z",
+  "published": "2026-07-20T17:51:17Z",
+  "aliases": [
+   "CVE-2026-67314"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.15.2"
+       },
+       {
+        "fixed": "1.18.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-xvch-5gv4-984h",
+  "modified": "2026-03-13T22:11:59.523514Z",
+  "published": "2022-03-18T00:01:09Z",
+  "aliases": [
+   "CVE-2021-44906"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "minimist",
+     "purl": "pkg:npm/minimist"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.2.6"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "minimist",
+     "purl": "pkg:npm/minimist"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.2.4"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "CRITICAL"
+  }
+ },
+ {
+  "id": "GHSA-xx6v-rp6x-q39c",
+  "modified": "2026-09-10T03:51:07.425895085Z",
+  "published": "2026-05-05T00:25:22Z",
+  "aliases": [
+   "CVE-2026-42042"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.15.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.31.1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "GHSA-xxjr-mmjv-4gpg",
+  "modified": "2026-11-04T03:15:10.832238351Z",
+  "published": "2026-01-21T23:01:22Z",
+  "aliases": [
+   "CVE-2025-13465"
+  ],
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+   },
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:H/SI:H/SA:H/E:P"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash",
+     "purl": "pkg:npm/lodash"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.17.23"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash-amd",
+     "purl": "pkg:npm/lodash-amd"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.17.23"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash-es",
+     "purl": "pkg:npm/lodash-es"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.17.23"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash.omit",
+     "purl": "pkg:npm/lodash.omit"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.18.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash.unset",
+     "purl": "pkg:npm/lodash.unset"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.18.0"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "severity": "MODERATE"
+  }
+ },
+ {
+  "id": "MAL-2025-20690",
+  "modified": "2025-08-14T18:52:04Z",
+  "published": "2025-08-14T18:52:04Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "flatmap-stream",
+     "purl": "pkg:npm/flatmap-stream"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "MAL-2026-2307",
+  "modified": "2026-04-07T14:52:30.013937Z",
+  "published": "2026-03-31T03:15:49Z",
+  "aliases": [
+   "GHSA-fw8c-xr5c-95f9"
+  ],
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "axios",
+     "purl": "pkg:npm/axios"
+    },
+    "versions": [
+     "0.30.4",
+     "1.14.1"
+    ]
+   }
+  ]
+ }
+]

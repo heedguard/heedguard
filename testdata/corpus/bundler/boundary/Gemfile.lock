@@ -1,0 +1,15 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    rack (2.2.3.1)
+    rexml (3.3.9)
+
+PLATFORMS
+  ruby
+
+DEPENDENCIES
+  rack (= 2.2.3.1)
+  rexml
+
+BUNDLED WITH
+   2.5.10

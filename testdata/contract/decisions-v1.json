@@ -1,0 +1,25 @@
+{
+  "kind": "decisions",
+  "schema_version": 1,
+  "updated_at": "2026-12-03T16:20:11Z",
+  "decisions": [
+    {
+      "id": "D-5W2N8C3JQR", "target": { "finding": "F-0M4T6GH2KS" }, "action": "mute",
+      "reason": "Scheduled for the January maintenance window", "until": "2026-12-31",
+      "created_at": "2026-11-20T11:02:45Z", "level_at_decision": "warning",
+      "origin": { "via": "app", "interactive": false }, "status": "active"
+    },
+    {
+      "id": "D-8HM1QZ6TGC", "target": { "repo": { "machine": "local", "path": "/Users/ana/code/old-landing" } }, "action": "mute",
+      "reason": "Archived site, no longer deployed", "until": "2027-01-31",
+      "created_at": "2026-12-01T09:12:00Z",
+      "origin": { "via": "cli", "interactive": true }, "status": "active"
+    },
+    {
+      "id": "D-1YD4FP9WNB", "target": { "finding": "F-4KX0VJ2HSD" }, "action": "accept_risk",
+      "reason": "Only used in a local test fixture",
+      "created_at": "2026-11-10T08:00:00Z", "level_at_decision": "info",
+      "origin": { "via": "cli", "interactive": true }, "status": "reopened", "closed_at": "2026-12-03T16:20:11Z"
+    }
+  ]
+}
