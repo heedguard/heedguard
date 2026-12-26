@@ -1,0 +1,66 @@
+# Runs tools/validate.sh, the same script anyone runs before a pull request.
+# Standard runners only: they are free for a public repo, the larger ones are not.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GOVULNCHECK: v1.11.0
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Xcode 27: the swift build of earlier ones does not compile the app's
+          # String Catalog, and it is the one releases are built with.
+          - name: macOS
+            runner: xcode-27
+          - name: Linux
+            runner: ubuntu-26.04
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Select Xcode
+        if: runner.os == 'macOS'
+        run: echo "DEVELOPER_DIR=/Applications/Xcode_27.3.app" >> "$GITHUB_ENV"
+      - name: Install Hugo and govulncheck
+        run: |
+          tools/install-hugo.sh "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          go install "golang.org/x/vuln/cmd/govulncheck@$GOVULNCHECK"
+      - run: tools/validate.sh
+
+  sign-off:
+    name: Sign-off
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Every commit is signed off
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: tools/dco.sh "$BASE..$HEAD"

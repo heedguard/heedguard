@@ -117,13 +117,15 @@ func childHolder(dir string) {
 
 func TestKilledMidWriteLeavesAWholeFile(t *testing.T) {
 	dir := t.TempDir()
-	last, cut := 0, 0
-	for round := 0; round < 8; round++ {
+	last, cut, rounds := 0, 0, 0
+	// Where a kill lands is luck: 8 rounds, and more until one is mid-write.
+	for round := 0; round < 8 || (cut == 0 && round < 80); round++ {
+		rounds++
 		cmd := child(t, "writer", dir)
 		if err := cmd.Start(); err != nil {
 			t.Fatal(err)
 		}
-		time.Sleep(time.Duration(40+round*17) * time.Millisecond)
+		time.Sleep(time.Duration(40+round*17%150) * time.Millisecond)
 		cmd.Process.Signal(syscall.SIGKILL)
 		cmd.Wait()
 		if tmp, _ := filepath.Glob(filepath.Join(paths(dir).Data, ".*.tmp-*")); len(tmp) > 0 {
@@ -153,7 +155,7 @@ func TestKilledMidWriteLeavesAWholeFile(t *testing.T) {
 	if cut == 0 {
 		t.Fatal("no kill landed mid-write: the test proves nothing")
 	}
-	t.Logf("last sequence %d; %d of 8 kills landed mid-write", last, cut)
+	t.Logf("last sequence %d; %d of %d kills landed mid-write", last, cut, rounds)
 	s, _ := New(paths(dir))
 	if err := s.Lock(); err != nil {
 		t.Fatal(err)

@@ -13,7 +13,7 @@ And everything that comes from outside is untrusted: advisories, lockfiles, pack
 
 ## Validate your change
 
-You need a Mac with Xcode (Swift 6), Go, [Hugo](https://gohugo.io) for the website, and `govulncheck`:
+You need a Mac with Xcode 27 or later, Go, [Hugo](https://gohugo.io) for the website, and `govulncheck`:
 
 ```bash
 brew install hugo

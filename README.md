@@ -242,7 +242,7 @@ No. Everything works offline from public advisory data. Claude is an optional bu
 
 ## Build from source
 
-Requires Go and Xcode (Swift 6).
+Requires Go and Xcode 27 or later.
 
 ```bash
 go build -trimpath -o heedguard ./cmd/heedguard   # the engine and CLI

@@ -5,6 +5,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -207,11 +208,11 @@ func TestInventoryEndToEnd(t *testing.T) {
 	}
 	for k, v := range old {
 		if _, ok := Catalogue[k]; !ok {
-			Catalogue[k] = v // the exposure reads: no /proc here, so nil
+			Catalogue[k] = v // the exposure reads: nil without /proc, as on a Mac
 		}
 	}
 	inv, d, err := Inventory(context.Background(), "ok")
-	if err != nil || d == nil || d.ID != "debian" || len(inv.Packages) != 88 || inv.Exposure != nil {
+	if err != nil || d == nil || d.ID != "debian" || len(inv.Packages) != 88 || (inv.Exposure != nil) != (runtime.GOOS == "linux") {
 		t.Fatalf("%+v %+v %v", d, inv, err)
 	}
 }
