@@ -229,6 +229,18 @@ Because a tool that can write to your system and your servers is a much bigger t
 </details>
 
 <details>
+<summary><b>Can it ignore the vulnerable lockfiles I keep for tests?</b></summary>
+
+Lockfiles in a repo's `testdata`, `fixtures` or `__fixtures__` folders are still listed, but do not move the icon. Malicious packages and actively exploited vulnerabilities do, unless you mark the folder yourself:
+
+```bash
+heedguard config add-test-data ~/code/shop/testdata
+```
+
+It asks for confirmation in the terminal. `remove-test-data` undoes it. What is really installed there, next to a `node_modules` or a `.venv`, always counts.
+</details>
+
+<details>
 <summary><b>Do I need Claude or an account anywhere?</b></summary>
 
 No. Everything works offline from public advisory data. Claude is an optional button.
