@@ -8,7 +8,7 @@ toolchain go1.27.5
 require (
 	github.com/BurntSushi/toml v1.6.0
 	github.com/google/osv-scalibr v0.5.4
-	github.com/tidwall/jsonc v0.3.3
+	github.com/tidwall/jsonc v0.3.4
 	golang.org/x/mod v0.42.0
 	golang.org/x/sys v0.49.0
 	gopkg.in/yaml.v3 v3.0.1
