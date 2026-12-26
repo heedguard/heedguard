@@ -3,18 +3,24 @@
 # that tools/bundle.sh built, and releases.json, which tells the installed
 # apps which release is the latest and keeps the ones already withdrawn.
 #
-#   tools/cask/write.sh TAP_DIR URL    # URL of the uploaded zip
+#   tools/cask/write.sh TAP_DIR        # the zip in the release of its tag
 #   tools/cask/write.sh TAP_DIR file   # file:// to out/, for a local test
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
 dir="out/bundle"; base="HeedGuard"
 tap="${1:?tap directory}"
-url="${2:?url}"
 zip="$(ls "$repo/$dir/$base"-*.zip | head -1)"
 version="$(basename "$zip" .zip)"; version="${version#"$base"-}"
+[[ "$version" != *-unsigned ]] || { echo "$zip is not signed" >&2; exit 1; }
+case "${2:-}" in
+  "")
+    [[ "$version" != *-dev.* ]] || { echo "$version is a local build: it is not published" >&2; exit 1; }
+    url="https://github.com/heedguard/heedguard/releases/download/v#{version}/$base-#{version}.zip" ;;
+  file) url="file://$repo/$dir/$base-#{version}.zip" ;;
+  *) echo "usage: tools/cask/write.sh TAP_DIR [file]" >&2; exit 2 ;;
+esac
 sha="$(shasum -a 256 "$zip" | cut -d' ' -f1)"
-[[ "$url" == file ]] && url="file://$repo/$dir/$base-#{version}.zip"
 [[ "$url" =~ ^(https://|file:///)[^[:space:]\"\'\`\$\\]+$ ]] || { echo "bad url" >&2; exit 2; }
 mkdir -p "$tap/Casks"
 sed -e "s|@VERSION@|$version|" -e "s|@SHA256@|$sha|" -e "s|@URL@|$url|" \

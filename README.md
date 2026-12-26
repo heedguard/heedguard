@@ -170,20 +170,14 @@ A security tool that asks for trust should need as little of it as possible.
 - **Least privilege:** no root, no Full Disk Access, no entitlements; hardened runtime.
 - **Few dependencies:** the engine vendors its Go modules and uses no CGO. The app uses no third-party Swift packages.
 - **Signed and notarized** with a Developer ID. Muting an urgent finding from the terminal waits for confirmation in the signed app, so a script or an agent cannot silence it on its own.
+- **Signed provenance:** releases are built in the open by GitHub Actions, which has no access to the signing key, and signed on the maintainer's Mac only if a build made there is the same. Anyone can check that the two match.
 - **Reproducible builds:** the same commit and the same Xcode give the same bytes, from any folder.
 
 Found a vulnerability? Please report it privately, as described in [SECURITY.md](SECURITY.md).
 
 ### Verify a release
 
-Build the release's tag unsigned, then compare it with the app you installed:
-
-```bash
-tools/bundle.sh --version 0.2.0 --unsigned
-python3 -I tools/sigdiff.py /Applications/HeedGuard.app out/bundle/HeedGuard.app
-```
-
-Every file must match byte for byte, but for the signatures. [docs/verify-release.md](docs/verify-release.md) has the details, and how to check who signed your copy.
+[docs/verify-release.md](docs/verify-release.md) shows how to check who signed your copy, that it is the app GitHub Actions built from the public source code, and how to build it yourself and compare.
 
 ## What HeedGuard is not
 
@@ -262,7 +256,7 @@ swift build --package-path app -c release        # the app
 tools/validate.sh                                # every test and check
 ```
 
-`tools/bundle.sh` assembles, signs and notarizes `HeedGuard.app` the way releases are built. The files the engine writes, and the JSON it prints, are documented in [docs/file-formats.md](docs/file-formats.md).
+`tools/bundle.sh --version 0.2.0 --unsigned` assembles `HeedGuard.app` the way releases are built. The files the engine writes, and the JSON it prints, are documented in [docs/file-formats.md](docs/file-formats.md).
 
 ## Contributing
 
