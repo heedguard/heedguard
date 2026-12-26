@@ -170,7 +170,7 @@ A security tool that asks for trust should need as little of it as possible.
 - **Least privilege:** no root, no Full Disk Access, no entitlements; hardened runtime.
 - **Few dependencies:** the engine vendors its Go modules and uses no CGO. The app uses no third-party Swift packages.
 - **Signed and notarized** with a Developer ID. Muting an urgent finding from the terminal waits for confirmation in the signed app, so a script or an agent cannot silence it on its own.
-- **Signed provenance:** releases are built in the open by GitHub Actions, which has no access to the signing key, and signed on the maintainer's Mac. Anyone can check that the two match.
+- **Signed provenance:** releases are built in the open by GitHub Actions, which has no access to the signing key, and signed on the maintainer's Mac only if a build made there is the same. Anyone can check that the two match.
 - **Reproducible builds:** the same commit and the same Xcode give the same bytes, from any folder.
 
 Found a vulnerability? Please report it privately, as described in [SECURITY.md](SECURITY.md).

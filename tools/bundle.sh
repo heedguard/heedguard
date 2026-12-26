@@ -11,9 +11,11 @@
 # it, and anyone can compare that app with a published one
 # (docs/verify-release.md).
 #
-# Without it, nothing is built here: it downloads what the release workflow
-# built from the tag, checks its provenance and signs that, with the Developer
-# ID, hardened runtime and a secure timestamp, without entitlements. With
+# Without it, it downloads what the release workflow built from the tag, checks
+# its provenance, builds the tag here too and stops unless both are the same:
+# neither GitHub nor this Mac can slip something in alone. Then it signs CI's,
+# with the Developer ID, hardened runtime and a secure timestamp, without
+# entitlements. With
 # --notarize, the zip goes to notarytool, the ticket is stapled to the app and
 # the app is zipped again. Signing and notarizing happen on the maintainer's
 # Mac; notarytool reads the keychain profile, so --notarize runs in the
@@ -122,6 +124,14 @@ download() {
   gh attestation verify "$zip" --repo "$repo" --signer-workflow "$repo/.github/workflows/release.yml" \
     --source-ref "refs/tags/v$version" --source-digest "$commit" --deny-self-hosted-runners
   ditto -x -k "$zip" "$out/ci"
+
+  # The same tag, built here from a clean clone, gives the same app.
+  git clone -q --no-checkout . "$out/src"
+  git -C "$out/src" checkout -q --detach "$commit"
+  "$out/src/tools/bundle.sh" --version "$version" --unsigned
+  python3 -I tools/sigdiff.py "$out/ci/HeedGuard.app" "$out/src/out/bundle/HeedGuard.app" ||
+    { echo "CI's build is not the one this Mac makes from v$version: not signed. Is it the same Xcode? $(xcodebuild -version | paste -sd ' ' -)" >&2; exit 1; }
+  rm -rf "$out/src"
   ditto "$out/ci/HeedGuard.app" "$app"
 }
 

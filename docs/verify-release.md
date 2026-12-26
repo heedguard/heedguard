@@ -13,7 +13,7 @@ The team is `9DRW3GY233`, and `spctl` answers `source=Notarized Developer ID`.
 
 ## That it matches the source code
 
-GitHub Actions builds each release from its tag, in [a workflow](../.github/workflows/release.yml) that has no access to the signing key, and attaches the unsigned app to the release with a signed statement of the commit and the workflow it comes from ([SLSA provenance](https://slsa.dev)). The maintainer signs that same app on their Mac.
+GitHub Actions builds each release from its tag, in [a workflow](../.github/workflows/release.yml) that has no access to the signing key, and attaches the unsigned app to the release with a signed statement of the commit and the workflow it comes from ([SLSA provenance](https://slsa.dev)). The maintainer builds the tag on their Mac too, and signs GitHub's app only if both are the same.
 
 From a clone of this repository, with the [GitHub CLI](https://cli.github.com), download the unsigned app and check its provenance:
 
