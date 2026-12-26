@@ -10,7 +10,7 @@ require (
 	github.com/google/osv-scalibr v0.5.4
 	github.com/tidwall/jsonc v0.3.3
 	golang.org/x/mod v0.42.0
-	golang.org/x/sys v0.49.0
+	golang.org/x/sys v0.51.0
 	gopkg.in/yaml.v3 v3.0.1
 )
 
