@@ -3,25 +3,33 @@
 # LaunchAgent the app registers with SMAppService.
 # Both binaries are universal (arm64 and x86_64).
 #
-#   tools/bundle.sh --version 0.2.0 --unsigned          # build only
-#   tools/bundle.sh --version 0.2.0 [--notarize]        # sign CI's build
-#   tools/bundle.sh --version 0.2.0-dev.1 --local [--notarize]
+#   tools/bundle.sh --version 0.2.0 --unsigned     # build, do not sign
+#   tools/bundle.sh --version 0.2.0 [--notarize]   # build, compare with CI's, sign CI's
+#   tools/bundle.sh --version 0.2.0-dev.1 --local [--notarize]   # build and sign, for tests
 #
 # --unsigned stops before signing, from any commit: the release workflow runs
 # it, and anyone can compare that app with a published one
 # (docs/verify-release.md).
 #
-# Without it, it downloads what the release workflow built from the tag, checks
-# its provenance, builds the tag here too and stops unless both are the same:
-# neither GitHub nor this Mac can slip something in alone. Then it signs CI's,
-# with the Developer ID, hardened runtime and a secure timestamp, without
-# entitlements. With
-# --notarize, the zip goes to notarytool, the ticket is stapled to the app and
-# the app is zipped again. Signing and notarizing happen on the maintainer's
+# With only a version, it signs a release:
+#   1. downloads the unsigned app that the release workflow built from the tag,
+#      and checks its provenance;
+#   2. builds the tag here too, from a clean clone, and stops unless
+#      tools/sigdiff.py finds both the same: a build altered in GitHub is not
+#      signed;
+#   3. signs CI's app, not the one built here, with the Developer ID, hardened
+#      runtime and a secure timestamp, without entitlements, and checks that
+#      nothing but the signature changed.
+# It needs the Xcode of .github/workflows/release.yml: another one builds
+# another app, and then nothing is signed.
+#
+# With --notarize, the zip goes to notarytool, the ticket is stapled to the app
+# and the app is zipped again. Signing and notarizing happen on the maintainer's
 # Mac; notarytool reads the keychain profile, so --notarize runs in the
 # maintainer's own terminal.
 #
-# --local signs a build of this folder instead, to test it on this Mac. It only
+# --local signs a build of this folder, compared with nothing, to test it on
+# this Mac. It only
 # takes X.Y.Z-dev.N versions, which tools/cask/write.sh does not publish.
 #
 # Output in out/bundle/: HeedGuard.app and HeedGuard-<version>.zip, or

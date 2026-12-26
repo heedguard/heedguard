@@ -1,7 +1,9 @@
 # Builds a release from its tag, unsigned, and leaves it in a draft release with
 # its checksum and its signed provenance (SLSA). It cannot sign the app: the
 # Developer ID key is not in GitHub. The maintainer signs this same artifact on
-# their Mac with tools/bundle.sh, which checks the provenance first.
+# their Mac with tools/bundle.sh, which first checks the provenance, builds the
+# tag there too and stops unless both builds are the same. So the Xcode below
+# and the maintainer's have to be the same version.
 name: Release
 
 on:

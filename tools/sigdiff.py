@@ -4,7 +4,8 @@ made from.
 
     python3 -I tools/sigdiff.py SIGNED UNSIGNED
 
-The maintainer signs what CI built; this shows they did. Both
+The maintainer signs what CI built; this shows they did. tools/bundle.sh also
+uses it before signing, to compare CI's build with the maintainer's own. Both
 files lose their signature with Apple's codesign --remove-signature (the Go
 linker leaves an ad-hoc one on arm64), and then must be byte for byte the
 same but for one field per slice: the vmsize of __LINKEDIT, which codesign
