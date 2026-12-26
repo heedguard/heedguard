@@ -66,9 +66,10 @@ build() {
   mkdir -p "$out/tmp" "$app/Contents/MacOS" "$app/Contents/Resources" "$app/Contents/Library/LaunchAgents"
   commit="$(git rev-parse HEAD)"
 
-  # Engine: static Go binary from vendor/, no CGO, the version linked in.
+  # Engine: static Go binary from vendor/, no CGO, the version linked in. Not
+  # the one Go takes from git: it changes with the tags the clone happens to have.
   for arch in arm64 amd64; do
-    CGO_ENABLED=0 GOOS=darwin GOARCH=$arch go build -mod=vendor -trimpath \
+    CGO_ENABLED=0 GOOS=darwin GOARCH=$arch go build -mod=vendor -trimpath -buildvcs=false \
       -ldflags="-s -w -X github.com/heedguard/heedguard/internal/version.Version=$version -X github.com/heedguard/heedguard/internal/caller.TeamID=$team" \
       -o "$out/tmp/heedguard-$arch" ./cmd/heedguard
   done
