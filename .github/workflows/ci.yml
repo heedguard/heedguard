@@ -23,8 +23,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Xcode 27: the swift build of earlier ones does not compile the app's
+          # String Catalog, and it is the one releases are built with.
           - name: macOS
-            runner: macos-26
+            runner: xcode-27
           - name: Linux
             runner: ubuntu-26.04
     name: ${{ matrix.name }}
@@ -39,7 +41,7 @@ jobs:
           go-version-file: go.mod
       - name: Select Xcode
         if: runner.os == 'macOS'
-        run: echo "DEVELOPER_DIR=/Applications/Xcode_26.6.app" >> "$GITHUB_ENV"
+        run: echo "DEVELOPER_DIR=/Applications/Xcode_27.3.app" >> "$GITHUB_ENV"
       - name: Install Hugo and govulncheck
         run: |
           tools/install-hugo.sh "$RUNNER_TEMP/bin"
