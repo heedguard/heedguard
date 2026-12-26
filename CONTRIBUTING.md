@@ -11,6 +11,16 @@ Issues and pull requests are welcome. Before a large change, please open an issu
 
 And everything that comes from outside is untrusted: advisories, lockfiles, package names, paths and server output.
 
+## If you use HeedGuard on the same Mac
+
+`testdata/corpus` has lockfiles that name vulnerable and malicious packages, to test the detection. Nothing in them is installed, but HeedGuard finds your clone and reports the malicious ones as urgent. From the root of the clone, tell it they are test data:
+
+```bash
+heedguard config add-test-data "$PWD/testdata/corpus"
+```
+
+It asks you to type the folder's name, and applies from the next scan.
+
 ## Validate your change
 
 You need a Mac with Xcode 27 or later, Go, [Hugo](https://gohugo.io) for the website, and `govulncheck`:
