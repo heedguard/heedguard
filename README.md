@@ -53,7 +53,7 @@ This installs **HeedGuard.app** and links the `heedguard` command-line tool into
 On first launch, HeedGuard shows what it will read and asks before it starts.
 
 > [!IMPORTANT]
-> **Allow every folder macOS asks about: Desktop, Documents and Downloads.** HeedGuard can only protect what it can read. If you deny one, a vulnerable or malicious package in the repos you keep there goes undetected, and all you will see is that folder marked as *not verifiable*.
+> **Allow every folder macOS asks about: Desktop, Documents and Downloads.** HeedGuard can only warn you about what it can read. If you deny one, a vulnerable or malicious package in the repos you keep there goes undetected, and all you will see is that folder marked as *not verifiable*.
 >
 > HeedGuard only reads: it never changes your files, and [your inventory stays on your Mac](#privacy). macOS asks once per folder. If you denied one, turn it on in **System Settings › Privacy & Security › Files & Folders › HeedGuard**.
 

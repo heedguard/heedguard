@@ -1,0 +1,99 @@
+{{ define "main" }}
+<section class="hero wrap">
+  <h1>Few alerts.<br>All worth heeding.</h1>
+  <div class="lede">
+    <p>HeedGuard knows what is installed on your Mac and your Linux servers. It tells you only about the vulnerabilities that affect you, with the command to fix them.</p>
+    <p class="actions"><a class="button" href="#install">Build it from source</a> <a href="{{ site.Params.repo }}">Read the code</a></p>
+    <p class="small">Free and open source, for macOS 13 or later. There is no public release yet.</p>
+  </div>
+</section>
+
+<figure class="ledger wrap" aria-labelledby="ledger-caption">
+  <ul class="ruled" aria-label="Ruled out">
+    <li><code>openssl 3.0.15</code><span><code>CVE-2026-90002</code> affects versions before 3.0.15</span><b>Not affected</b></li>
+    <li><code>undici 7.4.0</code><span><code>CVE-2026-90017</code> affects versions before 6.21.2</span><b>Not affected</b></li>
+    <li><code>requests 2.32.4</code><span><code>CVE-2026-90031</code> affects versions before 2.32.0</span><b>Not affected</b></li>
+    <li><code>git 2.52.0</code><span><code>CVE-2026-90044</code> affects versions before 2.50.1</span><b>Not affected</b></li>
+  </ul>
+  <div class="finding">
+    <p class="what"><svg class="dot" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4"/></svg><span class="vh">Warning: </span><code>left-pad-utils 2.4.0</code> is vulnerable</p>
+    <p class="where">In <code>~/code/shop</code>, which you ship. Version 2.4.1 fixes <code>CVE-2026-90011</code>.</p>
+    <pre tabindex="0"><code>cd ~/code/shop &amp;&amp; npm install 'left-pad-utils@2.4.1'</code></pre>
+  </div>
+  <ul class="ruled" aria-label="Also ruled out">
+    <li><code>golang.org/x/net 0.49.0</code><span><code>CVE-2026-90058</code> affects versions before 0.45.0</span><b>Not affected</b></li>
+    <li><code>node 24.12.0</code><span><code>CVE-2026-90063</code> affects versions before 24.11.1</span><b>Not affected</b></li>
+    <li><code>rack 3.2.4</code><span><code>CVE-2026-90070</code> affects versions before 3.1.18</span><b>Not affected</b></li>
+  </ul>
+  <figcaption id="ledger-caption">Eight advisories, one alert. The other seven stay in the activity log, so you can check why you were not told. The identifiers and versions are examples.</figcaption>
+</figure>
+
+<section class="panel wrap">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/img/panel-dark.png">
+    <img src="/img/panel-light.png" width="416" height="700" alt="The HeedGuard panel: two urgent findings and one warning, grouped by this Mac and each server, with the command that fixes them.">
+  </picture>
+  <div>
+    <h2>It lives in the menu bar and stays quiet</h2>
+    <p>Your Mac is scanned once a day, and new advisories arrive every few hours. Nothing to remember, no project to register. The icon changes shape when something needs you:</p>
+    <dl class="states">
+      <div><dt><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v2H4v10h3v2H2zM16 2h-5v2h3v10h-3v2h5z"/></svg>Nothing pending</dt><dd>The panel says when it last looked, and at how much.</dd></div>
+      <div><dt><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v2H4v10h3v2H2zM16 2h-5v2h3v10h-3v2h5z"/><circle cx="9" cy="9" r="2.5"/></svg>Warnings</dt><dd>To look at when you have time.</dd></div>
+      <div><dt><svg viewBox="0 0 18 18" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h14v14H2zM8 4.5h2v6H8zM8 12h2v2H8z"/></svg>Urgent</dt><dd>A vulnerability being exploited, or a malicious package. The only level that sends a notification, once.</dd></div>
+    </dl>
+    <p>A finding counts as fixed only when a later scan sees the new version.</p>
+  </div>
+</section>
+
+<section class="wrap" id="checks">
+  <h2>What it checks</h2>
+  <dl class="checks">
+    <div><dt>Your repos</dt><dd>Lockfiles anywhere in your home folder, for npm, pnpm, Yarn, Bun, Poetry, uv, PDM, Pipenv, Go, Cargo and Bundler</dd></div>
+    <div><dt>Global tools</dt><dd>Homebrew formulae, npm globals, pip and pipx, <code>cargo install</code>, gems and Go binaries</dd></div>
+    <div><dt>Runtimes</dt><dd>Every Node.js, Python and Go you have installed, including the ones past end of life</dd></div>
+    <div><dt>AI agents</dt><dd>Claude Code permissions and hooks, and MCP servers that run unpinned packages, in six tools</dd></div>
+    <div><dt>Editor extensions</dt><dd>The malicious ones and those pulled from the marketplace, in VS Code and compatible editors</dd></div>
+    <div><dt>Your Mac</dt><dd>macOS and Safari versions, FileVault, firewall, Gatekeeper and automatic updates</dd></div>
+    <div><dt>Linux servers</dt><dd>System packages and SSH settings of Debian, Ubuntu, Alpine, Rocky Linux and AlmaLinux. Nothing to install on them</dd></div>
+  </dl>
+  <p class="after">What it cannot check, it calls <em>not verifiable</em>, and never counts as fine. <a href="{{ site.Params.repo }}/blob/main/docs/limits.md">The limits are written down</a>.</p>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>It reads, never writes</h2>
+      <ul>
+        <li>It proposes the command. You run it.</li>
+        <li>No root and no Full Disk Access.</li>
+        <li>Matching happens on your Mac. What you have installed stays there, unless you choose to send a finding to Claude.</li>
+        <li>No telemetry and no account.</li>
+        <li>Code and data decide what affects you, never a language model.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What it is not</h2>
+      <ul>
+        <li>Not an antivirus: it does not watch processes or detect intrusions.</li>
+        <li>Not a shield against the unknown: it finds published vulnerabilities only.</li>
+        <li>Not a secrets scanner.</li>
+        <li>Not a team dashboard: it is made for one person and a short list.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="install">
+  <h2>Install</h2>
+  <p>There is no public release yet. Until there is, you can build it, with Go and Xcode:</p>
+  <pre tabindex="0"><code>git clone https://github.com/heedguard/heedguard &amp;&amp; cd heedguard
+go build -trimpath -o heedguard ./cmd/heedguard
+swift build --package-path app -c release</code></pre>
+  <p>Releases will come from the Homebrew tap <a href="https://github.com/heedguard/homebrew-tap"><code>heedguard/tap</code></a>. HeedGuard will not be offered as a download anywhere else, so any other copy is not ours.</p>
+  <h3>Allow the folders macOS asks about</h3>
+  <p>On first launch, macOS asks about Desktop, Documents and Downloads. Allow all three: HeedGuard can only warn you about what it can read.</p>
+  <h3>Check who signed your copy</h3>
+  <pre tabindex="0"><code>codesign -dv /Applications/HeedGuard.app 2>&amp;1 | grep TeamIdentifier</code></pre>
+  <p>The team is <code>9DRW3GY233</code>. Releases can also be rebuilt from the source and compared byte for byte: <a href="{{ site.Params.repo }}/blob/main/docs/verify-release.md">how to verify a release</a>.</p>
+</section>
+{{ end }}
