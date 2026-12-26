@@ -6,9 +6,20 @@
 # and the maintainer's have to be the same version.
 name: Release
 
+#
+# A pull request that changes how the app is put together only runs the build:
+# its artifact can be compared with a Mac's before there is a tag, which cannot
+# be deleted.
 on:
   push:
     tags: ["v*"]
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - tools/bundle.sh
+      - tools/ld.sh
+      - tools/thirdparty.py
+      - app/Package.swift
 
 permissions:
   contents: read
@@ -34,12 +45,13 @@ jobs:
           go-version-file: go.mod
           cache: false # nothing another workflow wrote goes into a release
       - name: The tag is on main
+        if: github.event_name == 'push'
         run: git merge-base --is-ancestor HEAD origin/main
       - name: Build, unsigned
         id: build
         env:
           DEVELOPER_DIR: /Applications/Xcode_27.3.app
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ github.event_name == 'push' && github.ref_name || 'v0.0.0-dev.1' }}
         run: |
           tools/bundle.sh --version "${TAG#v}" --unsigned
           echo "tools=$(xcodebuild -version | paste -sd ' ' -), $(go env GOVERSION)" >> "$GITHUB_OUTPUT"
@@ -54,6 +66,7 @@ jobs:
   # Waits for a maintainer's approval, which the environment requires.
   publish:
     needs: build
+    if: github.event_name == 'push'
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     environment: release
