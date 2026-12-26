@@ -1,0 +1,16 @@
+# https://heedguard.com. Build: hugo --source site. Preview: hugo server --source site --disableLiveReload
+# (live reload is a script, and the page's policy allows none).
+baseURL = "https://heedguard.com/"
+locale = "en"
+title = "HeedGuard"
+disableKinds = ["taxonomy", "term", "rss", "section"]
+disableHugoGeneratorInject = true
+publishDir = "../out/site"
+resourceDir = "../out/site-resources"
+
+[params]
+description = "An open source, read-only security watcher for developers on macOS. It tells you only about the vulnerabilities that affect you, with the command to fix them."
+repo = "https://github.com/heedguard/heedguard"
+
+[module.hugoVersion]
+min = "0.173.1"

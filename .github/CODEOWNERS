@@ -7,6 +7,9 @@
 /tools/ @sgmonda
 /app/bundle/ @sgmonda
 
+# The website: it says how to install HeedGuard and how to verify a copy.
+/site/ @sgmonda
+
 # Third-party code.
 /go.mod @sgmonda
 /go.sum @sgmonda

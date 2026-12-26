@@ -66,4 +66,15 @@ if [[ -f app/Package.swift ]]; then
   swift test --package-path app
 fi
 
+# The website: heedguard.com.
+if [[ -f site/hugo.toml ]]; then
+  step "site: build, no scripts, nothing from other hosts"
+  if ! command -v hugo >/dev/null; then
+    echo "hugo is missing: brew install hugo" >&2
+    exit 1
+  fi
+  hugo --source site --quiet --cleanDestinationDir --panicOnWarning
+  python3 -I tools/sitecheck.py out/site
+fi
+
 printf '\nOK: validation passed\n'
