@@ -200,6 +200,9 @@ func refreshDistros(t *testing.T, in engine.Input) {
 		// The releases that fill a release's gaps are read for its
 		// packages too.
 		for _, eco := range append([]string{p.Ecosystem}, advisories.CompanionsOf(p.Ecosystem)...) {
+			if strings.Contains(eco, " CVE:") {
+				continue // CVEs without a fix, from the distribution itself: not in osv.dev
+			}
 			k := key{eco, p.Name}
 			if !seenKey[k] {
 				seenKey[k] = true

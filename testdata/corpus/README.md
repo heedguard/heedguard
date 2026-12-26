@@ -36,7 +36,7 @@ Files:
 - osv.dev's API, which matches on the server;
 - grype, from another family with another database, when it is installed (`brew install grype`).
 
-osv-scanner is not used: it shares osv-scalibr's version comparison with the engine. A version osv.dev says is affected and the engine misses fails the test. Every other difference is printed for someone to investigate. Only the corpus's synthetic package names and versions are sent, never a real inventory.
+osv-scanner is not used: it shares osv-scalibr's version comparison with the engine. A version osv.dev says is affected and the engine misses fails the test. Every other difference is printed for someone to investigate. Only the corpus's synthetic package names and versions are sent, never a real inventory. It runs every week on GitHub (`.github/workflows/detection.yml`), with the advisories of the day: against the snapshot, everything published since would look like a miss.
 
 ```bash
 HEEDGUARD_ORACLE=1 go test ./internal/corpus -run TestOracle -v
