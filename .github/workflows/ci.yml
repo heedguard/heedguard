@@ -24,7 +24,7 @@ jobs:
       matrix:
         include:
           - name: macOS
-            runner: xcode-27
+            runner: macos-26
           - name: Linux
             runner: ubuntu-26.04
     name: ${{ matrix.name }}
@@ -39,7 +39,7 @@ jobs:
           go-version-file: go.mod
       - name: Select Xcode
         if: runner.os == 'macOS'
-        run: echo "DEVELOPER_DIR=/Applications/Xcode_27.3.app" >> "$GITHUB_ENV"
+        run: echo "DEVELOPER_DIR=/Applications/Xcode_26.6.app" >> "$GITHUB_ENV"
       - name: Install Hugo and govulncheck
         run: |
           tools/install-hugo.sh "$RUNNER_TEMP/bin"
