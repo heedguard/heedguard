@@ -80,6 +80,23 @@ main > section:not(.hero, .band) { padding-block: clamp(3.5rem, 8vw, 7rem); }
 
 #install p { max-width: 42rem; margin-bottom: 1rem; }
 #install pre { max-width: 52rem; margin-bottom: 1rem; }
+.article, .posts { padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 5.5rem); }
+.article > *, .posts > * { max-width: 42rem; margin-inline: auto; }
+.article h1, .posts h1 { font-size: clamp(2.1rem, 5.5vw, 3.5rem); line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+.article h1 + p { margin-block: 1rem 2rem; }
+.article h2 { font-size: 1.5rem; margin-block: 2.75rem .75rem; }
+.article p, .article pre, .article ul, .article ol { margin-bottom: 1.1rem; }
+.article ul, .article ol { padding-left: 1.4rem; }
+.article li { margin-bottom: .5rem; }
+.article table { width: 100%; border-collapse: collapse; margin-block: 1.5rem; }
+.article th, .article td { text-align: left; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.article th { font-weight: 600; }
+.article th:last-child, .article td:last-child { text-align: right; padding-left: 1.5rem; font-variant-numeric: tabular-nums; }
+.posts ul { list-style: none; margin-top: 2.5rem; }
+.posts li { padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.posts li a { font-size: 1.3rem; font-weight: 600; }
+.posts li p { margin-top: .35rem; }
+
 footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; display: grid; gap: .6rem; }
 footer a + a { margin-left: 1.25rem; }
 

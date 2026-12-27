@@ -3,7 +3,7 @@
 baseURL = "https://heedguard.com/"
 locale = "en"
 title = "HeedGuard"
-disableKinds = ["taxonomy", "term", "rss", "section"]
+disableKinds = ["taxonomy", "term", "rss"]
 disableHugoGeneratorInject = true
 publishDir = "../out/site"
 resourceDir = "../out/site-resources"
@@ -11,6 +11,9 @@ resourceDir = "../out/site-resources"
 [params]
 description = "An open source, read-only security watcher for developers on macOS. It tells you only about the vulnerabilities that affect you, with the command to fix them."
 repo = "https://github.com/heedguard/heedguard"
+
+[markup.highlight]
+codeFences = false # it writes style attributes, which the policy of the page forbids
 
 [module.hugoVersion]
 min = "0.173.1"
