@@ -188,3 +188,35 @@ func TestHomebrewRecordChecks(t *testing.T) {
 		}
 	}
 }
+
+// An answer without the last records, from a cache some minutes behind,
+// keeps the copy without an error; one hours behind is rejected.
+func TestHomebrewKeepsTheNewerCopy(t *testing.T) {
+	for _, x := range []struct {
+		behind time.Duration
+		mode   string
+	}{{13 * time.Minute, "unchanged"}, {3 * time.Hour, "rejected"}} {
+		e, fb := newBrewEnv(t)
+		for i := range 200 {
+			fb.add("node", "BREW-node-GHSA-"+string(rune('a'+i%26))+string(rune('a'+i/26)), t0, "22.0.0")
+		}
+		fb.mu.Lock()
+		before := map[string][]map[string]any{"node": fb.recs["node"]}
+		fb.mu.Unlock()
+		e.now = e.now.Add(4 * time.Hour)
+		fb.add("git", "BREW-git-CVE-2026-2", t0.Add(x.behind), "2.50.0")
+		if _, err := brewUpdate(t, e); err != nil {
+			t.Fatal(err)
+		}
+		fb.mu.Lock()
+		fb.recs, fb.etag = before, ""
+		fb.mu.Unlock()
+		r, err := brewUpdate(t, e)
+		if r.Mode != x.mode || (err != nil) != (x.mode == "rejected") {
+			t.Errorf("%v behind: %s, %v", x.behind, r.Mode, err)
+		}
+		if g, _ := Open(e.st.Paths.Cache).Get(Homebrew, "BREW-git-CVE-2026-2"); g == nil {
+			t.Errorf("%v behind: the newer copy was lost", x.behind)
+		}
+	}
+}

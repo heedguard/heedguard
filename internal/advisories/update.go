@@ -302,6 +302,20 @@ func (u *Updater) checkIntegrity(name string, wm watermark, newest time.Time, co
 	return &dropError{name, wm.Records, count}
 }
 
+// brewLag is how much older than the copy a file of formulae.brew.sh may
+// be and still be the same source, not a rollback. GitHub Pages serves it:
+// the compressed and the plain file of one deployment carry dates seconds
+// apart, there is a new deployment every 10 to 25 minutes, and its caches
+// keep the previous one for 10 (measured on 2026-12-27).
+const brewLag = time.Hour
+
+// laggingCopy reports whether a download is only a little older than the
+// copy, which is then kept: there is nothing new in it, and it is no error.
+func laggingCopy(wm watermark, m ecoMeta, have bool, newest time.Time) bool {
+	return have && newest.Before(wm.NewestModified) && !m.Newest.Before(wm.NewestModified) &&
+		wm.NewestModified.Sub(newest) <= brewLag
+}
+
 // fewer reports whether count is below was by more than the margin.
 func fewer(count, was int, margin float64) bool {
 	return float64(count) < float64(was)*(1-margin)

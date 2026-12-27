@@ -177,10 +177,14 @@ func (u *Updater) syncCasks(ctx context.Context, wm watermark) (res Result) {
 		return fail(fmt.Errorf("homebrew-casks: %w", err))
 	}
 	ph.mark("parse")
-	// The file's own date, else now; it never goes back.
+	// The file's own date, else now; it never goes back (laggingCopy).
 	newest := u.Now().UTC().Truncate(time.Second)
 	if t, err := http.ParseTime(resp.Header.Get("Last-Modified")); err == nil && !t.After(newest) {
 		newest = t.UTC()
+	}
+	if laggingCopy(wm, m, ok, newest) {
+		res.Mode, res.Records, res.NewestModified = "unchanged", m.Records, m.Newest
+		return res
 	}
 	if err := u.checkIntegrity(res.Name, wm, newest, len(casks)); err != nil {
 		return fail(err)
