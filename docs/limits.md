@@ -16,10 +16,11 @@ HeedGuard reads lockfiles, because they say which version is installed. It does 
 | Ecosystem | Read | Not seen |
 |---|---|---|
 | npm | `package-lock.json`, `npm-shrinkwrap.json`, `pnpm-lock.yaml`, `yarn.lock`, `bun.lock` | Bun's binary `bun.lockb`; a `package.json` without a lockfile |
-| Python | `poetry.lock`, `uv.lock`, `pdm.lock`, `Pipfile.lock`, and what `requirements*.txt` pins | Lines of `requirements.txt` without an exact version; a project's own virtual environment |
+| Python | `poetry.lock`, `uv.lock`, `pdm.lock`, `Pipfile.lock`, and what `requirements*.txt` pins | A project's own virtual environment. A `requirements*.txt` with a package that has no exact version is counted as *not verifiable*; packages from git, a URL or a local path are not |
 | Go | `go.mod` | |
 | Rust | `Cargo.lock` | Crates from git or a local path |
 | Ruby | `Gemfile.lock`, `gems.locked` | Gems from git or a local path |
+| Deno | Nothing: each `deno.lock`, which can hold npm packages, is counted as *not verifiable* | A project without `deno.lock` |
 | Java, Kotlin | Nothing: Gradle builds are counted as *not verifiable* | Maven's `pom.xml` |
 | PHP, .NET, Swift and others | Nothing | All of it |
 
@@ -36,7 +37,7 @@ A repo with no activity in 90 days is still checked, but its findings stay folde
 | Apps and Homebrew casks | No vulnerabilities: there is no advisory source that can be matched reliably, so they are *not verifiable*. HeedGuard says which ones are outdated instead, except apps from the App Store and those Homebrew has no cask for |
 | Homebrew formulae | Matched with Homebrew's own advisories, which do not cover every formula. One they do not name shows nothing |
 | macOS | Security releases of your major version. Background Security Improvements are not covered |
-| Global packages | npm with Volta, nvm, Homebrew or a custom `prefix`; pip, pipx, `cargo install`, gems and Go binaries. Not seen: global packages of pnpm and Bun, `uv tool`, conda, MacPorts and Nix |
+| Global packages | npm with Volta, nvm, Homebrew or a custom `prefix`; pip, pipx, `uv tool`, `cargo install`, gems and Go binaries. Those of pnpm are counted as *not verifiable*. Not seen: global packages of Bun, conda, MacPorts and Nix |
 | Gems of Apple's Ruby | *Not verifiable*: only a macOS update can change them |
 | Runtimes | Node.js, Python and Go. Ruby, Java, PHP and others are not checked as runtimes |
 | Editor extensions | Only the malicious ones and those pulled from the marketplace. Nobody publishes a vulnerability database of extensions, so the rest is *not verifiable* |
@@ -73,7 +74,8 @@ Packages installed with the system's package manager, read over SSH without root
 | `missing` | A folder you added is not there, such as one on a disconnected disk | Connect the disk, or remove the folder |
 | `cloud_only` | The file is only in iCloud. Reading it would download it | Download it in Finder |
 | `unreadable` | The system gave another error | Check the disk or the server |
-| `no_lockfile`, `unsupported` | Gradle builds; `unsupported` is also a setting that could not be checked | Its detail says why |
+| `no_lockfile` | Gradle builds without a lockfile, and `requirements*.txt` files with a package that has no exact version: the version in use is not written down | Pin the versions, or use a lockfile |
+| `unsupported` | HeedGuard does not read it yet: Gradle lockfiles, `deno.lock` and pnpm's global packages. It is also a setting that could not be checked | Its detail says how many, or why |
 | `unpinned` | An MCP server without a fixed version | Pin it |
 | `system_ruby` | Gems of Apple's Ruby | Use another Ruby |
 | `unknown_editor` | Extensions of an editor based on VS Code that HeedGuard does not know: which registry they come from is not known | Nothing: ask for the editor in an issue |

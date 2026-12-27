@@ -236,7 +236,16 @@ func Collect(env inventory.Env, cfg contract.Config, host string, now time.Time)
 	if len(files) > 0 {
 		cs = append(cs, inventory.Lockfiles{Files: files})
 	}
+	if n := denoLocks(files); n > 0 {
+		in.NotVerif = append(in.NotVerif, fileCount("lockfile:deno", "unsupported", n))
+	}
 	r := inventory.Collect(env, cs)
+	if n := len(r.Unpinned); n > 0 {
+		in.NotVerif = append(in.NotVerif, fileCount("lockfile:requirements", "no_lockfile", n))
+	}
+	if n := inventory.PNPMGlobals(env); n > 0 {
+		in.NotVerif = append(in.NotVerif, detailed(contract.NotVerifiable{Machine: Local, Check: "global:pnpm", Reason: "unsupported"}, "count_packages", strconv.Itoa(n)))
+	}
 	addMCP(r, cands, ar)
 	if ar.Unpinned > 0 {
 		in.NotVerif = append(in.NotVerif, detailed(contract.NotVerifiable{Machine: Local, Check: "mcp:unpinned", Reason: "unpinned"}, "count_mcp", strconv.Itoa(ar.Unpinned)))
@@ -1269,6 +1278,27 @@ func gradleBuilds(why string, n int) contract.NotVerifiable {
 		return detailed(nv, "count_build")
 	}
 	return detailed(nv, "count_builds", strconv.Itoa(n))
+}
+
+// denoLocks counts the deno.lock files, which can hold npm packages and are
+// not read yet.
+func denoLocks(cands []walk.Candidate) int {
+	n := 0
+	for _, c := range cands {
+		if c.Ecosystem == "Deno" {
+			n++
+		}
+	}
+	return n
+}
+
+// fileCount is a not verifiable check that says how many files it is about.
+func fileCount(check, why string, n int) contract.NotVerifiable {
+	nv := contract.NotVerifiable{Machine: Local, Check: check, Reason: why}
+	if n == 1 {
+		return detailed(nv, "count_file")
+	}
+	return detailed(nv, "count_files", strconv.Itoa(n))
 }
 
 // detailed is nv with a detail the app can say in its language.

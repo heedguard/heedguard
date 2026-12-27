@@ -109,6 +109,8 @@ var candidates = map[string]struct{ eco, kind string }{
 	"build.gradle":     {"Maven", "manifest"},
 	"build.gradle.kts": {"Maven", "manifest"},
 	"gradle.lockfile":  {"Maven", "lockfile"},
+	// Deno: read only to count them.
+	"deno.lock": {"Deno", "lockfile"},
 }
 
 // IsCandidate reports whether a file name is one the inventory reads, with
@@ -152,7 +154,7 @@ type Options struct {
 // Candidate is a lockfile or manifest found.
 type Candidate struct {
 	Path      string
-	Ecosystem string // npm, PyPI, Go, crates.io, RubyGems, Maven
+	Ecosystem string // npm, PyPI, Go, crates.io, RubyGems, Maven, Deno
 	Kind      string // lockfile, manifest
 	Repo      string // root of the innermost repo holding it, or ""
 	ModTime   time.Time

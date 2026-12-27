@@ -12,7 +12,7 @@ var fuzzFormats = []struct{ source, format, eco string }{
 	{"pypi-lockfile", "uv", "PyPI"}, {"pypi-lockfile", "poetry", "PyPI"}, {"pypi-lockfile", "requirements", "PyPI"},
 	{"go-mod", "go.mod", "Go"}, {"cargo-lockfile", "cargo", "crates.io"}, {"gem-lockfile", "bundler", "RubyGems"}, {"homebrew-formula", "", "Homebrew"}, {"npm", "", "npm"},
 	{"runtime", "", "Node"}, {"runtime", "", "CPython"}, {"runtime", "", "Go"},
-	{"pipx", "", "PyPI"}, {"cargo-install", "", "crates.io"}, {"gem-installed", "", "RubyGems"}, {"go-binary", "", "Go"},
+	{"pipx", "", "PyPI"}, {"uv-tool", "", "PyPI"}, {"cargo-install", "", "crates.io"}, {"gem-installed", "", "RubyGems"}, {"go-binary", "", "Go"},
 }
 
 // FuzzCommand feeds hostile names, versions, paths, workspaces and ranges

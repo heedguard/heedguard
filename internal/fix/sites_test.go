@@ -124,7 +124,7 @@ func TestFixedPerLocation(t *testing.T) {
 	}
 }
 
-// One site per global tool: a pipx environment, a crate cargo installed,
+// One site per global tool: a pipx or uv tool environment, a crate cargo installed,
 // the gem folder of a Ruby; gems of one folder share one command.
 func TestGlobalSites(t *testing.T) {
 	now := time.Date(2026, 12, 12, 0, 0, 0, 0, time.UTC)
@@ -136,7 +136,13 @@ func TestGlobalSites(t *testing.T) {
 	pipx := Location{Ecosystem: "PyPI", Name: "requests", Version: "2.25.0", Source: "pipx", Owner: "httpie",
 		Path: "/Users/a/.local/pipx/venvs/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA", Entry: depscope.Entry{Relation: depscope.Transitive}}
 	cargo := Location{Ecosystem: "crates.io", Name: "mdbook", Version: "0.4.4", Source: "cargo-install", Owner: "mdbook", Path: "/Users/a/.cargo/.crates2.json"}
+	uv := func(name, fx string, rel string) Item {
+		loc := Location{Ecosystem: "PyPI", Name: name, Version: "1.0.0", Source: "uv-tool", Owner: "black",
+			Path: "/Users/a/.local/share/uv/tools/black/lib/python3.12/site-packages/" + name + "-1.0.0.dist-info/METADATA", Entry: depscope.Entry{Relation: rel}}
+		return Item{Finding: "F-uv-" + name, Loc: loc, Plan: For([]*advisories.Record{record("U-"+name, "PyPI", name, intro("0"), fixed(fx))}, loc)}
+	}
 	items := []Item{gem("rack", "2.2.8"), gem("rexml", "3.3.9"),
+		uv("black", "24.3.0", depscope.Direct), uv("click", "8.1.0", depscope.Transitive), uv("pathspec", "1.0.1", depscope.Transitive),
 		{Finding: "F-p", Loc: pipx, Plan: For([]*advisories.Record{record("P", "PyPI", "requests", intro("0"), fixed("2.31.0"))}, pipx)},
 		{Finding: "F-c", Loc: cargo, Plan: For([]*advisories.Record{record("C", "crates.io", "mdbook", intro("0"), fixed("0.4.5"))}, cargo)}}
 	sites, _ := Sites(items, nil, "local", now)
@@ -150,6 +156,7 @@ func TestGlobalSites(t *testing.T) {
 	}
 	want := map[string]string{
 		"global chruby gems 3.4.2 /Users/a/.gem/ruby/3.4.2": `'/Users/a/.rubies/ruby-3.4.2/bin/gem' install --install-dir '/Users/a/.gem/ruby/3.4.2' 'rack:2.2.8' 'rexml:3.3.9'`,
+		"global black /Users/a/.local/share/uv/tools/black": `uv tool upgrade 'black>=24.3.0' && uv tool upgrade 'black' --upgrade-package 'click>=8.1.0' --upgrade-package 'pathspec>=1.0.1'`,
 		"global httpie /Users/a/.local/pipx/venvs/httpie":   `pipx runpip 'httpie' install 'requests==2.31.0'`,
 		"global mdbook /Users/a/.cargo/bin/mdbook":          `cargo install --locked 'mdbook@0.4.5'`,
 	}
@@ -157,6 +164,23 @@ func TestGlobalSites(t *testing.T) {
 		if got[k] != w {
 			t.Errorf("%s: %q, want %q (sites %v)", k, got[k], w, got)
 		}
+	}
+}
+
+// uv lock takes one package per --upgrade-package, so a command for several
+// repeats it.
+func TestUVLockSiteRepeatsTheOption(t *testing.T) {
+	var items []Item
+	for _, name := range []string{"requests", "jinja2"} {
+		loc := Location{Ecosystem: "PyPI", Name: name, Version: "1.0.0", Source: "pypi-lockfile", Format: "uv", Path: "/code/x/uv.lock",
+			Entry: depscope.Entry{Relation: depscope.Direct, RangesKnown: true, Ranges: []string{">=1"}, Declared: []string{">=1"}}}
+		items = append(items, Item{Finding: "F-" + name, Loc: loc, Repo: "/code/x",
+			Plan: For([]*advisories.Record{record("R-"+name, "PyPI", name, intro("0"), fixed("1.2.0"))}, loc)})
+	}
+	sites, _ := Sites(items, []walk.Repo{{Root: "/code/x"}}, "local", time.Now())
+	want := `cd -- '/code/x' && uv lock --upgrade-package 'jinja2==1.2.0' --upgrade-package 'requests==1.2.0'`
+	if len(sites) != 1 || sites[0].Command == nil || sites[0].Command.Text != want {
+		t.Errorf("%+v", sites)
 	}
 }
 
