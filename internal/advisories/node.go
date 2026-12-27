@@ -123,6 +123,9 @@ type feed struct {
 	// changed; zero, on every update.
 	every time.Duration
 	max   int64
+	// rev goes up when parse reads the same file differently: a copy of
+	// another rev is downloaded again even if the file did not change.
+	rev int
 	// parse turns the file into records; old is the current copy, nil
 	// on the first download. An error rejects the whole file.
 	parse func(body []byte, old map[string]*Record) (map[string]*Record, int, error)
@@ -171,7 +174,7 @@ func (u *Updater) syncFeed(ctx context.Context, wm watermark, f feed) (res Resul
 	if f.accept != "" {
 		hdr["Accept"] = f.accept
 	}
-	if ok && m.ETag != "" {
+	if ok && m.ETag != "" && m.Rev == f.rev {
 		hdr["If-None-Match"] = m.ETag
 	}
 	resp, err := u.get(ctx, f.url, hdr)
@@ -249,7 +252,7 @@ func (u *Updater) syncFeed(ctx context.Context, wm watermark, f feed) (res Resul
 	if err := u.checkIntegrity(res.Name, wm, newest, n); err != nil {
 		return fail(err)
 	}
-	nm := ecoMeta{Cursor: newest, CursorIDs: atNewest, ETag: resp.Header.Get("ETag"), Records: n, Newest: newest}
+	nm := ecoMeta{Cursor: newest, CursorIDs: atNewest, ETag: resp.Header.Get("ETag"), Records: n, Newest: newest, Rev: f.rev}
 	if f.every > 0 {
 		nm.Fetched = now
 	}
