@@ -1,11 +1,18 @@
 import Foundation
 
 extension PanelText {
+    /// The first ten, and how many more: a Python can have hundreds of
+    /// packages.
+    static func few(_ s: [String]) -> [String] {
+        s.count > 11 ? Array(s.prefix(10)) + ["+\(s.count - 10)"] : s
+    }
+
     /// What installs a runtime's version again once it is removed:
     /// the Volta tools pinned to it, which its command installs again, and
     /// the projects whose package.json names it, which only the user can
     /// change. Of a Python, the virtual environments that stop working
-    /// without it. nil when nothing asks for it.
+    /// without it, and of any runtime the packages deleted with it. nil when
+    /// nothing asks for it.
     public func pins(_ loc: FindingDetail.Location) -> String? {
         let pins = loc.pinnedBy ?? []
         let tools = pins.filter { $0.kind == "volta-tool" }.compactMap { p -> String? in
@@ -30,6 +37,11 @@ extension PanelText {
         }
         let envs = pins.filter { $0.kind == "python-env" }.map { tildePath($0.path) }
         if !envs.isEmpty { out.append(l("pins.envs", list(envs))) }
+        let packages = pins.filter { $0.kind == "runtime-package" }.compactMap { p -> String? in
+            guard let name = p.name else { return nil }
+            return p.version.map { "\(name) \($0)" } ?? name
+        }
+        if !packages.isEmpty { out.append(l("pins.packages", list(Self.few(packages)))) }
         // Whatever the location says of it, the manager goes on asking for
         // the version it has as default.
         for p in pins where p.kind == "runtime-default" {

@@ -163,6 +163,7 @@ var Texts = map[string]string{
 	"cargo_incompatible":     "%s %s is not semver-compatible with %s, and Cargo asks for compatible versions unless told otherwise: %s must ask for it first",
 	"removed_from":           "removed from %s",
 	"run_update":             "run heedguard update",
+	"runtime_packages":       "install %s, install again on it the packages you need from %s and only then remove it: they are deleted with it",
 	"running_kernel":         "the running kernel: upgrade the server's packages, then restart it into kernel %s or later",
 	"s1_dnf":                 "no dnf-automatic timer installs updates",
 	"s1_not_installed":       "unattended-upgrades is not installed",

@@ -248,6 +248,7 @@ func Collect(env inventory.Env, cfg contract.Config, host string, now time.Time)
 	in.voltaPins(env.VoltaHome, cands)
 	in.defaultPins(env)
 	in.pythonPins(env, pyEnvs)
+	in.packagePins()
 	in.missingRoots(roots)
 	in.ReadAt = time.Now()
 	if in.ReadAt.Before(now) {

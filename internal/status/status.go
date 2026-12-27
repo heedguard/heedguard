@@ -83,6 +83,7 @@ var messages = map[string]string{
 	"run_on":           "run it on %s",
 	"no_command":       "no command: %s",
 	"used_by":          "used by: %s",
+	"inside":           "installed in it: %s",
 	"nv":               "Not verifiable: %d (heedguard status --json lists them)",
 	"more":             "… and %d more",
 	"pending":          "pending confirmation in the app",
@@ -282,9 +283,15 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 					}
 				} else if why := fd.Locations[0].CommandUnavailable; why != "" {
 					say("          ", fmt.Sprintf(m["no_command"], why), 12)
-					if u := users(fd.Locations[0], home); u != "" && !usersSaid {
-						usersSaid = true
-						say("          ", fmt.Sprintf(m["used_by"], u), 12)
+					if !usersSaid {
+						envs, pkgs := users(fd.Locations[0], home)
+						if envs != "" {
+							say("          ", fmt.Sprintf(m["used_by"], envs), 12)
+						}
+						if pkgs != "" {
+							say("          ", fmt.Sprintf(m["inside"], pkgs), 12)
+						}
+						usersSaid = envs != "" || pkgs != ""
 					}
 				}
 			}
@@ -300,18 +307,25 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 	}
 }
 
-// users are the virtual environments that run on a Python, at most five.
-func users(l contract.Location, home string) string {
-	var out []string
+// users are what a runtime's removal would break or delete, at most five of
+// each: the virtual environments that run on it and the packages inside.
+func users(l contract.Location, home string) (envs, pkgs string) {
+	var es, ps []string
 	for _, p := range l.PinnedBy {
-		if p.Kind == contract.PinPythonEnv {
-			out = append(out, shorten(p.Path, home))
+		switch p.Kind {
+		case contract.PinPythonEnv:
+			es = append(es, shorten(p.Path, home))
+		case contract.PinRuntimePackage:
+			ps = append(ps, strings.TrimSpace(p.Name+" "+p.Version))
 		}
 	}
-	if n := len(out) - 5; n > 0 {
-		out = append(out[:5], fmt.Sprintf("+%d", n))
+	join := func(s []string) string {
+		if n := len(s) - 5; n > 0 {
+			s = append(s[:5], fmt.Sprintf("+%d", n))
+		}
+		return strings.Join(s, ", ")
 	}
-	return strings.Join(out, ", ")
+	return join(es), join(ps)
 }
 
 // command prints a fix whole: a shell command with backslash continuations,

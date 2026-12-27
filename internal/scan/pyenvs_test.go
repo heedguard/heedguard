@@ -73,6 +73,12 @@ func TestPythonEnvPins(t *testing.T) {
 		t.Errorf("again: %+v", got)
 	}
 	os.Remove(cfg)
+	pkg := filepath.Join(py, "lib/python3.8/site-packages/rich-14.0.0.dist-info")
+	os.MkdirAll(pkg, 0o755)
+	if got := again(); len(got) != 1 || got[0].Kind != contract.PinRuntimePackage || got[0].Name != "rich" {
+		t.Errorf("a package: %+v", got)
+	}
+	os.Remove(pkg)
 	if got := again(); len(got) != 0 {
 		t.Errorf("environment gone: %+v", got)
 	}

@@ -45,6 +45,20 @@ func (in *Input) pythonPins(env inventory.Env, found []string) {
 	}
 }
 
+// packagePins tells each runtime of the other version managers which
+// packages are inside it: they are deleted with it.
+func (in *Input) packagePins() {
+	for i := range in.Packages {
+		p := &in.Packages[i]
+		if p.Source != "runtime" || p.Manager == "volta" || p.Machine != "" {
+			continue
+		}
+		if rt := map[string]string{"Node": "node", "CPython": "python", "Go": "go"}[p.Ecosystem]; rt != "" {
+			p.PinnedBy = append(p.PinnedBy, inventory.RuntimePackages(rt, p.Path)...)
+		}
+	}
+}
+
 // defaultPins tells each runtime of the other version managers that it is
 // their default version.
 func (in *Input) defaultPins(env inventory.Env) {

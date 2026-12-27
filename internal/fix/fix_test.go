@@ -689,3 +689,23 @@ func TestPythonEnvsHaveNoCommand(t *testing.T) {
 		}
 	}
 }
+
+// The packages inside a runtime would be deleted with it.
+func TestRuntimePackagesHaveNoCommand(t *testing.T) {
+	for _, c := range []struct{ eco, name, old, fixed, manager, says string }{
+		{"Node", "node", "22.22.2", "22.23.4", "nvm", "Node.js 22.23.4"},
+		{"Node", "node", "22.22.2", "22.23.4", "fnm", "Node.js 22.23.4"},
+		{"CPython", "python", "3.12.4", "3.12.14", "pyenv", "Python 3.12.14"},
+		{"Go", "stdlib", "1.26.0", "1.26.1", "mise", "Go 1.26.1"},
+	} {
+		recs := []*advisories.Record{record("R", c.eco, c.name, intro("0"), fixed(c.fixed))}
+		l := Location{Ecosystem: c.eco, Name: c.name, Version: c.old, Source: "runtime", Manager: c.manager, Path: "/p"}
+		if p := For(recs, l); p.Command == nil {
+			t.Errorf("%s: %+v", c.manager, p)
+		}
+		l.PinnedBy = []contract.Pin{{Kind: contract.PinRuntimePackage, Name: "cowsay", Version: "1.6.0", Path: "/p/cowsay"}}
+		if p := For(recs, l); p.Command != nil || p.Reason.Code != "runtime_packages" || !slices.Equal(p.Reason.Args, []string{c.says, c.old}) || len(p.PinnedBy) != 1 {
+			t.Errorf("%s with a package: %+v", c.manager, p)
+		}
+	}
+}

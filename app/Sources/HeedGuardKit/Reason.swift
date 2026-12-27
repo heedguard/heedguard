@@ -17,7 +17,7 @@ extension PanelText {
         "update_macos": true, "update_safari": true, "update_app": true,
         "gem_ruby_unknown": true, "go_installer": true, "go_stdlib_binary": true, "go_toolchain": true,
         "nvm_install": true, "running_kernel": true, "ubuntu_pro": true, "unknown_manager": true,
-        "gemfile_limits": true, "npm6_regenerate": true, "volta_steps": true, "python_envs": true,
+        "gemfile_limits": true, "npm6_regenerate": true, "volta_steps": true, "python_envs": true, "runtime_packages": true,
         "folder_moved": false, "go_binary": false, "go_stdlib": false, "mcp_remove": false,
         "nvm_uninstall": false, "outside_project": false, "python_env": false, "unknown_editor": false,
         "workspace_run": false,

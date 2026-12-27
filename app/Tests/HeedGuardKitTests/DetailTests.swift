@@ -434,15 +434,18 @@ private let utc: Calendar = {
     let doc = try variant { d in
         findings(&d) { f in
             guard f["id"] as? String == "F-9ZC1WE5YPA", var locs = f["locations"] as? [[String: Any]] else { return }
-            locs[0]["pinned_by"] = [["kind": "python-env", "path": home + "/code/app/.venv"]]
+            locs[0]["pinned_by"] = [["kind": "python-env", "path": home + "/code/app/.venv"],
+                                    ["kind": "runtime-package", "name": "rich", "version": "14.0.0", "path": "/r"], ["kind": "runtime-package", "name": "gopls", "path": "/g"]]
             f["locations"] = locs
         }
     }
     let row = try #require(Panel(doc, now: fixtureNow).machines.flatMap { $0.urgent + $0.warning + $0.info }.first { $0.finding.id == "F-9ZC1WE5YPA" })
     let d = FindingDetail(row)
-    #expect(es.pins(d.locations[0]) == "Entornos virtuales que la usan: ~/code/app/.venv. Dejan de funcionar al retirarla: vuelve a crearlos antes con la versión nueva.")
+    #expect(es.pins(d.locations[0]) == "Entornos virtuales que la usan: ~/code/app/.venv. Dejan de funcionar al retirarla: vuelve a crearlos antes con la versión nueva. Paquetes instalados en ella: rich 14.0.0 y gopls. Se borran con ella: instala antes en la versión nueva los que necesites.")
+    #expect(PanelText.few((1...12).map(String.init)).suffix(2) == ["10", "+2"])
     #expect(en.pins(d.locations[0])?.hasPrefix("Virtual environments that run on it: ~/code/app/.venv.") == true)
     #expect(es.claudePrompt(ClaudeSend(row.finding)).contains("Entornos virtuales que la usan: `~/code/app/.venv`."))
+    #expect(es.claudePrompt(ClaudeSend(row.finding)).contains("Paquetes instalados en ella: `rich 14.0.0` y `gopls`."))
 }
 
 private func row_(_ id: String) throws -> Row { try row(id) }
