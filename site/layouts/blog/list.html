@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="posts wrap">
+  <h1>{{ .Title }}</h1>
+  <ul>
+    {{- range .RegularPages.ByDate.Reverse }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <p>{{ .Description }}</p>
+      <p class="small"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{ end }}
