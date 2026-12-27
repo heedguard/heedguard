@@ -76,6 +76,7 @@ Packages installed with the system's package manager, read over SSH without root
 | `no_lockfile`, `unsupported` | Gradle builds; `unsupported` is also a setting that could not be checked | Its detail says why |
 | `unpinned` | An MCP server without a fixed version | Pin it |
 | `system_ruby` | Gems of Apple's Ruby | Use another Ruby |
+| `unknown_editor` | Extensions of an editor based on VS Code that HeedGuard does not know: which registry they come from is not known | Nothing: ask for the editor in an issue |
 | `requires_root` | Only root can read it | Check it yourself on the server |
 | `not_attributable` | A port that no package could be tied to | Check what listens there |
 

@@ -241,6 +241,9 @@ func Collect(env inventory.Env, cfg contract.Config, host string, now time.Time)
 	if ar.Unpinned > 0 {
 		in.NotVerif = append(in.NotVerif, detailed(contract.NotVerifiable{Machine: Local, Check: "mcp:unpinned", Reason: "unpinned"}, "count_mcp", strconv.Itoa(ar.Unpinned)))
 	}
+	for _, ed := range inventory.UnknownEditors(env) {
+		in.NotVerif = append(in.NotVerif, detailed(contract.NotVerifiable{Machine: Local, Check: "extensions:" + ed.Folder, Reason: "unknown_editor"}, "count_extensions", strconv.Itoa(ed.Extensions)))
+	}
 	if n := inventory.SystemGems(env); n > 0 {
 		in.NotVerif = append(in.NotVerif, detailed(contract.NotVerifiable{Machine: Local, Check: "gems:system-ruby", Reason: "system_ruby"}, "count_gems", strconv.Itoa(n)))
 	}

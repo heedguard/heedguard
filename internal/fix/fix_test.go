@@ -9,6 +9,7 @@ import (
 	"github.com/heedguard/heedguard/internal/advisories"
 	"github.com/heedguard/heedguard/internal/contract"
 	"github.com/heedguard/heedguard/internal/depscope"
+	"github.com/heedguard/heedguard/internal/inventory"
 	"github.com/heedguard/heedguard/internal/match"
 )
 
@@ -373,6 +374,15 @@ func checkSafe(t *testing.T, tpl, text string) {
 	}
 }
 
+// Every editor's program has a command.
+func TestEditorPrograms(t *testing.T) {
+	for _, ed := range inventory.Editors {
+		if ed.Program != "" && !slices.Contains(editorPrograms, ed.Program) {
+			t.Errorf("%s: %q has no command", ed.Name, ed.Program)
+		}
+	}
+}
+
 // An extension is uninstalled with its editor's program, one command per
 // extension; an unknown program or an ID that does not fit gives no
 // command.
@@ -380,6 +390,9 @@ func TestUninstallExtension(t *testing.T) {
 	for _, c := range []struct{ tool, name, want string }{
 		{"code", "Nrwl.angular-console", "code --uninstall-extension 'Nrwl.angular-console'"},
 		{"cursor", "open-vsx.org/sissel.shopify-liquid", "cursor --uninstall-extension 'sissel.shopify-liquid'"},
+		{"kiro", "open-vsx.org/a.b", "kiro --uninstall-extension 'a.b'"},
+		{"antigravity-ide", "open-vsx.org/a.b", "antigravity-ide --uninstall-extension 'a.b'"},
+		{"", "open-vsx.org/a.b", ""},
 		{"rm", "a.b", ""},
 		{"code", "a.b'; rm -rf ~; '", ""},
 		{"code", "-a.b", ""},

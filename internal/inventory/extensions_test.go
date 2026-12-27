@@ -69,3 +69,41 @@ func TestEditorExtensions(t *testing.T) {
 		t.Errorf("checked: %s", s)
 	}
 }
+
+// Every editor's extensions are read, and those of one not known are
+// counted, never taken for checked.
+func TestEditorsKnownAndNot(t *testing.T) {
+	home := t.TempDir()
+	put := func(dir, list string) {
+		t.Helper()
+		os.MkdirAll(filepath.Join(home, dir, "a.b-1.0.0"), 0o755)
+		if err := os.WriteFile(filepath.Join(home, dir, "extensions.json"), []byte(list), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	list := `[{"identifier":{"id":"a.b"},"version":"1.0.0","relativeLocation":"a.b-1.0.0"}]`
+	for _, ed := range Editors {
+		put(ed.Dir, list)
+	}
+	put(".trae/extensions", list)
+	put(".other/extensions", `{"not":"a list"}`)
+	put(".empty/extensions", `[]`)
+	put(".bad name/extensions", list)
+	env := Env{Home: home}
+	r := Collect(env, []Collector{EditorExtensions{}})
+	got := map[string]bool{}
+	for _, p := range r.Packages {
+		got[p.Manager] = p.Kind == "open-vsx"
+	}
+	if len(got) != len(Editors) {
+		t.Errorf("read %v", got)
+	}
+	for _, name := range []string{"Kiro", "Antigravity", "Antigravity IDE", "Positron", "VSCodium Insiders"} {
+		if !got[name] {
+			t.Errorf("%s: not read, or not as Open VSX's", name)
+		}
+	}
+	if u := UnknownEditors(env); len(u) != 1 || u[0] != (UnknownEditor{Folder: ".trae", Extensions: 1}) {
+		t.Errorf("unknown: %+v", u)
+	}
+}

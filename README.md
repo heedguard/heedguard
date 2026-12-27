@@ -108,7 +108,7 @@ heedguard status --json                # the same, for scripts
 | Your repos | Lockfiles anywhere in your home folder: npm, pnpm, Yarn v1 and Bun; Poetry, uv, PDM, Pipenv and `requirements.txt`; Go modules; Cargo; Bundler |
 | Global tools | npm globals, pipx and pip, `cargo install`, gems, Go binaries |
 | Runtimes | Node.js, Python and Go versions installed with Volta, nvm, fnm, pyenv, asdf, mise or uv, including the ones past end of life |
-| Editors | VS Code and compatible editors: extensions with advisories or pulled from the marketplace |
+| Editors | VS Code, Cursor, Windsurf, VSCodium, Kiro, Antigravity and Positron: extensions with advisories or pulled from the marketplace |
 | Linux servers | System packages of Debian, Ubuntu, Alpine, Rocky Linux and AlmaLinux, read over SSH |
 
 Each finding is classified as direct or transitive and as production or development, so a vulnerable test dependency doesn't shout like a production one.

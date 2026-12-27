@@ -67,7 +67,7 @@ func reasonCodes() -> [String: Int] {
 /// Keys built at run time from engine values the panel knows.
 private let dynamicKeys = ["level.urgent", "level.warning", "level.info", "level.not_verifiable"]
     + ["CRITICAL", "HIGH", "MODERATE", "LOW"].map { "severity.\($0)" }
-    + ["requires_root", "no_source", "not_downloaded", "unsupported", "no_lockfile", "system_ruby", "unpinned", "not_attributable", "unreadable", "not_permitted", "cloud_only", "missing"].map { "nv.\($0)" }
+    + ["requires_root", "no_source", "not_downloaded", "unsupported", "no_lockfile", "system_ruby", "unpinned", "not_attributable", "unreadable", "not_permitted", "cloud_only", "missing", "unknown_editor"].map { "nv.\($0)" }
     + ["upgraded", "removed", "config_fixed", "malicious_uninstalled"].map { "resolved.\($0)" }
     + postureRules.map { "posture.\($0)" }
     + reasonCodes().keys.map { "why.\($0)" }
