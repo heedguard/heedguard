@@ -68,6 +68,8 @@ type ecoMeta struct {
 	// downloaded again until that changes. It is the list's time, not the
 	// record's, which sometimes differ.
 	Listed map[string]time.Time `json:"listed,omitempty"`
+	// Rev is the feed.rev the copy was parsed with.
+	Rev int `json:"rev,omitempty"`
 	// Fetched is when a source without an ETag was downloaded.
 	Fetched time.Time `json:"fetched,omitzero"`
 	// Urgency says that a copy of Debian keeps its urgencies.

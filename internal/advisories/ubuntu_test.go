@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path/filepath"
 	"strings"
 	"sync"
 	"testing"
@@ -59,6 +60,30 @@ func TestParseOVAL(t *testing.T) {
 		got = append(got, a.Package.Name+" "+a.Ranges[0].Events[1].Fixed)
 	}
 	eq(t, "kernel", got, []string{"linux-running-6.8.0-generic 6.8.0-90", "linux-running-6.8.0-generic-64k 6.8.0-90", "linux-running-6.8.0-raspi 6.8.0-1040"})
+
+	// Canonical's priority decides, but a high one with a critical score is
+	// critical.
+	for _, c := range []struct{ priority, scores, want string }{
+		{"High", "9.9", "CRITICAL"},
+		{"High", "5.0 9.0", "CRITICAL"},
+		{"High", "8.9", "HIGH"},
+		{"High", "", "HIGH"},
+		{"High", "99 NaN Inf x", "HIGH"},
+		{"Medium", "9.9", "MODERATE"},
+		{"Low", "10.0", "LOW"},
+		{"Critical", "7.0", "CRITICAL"},
+	} {
+		adv := "<severity>" + c.priority + "</severity>"
+		for _, s := range strings.Fields(c.scores) {
+			adv += `<cve priority="high" cvss_score="` + s + `">CVE-2026-0001</cve>`
+		}
+		doc := strings.Replace(string(plain), "<severity>Medium</severity>", adv, 1)
+		recs, _, err := parseOVAL("Ubuntu:noble", "noble", strings.NewReader(doc))
+		if err != nil {
+			t.Fatal(err)
+		}
+		eq(t, c.priority+" "+c.scores, recs["USN-8093-1"].DatabaseSpecific.Severity, c.want)
+	}
 
 	// Another release's file, or one without notices, is rejected whole.
 	if _, _, err := parseOVAL("Ubuntu:jammy", "jammy", strings.NewReader(string(plain))); err == nil || !strings.Contains(err.Error(), "not for jammy") {
@@ -118,6 +143,25 @@ func TestUbuntuUpdate(t *testing.T) {
 	e.now = e.now.Add(time.Hour)
 	r = run()
 	eq(t, "unchanged", r.Mode, "unchanged")
+
+	// A copy an older version parsed is downloaded again, though the file is
+	// the same.
+	meta := filepath.Join(e.u.dir, ecoDir("Ubuntu:noble"), "meta.json")
+	b, err := os.ReadFile(meta)
+	if err != nil {
+		t.Fatal(err)
+	}
+	old := strings.Replace(string(b), `"rev": 1`, `"rev": 0`, 1)
+	if old == string(b) {
+		t.Fatalf("no rev in %s", b)
+	}
+	if err := os.WriteFile(meta, []byte(old), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	e.now = e.now.Add(time.Hour)
+	eq(t, "older parser", run().Mode, "full")
+	e.now = e.now.Add(time.Hour)
+	eq(t, "unchanged again", run().Mode, "unchanged")
 
 	// Another release cannot be named into a path or a URL.
 	if _, err := e.u.Run(context.Background(), e.st, []string{"Ubuntu:../noble"}, RunID(e.now)); err == nil {

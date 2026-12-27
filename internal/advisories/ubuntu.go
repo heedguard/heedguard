@@ -19,6 +19,7 @@ import (
 	"regexp"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -45,7 +46,7 @@ const maxOVAL = 512 << 20
 func (u *Updater) syncUbuntu(ctx context.Context, eco string, wm watermark) Result {
 	codename, _ := UbuntuRelease(eco)
 	return u.syncFeed(ctx, wm, feed{
-		name: "usn-" + eco, eco: eco, max: u.MaxOVAL,
+		name: "usn-" + eco, eco: eco, max: u.MaxOVAL, rev: 1,
 		url: u.UbuntuOVALBase + "/com.ubuntu." + codename + ".usn.oval.xml.bz2",
 		parse: func(body []byte, _ map[string]*Record) (map[string]*Record, int, error) {
 			return parseOVAL(eco, codename, bzip2.NewReader(bytes.NewReader(body)))
@@ -71,6 +72,7 @@ type ovalDefinition struct {
 			PublicDate string `xml:"public_date"`
 			CVE        []struct {
 				Vector string `xml:"cvss_vector,attr"`
+				Score  string `xml:"cvss_score,attr"`
 			} `xml:"cve"`
 		} `xml:"advisory"`
 	} `xml:"metadata"`
@@ -237,6 +239,22 @@ var (
 
 var ubuntuSeverity = map[string]string{"negligible": "LOW", "low": "LOW", "medium": "MODERATE", "high": "HIGH", "critical": "CRITICAL"}
 
+// severity is Canonical's priority, which knows how Ubuntu builds the
+// package, except that a high one with a critical CVSS score is critical:
+// Canonical keeps "critical" for very few. A lower priority is not raised.
+func (d *ovalDefinition) severity() string {
+	s := ubuntuSeverity[strings.ToLower(d.Metadata.Advisory.Severity)]
+	if s != "HIGH" {
+		return s
+	}
+	for _, c := range d.Metadata.Advisory.CVE {
+		if v, err := strconv.ParseFloat(c.Score, 64); err == nil && v >= 9 && v <= 10 {
+			return "CRITICAL"
+		}
+	}
+	return s
+}
+
 // ovalDoc is what an OVAL file holds besides its definitions.
 type ovalDoc struct {
 	tests   map[string]dpkgTest
@@ -381,7 +399,7 @@ func ovalRecord(eco string, d *ovalDefinition, tests map[string]dpkgTest, object
 		return nil, false
 	}
 	r.Published, r.Modified = issued.UTC(), issued.UTC() // syncFeed sets Modified
-	r.DatabaseSpecific.Severity = ubuntuSeverity[strings.ToLower(d.Metadata.Advisory.Severity)]
+	r.DatabaseSpecific.Severity = d.severity()
 	sort.Strings(r.Aliases)
 
 	fixed := map[string]string{}
