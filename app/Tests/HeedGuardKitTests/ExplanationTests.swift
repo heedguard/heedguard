@@ -125,3 +125,27 @@ private func finding(kind: String = "advisory", _ reasons: [String], fix: String
     #expect(FindingDetail(r).locations.map(\.path) == ["/r/b/package-lock.json", "/r/a/package-lock.json"])
     #expect(FindingDetail(r).locations.map(\.id) == [0, 1])
 }
+
+/// The advisory lists other versions and includes this one only by saying
+/// "every version": it stays urgent, and the detail says so.
+@Test func malwareThatNamesOtherVersionsSaysSo() throws {
+    func decode(_ locations: String, executed: Bool = false) throws -> FindingsDocument.Finding {
+        try JSONDecoder().decode(FindingsDocument.Finding.self, from: Data("""
+        {"id": "F-1", "kind": "malicious", "level": "urgent", "level_reasons": ["malicious"], "state": "open", "ecosystem": "npm",
+         "package": "p", "executed": \(executed), "locations": [\(locations)]}
+        """.utf8))
+    }
+    let other = #"{"machine": "local", "path": "/r/a/package-lock.json", "version": "4.0.0", "named_versions": ["4.0.1", "4.0.2"], "more_named": 3}"#
+    let listed = #"{"machine": "local", "path": "/r/b/package-lock.json", "version": "4.0.1"}"#
+    let f = try decode(other)
+    #expect(try #require(en.explanation(f)).hasPrefix("The advisory only names 4.0.1, 4.0.2 (+3), and you have 4.0.0."))
+    #expect(try #require(es.explanation(f)).contains("solo nombra 4.0.1, 4.0.2 (+3) y tú tienes 4.0.0"))
+    #expect(en.claudePrompt(ClaudeSend(f)).contains("`4.0.1, 4.0.2 (+3)`, not `4.0.0`"))
+
+    // What is known to be malicious, or to have run, is still said first.
+    for g in [try decode(listed + "," + other), try decode(other, executed: true)] {
+        let text = try #require(en.explanation(g))
+        #expect(text.hasPrefix("This version was published") && text.contains("names 4.0.1, 4.0.2 (+3), not 4.0.0"))
+    }
+    #expect(!(try #require(en.explanation(try decode(listed))).contains("names")))
+}

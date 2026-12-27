@@ -262,6 +262,10 @@ public struct FindingsDocument: Decodable, Sendable {
         /// (YYYY-MM-DD) of the first and last scans that saw it.
         public let seenFrom: String?
         public let seenUntil: String?
+        /// The versions the malware reports list, when `version` is not one
+        /// of them, and how many more they list.
+        public let namedVersions: [String]?
+        public let moreNamed: Int?
 
         enum CodingKeys: String, CodingKey {
             case machine, site, path, version, package, latest, fixed, relation, scope, fixKind = "fix_kind", command
@@ -269,6 +273,7 @@ public struct FindingsDocument: Decodable, Sendable {
             case commandUnavailable = "command_unavailable", unavailableReasons = "command_unavailable_reasons"
             case commandNote = "command_note", noteReasons = "command_note_reasons"
             case pinnedBy = "pinned_by", seenFrom = "seen_from", seenUntil = "seen_until"
+            case namedVersions = "named_versions", moreNamed = "more_named"
         }
     }
 

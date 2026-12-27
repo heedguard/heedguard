@@ -60,6 +60,9 @@ type Location struct {
 	// Advisories lists which of the finding's advisories affect this
 	// version, sorted.
 	Advisories []string
+	// Named are the versions the malware reports list when this is not one
+	// of them (see named).
+	Named []string
 }
 
 // Match is one finding: a package and a group of advisories that share IDs
@@ -300,14 +303,17 @@ func Run(src Source, in Input) Result {
 	for _, a := range ids.Findings {
 		k := subjectKey{a.Subject.Ecosystem, a.Subject.Package, a.Subject.Machine}
 		m := Match{ID: a.ID, Ecosystem: k.eco, Package: k.key, Machine: k.machine, Aliases: a.Aliases}
-		perLoc := map[int][]string{}
+		perLoc, reports := map[int][]string{}, map[int][]*advisories.Record{}
 		for _, h := range hits[k] {
 			if !slices.Contains(a.Advisories, h.rec.ID) {
 				continue
 			}
 			m.Records = append(m.Records, h.rec)
 			for _, i := range h.locs {
-				m.Malicious = m.Malicious || Malicious(h.rec, k.eco, k.key, bySubject[k][i].pkg.Version)
+				if Malicious(h.rec, k.eco, k.key, bySubject[k][i].pkg.Version) {
+					m.Malicious = true
+					reports[i] = append(reports[i], h.rec)
+				}
 				perLoc[i] = append(perLoc[i], h.rec.ID)
 			}
 		}
@@ -315,7 +321,8 @@ func Run(src Source, in Input) Result {
 		for i, advs := range perLoc {
 			p := bySubject[k][i].pkg
 			sort.Strings(advs)
-			m.Locations = append(m.Locations, Location{Machine: p.Machine, Path: p.Location, Version: p.Version, Relation: p.Relation, Scope: p.Scope, Advisories: advs})
+			m.Locations = append(m.Locations, Location{Machine: p.Machine, Path: p.Location, Version: p.Version, Relation: p.Relation, Scope: p.Scope, Advisories: advs,
+				Named: named(reports[i], k.eco, k.key, p.Version)})
 		}
 		sort.Slice(m.Locations, func(i, j int) bool {
 			if m.Locations[i].Path != m.Locations[j].Path {

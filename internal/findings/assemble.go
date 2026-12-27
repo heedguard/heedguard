@@ -16,6 +16,9 @@ import (
 
 var compare = match.Compare
 
+// maxNamed is how many of the versions a malware report lists are kept.
+const maxNamed = 5
+
 // Located is one location of a match with its plan and site.
 type Located struct {
 	Machine  string
@@ -108,6 +111,10 @@ func Assemble(m match.Match, locs []Located, kev map[string]advisories.KEVEntry,
 			FixKind: l.Plan.Kind, Command: l.Plan.Command, CommandUnavailable: l.Plan.Unavailable, UnavailableReasons: contract.Reasons(l.Plan.Reason),
 			PinnedBy: l.Plan.PinnedBy, SeenFrom: l.SeenFrom, SeenUntil: l.SeenUntil,
 			Fixed: l.Plan.Fixed, FixedMajor: fix.Major(m.Ecosystem, l.Location.Version, l.Plan.Fixed),
+		}
+		cl.NamedVersions = l.Location.Named
+		if n := len(cl.NamedVersions); n > maxNamed {
+			cl.NamedVersions, cl.MoreNamed = cl.NamedVersions[:maxNamed], n-maxNamed
 		}
 		if cl.Command != nil {
 			cl.CommandUnavailable, cl.UnavailableReasons = "", nil

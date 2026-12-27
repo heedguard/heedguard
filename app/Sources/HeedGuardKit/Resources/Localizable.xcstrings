@@ -2980,6 +2980,23 @@
         }
       }
     },
+    "claude.unnamed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Versions the advisory names:** %1$@, not %2$@. It also says that every version is affected."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Versiones que nombra el aviso:** %1$@, no %2$@. También dice que afecta a todas."
+          }
+        }
+      }
+    },
     "claude.what": {
       "extractionState": "manual",
       "localizations": {
@@ -4559,6 +4576,23 @@
         }
       }
     },
+    "explain.malicious_also_unnamed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The advisory names %1$@, not %2$@, but it also says that every version is affected."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El aviso nombra %1$@, no %2$@, pero también dice que afecta a todas las versiones."
+          }
+        }
+      }
+    },
     "explain.malicious_executed": {
       "extractionState": "manual",
       "localizations": {
@@ -4589,6 +4623,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esta versión se publicó para robar datos o hacer daño. Ya no está instalada, pero lo estuvo antes de que saliera el aviso y su código pudo ejecutarse: revisa y rota las credenciales que eran accesibles desde esa máquina. HeedGuard no puede comprobar si lo has hecho."
+          }
+        }
+      }
+    },
+    "explain.malicious_unnamed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The advisory only names %1$@, and you have %2$@. It also says that every version is affected, so treat yours as malicious until you have checked: uninstall it and rotate the credentials that machine can reach."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El aviso solo nombra %1$@ y tú tienes %2$@. También dice que afecta a todas las versiones, así que trata la tuya como maliciosa hasta comprobarlo: desinstálala y rota las credenciales accesibles desde esa máquina."
           }
         }
       }

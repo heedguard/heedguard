@@ -1,6 +1,7 @@
 package match
 
 import (
+	"slices"
 	"testing"
 
 	"github.com/heedguard/heedguard/internal/advisories"
@@ -60,6 +61,40 @@ func TestMalicious(t *testing.T) {
 		}
 		if got := Malicious(r, "npm", "p", c.version); got != c.want {
 			t.Errorf("%s: %v", c.name, got)
+		}
+	}
+}
+
+// What a malware report lists is said when the installed version is only
+// in it through a range of every version.
+func TestNamed(t *testing.T) {
+	type ev = advisories.Event
+	all := []ev{{Introduced: "0"}}
+	rec := func(versions []string, evs ...[]ev) *advisories.Record {
+		a := advisories.Affected{Package: advisories.Package{Ecosystem: "npm", Name: "p"}, Versions: versions}
+		for _, e := range evs {
+			a.Ranges = append(a.Ranges, advisories.Range{Type: "SEMVER", Events: e})
+		}
+		return &advisories.Record{ID: "MAL-2026-1", Affected: []advisories.Affected{a}}
+	}
+	for _, c := range []struct {
+		name    string
+		reports []*advisories.Record
+		want    []string
+	}{
+		{"every version, and one listed", []*advisories.Record{rec([]string{"4.0.1"}, all)}, []string{"4.0.1"}},
+		{"sorted as versions, once each", []*advisories.Record{rec([]string{"4.0.10", "4.0.9"}, all), rec([]string{"4.0.9"}, all)}, []string{"4.0.9", "4.0.10"}},
+		{"it is listed", []*advisories.Record{rec([]string{"4.0.0", "4.0.1"}, all)}, nil},
+		{"listed with another spelling", []*advisories.Record{rec([]string{"v4.0.0", "4.0.1"}, all)}, nil},
+		{"none listed", []*advisories.Record{rec(nil, all)}, nil},
+		{"another report lists none", []*advisories.Record{rec([]string{"4.0.1"}, all), rec(nil, all)}, nil},
+		{"another report lists it", []*advisories.Record{rec([]string{"4.0.1"}, all), rec([]string{"4.0.0"})}, nil},
+		{"a narrower range reaches it", []*advisories.Record{rec([]string{"4.0.1"}, all, []ev{{Introduced: "3.0.0"}, {Fixed: "4.0.2"}})}, nil},
+		{"what is listed is no version", []*advisories.Record{rec([]string{"$(id)"}, all)}, nil},
+		{"no report", nil, nil},
+	} {
+		if got := named(c.reports, "npm", "p", "4.0.0"); !slices.Equal(got, c.want) {
+			t.Errorf("%s: %q, want %q", c.name, got, c.want)
 		}
 	}
 }
