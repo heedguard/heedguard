@@ -12,7 +12,7 @@ extension PanelText {
     /// the projects whose package.json names it, which only the user can
     /// change. Of a Python, the virtual environments that stop working
     /// without it, and of any runtime the packages deleted with it. nil when
-    /// nothing asks for it.
+    /// nothing asks for it, unless its steps talk about what does.
     public func pins(_ loc: FindingDetail.Location) -> String? {
         let pins = loc.pinnedBy ?? []
         let tools = pins.filter { $0.kind == "volta-tool" }.compactMap { p -> String? in
@@ -27,11 +27,11 @@ extension PanelText {
         var out: [String] = []
         // With a command, the projects go first: they must change before
         // it, or it does not last.
-        if loc.command != nil, !projects.isEmpty { out.append(l("pins.projects_first", list(projects))) }
+        if loc.command != nil, !projects.isEmpty { out.append(l("pins.projects_first", list(Self.few(projects)))) }
         if !tools.isEmpty {
             out.append(loc.command == nil ? l("pins.tools_manual", list(tools)) : l("pins.tools", list(tools)))
         }
-        if loc.command == nil, !projects.isEmpty { out.append(l("pins.projects", list(projects))) }
+        if loc.command == nil, !projects.isEmpty { out.append(l("pins.projects", list(Self.few(projects)))) }
         if !leftovers.isEmpty {
             out.append(loc.command == nil ? l("pins.leftover_manual", list(leftovers)) : l("pins.leftover", list(leftovers)))
         }
@@ -46,6 +46,10 @@ extension PanelText {
         // the version it has as default.
         for p in pins where p.kind == "runtime-default" {
             if let name = p.name { out.append(l("pins.default", name, tildePath(p.path))) }
+        }
+        // Its steps say to move what uses it: say so when there is nothing.
+        if out.isEmpty, loc.command == nil, loc.unavailableReasons?.contains(where: { $0.code == "volta_steps" }) == true {
+            return l("pins.none")
         }
         return out.isEmpty ? nil : out.joined(separator: " ")
     }

@@ -3,6 +3,7 @@ package status
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"os"
 	"os/exec"
 	"regexp"
@@ -251,5 +252,45 @@ func TestNamed(t *testing.T) {
 	l := contract.Location{Version: "4.0.0", NamedVersions: []string{"4.0.1", "4.0.2"}, MoreNamed: 3}
 	if got := Named(l); !strings.HasPrefix(got, "the advisory names 4.0.1, 4.0.2 and 3 more, not 4.0.0,") {
 		t.Errorf("%q", got)
+	}
+}
+
+// Several findings of one Volta Node: the steps go once, with the repos and
+// the tools to move, and the other findings point to the first.
+func TestPrintSaysOnceWhatUsesAVoltaNode(t *testing.T) {
+	const site, steps = "s-volta", "install Node.js 22.24.0 with Volta and remove 22.23.4"
+	var pins []contract.Pin
+	for i := range 12 {
+		pins = append(pins, contract.Pin{Kind: "volta-project", Path: fmt.Sprintf("/Users/ana/code/app-%02d", i)})
+	}
+	pins = append(pins, contract.Pin{Kind: "volta-tool", Name: "vercel", Version: "58.5.1", Path: "/v.json"})
+	f := example(t)
+	f.Sites = []contract.Site{{ID: site, Kind: "global", Path: "/Users/ana/.volta/tools/image/node/22.23.4"}}
+	f.Findings = nil
+	for _, id := range []string{"F-AAAAAAAAAA", "F-BBBBBBBBBB", "F-CCCCCCCCCC"} {
+		f.Findings = append(f.Findings, contract.Finding{ID: id, Kind: "advisory", Level: "warning", State: "open", CountsForIcon: true, Package: "node",
+			Locations: []contract.Location{{Site: site, Version: "22.23.4", CommandUnavailable: steps, PinnedBy: pins,
+				UnavailableReasons: []contract.Reason{{Code: "volta_steps"}}}}})
+	}
+	print := func() string {
+		var b bytes.Buffer
+		Print(&b, f, fresh, "/Users/ana")
+		return strings.Join(strings.Fields(b.String()), " ")
+	}
+	out := print()
+	for want, n := range map[string]int{
+		steps: 1, "no command: same as " + ShortID("F-AAAAAAAAAA"): 2,
+		"change volta.node in the package.json of: ~/code/app-00, ": 1, "~/code/app-09, +2": 1, "app-10": 0,
+		"Volta tools that run on it, to install again: vercel 58.5.1": 1, "nothing found": 0,
+	} {
+		if got := strings.Count(out, want); got != n {
+			t.Errorf("%q %d times, want %d:\n%s", want, got, n, out)
+		}
+	}
+	for i := range f.Findings {
+		f.Findings[i].Locations[0].PinnedBy = nil
+	}
+	if out := print(); strings.Count(out, "nothing found that asks Volta for this version") != 1 {
+		t.Errorf("does not say that nothing asks for it:\n%s", out)
 	}
 }

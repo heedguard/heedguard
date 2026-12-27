@@ -222,6 +222,8 @@ private let utc: Calendar = {
     let volta = try detail([[["code": "volta_steps", "args": ["22.23.4", "22.10.0"]]]])
     #expect(es.detail(volta.row).hasPrefix("instala Node.js 22.23.4 con Volta y retira la 22.10.0"))
     #expect(es.unavailable(volta.locations[0], in: volta) == nil)
+    #expect(es.pins(volta.locations[0]) == "No se ha encontrado ningún proyecto ni herramienta de Volta que pida esta versión.")
+    #expect(es.pins(why.locations[0]) == nil)
     let gem = try detail([[["code": "gemfile_limits", "args": ["activesupport", "8.0.5.2", "tzinfo (~> 1.2)"]]]])
     #expect(en.detail(gem.row).hasPrefix("update activesupport to 8.0.5.2 with Bundler; the Gemfile limits tzinfo (~> 1.2)"))
     let npm6 = try detail([[["code": "npm6_regenerate", "args": ["minimist", "1.2.6"]]]])

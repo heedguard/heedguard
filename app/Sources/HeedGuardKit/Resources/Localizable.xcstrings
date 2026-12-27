@@ -6953,6 +6953,23 @@
         }
       }
     },
+    "pins.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No project or Volta tool was found that asks for this version."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha encontrado ningún proyecto ni herramienta de Volta que pida esta versión."
+          }
+        }
+      }
+    },
     "pins.packages": {
       "extractionState": "manual",
       "localizations": {
