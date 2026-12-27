@@ -13,6 +13,8 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -173,11 +175,21 @@ func (s *Store) Unlock() error {
 // WriteJSON replaces name with v, atomically: temporary file in the same
 // folder, fsync, rename, fsync of the folder. It needs the lock.
 func (s *Store) WriteJSON(name string, v any) error {
-	data, err := json.MarshalIndent(v, "", "  ")
-	if err != nil {
+	if s.lock == nil {
+		return ErrNotLocked
+	}
+	return replaceFile(s.path(name), func(w io.Writer) error { return encodeJSON(w, v) })
+}
+
+// encodeJSON writes what json.MarshalIndent gives, and a newline, without
+// holding the text in memory: findings.json takes megabytes, and
+// MarshalIndent builds it twice.
+func encodeJSON(w io.Writer, v any) error {
+	if err := jsonv2.MarshalWrite(w, v, json.DefaultOptionsV1(), jsontext.WithIndent("  ")); err != nil {
 		return err
 	}
-	return s.WriteFile(name, append(data, '\n'))
+	_, err := io.WriteString(w, "\n")
+	return err
 }
 
 // WriteFile is WriteJSON for bytes already encoded.
@@ -193,6 +205,15 @@ func (s *Store) WriteFile(name string, data []byte) error {
 func WriteAtomic(path string, data []byte) error { return writeAtomic(path, data) }
 
 func writeAtomic(path string, data []byte) error {
+	return replaceFile(path, func(w io.Writer) error {
+		_, err := w.Write(data)
+		return err
+	})
+}
+
+// replaceFile writes a new file next to path and renames it over path once
+// it is whole and on disk. When write fails, path stays as it was.
+func replaceFile(path string, write func(io.Writer) error) error {
 	dir := filepath.Dir(path)
 	tmp, err := os.CreateTemp(dir, "."+filepath.Base(path)+".tmp-*")
 	if err != nil {
@@ -203,7 +224,7 @@ func writeAtomic(path string, data []byte) error {
 		tmp.Close()
 		return err
 	}
-	if _, err := tmp.Write(data); err != nil {
+	if err := write(tmp); err != nil {
 		tmp.Close()
 		return err
 	}
