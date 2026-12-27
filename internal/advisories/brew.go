@@ -129,6 +129,10 @@ func (u *Updater) syncHomebrew(ctx context.Context, wm watermark) (res Result) {
 		}
 	}
 	sort.Strings(atNewest)
+	if laggingCopy(wm, m, ok, newest) {
+		res.Mode, res.Records, res.NewestModified, res.SHA256 = "unchanged", m.Records, m.Newest, wm.SHA256
+		return res
+	}
 	if err := u.checkIntegrity(res.Name, wm, newest, len(recs)); err != nil {
 		return fail(err)
 	}

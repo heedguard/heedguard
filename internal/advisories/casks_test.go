@@ -111,3 +111,65 @@ func TestSyncCasks(t *testing.T) {
 		t.Errorf("never downloaded: %v", err)
 	}
 }
+
+// formulae.brew.sh may answer with a file a little older than the copy: the
+// copy stays and it is no error. One much older is rejected.
+func TestSyncCasksKeepsTheNewerCopy(t *testing.T) {
+	now := time.Now().UTC().Truncate(time.Second)
+	date, version := now.Add(-10*time.Minute), "2.0"
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("ETag", `"`+version+`"`)
+		w.Header().Set("Last-Modified", date.Format(http.TimeFormat))
+		w.Write([]byte(`[{"token":"kid3","version":"` + version + `","artifacts":[]}]`))
+	}))
+	defer srv.Close()
+	dir := t.TempDir()
+	st, err := store.New(store.Paths{Data: dir + "/data", Config: dir + "/data", Cache: dir + "/cache"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	u := NewUpdater(st.Paths.Cache)
+	u.HomebrewCaskURL, u.Client = srv.URL, srv.Client()
+	newest := date
+	for _, x := range []struct {
+		version    string
+		date       time.Time
+		mode, kept string
+	}{
+		{"2.0", newest, "full", "2.0"},
+		{"1.9", newest.Add(-14 * time.Second), "unchanged", "2.0"},
+		{"1.8", newest.Add(-brewLag), "unchanged", "2.0"},
+		{"1.7", newest.Add(-brewLag - time.Second), "rejected", "2.0"},
+		{"2.1", newest.Add(time.Minute), "full", "2.1"},
+	} {
+		version, date = x.version, x.date
+		rs, err := u.Run(context.Background(), st, []string{HomebrewCasks}, RunID(now))
+		if (err != nil) != (x.mode == "rejected") {
+			t.Errorf("%s: error %v", x.version, err)
+		}
+		for _, r := range rs {
+			if r.Name == "homebrew-casks" && r.Mode != x.mode {
+				t.Errorf("%s: %s, want %s", x.version, r.Mode, x.mode)
+			}
+		}
+		if casks, err := Open(st.Paths.Cache).Casks(); err != nil || casks["kid3"].Version != x.kept {
+			t.Errorf("%s: %v, the copy has %s, want %s", x.version, err, casks["kid3"].Version, x.kept)
+		}
+	}
+}
+
+// A copy a little older than the date on record, when the copy itself is
+// gone or older than that, is still rejected.
+func TestLaggingCopyNeedsTheNewerOne(t *testing.T) {
+	at := time.Date(2026, 12, 27, 7, 6, 28, 0, time.UTC)
+	wm, older := watermark{NewestModified: at}, at.Add(-time.Minute)
+	if !laggingCopy(wm, ecoMeta{Newest: at}, true, older) {
+		t.Error("the newer copy is there")
+	}
+	if laggingCopy(wm, ecoMeta{Newest: at}, false, older) || laggingCopy(wm, ecoMeta{Newest: older}, true, older) {
+		t.Error("kept a copy that is not the newer one")
+	}
+	if laggingCopy(wm, ecoMeta{Newest: at}, true, at) {
+		t.Error("the same date is not older")
+	}
+}
