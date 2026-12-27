@@ -4,7 +4,8 @@ extension PanelText {
     /// What installs a runtime's version again once it is removed:
     /// the Volta tools pinned to it, which its command installs again, and
     /// the projects whose package.json names it, which only the user can
-    /// change. nil when nothing asks for it.
+    /// change. Of a Python, the virtual environments that stop working
+    /// without it. nil when nothing asks for it.
     public func pins(_ loc: FindingDetail.Location) -> String? {
         let pins = loc.pinnedBy ?? []
         let tools = pins.filter { $0.kind == "volta-tool" }.compactMap { p -> String? in
@@ -27,6 +28,8 @@ extension PanelText {
         if !leftovers.isEmpty {
             out.append(loc.command == nil ? l("pins.leftover_manual", list(leftovers)) : l("pins.leftover", list(leftovers)))
         }
+        let envs = pins.filter { $0.kind == "python-env" }.map { tildePath($0.path) }
+        if !envs.isEmpty { out.append(l("pins.envs", list(envs))) }
         // Whatever the location says of it, the manager goes on asking for
         // the version it has as default.
         for p in pins where p.kind == "runtime-default" {

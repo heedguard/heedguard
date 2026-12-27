@@ -31,6 +31,8 @@ public struct ClaudeSend: Sendable, Equatable {
         let pinLeftovers: [String]
         /// Version managers whose default version it is, with their file.
         let pinDefaults: [[String]]
+        /// Virtual environments that run on this Python.
+        let pinEnvs: [String]
     }
 
     public let finding: FindingsDocument.Finding
@@ -63,7 +65,8 @@ public struct ClaudeSend: Sendable, Equatable {
                   pinDefaults: (l.pinnedBy ?? []).filter { $0.kind == "runtime-default" }.compactMap { p in
                       guard let name = p.name.flatMap({ ClaudeSend.clean($0, max: 64) }), let path = ClaudeSend.clean(p.path) else { return nil }
                       return [name, ClaudeSend.code(tildePath(path))]
-                  })
+                  },
+                  pinEnvs: (l.pinnedBy ?? []).filter { $0.kind == "python-env" }.compactMap { ClaudeSend.clean($0.path).map { ClaudeSend.code(tildePath($0)) } })
         } }
         places = list(f.places(on: machine) + f.pastPlaces(on: machine))
         testPlaces = list(f.testPlaces(on: machine))
@@ -370,6 +373,7 @@ extension PanelText {
         if !p.pinTools.isEmpty { s += "\n\n" + l(p.command == nil ? "pins.tools_manual" : "pins.tools", list(p.pinTools)) }
         if p.command == nil, !p.pinProjects.isEmpty { s += "\n\n" + l("pins.projects", list(p.pinProjects)) }
         if !p.pinLeftovers.isEmpty { s += "\n\n" + l(p.command == nil ? "pins.leftover_manual" : "pins.leftover", list(p.pinLeftovers)) }
+        if !p.pinEnvs.isEmpty { s += "\n\n" + l("pins.envs", list(p.pinEnvs)) }
         for d in p.pinDefaults { s += "\n\n" + l("pins.default", d[0], d[1]) }
         return s
     }

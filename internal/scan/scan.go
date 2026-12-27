@@ -172,13 +172,14 @@ func Collect(env inventory.Env, cfg contract.Config, host string, now time.Time)
 	roots, skip := Roots(env.Home, cfg)
 	cands := map[string]walk.Candidate{}
 	var files []walk.Candidate
+	var pyEnvs []string
 	cs := append(inventory.Collectors(), inventory.Installed{})
 	if len(roots) > 0 {
 		w := walk.Walk(roots, walk.Options{Now: now, Skip: skip})
 		for _, c := range w.Candidates {
 			cands[c.Path] = c
 		}
-		in.Repos = w.Repos
+		in.Repos, pyEnvs = w.Repos, w.PythonEnvs
 		for _, e := range w.Errors {
 			in.Errors = append(in.Errors, e)
 			if strings.Contains(e, "limit reached") {
@@ -246,6 +247,7 @@ func Collect(env inventory.Env, cfg contract.Config, host string, now time.Time)
 	in.add(r, cands)
 	in.voltaPins(env.VoltaHome, cands)
 	in.defaultPins(env)
+	in.pythonPins(env, pyEnvs)
 	in.missingRoots(roots)
 	in.ReadAt = time.Now()
 	if in.ReadAt.Before(now) {

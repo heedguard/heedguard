@@ -195,6 +195,7 @@ func (in *Input) rereadLocal(env inventory.Env, cfg contract.Config, c *recheck,
 
 	// Where each package came from says what to read.
 	cands := map[string]walk.Candidate{}
+	var pyEnvs []string
 	installed, config := c.apps || c.runtimes || c.rules[macos.RuleSupported], false
 	in.Packages = slices.DeleteFunc(in.Packages, func(p Package) bool {
 		if !c.has(&p) || kept[p.Path] {
@@ -207,11 +208,14 @@ func (in *Input) rereadLocal(env inventory.Env, cfg contract.Config, c *recheck,
 			config = true
 		default:
 			installed = true
-			// What pins a Volta runtime is looked at again.
+			// What a runtime is pinned by is looked at again.
 			for _, pin := range p.PinnedBy {
 				if pin.Kind == inventory.PinVoltaProject {
 					m := filepath.Join(pin.Path, "package.json")
 					cands[m] = walk.Candidate{Path: m}
+				}
+				if pin.Kind == contract.PinPythonEnv {
+					pyEnvs = append(pyEnvs, pin.Path)
 				}
 			}
 		}
@@ -275,6 +279,7 @@ func (in *Input) rereadLocal(env inventory.Env, cfg contract.Config, c *recheck,
 	fresh.add(r, cands)
 	fresh.voltaPins(env.VoltaHome, cands)
 	fresh.defaultPins(env)
+	fresh.pythonPins(env, pyEnvs)
 	for _, p := range fresh.Packages {
 		if c.has(&p) && !kept[p.Path] {
 			in.Packages = append(in.Packages, p)

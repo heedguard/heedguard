@@ -428,4 +428,21 @@ private let utc: Calendar = {
     #expect(es.claudePrompt(ClaudeSend(row.finding)).contains("Es la versión predeterminada de nvm (`~/.nvm/alias/default`)."))
 }
 
+// The environments that a Python's removal would break are named.
+@Test func detailNamesTheEnvironmentsOfAPython() throws {
+    let home = FileManager.default.homeDirectoryForCurrentUser.path
+    let doc = try variant { d in
+        findings(&d) { f in
+            guard f["id"] as? String == "F-9ZC1WE5YPA", var locs = f["locations"] as? [[String: Any]] else { return }
+            locs[0]["pinned_by"] = [["kind": "python-env", "path": home + "/code/app/.venv"]]
+            f["locations"] = locs
+        }
+    }
+    let row = try #require(Panel(doc, now: fixtureNow).machines.flatMap { $0.urgent + $0.warning + $0.info }.first { $0.finding.id == "F-9ZC1WE5YPA" })
+    let d = FindingDetail(row)
+    #expect(es.pins(d.locations[0]) == "Entornos virtuales que la usan: ~/code/app/.venv. Dejan de funcionar al retirarla: vuelve a crearlos antes con la versión nueva.")
+    #expect(en.pins(d.locations[0])?.hasPrefix("Virtual environments that run on it: ~/code/app/.venv.") == true)
+    #expect(es.claudePrompt(ClaudeSend(row.finding)).contains("Entornos virtuales que la usan: `~/code/app/.venv`."))
+}
+
 private func row_(_ id: String) throws -> Row { try row(id) }

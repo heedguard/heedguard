@@ -29,6 +29,22 @@ func (in *Input) voltaPins(voltaHome string, cands map[string]walk.Candidate) {
 	}
 }
 
+// pythonPins tells each Python that a version manager installed which
+// virtual environments run on it: removing it breaks them. found are the
+// ones the walk saw.
+func (in *Input) pythonPins(env inventory.Env, found []string) {
+	var envs map[string][]string
+	for i := range in.Packages {
+		p := &in.Packages[i]
+		if p.Source == "runtime" && p.Ecosystem == "CPython" && p.Machine == "" {
+			if envs == nil {
+				envs = inventory.PythonEnvs(env, found)
+			}
+			p.PinnedBy = append(p.PinnedBy, inventory.PinsOfPython(envs, p.Path)...)
+		}
+	}
+}
+
 // defaultPins tells each runtime of the other version managers that it is
 // their default version.
 func (in *Input) defaultPins(env inventory.Env) {

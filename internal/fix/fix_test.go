@@ -673,3 +673,19 @@ func TestBackslashInPath(t *testing.T) {
 		t.Error(err)
 	}
 }
+
+// Removing a Python breaks the virtual environments made with it.
+func TestPythonEnvsHaveNoCommand(t *testing.T) {
+	recs := []*advisories.Record{record("P", "CPython", "python", intro("3.12.0"), fixed("3.12.16"))}
+	for _, manager := range []string{"uv", "pyenv", "mise", "asdf"} {
+		l := Location{Ecosystem: "CPython", Name: "python", Version: "3.12.15", Source: "runtime", Manager: manager, Path: "/p"}
+		if p := For(recs, l); p.Command == nil {
+			t.Errorf("%s: %+v", manager, p)
+		}
+		l.PinnedBy = []contract.Pin{{Kind: contract.PinPythonEnv, Path: "/Users/a/.venv"}}
+		p := For(recs, l)
+		if p.Command != nil || p.Reason.Code != "python_envs" || p.Fixed != "3.12.16" || len(p.PinnedBy) != 1 {
+			t.Errorf("%s with an environment: %+v", manager, p)
+		}
+	}
+}
