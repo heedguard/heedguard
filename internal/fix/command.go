@@ -460,6 +460,11 @@ func runtimeCommand(loc Location, p Plan) (*shell, *contract.Command, reason.Rea
 		}
 		return then("rm", "-rf", "--", quote(loc.Path)), reason.Reason{}
 	}
+	// Removing a Python breaks the virtual environments made with it, and
+	// each is made again in its own way: the goal is said, not a command.
+	if slices.ContainsFunc(loc.PinnedBy, func(p contract.Pin) bool { return p.Kind == contract.PinPythonEnv }) {
+		return nil, nil, reason.New("python_envs", p.Fixed, old)
+	}
 	switch eco + " " + loc.Manager {
 	case "Node volta":
 		rm, why := rmdir(old)

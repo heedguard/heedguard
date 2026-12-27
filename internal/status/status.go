@@ -82,6 +82,7 @@ var messages = map[string]string{
 	"fix":              "fix",
 	"run_on":           "run it on %s",
 	"no_command":       "no command: %s",
+	"used_by":          "used by: %s",
 	"nv":               "Not verifiable: %d (heedguard status --json lists them)",
 	"more":             "… and %d more",
 	"pending":          "pending confirmation in the app",
@@ -247,6 +248,7 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 		if s.Command != nil {
 			fmt.Fprint(w, command("  "+fixLabel+": ", s.Command, 6))
 		}
+		usersSaid := false
 		for i, fd := range fs {
 			if i == 20 {
 				say("  ", fmt.Sprintf(m["more"], len(fs)-20), 4)
@@ -280,6 +282,10 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 					}
 				} else if why := fd.Locations[0].CommandUnavailable; why != "" {
 					say("          ", fmt.Sprintf(m["no_command"], why), 12)
+					if u := users(fd.Locations[0], home); u != "" && !usersSaid {
+						usersSaid = true
+						say("          ", fmt.Sprintf(m["used_by"], u), 12)
+					}
 				}
 			}
 		}
@@ -292,6 +298,20 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 		fmt.Fprintln(w)
 		say("", fmt.Sprintf(m["nv"], n), 2)
 	}
+}
+
+// users are the virtual environments that run on a Python, at most five.
+func users(l contract.Location, home string) string {
+	var out []string
+	for _, p := range l.PinnedBy {
+		if p.Kind == contract.PinPythonEnv {
+			out = append(out, shorten(p.Path, home))
+		}
+	}
+	if n := len(out) - 5; n > 0 {
+		out = append(out[:5], fmt.Sprintf("+%d", n))
+	}
+	return strings.Join(out, ", ")
 }
 
 // command prints a fix whole: a shell command with backslash continuations,

@@ -6834,6 +6834,23 @@
         }
       }
     },
+    "pins.envs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virtual environments that run on it: %@. They stop working when it is removed: make them again with the new version first."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entornos virtuales que la usan: %@. Dejan de funcionar al retirarla: vuelve a crearlos antes con la versión nueva."
+          }
+        }
+      }
+    },
     "pins.leftover": {
       "extractionState": "manual",
       "localizations": {
@@ -12333,6 +12350,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "instalado en un entorno de Python, no en un lockfile: actualízalo donde se instaló"
+          }
+        }
+      }
+    },
+    "why.python_envs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "install Python %1$@, make again the virtual environments that run on %2$@ and only then remove it: without it they stop working"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "instala Python %1$@, vuelve a crear los entornos virtuales que usan la %2$@ y solo entonces retírala: sin ella dejan de funcionar"
           }
         }
       }

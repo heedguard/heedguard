@@ -261,3 +261,19 @@ func TestCheckPath(t *testing.T) {
 		}
 	}
 }
+
+// Virtual environments are told, whatever their name, and never entered.
+func TestPythonEnvs(t *testing.T) {
+	root, _ := filepath.EvalSymlinks(t.TempDir())
+	for _, d := range []string{"a/.venv", "b/venv", "c/my-env"} {
+		os.MkdirAll(filepath.Join(root, d), 0o755)
+		os.WriteFile(filepath.Join(root, d, "pyvenv.cfg"), nil, 0o644)
+		os.WriteFile(filepath.Join(root, d, "package.json"), nil, 0o644)
+	}
+	os.MkdirAll(filepath.Join(root, "d/venv"), 0o755) // not one
+	r := Walk([]Root{{Path: root}}, Options{})
+	want := []string{filepath.Join(root, "a/.venv"), filepath.Join(root, "b/venv"), filepath.Join(root, "c/my-env")}
+	if !slices.Equal(r.PythonEnvs, want) || len(r.Candidates) != 0 {
+		t.Errorf("%v %v", r.PythonEnvs, r.Candidates)
+	}
+}

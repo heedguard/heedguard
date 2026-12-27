@@ -156,6 +156,7 @@ var Texts = map[string]string{
 	"path_relative":          "path is not absolute",
 	"path_utf8":              "path is not valid UTF-8",
 	"python_env":             "installed in a Python environment, not in a lockfile: update it where it was installed",
+	"python_envs":            "install Python %s, make again the virtual environments that run on %s and only then remove it: without it they stop working",
 	"range":                  "%s %s does not fit a declared range",
 	"range_parent":           "%s %s does not fit the range %s declares: it must be updated first",
 	"required_by":            "%s %s does not fit what other installed packages ask for (%s): update them together",

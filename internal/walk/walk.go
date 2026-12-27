@@ -181,6 +181,8 @@ type Repo struct {
 type Result struct {
 	Candidates []Candidate
 	Repos      []Repo
+	// PythonEnvs are the virtual environments seen, none of them entered.
+	PythonEnvs []string
 	Errors     []string // folders that could not be read, limits reached
 	// Denied are the folders macOS did not let this process list (a
 	// protected folder whose access the user denied). They are
@@ -264,6 +266,12 @@ func (w *walker) cloudOnly(path string) {
 	w.mu.Unlock()
 }
 
+func (w *walker) pythonEnv(path string) {
+	w.mu.Lock()
+	w.res.PythonEnvs = append(w.res.PythonEnvs, path)
+	w.mu.Unlock()
+}
+
 func (w *walker) errorf(format string, a ...any) {
 	w.mu.Lock()
 	w.res.Errors = append(w.res.Errors, fmt.Sprintf(format, a...))
@@ -304,7 +312,8 @@ func (w *walker) dir(path string, depth int, repo string, excl map[string]bool) 
 
 	for _, e := range entries {
 		if e.Name() == "pyvenv.cfg" && e.Type().IsRegular() {
-			return // a Python virtual environment
+			w.pythonEnv(path)
+			return
 		}
 	}
 	for _, e := range entries {
@@ -326,6 +335,11 @@ func (w *walker) dir(path string, depth int, repo string, excl map[string]bool) 
 			continue // never followed: links can loop or leave the root
 		case t.IsDir():
 			if excl[name] || isBundle(name) || isVolumeSystem(path, name) {
+				if name == ".venv" || name == "venv" {
+					if info, err := os.Lstat(filepath.Join(path, name, "pyvenv.cfg")); err == nil && info.Mode().IsRegular() {
+						w.pythonEnv(filepath.Join(path, name))
+					}
+				}
 				continue
 			}
 			sub := filepath.Join(path, name)
@@ -496,6 +510,7 @@ func (w *walker) result(start time.Time) Result {
 		r.Active = active[group(r)]
 		res.Repos = append(res.Repos, *r)
 	}
+	sort.Strings(res.PythonEnvs)
 	sort.Slice(res.Candidates, func(i, j int) bool { return res.Candidates[i].Path < res.Candidates[j].Path })
 	sort.Slice(res.Repos, func(i, j int) bool { return res.Repos[i].Root < res.Repos[j].Root })
 	sort.Strings(res.Errors)

@@ -315,7 +315,7 @@ type Location struct {
 	CommandNote        string   `json:"command_note,omitempty"`
 	CommandNoteReasons []Reason `json:"command_note_reasons,omitempty"`
 	// PinnedBy is what installs a runtime's version again after it is
-	// removed.
+	// removed, or stops working without it.
 	PinnedBy []Pin `json:"pinned_by,omitempty"`
 	// SeenFrom and SeenUntil (local dates, YYYY-MM-DD) are set in a
 	// malicious finding's location where the package is no longer
@@ -344,7 +344,8 @@ type HistoryEntry struct {
 // Volta ran pnpm as a package manager (volta-leftover, the same fields) or a
 // project (volta-project, its folder). Or that it is the default version of
 // another manager (runtime-default, with the manager as its name, the version
-// as its file writes it and that file).
+// as its file writes it and that file). Or a Python virtual environment that
+// runs on it (python-env, its folder).
 type Pin struct {
 	Kind    string `json:"kind"`
 	Name    string `json:"name,omitempty"`
@@ -356,6 +357,11 @@ type Pin struct {
 // goes on asking for it once it is removed, so new terminals are left
 // without the runtime. Volta's is apart.
 const PinRuntimeDefault = "runtime-default"
+
+// PinPythonEnv is a Python virtual environment: it has no interpreter of
+// its own, only links to the one it was made with, and stops working when
+// that one is removed.
+const PinPythonEnv = "python-env"
 
 // AsksFor says whether the pin's version names an installed one: "22" and
 // "22.22" name 22.22.2.
