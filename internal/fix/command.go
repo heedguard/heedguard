@@ -465,6 +465,11 @@ func runtimeCommand(loc Location, p Plan) (*shell, *contract.Command, reason.Rea
 	if slices.ContainsFunc(loc.PinnedBy, func(p contract.Pin) bool { return p.Kind == contract.PinPythonEnv }) {
 		return nil, nil, reason.New("python_envs", p.Fixed, old)
 	}
+	// The packages installed inside a runtime are deleted with it, and
+	// none of these managers says so.
+	if name := runtimeNames[eco]; name != "" && slices.ContainsFunc(loc.PinnedBy, func(p contract.Pin) bool { return p.Kind == contract.PinRuntimePackage }) {
+		return nil, nil, reason.New("runtime_packages", name+" "+p.Fixed, old)
+	}
 	switch eco + " " + loc.Manager {
 	case "Node volta":
 		rm, why := rmdir(old)
@@ -530,6 +535,8 @@ func runtimeCommand(loc Location, p Plan) (*shell, *contract.Command, reason.Rea
 	}
 	return nil, nil, reason.New("unknown_manager", p.Fixed)
 }
+
+var runtimeNames = map[string]string{"Node": "Node.js", "CPython": "Python", "Go": "Go"}
 
 // releaseLine is the line of a runtime version: the major for Node.js,
 // major.minor for CPython and Go.

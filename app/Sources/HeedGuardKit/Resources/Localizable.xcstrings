@@ -6885,6 +6885,23 @@
         }
       }
     },
+    "pins.packages": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Packages installed in it: %@. They are deleted with it: install the ones you need on the new version first."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquetes instalados en ella: %@. Se borran con ella: instala antes en la versión nueva los que necesites."
+          }
+        }
+      }
+    },
     "pins.projects": {
       "localizations": {
         "en": {
@@ -12469,6 +12486,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "es el kernel en uso: actualiza los paquetes del servidor y reinícialo con el kernel %1$@ o posterior"
+          }
+        }
+      }
+    },
+    "why.runtime_packages": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "install %1$@, install again on it the packages you need from %2$@ and only then remove it: they are deleted with it"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "instala %1$@, vuelve a instalar en ella los paquetes que necesites de la %2$@ y solo entonces retírala: se borran con ella"
           }
         }
       }

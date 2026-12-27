@@ -315,7 +315,7 @@ type Location struct {
 	CommandNote        string   `json:"command_note,omitempty"`
 	CommandNoteReasons []Reason `json:"command_note_reasons,omitempty"`
 	// PinnedBy is what installs a runtime's version again after it is
-	// removed, or stops working without it.
+	// removed, or is lost or stops working without it.
 	PinnedBy []Pin `json:"pinned_by,omitempty"`
 	// SeenFrom and SeenUntil (local dates, YYYY-MM-DD) are set in a
 	// malicious finding's location where the package is no longer
@@ -345,7 +345,8 @@ type HistoryEntry struct {
 // project (volta-project, its folder). Or that it is the default version of
 // another manager (runtime-default, with the manager as its name, the version
 // as its file writes it and that file). Or a Python virtual environment that
-// runs on it (python-env, its folder).
+// runs on it (python-env, its folder), or a package installed inside it
+// (runtime-package, with its name, its version when known and its place).
 type Pin struct {
 	Kind    string `json:"kind"`
 	Name    string `json:"name,omitempty"`
@@ -362,6 +363,10 @@ const PinRuntimeDefault = "runtime-default"
 // its own, only links to the one it was made with, and stops working when
 // that one is removed.
 const PinPythonEnv = "python-env"
+
+// PinRuntimePackage is a package installed inside a runtime's folder, which
+// goes with it.
+const PinRuntimePackage = "runtime-package"
 
 // AsksFor says whether the pin's version names an installed one: "22" and
 // "22.22" name 22.22.2.

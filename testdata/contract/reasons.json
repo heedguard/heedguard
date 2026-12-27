@@ -114,6 +114,7 @@
   "required_by": 3,
   "run_update": 0,
   "running_kernel": 1,
+  "runtime_packages": 2,
   "s1_dnf": 0,
   "s1_not_installed": 0,
   "s1_off": 0,

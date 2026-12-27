@@ -280,6 +280,7 @@ func (in *Input) rereadLocal(env inventory.Env, cfg contract.Config, c *recheck,
 	fresh.voltaPins(env.VoltaHome, cands)
 	fresh.defaultPins(env)
 	fresh.pythonPins(env, pyEnvs)
+	fresh.packagePins()
 	for _, p := range fresh.Packages {
 		if c.has(&p) && !kept[p.Path] {
 			in.Packages = append(in.Packages, p)
