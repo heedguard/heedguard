@@ -322,6 +322,11 @@ type Location struct {
 	// installed: the first and last scans that saw it there.
 	SeenFrom  string `json:"seen_from,omitempty"`
 	SeenUntil string `json:"seen_until,omitempty"`
+	// NamedVersions are the versions the malware reports list, five at
+	// most, when Version is not one: they only include it by saying that
+	// every version is affected. MoreNamed is how many were left out.
+	NamedVersions []string `json:"named_versions,omitempty"`
+	MoreNamed     int      `json:"more_named,omitempty"`
 }
 
 // HistoryEntry is a line of history.jsonl.gz: a version that was installed

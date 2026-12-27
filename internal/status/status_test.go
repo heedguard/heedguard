@@ -243,3 +243,13 @@ func TestHeadlineCountsTestDataApart(t *testing.T) {
 		t.Errorf("headline: %q", first)
 	}
 }
+
+func TestNamed(t *testing.T) {
+	if got := Named(contract.Location{Version: "4.0.0"}); got != "" {
+		t.Errorf("nothing named: %q", got)
+	}
+	l := contract.Location{Version: "4.0.0", NamedVersions: []string{"4.0.1", "4.0.2"}, MoreNamed: 3}
+	if got := Named(l); !strings.HasPrefix(got, "the advisory names 4.0.1, 4.0.2 and 3 more, not 4.0.0,") {
+		t.Errorf("%q", got)
+	}
+}

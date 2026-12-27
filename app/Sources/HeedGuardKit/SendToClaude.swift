@@ -321,6 +321,10 @@ extension PanelText {
         if let what = ClaudeSend.clean(title(f)) { fields.append(l("claude.what", what)) }
         let ids = identifiers(s)
         if !ids.isEmpty { fields.append(l("claude.advisory", ids)) }
+        if let p = f.locations.first(where: { $0.namedVersions?.isEmpty == false }),
+           let names = ClaudeSend.clean(namedVersions(p)), let v = p.version.flatMap({ ClaudeSend.clean($0) }) {
+            fields.append(l("claude.unnamed", ClaudeSend.code(names), ClaudeSend.code(v)))
+        }
         if let sv = f.severity?.text, ["CRITICAL", "HIGH", "MODERATE", "LOW"].contains(sv) {
             fields.append(l("claude.severity", l("severity.\(sv)")))
         }

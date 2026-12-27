@@ -275,6 +275,11 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 				rest += "  (" + m["pending"] + ")"
 			}
 			say(head, strings.TrimRight(rest, " "), 10)
+			if len(fd.Locations) > 0 {
+				if t := Named(fd.Locations[0]); t != "" {
+					say("          ", t, 12)
+				}
+			}
 			if s.Command == nil && len(fd.Locations) > 0 {
 				if cmd := fd.Locations[0].Command; cmd != nil {
 					fmt.Fprint(w, command("          "+m["fix"]+": ", cmd, 12))
@@ -377,4 +382,17 @@ func Alias(aliases []string) string {
 		return ""
 	}
 	return pickAlias(aliases)
+}
+
+// Named says that a malware report does not list the installed version, or
+// "" when it does.
+func Named(l contract.Location) string {
+	if len(l.NamedVersions) == 0 {
+		return ""
+	}
+	list := strings.Join(l.NamedVersions, ", ")
+	if l.MoreNamed > 0 {
+		list += fmt.Sprintf(" and %d more", l.MoreNamed)
+	}
+	return fmt.Sprintf("the advisory names %s, not %s, but it also says that every version is affected: treat it as malicious until you have checked", list, l.Version)
 }
