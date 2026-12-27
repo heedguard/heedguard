@@ -13,7 +13,9 @@ import (
 // Editor is an editor of the VS Code family: where its extensions live
 // and the program that uninstalls them.
 type Editor struct {
-	Name, Program, Dir string // Dir is relative to the home folder
+	// Dir is relative to the home folder. Without a Program there is no
+	// command to uninstall an extension.
+	Name, Program, Dir string
 	// OpenVSX is true for editors that install from Open VSX instead of
 	// Microsoft's Marketplace.
 	OpenVSX bool
@@ -29,6 +31,62 @@ var Editors = []Editor{
 	{"Cursor", "cursor", ".cursor/extensions", true},
 	{"Windsurf", "windsurf", ".windsurf/extensions", true},
 	{"VSCodium", "codium", ".vscode-oss/extensions", true},
+	{"VSCodium Insiders", "codium-insiders", ".vscodium-insiders/extensions", true},
+	{"Kiro", "kiro", ".kiro/extensions", true},
+	{"Positron", "positron", ".positron/extensions", true},
+	{"Antigravity IDE", "antigravity-ide", ".antigravity-ide/extensions", true},
+	// Antigravity was an editor until its version 2, which left the
+	// extensions behind and has no program to uninstall them.
+	{"Antigravity", "", ".antigravity/extensions", true},
+}
+
+// UnknownEditor is a folder of home with extensions of an editor that is not
+// in Editors: which registry they come from is not known, so they are not
+// checked.
+type UnknownEditor struct {
+	Folder     string // ".trae"
+	Extensions int
+}
+
+var editorFolderRe = regexp.MustCompile(`^\.[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`)
+
+// UnknownEditors finds them by their list of extensions, the file every
+// editor of the VS Code family keeps.
+func UnknownEditors(env Env) []UnknownEditor {
+	if env.Home == "" {
+		return nil
+	}
+	known := map[string]bool{}
+	for _, ed := range Editors {
+		known[filepath.Join(env.Home, ed.Dir)] = true
+	}
+	var out []UnknownEditor
+	lists, _ := filepath.Glob(filepath.Join(env.Home, ".*", "extensions", "extensions.json"))
+	for _, l := range lists {
+		dir := filepath.Dir(l)
+		folder := filepath.Base(filepath.Dir(dir))
+		if known[dir] || !editorFolderRe.MatchString(folder) {
+			continue
+		}
+		var list []struct {
+			Identifier struct {
+				ID string `json:"id"`
+			} `json:"identifier"`
+		}
+		if readJSON(l, &list) != nil {
+			continue
+		}
+		n := 0
+		for _, x := range list {
+			if extIDRe.MatchString(x.Identifier.ID) {
+				n++
+			}
+		}
+		if n > 0 {
+			out = append(out, UnknownEditor{Folder: folder, Extensions: n})
+		}
+	}
+	return out
 }
 
 // EditorExtensions reads the extensions of each editor from its

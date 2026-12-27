@@ -6617,6 +6617,23 @@
         }
       }
     },
+    "nv.unknown_editor": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "editor not supported: its extensions are not checked"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "editor no compatible: sus extensiones no se comprueban"
+          }
+        }
+      }
+    },
     "nv.unpinned": {
       "extractionState": "manual",
       "localizations": {

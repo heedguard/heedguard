@@ -553,7 +553,7 @@ func releaseLine(eco, v string) string {
 }
 
 // editorPrograms are the editors' command-line programs (inventory.Editors).
-var editorPrograms = []string{"code", "code-insiders", "cursor", "windsurf", "codium"}
+var editorPrograms = []string{"code", "code-insiders", "cursor", "windsurf", "codium", "codium-insiders", "kiro", "positron", "antigravity-ide"}
 
 // uninstallExtension is `<editor> --uninstall-extension 'publisher.name'`.
 // One command per extension: the editors take one ID per flag, and other
