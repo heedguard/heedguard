@@ -33,6 +33,14 @@ It answers `same: only the signature differs`.
 
 If they do not match, please [tell us in private](../SECURITY.md).
 
+## Checked every day
+
+[A workflow](../.github/workflows/verify.yml) makes these checks when a release is published, and every day on the one the Homebrew tap installs. It also checks that the cask is the one this repository makes. [Its runs](https://github.com/heedguard/heedguard/actions/workflows/verify.yml) are public, and a failure opens an issue. To make the same checks on your Mac, from a clone with the whole history:
+
+```bash
+python3 -I tools/verifyrelease.py
+```
+
 ## Build it yourself
 
 This does not need to trust GitHub either. The app and the engine build reproducibly: the same commit and the same Xcode give the same bytes, from any folder and wherever Xcode is installed. Build the release's tag without a signature and compare:

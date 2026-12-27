@@ -1,0 +1,83 @@
+# Checks that what people install is what the release workflow built, but for
+# our signature: tools/verifyrelease.py says how. It runs when a release is
+# published and every day, in case a file, the cask or the notarization changes
+# later. A failure opens an issue, once.
+#
+# After a change in the tap, start it by hand: gh workflow run verify.yml
+name: Verify release
+
+on:
+  release:
+    types: [published]
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Version to check. Empty for the one in the tap
+        type: string
+  pull_request:
+    paths:
+      - .github/workflows/verify.yml
+      - tools/verifyrelease.py
+      - tools/sigdiff.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    outputs:
+      unreachable: ${{ steps.verify.outputs.unreachable }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # A release event would check out the tag: the checks are main's.
+          ref: ${{ github.event_name != 'pull_request' && 'main' || '' }}
+          persist-credentials: false
+          fetch-depth: 0 # the tags, and every version of the cask's template
+      - name: Verify
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.release }}
+        run: |
+          git fetch -q origin main:refs/remotes/origin/main
+          args=()
+          [[ -z "$RELEASE" ]] || args=(--release "$RELEASE")
+          code=0
+          python3 -I tools/verifyrelease.py ${args[@]+"${args[@]}"} > "$RUNNER_TEMP/result" || code=$?
+          cat "$RUNNER_TEMP/result"
+          { echo '```'; tr -d '`' < "$RUNNER_TEMP/result"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          [[ $code != 2 ]] || echo "unreachable=true" >> "$GITHUB_OUTPUT"
+          exit "$code"
+
+  # Apart, so that the job that opens the published files can write nothing.
+  # Not when the network failed: the run is red and tomorrow's tries again. Nor
+  # for a version given by hand, which may not be published.
+  report:
+    needs: verify
+    if: failure() && github.event_name != 'pull_request' && !inputs.release && needs.verify.outputs.unreachable != 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: The published release does not pass verification
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open="$(gh issue list --state open --app github-actions --limit 100 --json title --jq '[.[] | select(.title == env.TITLE)] | length')"
+          [[ "$open" == 0 ]] || { echo "there is an open issue already"; exit 0; }
+          gh issue create --title "$TITLE" --body "The automatic check of what is published failed. [The run]($RUN) says which check.
+
+          Until a maintainer explains it here, please do not install or upgrade HeedGuard. To check the copy you have: [Verify a release](https://github.com/$GH_REPO/blob/main/docs/verify-release.md)."
