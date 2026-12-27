@@ -561,6 +561,12 @@ PyPI httpie 2.6.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/httpie-
 PyPI httpie 2.6.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA PYSEC-2022-167
 PyPI httpie 2.6.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA PYSEC-2022-34
 PyPI httpie 2.6.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA PYSEC-2023-242
+PyPI httpie 2.6.0 globals/uv-tools/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA GHSA-6pc9-xqrg-wfqw
+PyPI httpie 2.6.0 globals/uv-tools/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA GHSA-8r96-8889-qg2x
+PyPI httpie 2.6.0 globals/uv-tools/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA GHSA-9w4w-cpc8-h2fq
+PyPI httpie 2.6.0 globals/uv-tools/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA PYSEC-2022-167
+PyPI httpie 2.6.0 globals/uv-tools/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA PYSEC-2022-34
+PyPI httpie 2.6.0 globals/uv-tools/httpie/lib/python3.12/site-packages/httpie-2.6.0.dist-info/METADATA PYSEC-2023-242
 PyPI jinja2 2.10 pypi/req/requirements.txt GHSA-462w-v97r-4m45 unknown/production
 PyPI jinja2 2.10 pypi/req/requirements.txt GHSA-cpwx-vrp4-4pq7 unknown/production
 PyPI jinja2 2.10 pypi/req/requirements.txt GHSA-g3rq-g295-4j3m unknown/production
@@ -612,6 +618,14 @@ PyPI requests 2.25.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/requ
 PyPI requests 2.25.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA PYSEC-2026-1872
 PyPI requests 2.25.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA PYSEC-2026-1873
 PyPI requests 2.25.0 globals/pipx/venvs/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA PYSEC-2026-2275
+PyPI requests 2.25.0 globals/uv-tools/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA GHSA-9hjg-9r4m-mvj7
+PyPI requests 2.25.0 globals/uv-tools/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA GHSA-9wx4-h78v-vm56
+PyPI requests 2.25.0 globals/uv-tools/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA GHSA-gc5v-m9x4-r6x2
+PyPI requests 2.25.0 globals/uv-tools/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA GHSA-j8r2-6x86-q33q
+PyPI requests 2.25.0 globals/uv-tools/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA PYSEC-2023-74
+PyPI requests 2.25.0 globals/uv-tools/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA PYSEC-2026-1872
+PyPI requests 2.25.0 globals/uv-tools/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA PYSEC-2026-1873
+PyPI requests 2.25.0 globals/uv-tools/httpie/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA PYSEC-2026-2275
 PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-2xpw-w6gg-jr37
 PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-34jh-p97f-mpxf
 PyPI urllib3 1.26.3 pypi/site-packages/urllib3-1.26.3.dist-info/METADATA GHSA-38jv-5279-wg99

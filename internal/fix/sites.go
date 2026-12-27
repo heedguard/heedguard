@@ -186,11 +186,12 @@ func siteOf(it Item, repos map[string]walk.Repo, worktrees map[string][]string, 
 		if loc.Manager != "" {
 			s.Name = loc.Manager + " " + s.Name
 		}
-	case "pipx":
+	case "pipx", "uv-tool":
 		s.Kind, s.Name = "global", loc.Owner
 		p := filepath.ToSlash(loc.Path)
-		if i := strings.Index(p, "/venvs/"+loc.Owner+"/"); i >= 0 && loc.Owner != "" {
-			s.Path = p[:i+len("/venvs/")+len(loc.Owner)]
+		// <environment>/lib/python3.12/site-packages/…
+		if i := strings.LastIndex(p, "/"+loc.Owner+"/lib/python3"); i >= 0 && loc.Owner != "" {
+			s.Path = p[:i+1+len(loc.Owner)]
 		} else {
 			s.Path = filepath.Dir(loc.Path)
 		}

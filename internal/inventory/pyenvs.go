@@ -32,8 +32,10 @@ func PythonEnvs(env Env, found []string) map[string][]string {
 			glob(h, "shared")
 		}
 	}
+	if env.UVToolDir != "" {
+		glob(env.UVToolDir, "*")
+	}
 	if h := env.Home; h != "" {
-		glob(h, ".local/share/uv/tools/*")
 		glob(h, "Library/Caches/pypoetry/virtualenvs/*")
 		glob(h, ".cache/pypoetry/virtualenvs/*")
 		glob(h, ".local/share/virtualenvs/*")

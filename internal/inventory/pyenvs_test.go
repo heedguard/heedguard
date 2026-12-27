@@ -45,7 +45,7 @@ func TestPythonEnvs(t *testing.T) {
 	// Another version whose name starts the same.
 	pyEnv(t, filepath.Join(h, ".virtualenvs/other"), filepath.Join(h, ".pyenv/versions/3.12.10/bin"), nil)
 
-	envs := PythonEnvs(Env{Home: h, PipxHomes: []string{filepath.Join(h, ".local/pipx")}}, []string{std, filepath.Join(h, "gone")})
+	envs := PythonEnvs(Env{Home: h, PipxHomes: []string{filepath.Join(h, ".local/pipx")}, UVToolDir: filepath.Join(h, ".local/share/uv/tools")}, []string{std, filepath.Join(h, "gone")})
 	for root, want := range map[string][]string{old: {exact, poetry, std}, pyenv: {pipx, inside}, minor: {filepath.Join(h, ".local/share/uv/tools/minor")}} {
 		got := map[string]bool{}
 		for _, p := range PinsOfPython(envs, root) {

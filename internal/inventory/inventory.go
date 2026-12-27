@@ -37,8 +37,8 @@ type Package struct {
 	Tap       string `json:"tap,omitempty"`     // Homebrew tap
 	Title     string `json:"title,omitempty"`   // app display name
 	Kind      string `json:"kind,omitempty"`    // app kind: mac, ios
-	// Owner is what a fix acts on besides the package: the pipx
-	// environment, the binary of a crate, the gem folder, the package a Go
+	// Owner is what a fix acts on besides the package: the pipx or uv
+	// tool environment, the binary of a crate, the gem folder, the package a Go
 	// binary was built from; "app-store" for an app the App Store installed.
 	Owner string `json:"owner,omitempty"`
 	// BuildOnly marks an app without CFBundleShortVersionString: its
@@ -71,6 +71,9 @@ type Result struct {
 	Packages []Package  `json:"packages"`
 	Rejected []Rejected `json:"rejected"`
 	Errors   []string   `json:"errors,omitempty"`
+	// Unpinned are the requirements files with a package that has no exact
+	// version, which cannot be matched.
+	Unpinned map[string]bool `json:"-"`
 	// Exposure is a server's; nil on the Mac or when the server's
 	// listeners could not be read.
 	Exposure *Exposure `json:"exposure,omitempty"`
@@ -92,6 +95,8 @@ type Env struct {
 	SitePackages []string // glob patterns of Python site-packages folders
 	GoBinDirs    []string // glob patterns of folders with Go binaries
 	PipxHomes    []string // $PIPX_HOME or its defaults
+	UVToolDir    string   // $UV_TOOL_DIR or ~/.local/share/uv/tools
+	PNPMHome     string   // $PNPM_HOME or ~/Library/pnpm
 	CargoHome    string   // $CARGO_HOME or ~/.cargo
 	GoInstallDir string   // where Go's installer puts Go: /usr/local/go
 	// SystemVersion is macOS's SystemVersion.plist; empty to skip it.
@@ -132,6 +137,8 @@ func DefaultEnv() (Env, error) {
 		},
 		GoBinDirs:     []string{absEnvOr("GOBIN", filepath.Join(absEnvOr("GOPATH", filepath.Join(home, "go")), "bin"))},
 		PipxHomes:     []string{absEnvOr("PIPX_HOME", filepath.Join(home, ".local/pipx")), filepath.Join(home, "Library/Application Support/pipx")},
+		UVToolDir:     absEnvOr("UV_TOOL_DIR", filepath.Join(absEnvOr("XDG_DATA_HOME", filepath.Join(home, ".local/share")), "uv/tools")),
+		PNPMHome:      absEnvOr("PNPM_HOME", filepath.Join(home, "Library/pnpm")),
 		MacPosture:    true,
 		CargoHome:     absEnvOr("CARGO_HOME", filepath.Join(home, ".cargo")),
 		GoInstallDir:  "/usr/local/go",
@@ -156,7 +163,7 @@ type Collector interface {
 
 // Collectors returns our own collectors in a fixed order.
 func Collectors() []Collector {
-	return []Collector{System{}, Casks{}, Apps{}, NPMGlobal{}, Runtimes{}, Pipx{}, CargoInstalls{}, Gems{}, EditorExtensions{}}
+	return []Collector{System{}, Casks{}, Apps{}, NPMGlobal{}, Runtimes{}, Pipx{}, UVTools{}, CargoInstalls{}, Gems{}, EditorExtensions{}}
 }
 
 // Collect runs the given collectors and sorts the result so that two runs

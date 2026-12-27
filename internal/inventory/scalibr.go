@@ -305,9 +305,14 @@ func (r *Result) add(eco, source string, p *extractor.Package, root string) {
 		// files the standard library's advisories under "stdlib".
 		name = "stdlib"
 	}
-	if m, ok := p.Metadata.(*requirements.Metadata); ok && m.VersionComparator != "==" && m.VersionComparator != "===" {
+	if m, ok := p.Metadata.(*requirements.Metadata); ok && (m.VersionComparator != "==" && m.VersionComparator != "===" || strings.HasSuffix(version, ".*")) {
 		// "numpy>=1.0" comes out as numpy 1.0: a bound, not what is
-		// installed. Only exact pins say which version is used.
+		// installed. Only exact pins say which version is used, and
+		// "numpy==1.*" is not one.
+		if r.Unpinned == nil {
+			r.Unpinned = map[string]bool{}
+		}
+		r.Unpinned[loc] = true
 		r.reject(source, loc, fmt.Sprintf("no exact version for %q", name))
 		return
 	}

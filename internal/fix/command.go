@@ -24,6 +24,7 @@ type shell struct {
 	template string
 	dir      string   // "" for commands that do not cd (brew, global npm)
 	base     []string // program and flags, all literal or quoted
+	flag     string   // literal, before every argument: an option that takes one
 	args     []arg
 	suffix   string // literal, such as " && go mod tidy"
 }
@@ -59,6 +60,9 @@ func (s shell) text() string {
 	}
 	parts := append([]string{}, s.base...)
 	for _, a := range s.args {
+		if s.flag != "" {
+			parts = append(parts, s.flag)
+		}
 		parts = append(parts, a.String())
 	}
 	b.WriteString(strings.Join(parts, " "))
@@ -67,7 +71,7 @@ func (s shell) text() string {
 }
 
 func (s shell) key() string {
-	return s.template + "\x00" + s.dir + "\x00" + strings.Join(s.base, " ") + "\x00" + s.suffix
+	return s.template + "\x00" + s.dir + "\x00" + strings.Join(s.base, " ") + "\x00" + s.flag + "\x00" + s.suffix
 }
 
 // command builds the command of a location from its plan, or says why
@@ -175,6 +179,19 @@ func build(loc Location, p Plan) (*shell, *contract.Command, reason.Reason) {
 		}
 		return &shell{template: "pipx-runpip-install", base: []string{"pipx", "runpip", quote(loc.Owner), "install"},
 			args: []arg{{eco, loc.Name, "==", p.Fixed}}}, nil, reason.Reason{}
+	case "uv-tool":
+		if err := checkName("PyPI", loc.Owner); err != nil {
+			return nil, nil, reason.New("bad_package")
+		}
+		// uv tool upgrade keeps the limits the tool was installed with, and
+		// with one that leaves the fix out it changes nothing and gives no
+		// error. Asking for the fixed version or later makes it fail then
+		// (checked with uv 0.14.0).
+		if loc.Entry.Relation == depscope.Direct {
+			return &shell{template: "uv-tool-upgrade", base: []string{"uv", "tool", "upgrade"}, args: []arg{{eco, loc.Name, ">=", p.Fixed}}}, nil, reason.Reason{}
+		}
+		return &shell{template: "uv-tool-upgrade-package", base: []string{"uv", "tool", "upgrade", quote(loc.Owner)}, flag: "--upgrade-package",
+			args: []arg{{eco, loc.Name, ">=", p.Fixed}}}, nil, reason.Reason{}
 	case "cargo-install":
 		return &shell{template: "cargo-install", base: []string{"cargo", "install", "--locked"}, args: []arg{{eco, loc.Name, "@", p.Fixed}}}, nil, reason.Reason{}
 	case "gem-installed":
@@ -276,8 +293,8 @@ func build(loc Location, p Plan) (*shell, *contract.Command, reason.Reason) {
 		pin := []arg{{eco, loc.Name, "==", p.Fixed}}
 		if p.Kind == Regenerate {
 			// Only uv.lock changes (checked with uv 0.13.15).
-			s := sh("uv-lock-upgrade", "uv", "lock", "--upgrade-package")
-			s.args = pin
+			s := sh("uv-lock-upgrade", "uv", "lock")
+			s.flag, s.args = "--upgrade-package", pin
 			return s, nil, reason.Reason{}
 		}
 		s := sh("uv-add", "uv", "add")

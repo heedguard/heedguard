@@ -1,0 +1,5 @@
+[tool]
+requirements = [{ name = "httpie", specifier = "==2.6.0" }]
+entrypoints = [
+    { name = "http", install-path = "/Users/a/.local/bin/http", from = "httpie" },
+]

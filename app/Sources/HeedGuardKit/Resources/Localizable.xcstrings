@@ -11011,6 +11011,40 @@
         }
       }
     },
+    "why.count_file": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 file"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 fichero"
+          }
+        }
+      }
+    },
+    "why.count_files": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ files"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ficheros"
+          }
+        }
+      }
+    },
     "why.count_gems": {
       "extractionState": "manual",
       "localizations": {

@@ -242,7 +242,7 @@ func inventoryCorpus(t *testing.T) (*inventory.Result, []match.Package) {
 	}
 	env := corpusEnv(t, root)
 	inv := inventory.Collect(env, []inventory.Collector{inventory.Lockfiles{Files: w.Candidates}, inventory.Installed{},
-		inventory.Pipx{}, inventory.CargoInstalls{}, inventory.Gems{}, inventory.Runtimes{}, inventory.System{}, inventory.Apps{}, inventory.EditorExtensions{}, inventory.Casks{}})
+		inventory.Pipx{}, inventory.UVTools{}, inventory.CargoInstalls{}, inventory.Gems{}, inventory.Runtimes{}, inventory.System{}, inventory.Apps{}, inventory.EditorExtensions{}, inventory.Casks{}})
 	if len(inv.Errors) > 0 {
 		t.Fatalf("inventory: %v", inv.Errors)
 	}
@@ -423,6 +423,7 @@ func corpusEnv(t *testing.T, root string) inventory.Env {
 		BrewPrefixes:  []string{filepath.Join(root, "homebrew")},
 		SitePackages:  []string{filepath.Join(root, "pypi", "site-packages")},
 		PipxHomes:     []string{filepath.Join(root, "globals", "pipx")},
+		UVToolDir:     filepath.Join(root, "globals", "uv-tools"),
 		CargoHome:     filepath.Join(root, "globals", "cargo"),
 		RubyRoots:     []inventory.RubyRoot{{Manager: "chruby", Glob: filepath.Join(root, "globals", "rubies", "*")}},
 		SystemVersion: filepath.Join(root, "system", "SystemVersion.plist"),

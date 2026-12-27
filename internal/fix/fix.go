@@ -41,7 +41,7 @@ type Location struct {
 	Source  string
 	Manager string // for global npm: volta, nvm, homebrew
 	Tap     string // Homebrew tap
-	// Owner is the pipx environment, the binary of a crate, the gem
+	// Owner is the pipx or uv tool environment, the binary of a crate, the gem
 	// folder or the package a Go binary was built from; Tool, the gem
 	// program of a gem's Ruby.
 	Owner, Tool string
@@ -273,7 +273,7 @@ func kindOf(loc Location, fixed string) (string, string) {
 		return Direct, ""
 	case "pypi-installed":
 		return Unknown, ""
-	case "pipx", "cargo-install", "gem-installed", "runtime", "macos", "macos-app", "mcp-server", "dpkg", "rpm", "apk":
+	case "pipx", "uv-tool", "cargo-install", "gem-installed", "runtime", "macos", "macos-app", "mcp-server", "dpkg", "rpm", "apk":
 		return Direct, ""
 	case "go-binary":
 		switch {

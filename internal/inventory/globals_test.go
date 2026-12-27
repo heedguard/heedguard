@@ -35,6 +35,54 @@ func TestPipx(t *testing.T) {
 	}
 }
 
+func TestUVTools(t *testing.T) {
+	const tools = ".local/share/uv/tools/"
+	home := tree(t, map[string]string{
+		tools + "my-tool/uv-receipt.toml":                                                 `[tool]`,
+		tools + "my-tool/lib/python3.12/site-packages/My_Tool-2.6.0.dist-info/METADATA":   distInfo("My_Tool", "2.6.0"),
+		tools + "my-tool/lib/python3.12/site-packages/requests-2.25.0.dist-info/METADATA": distInfo("requests", "2.25.0"),
+		tools + "bad;name/uv-receipt.toml":                                                `[tool]`,
+		tools + "leftover/lib/python3.12/site-packages/six-1.16.0.dist-info/METADATA":     distInfo("six", "1.16.0"),
+		tools + ".lock": "",
+	})
+	r := Collect(Env{Home: home, UVToolDir: filepath.Join(home, tools)}, []Collector{UVTools{}})
+	equal(t, summary(r), []string{"My_Tool@2.6.0", "requests@2.25.0"})
+	for _, p := range r.Packages {
+		if p.Source != "uv-tool" || p.Owner != "my-tool" || p.Direct == nil || *p.Direct != (p.Name == "My_Tool") {
+			t.Errorf("%+v", p)
+		}
+	}
+	if len(r.Rejected) != 1 {
+		t.Errorf("rejected: %+v", r.Rejected)
+	}
+	if r := Collect(Env{Home: home}, []Collector{UVTools{}}); len(r.Packages) != 0 {
+		t.Errorf("no folder: %+v", r.Packages)
+	}
+}
+
+// As pnpm 10 and pnpm 12 leave them.
+func TestPNPMGlobals(t *testing.T) {
+	home := tree(t, map[string]string{
+		"pnpm/global/5/package.json":                         `{"dependencies": {"is-odd": "3.0.0", "cli": "link:../cli", "own": "file:../own"}}`,
+		"pnpm/global/5/node_modules/is-odd/package.json":     `{"dependencies": {"is-number": "6.0.0"}}`,
+		"pnpm/global/5/node_modules/package.json":            `{"dependencies": {"x": "1.0.0"}}`,
+		"pnpm/global/v11/55ff-0/package.json":                `{"dependencies": {"a": "1.0.0", "b": "^2.0.0"}}`,
+		"pnpm/global/v11/bad/package.json":                   `{`,
+		"pnpm/global/v11/55ff-0/node_modules/a/package.json": `{"dependencies": {"c": "1.0.0"}}`,
+	})
+	if err := os.Symlink("55ff-0", filepath.Join(home, "pnpm/global/v11/638e")); err != nil {
+		t.Fatal(err)
+	}
+	if n := PNPMGlobals(Env{PNPMHome: filepath.Join(home, "pnpm")}); n != 3 {
+		t.Errorf("%d packages, want 3", n)
+	}
+	for _, e := range []Env{{}, {PNPMHome: filepath.Join(home, "missing")}} {
+		if n := PNPMGlobals(e); n != 0 {
+			t.Errorf("%+v: %d packages", e, n)
+		}
+	}
+}
+
 func TestCargoInstalls(t *testing.T) {
 	home := tree(t, map[string]string{".cargo/.crates2.json": `{"installs": {
 		"mdbook 0.4.4 (registry+https://github.com/rust-lang/crates.io-index)": {"bins": ["mdbook"]},

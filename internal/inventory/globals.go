@@ -16,7 +16,7 @@ import (
 	"github.com/heedguard/heedguard/internal/safeio"
 )
 
-// Global packages of pipx, cargo install and the Rubies' gems.
+// Global packages of pipx, uv tool, cargo install and the Rubies' gems.
 
 var (
 	pipxVenvRe = regexp.MustCompile(`^[A-Za-z0-9]([A-Za-z0-9._-]{0,98}[A-Za-z0-9])?$`)
@@ -56,15 +56,47 @@ func (Pipx) Collect(env Env, r *Result) {
 			}
 			r.Roots = append(r.Roots, Root{Source: "pipx", Path: v})
 			main := normalizePyPI(meta.Main.Package)
-			for _, dir := range globDirs([]string{filepath.Join(v, "lib", "python3*", "site-packages")}) {
-				for _, p := range runExtractor(r, dir, nil, wheelegg.New) {
-					n := len(r.Packages)
-					r.add("PyPI", "pipx", p, dir)
-					if len(r.Packages) > n {
-						pk := &r.Packages[n]
-						pk.Owner, pk.Direct = name, boolp(normalizePyPI(pk.Name) == main)
-					}
-				}
+			r.addToolEnv("pipx", v, name, main)
+		}
+	}
+}
+
+// UVTools reads the virtual environments of uv tool: each folder has the
+// name of the package it was made for, which is direct; the rest are its
+// dependencies.
+type UVTools struct{}
+
+func (UVTools) Name() string { return "uv-tool" }
+
+func (UVTools) Collect(env Env, r *Result) {
+	if env.UVToolDir == "" {
+		return
+	}
+	// As in pipx, the file its manager leaves in each environment.
+	receipts, _ := filepath.Glob(filepath.Join(env.UVToolDir, "*", "uv-receipt.toml"))
+	sort.Strings(receipts)
+	for _, p := range receipts {
+		v := filepath.Dir(p)
+		name := filepath.Base(v)
+		if !pypiNameRe.MatchString(name) {
+			r.reject("uv-tool", v, "bad environment name")
+			continue
+		}
+		r.Roots = append(r.Roots, Root{Source: "uv-tool", Path: v})
+		r.addToolEnv("uv-tool", v, name, normalizePyPI(name))
+	}
+}
+
+// addToolEnv records the packages of the environment a manager made for one
+// tool, whose package is main.
+func (r *Result) addToolEnv(source, env, owner, main string) {
+	for _, dir := range globDirs([]string{filepath.Join(env, "lib", "python3*", "site-packages")}) {
+		for _, p := range runExtractor(r, dir, nil, wheelegg.New) {
+			n := len(r.Packages)
+			r.add("PyPI", source, p, dir)
+			if len(r.Packages) > n {
+				pk := &r.Packages[n]
+				pk.Owner, pk.Direct = owner, boolp(normalizePyPI(pk.Name) == main)
 			}
 		}
 	}

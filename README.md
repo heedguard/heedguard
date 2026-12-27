@@ -106,7 +106,7 @@ heedguard status --json                # the same, for scripts
 |---|---|
 | macOS | macOS and Safari versions, apps, Homebrew formulae and casks, including outdated casks |
 | Your repos | Lockfiles anywhere in your home folder: npm, pnpm, Yarn v1 and Bun; Poetry, uv, PDM, Pipenv and `requirements.txt`; Go modules; Cargo; Bundler |
-| Global tools | npm globals, pipx and pip, `cargo install`, gems, Go binaries |
+| Global tools | npm globals, pip, pipx and `uv tool`, `cargo install`, gems, Go binaries |
 | Runtimes | Node.js, Python and Go versions installed with Volta, nvm, fnm, pyenv, asdf, mise or uv, including the ones past end of life |
 | Editors | VS Code, Cursor, Windsurf, VSCodium, Kiro, Antigravity and Positron: extensions with advisories or pulled from the marketplace |
 | Linux servers | System packages of Debian, Ubuntu, Alpine, Rocky Linux and AlmaLinux, read over SSH |

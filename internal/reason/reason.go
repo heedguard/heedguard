@@ -75,6 +75,8 @@ var Texts = map[string]string{
 	"count_build":            "1 build",
 	"count_builds":           "%s builds",
 	"count_extensions":       "%s extensions",
+	"count_file":             "1 file",
+	"count_files":            "%s files",
 	"count_gems":             "%s gems",
 	"count_mcp":              "%s MCP servers",
 	"count_packages":         "%s packages",
