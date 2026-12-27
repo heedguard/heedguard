@@ -450,6 +450,9 @@ func printCheck(w io.Writer, c contract.Check, noScan bool, home string) {
 				}
 			} else if l.CommandUnavailable != "" {
 				say("      ", fmt.Sprintf(m["no_command"], l.CommandUnavailable), 8)
+				for _, line := range status.Users(l, home) {
+					say("      ", line, 8)
+				}
 			}
 		}
 	}

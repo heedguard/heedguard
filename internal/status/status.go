@@ -14,6 +14,7 @@ import (
 	"github.com/heedguard/heedguard/internal/advisories"
 	"github.com/heedguard/heedguard/internal/contract"
 	"github.com/heedguard/heedguard/internal/fix"
+	"github.com/heedguard/heedguard/internal/inventory"
 	"github.com/heedguard/heedguard/internal/level"
 	"github.com/heedguard/heedguard/internal/wrap"
 )
@@ -82,8 +83,13 @@ var messages = map[string]string{
 	"fix":              "fix",
 	"run_on":           "run it on %s",
 	"no_command":       "no command: %s",
+	"no_command_same":  "no command: same as %s",
 	"used_by":          "used by: %s",
 	"inside":           "installed in it: %s",
+	"volta_projects":   "change volta.node in the package.json of: %s",
+	"volta_tools":      "Volta tools that run on it, to install again: %s",
+	"volta_leftover":   "left from before Volta managed pnpm, and still on it: %s",
+	"volta_none":       "nothing found that asks Volta for this version",
 	"nv":               "Not verifiable: %d (heedguard status --json lists them)",
 	"more":             "… and %d more",
 	"pending":          "pending confirmation in the app",
@@ -249,6 +255,8 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 		if s.Command != nil {
 			fmt.Fprint(w, command("  "+fixLabel+": ", s.Command, 6))
 		}
+		// What repeats in every finding of the site is said once.
+		said := map[string]string{} // reason: the finding that gave it
 		usersSaid := false
 		for i, fd := range fs {
 			if i == 20 {
@@ -287,16 +295,17 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 						say("          ", n, 12)
 					}
 				} else if why := fd.Locations[0].CommandUnavailable; why != "" {
-					say("          ", fmt.Sprintf(m["no_command"], why), 12)
+					if first := said[why]; first != "" {
+						say("          ", fmt.Sprintf(m["no_command_same"], first), 12)
+					} else {
+						say("          ", fmt.Sprintf(m["no_command"], why), 12)
+						said[why] = ShortID(fd.ID)
+					}
 					if !usersSaid {
-						envs, pkgs := users(fd.Locations[0], home)
-						if envs != "" {
-							say("          ", fmt.Sprintf(m["used_by"], envs), 12)
+						for _, line := range Users(fd.Locations[0], home) {
+							say("          ", line, 12)
+							usersSaid = true
 						}
-						if pkgs != "" {
-							say("          ", fmt.Sprintf(m["inside"], pkgs), 12)
-						}
-						usersSaid = envs != "" || pkgs != ""
 					}
 				}
 			}
@@ -312,25 +321,43 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 	}
 }
 
-// users are what a runtime's removal would break or delete, at most five of
-// each: the virtual environments that run on it and the packages inside.
-func users(l contract.Location, home string) (envs, pkgs string) {
-	var es, ps []string
+// Users says, a line each, what a runtime's removal would break or delete,
+// or what brings it back: the virtual environments that run on it, the
+// packages inside, and the projects and tools that ask Volta for it. At most
+// five of each, and ten projects, which are the ones to change.
+func Users(l contract.Location, home string) []string {
+	by := map[string][]string{}
 	for _, p := range l.PinnedBy {
 		switch p.Kind {
-		case contract.PinPythonEnv:
-			es = append(es, shorten(p.Path, home))
-		case contract.PinRuntimePackage:
-			ps = append(ps, strings.TrimSpace(p.Name+" "+p.Version))
+		case contract.PinPythonEnv, inventory.PinVoltaProject:
+			by[p.Kind] = append(by[p.Kind], shorten(p.Path, home))
+		case contract.PinRuntimePackage, inventory.PinVoltaTool, inventory.PinVoltaLeftover:
+			by[p.Kind] = append(by[p.Kind], strings.TrimSpace(p.Name+" "+p.Version))
 		}
 	}
-	join := func(s []string) string {
-		if n := len(s) - 5; n > 0 {
-			s = append(s[:5], fmt.Sprintf("+%d", n))
+	var out []string
+	for _, k := range []struct {
+		kind, label string
+		most        int
+	}{
+		{contract.PinPythonEnv, "used_by", 5}, {contract.PinRuntimePackage, "inside", 5},
+		{inventory.PinVoltaProject, "volta_projects", 10}, {inventory.PinVoltaTool, "volta_tools", 5},
+		{inventory.PinVoltaLeftover, "volta_leftover", 5},
+	} {
+		names := by[k.kind]
+		if len(names) == 0 {
+			continue
 		}
-		return strings.Join(s, ", ")
+		if n := len(names) - k.most; n > 0 {
+			names = append(names[:k.most:k.most], fmt.Sprintf("+%d", n))
+		}
+		out = append(out, fmt.Sprintf(messages[k.label], strings.Join(names, ", ")))
 	}
-	return join(es), join(ps)
+	// Its steps say to move what uses it: say so when there is nothing.
+	if len(out) == 0 && slices.ContainsFunc(l.UnavailableReasons, func(r contract.Reason) bool { return r.Code == "volta_steps" }) {
+		out = append(out, messages["volta_none"])
+	}
+	return out
 }
 
 // command prints a fix whole: a shell command with backslash continuations,
