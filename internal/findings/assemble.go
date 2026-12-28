@@ -32,6 +32,8 @@ type Located struct {
 	// SeenFrom and SeenUntil are the days of the first and last scans that
 	// saw it, when it is no longer installed.
 	SeenFrom, SeenUntil string
+	// Install is the contract's, of a malicious package.
+	Install string
 }
 
 // TestData is how a location is test data, from least to most: a
@@ -109,7 +111,7 @@ func Assemble(m match.Match, locs []Located, kev map[string]advisories.KEVEntry,
 			Machine: l.Machine, Site: l.Site, Path: l.Location.Path, Version: l.Location.Version,
 			Relation: l.Location.Relation, Scope: l.Location.Scope,
 			FixKind: l.Plan.Kind, Command: l.Plan.Command, CommandUnavailable: l.Plan.Unavailable, UnavailableReasons: contract.Reasons(l.Plan.Reason),
-			PinnedBy: l.Plan.PinnedBy, SeenFrom: l.SeenFrom, SeenUntil: l.SeenUntil,
+			PinnedBy: l.Plan.PinnedBy, SeenFrom: l.SeenFrom, SeenUntil: l.SeenUntil, Install: l.Install,
 			Fixed: l.Plan.Fixed, FixedMajor: fix.Major(m.Ecosystem, l.Location.Version, l.Plan.Fixed),
 		}
 		cl.NamedVersions = l.Location.Named

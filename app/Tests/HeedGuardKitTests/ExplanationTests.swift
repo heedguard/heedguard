@@ -6,9 +6,10 @@ private let repoRoot = URL(fileURLWithPath: #filePath)
     .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
 
 private func finding(kind: String = "advisory", _ reasons: [String], fix: String? = "available", dependsOn: String? = "next",
-                     executed: Bool = false, state: String = "open") throws -> FindingsDocument.Finding {
+                     install: String? = nil, state: String = "open") throws -> FindingsDocument.Finding {
     var f: [String: Any] = ["id": "F-1", "kind": kind, "level": "warning", "level_reasons": reasons,
-                            "state": state, "executed": executed]
+                            "state": state]
+    if let install { f["locations"] = [["machine": "local", "path": "/r/a/package-lock.json", "version": "1.0.0", "install": install]] }
     if let fix { f["fix"] = ["status": fix, "depends_on": dependsOn as Any] }
     return try JSONDecoder().decode(FindingsDocument.Finding.self, from: JSONSerialization.data(withJSONObject: f))
 }
@@ -49,12 +50,16 @@ private func finding(kind: String = "advisory", _ reasons: [String], fix: String
     #expect(at == at.sorted())
 }
 
-@Test func aMaliciousPackageThatRanSaysSo() throws {
+@Test func aMaliciousPackageSaysWhatIsKnownOfItsCopy() throws {
     #expect(try #require(en.explanation(try finding(kind: "malicious", ["malicious"]))).contains("may have run"))
-    let ran = try #require(en.explanation(try finding(kind: "malicious", ["malicious"], fix: "none_published", executed: true)))
-    #expect(ran.contains("already run"))
+    let ran = try #require(en.explanation(try finding(kind: "malicious", ["malicious"], fix: "none_published", install: "script")))
+    #expect(ran.contains("may have run") && ran.contains("It has an install script"))
     // It is uninstalled: no word about waiting for a fix.
     #expect(!ran.contains("No version fixes it"))
+    let f = try finding(kind: "malicious", ["malicious"], fix: "none_published", install: "absent")
+    #expect(try #require(es.explanation(f)).contains("ninguna copia instalada"))
+    let row = try #require(Panel.rows(f).first)
+    #expect(es.detail(row) == "Solo en el lockfile, sin instalar · quítalo del proyecto")
 }
 
 @Test func aHijackedReleaseWithACleanOneIsUpdated() throws {
@@ -129,10 +134,10 @@ private func finding(kind: String = "advisory", _ reasons: [String], fix: String
 /// The advisory lists other versions and includes this one only by saying
 /// "every version": it stays urgent, and the detail says so.
 @Test func malwareThatNamesOtherVersionsSaysSo() throws {
-    func decode(_ locations: String, executed: Bool = false) throws -> FindingsDocument.Finding {
+    func decode(_ locations: String) throws -> FindingsDocument.Finding {
         try JSONDecoder().decode(FindingsDocument.Finding.self, from: Data("""
         {"id": "F-1", "kind": "malicious", "level": "urgent", "level_reasons": ["malicious"], "state": "open", "ecosystem": "npm",
-         "package": "p", "executed": \(executed), "locations": [\(locations)]}
+         "package": "p", "locations": [\(locations)]}
         """.utf8))
     }
     let other = #"{"machine": "local", "path": "/r/a/package-lock.json", "version": "4.0.0", "named_versions": ["4.0.1", "4.0.2"], "more_named": 3}"#
@@ -142,10 +147,8 @@ private func finding(kind: String = "advisory", _ reasons: [String], fix: String
     #expect(try #require(es.explanation(f)).contains("solo nombra 4.0.1, 4.0.2 (+3) y tú tienes 4.0.0"))
     #expect(en.claudePrompt(ClaudeSend(f)).contains("`4.0.1, 4.0.2 (+3)`, not `4.0.0`"))
 
-    // What is known to be malicious, or to have run, is still said first.
-    for g in [try decode(listed + "," + other), try decode(other, executed: true)] {
-        let text = try #require(en.explanation(g))
-        #expect(text.hasPrefix("This version was published") && text.contains("names 4.0.1, 4.0.2 (+3), not 4.0.0"))
-    }
+    // What is known to be malicious is still said first.
+    let text = try #require(en.explanation(try decode(listed + "," + other)))
+    #expect(text.hasPrefix("This version was published") && text.contains("names 4.0.1, 4.0.2 (+3), not 4.0.0"))
     #expect(!(try #require(en.explanation(try decode(listed))).contains("names")))
 }

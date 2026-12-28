@@ -4137,23 +4137,6 @@
         }
       }
     },
-    "detail.executed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It has already run · uninstall it and rotate credentials"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ya se ha ejecutado · desinstálalo y rota credenciales"
-          }
-        }
-      }
-    },
     "detail.explanation": {
       "extractionState": "manual",
       "localizations": {
@@ -4184,6 +4167,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Identificadores"
+          }
+        }
+      }
+    },
+    "detail.install_script": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It may have run on install · uninstall it and rotate credentials"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pudo ejecutarse al instalarse · desinstálalo y rota credenciales"
           }
         }
       }
@@ -4304,6 +4304,23 @@
         }
       }
     },
+    "detail.only_lockfile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only in the lockfile, not installed"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo en el lockfile, sin instalar"
+          }
+        }
+      }
+    },
     "detail.packages": {
       "extractionState": "manual",
       "localizations": {
@@ -4375,6 +4392,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Silenciado desde la terminal: un paquete malicioso o un aviso explotado sigue urgente hasta que confirmes el silencio aquí. Si no fuiste tú, revócalo."
+          }
+        }
+      }
+    },
+    "detail.remove_from_project": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "remove it from the project"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quítalo del proyecto"
           }
         }
       }
@@ -4617,6 +4651,23 @@
         }
       }
     },
+    "explain.malicious_absent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard finds no copy installed in the project, only its name in the lockfile. Do not install it. If you never did on this Mac, there is nothing to rotate."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard no encuentra ninguna copia instalada en el proyecto, solo su nombre en el lockfile. No lo instales. Si nunca lo hiciste en este Mac, no hay nada que rotar."
+          }
+        }
+      }
+    },
     "explain.malicious_also_unnamed": {
       "extractionState": "manual",
       "localizations": {
@@ -4634,23 +4685,6 @@
         }
       }
     },
-    "explain.malicious_executed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This version was published to steal data or do harm, and its code has already run. Uninstalling it does not undo that: also rotate the credentials that machine can reach."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esta versión se publicó para robar datos o hacer daño, y su código ya se ha ejecutado. Desinstalarla no lo deshace: rota también las credenciales accesibles desde esa máquina."
-          }
-        }
-      }
-    },
     "explain.malicious_past": {
       "extractionState": "manual",
       "localizations": {
@@ -4664,6 +4698,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esta versión se publicó para robar datos o hacer daño. Ya no está instalada, pero lo estuvo antes de que saliera el aviso y su código pudo ejecutarse: revisa y rota las credenciales que eran accesibles desde esa máquina. HeedGuard no puede comprobar si lo has hecho."
+          }
+        }
+      }
+    },
+    "explain.malicious_script": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It has an install script, and many package managers run it when they install: count on it having run."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trae un script de instalación, y muchos gestores de paquetes lo ejecutan al instalar: cuenta con que ya se ejecutó."
           }
         }
       }

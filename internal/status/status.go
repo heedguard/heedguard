@@ -365,8 +365,10 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 				say("          ", fmt.Sprintf(m["also"], strings.Join(others, ", ")), 12)
 			}
 			if len(fd.Locations) > 0 {
-				if t := Named(fd.Locations[0]); t != "" {
-					say("          ", t, 12)
+				for _, t := range []string{Named(fd.Locations[0]), Installed(fd.Locations[0])} {
+					if t != "" {
+						say("          ", t, 12)
+					}
 				}
 			}
 			if s.Command == nil && len(fd.Locations) > 0 {
@@ -490,6 +492,17 @@ func Alias(aliases []string) string {
 		return ""
 	}
 	return pickAlias(aliases)
+}
+
+// Installed says what is known of a malicious package's copy here, or "".
+func Installed(l contract.Location) string {
+	switch l.Install {
+	case contract.InstallAbsent:
+		return "no copy is installed in the project, only the lockfile names it: do not install it. If you never did here, there is nothing to rotate"
+	case contract.InstallScript:
+		return "it has an install script, which may have run when it was installed: rotate the credentials this machine can reach"
+	}
+	return ""
 }
 
 // Named says that a malware report does not list the installed version, or

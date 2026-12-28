@@ -255,6 +255,12 @@ extension FindingsDocument.Finding {
     /// A malicious package that is no longer installed anywhere.
     public var past: Bool { !locations.isEmpty && locations.allSatisfy { $0.seenUntil != nil } }
 
+    /// A malicious package with an install script that may have run here.
+    var mayHaveRunOnInstall: Bool { locations.contains { $0.seenUntil == nil && $0.install == "script" } }
+
+    /// A malicious package that lockfiles name and no project has installed.
+    var onlyInLockfiles: Bool { !locations.isEmpty && locations.allSatisfy { $0.seenUntil == nil && $0.install == "absent" } }
+
     /// The test data left out of `places`.
     func testPlaces(on machine: String? = nil) -> [FindingsDocument.Location] {
         let all = locations.filter { machine == nil || $0.machine == machine }

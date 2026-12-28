@@ -123,7 +123,6 @@ public struct FindingsDocument: Decodable, Sendable {
         public let decision: Decision?
         public let new: Bool
         public let countsForIcon: Bool
-        public let executed: Bool
         public let firstSeen: Date?
         public let resolvedAt: Date?
         public let resolution: Resolution?
@@ -134,7 +133,7 @@ public struct FindingsDocument: Decodable, Sendable {
         enum CodingKeys: String, CodingKey {
             case id, kind, ecosystem, package, check, machine, aliases, advisories, level
             case levelReasons = "level_reasons", severity, kev, fix, state, decision, new
-            case countsForIcon = "counts_for_icon", executed, firstSeen = "first_seen", resolvedAt = "resolved_at"
+            case countsForIcon = "counts_for_icon", firstSeen = "first_seen", resolvedAt = "resolved_at"
             case resolution, support, locations
         }
 
@@ -157,7 +156,6 @@ public struct FindingsDocument: Decodable, Sendable {
             decision = try c.decodeIfPresent(Decision.self, forKey: .decision)
             new = try c.decodeIfPresent(Bool.self, forKey: .new) ?? false
             countsForIcon = try c.decodeIfPresent(Bool.self, forKey: .countsForIcon) ?? false
-            executed = try c.decodeIfPresent(Bool.self, forKey: .executed) ?? false
             firstSeen = try c.decodeIfPresent(Date.self, forKey: .firstSeen)
             resolvedAt = try c.decodeIfPresent(Date.self, forKey: .resolvedAt)
             resolution = try c.decodeIfPresent(Resolution.self, forKey: .resolution)
@@ -283,6 +281,9 @@ public struct FindingsDocument: Decodable, Sendable {
         /// of them, and how many more they list.
         public let namedVersions: [String]?
         public let moreNamed: Int?
+        /// Of a malicious package in a lockfile: "absent" when no copy is
+        /// installed, "script" when there is one with an install script.
+        public let install: String?
 
         enum CodingKeys: String, CodingKey {
             case machine, site, path, version, package, latest, fixed, relation, scope, fixKind = "fix_kind", command
@@ -290,7 +291,7 @@ public struct FindingsDocument: Decodable, Sendable {
             case commandUnavailable = "command_unavailable", unavailableReasons = "command_unavailable_reasons"
             case commandNote = "command_note", noteReasons = "command_note_reasons"
             case pinnedBy = "pinned_by", seenFrom = "seen_from", seenUntil = "seen_until"
-            case namedVersions = "named_versions", moreNamed = "more_named"
+            case namedVersions = "named_versions", moreNamed = "more_named", install
         }
     }
 
