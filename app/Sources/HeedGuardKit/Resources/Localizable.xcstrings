@@ -6557,6 +6557,23 @@
         }
       }
     },
+    "nv.changes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What changed on this Mac since the last inventory"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que ha cambiado en este Mac desde el último inventario"
+          }
+        }
+      }
+    },
     "nv.cloud_only": {
       "extractionState": "manual",
       "localizations": {
@@ -6570,6 +6587,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "solo en iCloud: no se descarga"
+          }
+        }
+      }
+    },
+    "nv.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "could not be looked for; the full inventory goes on as usual"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no se pudo buscar; el inventario completo sigue como siempre"
           }
         }
       }
@@ -8494,6 +8528,23 @@
         }
       }
     },
+    "setting.schedule.watch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes between inventories"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambios entre inventarios"
+          }
+        }
+      }
+    },
     "setting.send_to_claude.target": {
       "extractionState": "manual",
       "localizations": {
@@ -9850,6 +9901,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudieron leer los ajustes: %@"
+          }
+        }
+      }
+    },
+    "settings.watch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read what changes between inventories"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer lo que cambie entre un inventario y otro"
+          }
+        }
+      }
+    },
+    "settings.watch_note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New or changed lockfiles and global packages are read within minutes: every 4 on power and every 15 on battery, never in low power mode. Turned off, they wait for the next inventory."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los lockfiles y paquetes globales nuevos o cambiados se leen en minutos: cada 4 con corriente y cada 15 con batería, nunca en modo de bajo consumo. Si lo desactivas, esperan al siguiente inventario."
           }
         }
       }

@@ -21,9 +21,10 @@ public struct EngineConfig: Decodable, Sendable, Equatable {
         public let advisoriesOnPower: String
         public let advisoriesOnBattery: String
         public let scan: String
+        public let watch: Bool?
 
         enum CodingKeys: String, CodingKey {
-            case advisoriesOnPower = "advisories_on_power", advisoriesOnBattery = "advisories_on_battery", scan
+            case advisoriesOnPower = "advisories_on_power", advisoriesOnBattery = "advisories_on_battery", scan, watch
         }
     }
 
@@ -81,8 +82,11 @@ public struct EngineConfig: Decodable, Sendable, Equatable {
 
     /// What a missing file means (internal/config.Default).
     public static let defaults = EngineConfig(
-        schedule: Schedule(advisoriesOnPower: "2h", advisoriesOnBattery: "6h", scan: "24h"),
+        schedule: Schedule(advisoriesOnPower: "2h", advisoriesOnBattery: "6h", scan: "24h", watch: true),
         triage: Triage(enabled: false), sendToClaude: SendToClaude(target: "desktop"))
+
+    /// What changes between scans is read unless the key says otherwise.
+    public var watch: Bool { schedule.watch ?? true }
 
     /// Outdated apps are checked unless the key says otherwise.
     public var appVersions: Bool { checks?.appVersions ?? true }

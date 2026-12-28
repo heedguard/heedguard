@@ -280,6 +280,11 @@ struct SettingsView: View {
             picker(L("settings.on_battery"), .advisoriesOnBattery, Frequency.advisoriesOnBattery, config.schedule.advisoriesOnBattery)
             Text(L("settings.inventory")).font(.headline)
             picker(L("settings.scan"), .scan, Frequency.scan, config.schedule.scan)
+            Toggle(L("settings.watch"), isOn: Binding(get: { config.watch }, set: { v in
+                set(.watch, v ? "true" : "false")
+            }))
+            .disabled(busy || model.engine == nil)
+            Text(L("settings.watch_note")).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             Toggle(L("settings.app_versions"), isOn: Binding(get: { config.appVersions }, set: { v in
                 set(.appVersions, v ? "true" : "false")
             }))

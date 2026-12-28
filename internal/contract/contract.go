@@ -506,6 +506,8 @@ type Schedule struct {
 	AdvisoriesOnPower   string `json:"advisories_on_power"`
 	AdvisoriesOnBattery string `json:"advisories_on_battery"`
 	Scan                string `json:"scan"`
+	// Watch reads what changed between scans.
+	Watch bool `json:"watch"`
 }
 
 type Triage struct {
