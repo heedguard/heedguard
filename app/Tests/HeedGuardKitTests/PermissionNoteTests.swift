@@ -47,11 +47,11 @@ private func folder(_ path: String, machine: String = "local", reason: String = 
 }
 
 @Test func aNoteSaysWhatIsLostAndOpensItsSettings() {
-    #expect(es.permission(.folders(["Documents"])).text == "macOS no deja leer Documentos: lo que haya ahí no se vigila.")
-    #expect(es.permission(.folders(["Desktop", "Documents", "Downloads"])).text.contains("Escritorio, Documentos y Descargas"))
-    #expect(en.permission(.folders(["Desktop", "Downloads"])).text == "macOS does not let HeedGuard read Desktop and Downloads: nothing in there is watched.")
-    #expect(es.permission(.notifications).text == "Las notificaciones están desactivadas: un urgente solo se verá en el icono.")
-    #expect(es.permission(.background("why")) == ("why", "Abrir Ítems de inicio"))
+    #expect(es.permission(.folders(["Documents"])) == ("macOS no deja leer Documentos", "Lo que haya ahí no se vigila.", "Abrir Archivos y carpetas"))
+    #expect(es.permission(.folders(["Desktop", "Documents", "Downloads"])).title == "macOS no deja leer Escritorio, Documentos y Descargas")
+    #expect(en.permission(.folders(["Desktop", "Downloads"])).title == "macOS does not let HeedGuard read Desktop and Downloads")
+    #expect(es.permission(.notifications) == ("Notificaciones desactivadas", "Un urgente solo se verá en el icono.", "Abrir Notificaciones"))
+    #expect(es.permission(.background("why")) == ("Tarea en segundo plano desactivada", "why", "Abrir Ítems de inicio"))
     #expect(PermissionNote.folders(["Desktop"]).settings(bundleID: nil)?.query == "Privacy_FilesAndFolders")
     #expect(PermissionNote.notifications.settings(bundleID: "dev.example")?.query == "id=dev.example")
 }

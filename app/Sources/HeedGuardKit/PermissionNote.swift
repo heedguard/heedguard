@@ -53,6 +53,15 @@ public enum PermissionNote: Equatable, Sendable {
     private static let notificationsID = "notifications"
     private static func folderID(_ name: String) -> String { "folder/" + name }
 
+    /// Its SF Symbol, in macOS 13 too.
+    public var symbol: String {
+        switch self {
+        case .background: "pause.circle.fill"
+        case .folders: "folder.fill"
+        case .notifications: "bell.slash.fill"
+        }
+    }
+
     /// Where System Settings changes it; login items have their own call.
     public func settings(bundleID: String?) -> URL? {
         switch self {
@@ -65,12 +74,12 @@ public enum PermissionNote: Equatable, Sendable {
 }
 
 extension PanelText {
-    /// A note's sentence and the button that opens its settings.
-    public func permission(_ n: PermissionNote) -> (text: String, open: String) {
+    /// A note's title, what is lost, and the button that opens its settings.
+    public func permission(_ n: PermissionNote) -> (title: String, detail: String, open: String) {
         switch n {
-        case .background(let why): (why, l("firstrun.open_login_items"))
-        case .folders(let names): (l("permission.folders", list(names.map(folderName))), l("permission.open_folders"))
-        case .notifications: (l("permission.notifications"), l("permission.open_notifications"))
+        case .background(let why): (l("permission.background"), why, l("firstrun.open_login_items"))
+        case .folders(let names): (l("permission.folders", list(names.map(folderName))), l("permission.folders_detail"), l("permission.open_folders"))
+        case .notifications: (l("permission.notifications"), l("permission.notifications_detail"), l("permission.open_notifications"))
         }
     }
 

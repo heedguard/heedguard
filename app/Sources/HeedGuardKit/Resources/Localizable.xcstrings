@@ -7131,19 +7131,53 @@
         }
       }
     },
+    "permission.background": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background task off"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarea en segundo plano desactivada"
+          }
+        }
+      }
+    },
     "permission.folders": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS does not let HeedGuard read %@: nothing in there is watched."
+            "value": "macOS does not let HeedGuard read %@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS no deja leer %@: lo que haya ahí no se vigila."
+            "value": "macOS no deja leer %@"
+          }
+        }
+      }
+    },
+    "permission.folders_detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing in there is watched."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que haya ahí no se vigila."
           }
         }
       }
@@ -7154,13 +7188,30 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notifications are off: an urgent finding will only show in the icon."
+            "value": "Notifications are off"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las notificaciones están desactivadas: un urgente solo se verá en el icono."
+            "value": "Notificaciones desactivadas"
+          }
+        }
+      }
+    },
+    "permission.notifications_detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An urgent finding will only show in the icon."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un urgente solo se verá en el icono."
           }
         }
       }

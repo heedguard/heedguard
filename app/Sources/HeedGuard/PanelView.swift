@@ -207,7 +207,6 @@ struct PanelView: View {
                 Text(p).font(.callout).foregroundStyle(.secondary).padding(.horizontal, 14).padding(.bottom, 8)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            PermissionNoteView(model: model, setup: model.setup)
             Divider()
             FittedScroll(maxHeight: 520, viewport: $viewport) {
                 ScrollViewReader { proxy in
@@ -252,6 +251,7 @@ struct PanelView: View {
                        run: HeaderRun(part: model.part, progress: model.running, enabled: model.scanning == .idle && model.engine != nil),
                        scan: { model.scan() }, update: { model.update() })
                 .padding(.horizontal, 14)
+            PermissionCard(model: model, setup: model.setup)
             if let r = model.newRelease {
                 NewReleaseCard(model: model, release: r)
             }

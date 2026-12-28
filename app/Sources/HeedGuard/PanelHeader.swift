@@ -115,24 +115,40 @@ private struct StatusRow: View {
     }
 }
 
-/// A newer HeedGuard, on a card of its own: in the system's accent colour and
-/// with an arrow, not a level's glyph, since nothing is wrong with the
-/// installed one.
-struct NewReleaseCard: View {
+/// A card at the end of the header, for what is not a finding: a tint and a
+/// symbol of its own, never a level's.
+struct HeaderCard<Content: View>: View {
+    let symbol: String
+    let tint: Color
+    @ViewBuilder let content: Content
+    @Environment(\.colorSchemeContrast) private var contrast
     /// From the panel's edge to the card, and from there to its content,
     /// which lines up with the rows above.
-    static let outset: CGFloat = 5
-    private static let inset: CGFloat = 9
+    private let outset: CGFloat = 5, inset: CGFloat = 9
 
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: symbol).font(.title3).frame(width: 18).foregroundStyle(tint).accessibilityHidden(true)
+            content
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, inset).padding(.vertical, 6)
+        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(tint.opacity(0.12)))
+        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
+            .strokeBorder(tint.opacity(contrast == .increased ? 1 : 0.3), lineWidth: contrast == .increased ? 1 : 0.5))
+        .padding(.horizontal, outset)
+    }
+}
+
+/// A newer HeedGuard: in the system's accent colour and with an arrow, since
+/// nothing is wrong with the installed one.
+struct NewReleaseCard: View {
     @ObservedObject var model: AppModel
     let release: NewRelease
-    @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
         let line = model.text.newRelease(release)
-        HStack(spacing: 8) {
-            Image(systemName: "arrow.up.circle.fill").font(.title3).frame(width: 18)
-                .foregroundStyle(Color.accentColor).accessibilityHidden(true)
+        HeaderCard(symbol: "arrow.up.circle.fill", tint: .accentColor) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(line.title).font(.callout.weight(.semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.8)
                 if let c = release.command {
@@ -145,33 +161,31 @@ struct NewReleaseCard: View {
             Spacer(minLength: 4)
             if let c = release.command { CopyButton(model: model, text: c) }
         }
-        .padding(.horizontal, Self.inset).padding(.vertical, 6)
-        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color.accentColor.opacity(0.12)))
-        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
-            .strokeBorder(Color.accentColor.opacity(contrast == .increased ? 1 : 0.3), lineWidth: contrast == .increased ? 1 : 0.5))
-        .padding(.horizontal, Self.outset)
     }
 }
 
-/// What macOS keeps HeedGuard from doing, with the way to its settings.
-struct PermissionNoteView: View {
+/// What macOS keeps HeedGuard from doing, with the way to its settings. In
+/// purple: amber and red are the levels', and the accent the new release's.
+struct PermissionCard: View {
     @ObservedObject var model: AppModel
     @ObservedObject var setup: Setup
 
     var body: some View {
         if let note = setup.note(model.document) {
             let line = model.text.permission(note)
-            VStack(alignment: .leading, spacing: 6) {
-                Text(line.text).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: 8) {
-                    Button(line.open) { setup.openSettings(note) }
-                    if !note.ids.isEmpty {
-                        Button(L("permission.silence")) { setup.silence(note) }
+            HeaderCard(symbol: note.symbol, tint: .purple) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(line.title).font(.callout.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+                    Text(line.detail).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    HStack(spacing: 8) {
+                        Button(line.open) { setup.openSettings(note) }
+                        if !note.ids.isEmpty {
+                            Button(L("permission.silence")) { setup.silence(note) }
+                        }
                     }
+                    .controlSize(.small).padding(.top, 4)
                 }
-                .controlSize(.small)
             }
-            .font(.callout).padding(.horizontal, 14).padding(.bottom, 8)
         }
     }
 }
