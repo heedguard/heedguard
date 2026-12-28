@@ -15,6 +15,7 @@ import (
 	"github.com/heedguard/heedguard/internal/contract"
 	"github.com/heedguard/heedguard/internal/fix"
 	"github.com/heedguard/heedguard/internal/level"
+	"github.com/heedguard/heedguard/internal/version"
 	"github.com/heedguard/heedguard/internal/wrap"
 )
 
@@ -376,16 +377,25 @@ func TestPrintSaysANewReleaseApart(t *testing.T) {
 		ID: "F-OWNVERSION", Kind: "outdated", Check: level.CheckOwnVersion, Package: "HeedGuard", State: "open", Level: level.Info,
 		LevelReasons: []string{level.ReasonOutdated},
 		Locations: []contract.Location{{Machine: "local", Version: "0.1.0", Latest: "0.2.0",
-			Command: &contract.Command{Template: "brew-upgrade-cask", Text: "brew upgrade --cask 'heedguard'"}}},
+			Command: &contract.Command{Template: "brew-upgrade-cask", Text: "brew upgrade --cask 'heedguard/tap/heedguard'"}}},
 	}}}
 	var b strings.Builder
 	Print(&b, f, time.Now(), "/Users/ana")
 	out := b.String()
-	if !strings.Contains(out, "HeedGuard 0.2.0 is available\n  upgrade: brew upgrade --cask 'heedguard'\n") {
+	if !strings.Contains(out, "HeedGuard 0.2.0 is available\n  upgrade: brew upgrade --cask 'heedguard/tap/heedguard'\n") {
 		t.Errorf("no line for the new release:\n%s", out)
 	}
 	if strings.Contains(out, "informational") || strings.Contains(out, "more open findings") {
 		t.Errorf("the new release is counted:\n%s", out)
+	}
+
+	old := version.Version
+	version.Version = "0.2.0"
+	b.Reset()
+	Print(&b, f, time.Now(), "/Users/ana")
+	version.Version = old
+	if strings.Contains(b.String(), "is available") {
+		t.Errorf("it offers the installed one:\n%s", b.String())
 	}
 
 	f.Findings[0].Locations[0].Command, f.Findings[0].Locations[0].CommandUnavailable = nil, "not installed with Homebrew"

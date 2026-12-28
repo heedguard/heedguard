@@ -31,6 +31,12 @@ final class AppModel: ObservableObject {
     /// The finding a "Check again" is running for.
     @Published private(set) var checking: String?
 
+    /// The bundled engine's version, once it has said it.
+    @Published private(set) var engineVersion: String?
+    /// The row of a newer HeedGuard. Just upgraded, findings.json is still
+    /// the old engine's and offers the installed one.
+    var newRelease: NewRelease? { panel.newRelease.flatMap { $0.version == engineVersion ? nil : $0 } }
+
     let text = PanelText(L10n.system)
     let paths = EnginePaths.user
     let engine = Engine.locate()
@@ -54,6 +60,12 @@ final class AppModel: ObservableObject {
                 setup.checkAgent(register: true)
                 await setup.retirePhase1Agent(say: false)
             }
+        }
+        Task {
+            guard let engine else { return }
+            let r = await Runner.run(engine.version())
+            // "heedguard 0.2.0"
+            if r.ok { engineVersion = r.stdout.split(whereSeparator: \.isWhitespace).last.map(String.init) }
         }
         // Every few seconds: the time in the panel, whether another run
         // holds the lock, and whether findings.json changed under us.

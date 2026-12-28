@@ -69,7 +69,7 @@ func findOwn(db *advisories.DB, in *Input, version string) (*ownItem, error) {
 	case it.latest == "":
 		it.plan = unavailable(reason.New("own_no_release"))
 	case cask:
-		it.plan = fix.UpgradeCask(ownCask)
+		it.plan = fix.UpgradeHeedGuard()
 	default:
 		it.plan = unavailable(reason.New("own_no_cask", it.latest))
 	}

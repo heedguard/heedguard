@@ -711,7 +711,20 @@ func uninstallPackage(loc Location) Plan {
 
 // UpgradeCask is `brew upgrade --cask 'T'` for an outdated cask.
 func UpgradeCask(token string) Plan {
-	if err := checkName("Homebrew", token); err != nil || strings.Contains(token, "/") {
+	if strings.Contains(token, "/") {
+		return unavailable(Unknown, reason.New("bad_cask"))
+	}
+	return upgradeCask(token)
+}
+
+// UpgradeHeedGuard names our own cask with its tap: Homebrew then refreshes
+// the taps when the last time was over 5 minutes ago. With the token alone it
+// waits up to 24 hours, and says that the release just announced is not there
+// (Homebrew 7.0.21, utils/auto-update.sh).
+func UpgradeHeedGuard() Plan { return upgradeCask("heedguard/tap/heedguard") }
+
+func upgradeCask(token string) Plan {
+	if err := checkName("Homebrew", token); err != nil {
 		return unavailable(Unknown, reason.New("bad_cask"))
 	}
 	p := Plan{Kind: Direct}
