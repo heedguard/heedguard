@@ -103,7 +103,7 @@ struct DetailView: View {
     private var locations: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(L("detail.locations", detail.locations.count)).font(.caption.weight(.semibold))
-            if let label = t.commandLabel(row) { Text(label).font(.caption.weight(.medium)) }
+            if let label = t.commandLabel(detail) { Text(label).font(.caption.weight(.medium)) }
             // A line between locations: each has its path, versions and
             // command, and long lists run together without it.
             ForEach(detail.locations) { loc in
@@ -135,9 +135,8 @@ struct DetailView: View {
                 Text(v).font(.caption).textSelection(.enabled)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            if let c = loc.command {
-                CommandBlock(model: model, command: c, lines: 6)
-            } else if let why = t.unavailable(loc, in: detail) {
+            if let c = t.command(loc) { CommandBlock(model: model, command: c, lines: 6) }
+            if loc.command == nil, let why = t.unavailable(loc, in: detail) {
                 Text(why).font(.caption).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
