@@ -13,10 +13,10 @@ extension PanelText {
         if let s = r.scan {
             let packages = (s.machines ?? []).reduce(0) { $0 + $1.packages }
             parts.append(l("count.packages", packages) + " " + l("count.machines", (s.machines ?? []).count))
-            if let c = s.changes, c.installed.count + c.updated.count + c.removed.count > 0 {
-                parts.append([l("activity.installed", c.installed.count), l("activity.updated_packages", c.updated.count),
-                              l("activity.removed", c.removed.count)].joined(separator: ", "))
-            }
+        }
+        if let c = r.changes, c.installed.count + c.updated.count + c.removed.count > 0 {
+            parts.append([l("activity.installed", c.installed.count), l("activity.updated_packages", c.updated.count),
+                          l("activity.removed", c.removed.count)].joined(separator: ", "))
         }
         if let m = r.match {
             parts.append(l("count.new_advisories", m.newAdvisories ?? 0))
@@ -83,13 +83,13 @@ extension PanelText {
     /// resolutions and errors.
     public func sections(_ r: ActivityRun) -> [Section] {
         var out: [Section] = []
-        if let s = r.scan {
-            var lines = (s.machines ?? []).map { m in
+        if r.scan != nil || r.changes != nil {
+            var lines = (r.scan?.machines ?? []).map { m in
                 let name = m.id == "local" ? l("machine.this_mac") : m.id
                 return m.status == "ok" ? "\(name) · " + l("count.packages", m.packages)
                     : "\(name) · " + l("activity.machine_not_read", word("activity.status", m.status))
             }
-            if let c = s.changes {
+            if let c = r.changes {
                 for (key, ch) in [("activity.installed", c.installed), ("activity.updated_packages", c.updated),
                                   ("activity.removed", c.removed)] where ch.count > 0 {
                     var line = l(key, ch.count)

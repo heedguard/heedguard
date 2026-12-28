@@ -130,6 +130,19 @@ func candidate(name string) (eco, kind string, ok bool) {
 	return "", "", false
 }
 
+// Names are the fixed file names of an ecosystem's lockfiles and manifests,
+// sorted.
+func Names(eco string) []string {
+	var out []string
+	for name, c := range candidates {
+		if c.eco == eco {
+			out = append(out, name)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
 // DefaultWorkers is how many folders are listed at once. Measured on
 // ~/Developer (131,000 folders, 16 cores, warm cache): 1 worker 4.1 s and
 // 4.4 s of CPU; 4 workers 1.3 s and 5.6 s; 16 workers 1.9 s and 24 s, most
@@ -149,6 +162,10 @@ type Options struct {
 	MaxDepth int      // 40 by default
 	MaxDirs  int      // 2,000,000 by default: past it the walk stops and says so
 	Skip     []string // absolute folders never entered, such as ~/Library
+	// Only limits the walk to these absolute paths, without symbolic links:
+	// it lists just the folders on the way to them, by the same rules, so
+	// that it returns those that a whole walk would.
+	Only []string
 }
 
 // Candidate is a lockfile or manifest found.
@@ -220,6 +237,16 @@ func Walk(roots []Root, o Options) Result {
 	for _, s := range o.Skip {
 		w.skip[filepath.Clean(s)] = true
 	}
+	if o.Only != nil {
+		w.only, w.through = map[string]bool{}, map[string]bool{}
+		for _, p := range o.Only {
+			p = filepath.Clean(p)
+			w.only[p] = true
+			for d := filepath.Dir(p); !w.through[d]; d = filepath.Dir(d) {
+				w.through[d] = true
+			}
+		}
+	}
 	seen := map[string]bool{}
 	for _, r := range roots {
 		abs, err := filepath.Abs(r.Path)
@@ -257,6 +284,9 @@ type walker struct {
 	mu   sync.Mutex
 	res  Result
 	skip map[string]bool
+	// only are the files asked for and through the folders above them; nil
+	// for a whole walk.
+	only, through map[string]bool
 	// repos by root; filled as they are found
 	repos   map[string]*Repo
 	stopped bool
@@ -345,7 +375,7 @@ func (w *walker) dir(path string, depth int, repo string, excl map[string]bool) 
 				continue
 			}
 			sub := filepath.Join(path, name)
-			if w.skip[sub] {
+			if w.skip[sub] || w.only != nil && !w.through[sub] {
 				continue
 			}
 			if dataless(e) {
@@ -360,6 +390,9 @@ func (w *walker) dir(path string, depth int, repo string, excl map[string]bool) 
 				continue
 			}
 			p := filepath.Join(path, name)
+			if w.only != nil && !w.only[p] {
+				continue
+			}
 			c := Candidate{Path: p, Ecosystem: eco, Kind: kind, Repo: repo}
 			info, err := e.Info()
 			if err == nil {

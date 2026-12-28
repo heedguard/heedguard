@@ -97,6 +97,10 @@ func Summary(r Run) string {
 				s += fmt.Sprintf(" (+%d ~%d −%d)", c.Installed.Count, c.Updated.Count, c.Removed.Count)
 			}
 			add("%s", s)
+		case "reread":
+			if c := a.Changes; c != nil {
+				add("what changed was read (+%d ~%d −%d)", c.Installed.Count, c.Updated.Count, c.Removed.Count)
+			}
 		case "update":
 			changed, bad := 0, []string{}
 			for _, s := range a.Sources {

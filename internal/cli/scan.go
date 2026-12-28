@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"path/filepath"
 	"slices"
 	"strings"
 	"time"
@@ -35,11 +36,17 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 		ids = append(ids, s)
 		return nil
 	})
+	var paths []string
+	fl.Func("path", "read again only this lockfile, manifest or global folder, new, changed or deleted; it can be repeated", func(s string) error {
+		p, err := filepath.Abs(s)
+		paths = append(paths, p)
+		return err
+	})
 	if err := fl.Parse(args); err != nil {
 		return ExitError
 	}
-	if fl.NArg() > 0 {
-		fmt.Fprintln(stderr, "usage: heedguard scan [--quiet] [--finding F-XXXXXXXXXX]...")
+	if fl.NArg() > 0 || len(ids) > 0 && len(paths) > 0 {
+		fmt.Fprintln(stderr, "usage: heedguard scan [--quiet] [--finding F-XXXXXXXXXX]... | [--path PATH]...")
 		return ExitError
 	}
 	st, err := openStore()
@@ -54,6 +61,11 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 			return code
 		}
 		// Nothing saved to start from: a full scan answers too.
+	}
+	if len(paths) > 0 {
+		if code, ok := scanPaths(st, paths, *quiet, stdout, stderr); ok {
+			return code
+		}
 	}
 	return doScan(st, *quiet, false, nil, stdout, stderr)
 }
@@ -117,6 +129,58 @@ func recheck(st *store.Store, ids []string, quiet bool, stdout, stderr io.Writer
 			fmt.Fprintf(stdout, "%s: %s\n", id, state)
 		}
 		fmt.Fprint(stdout, wrap.Text("", "Only the places already known were read; heedguard scan looks for new ones.", 2))
+	}
+	return ExitOK, true
+}
+
+// scanPaths reads again only what is at the paths. It returns false when
+// there is no earlier scan to start from.
+func scanPaths(st *store.Store, paths []string, quiet bool, stdout, stderr io.Writer) (code int, ok bool) {
+	fail := func(err error) (int, bool) {
+		if errors.Is(err, store.ErrBusy) {
+			err = errors.New("another HeedGuard run is in progress; try again in a minute")
+		}
+		fmt.Fprintln(stderr, "heedguard scan:", err)
+		return ExitError, true
+	}
+	cfg, err := config.Load(st)
+	if err != nil {
+		return fail(err)
+	}
+	env, err := inventoryEnv()
+	if err != nil {
+		return fail(err)
+	}
+	progress.Phase("match", "", 0, 0)
+	start := clock()
+	rep, err := scan.Paths(st, advisories.Open(st.Paths.Cache), env, cfg, paths, clock,
+		scan.Options{EngineVersion: version.Version, Run: advisories.RunID(start)})
+	if errors.Is(err, scan.ErrNoInput) {
+		return ExitOK, false
+	}
+	if err != nil {
+		return fail(err)
+	}
+	for _, p := range rep.Ignored {
+		fmt.Fprint(stderr, wrap.Text("heedguard scan: ", fmt.Sprintf("%q is not something a scan reads", p), 2))
+	}
+	for _, p := range rep.Unread {
+		fmt.Fprint(stderr, wrap.Text("heedguard scan: ", fmt.Sprintf("could not read %q: it stays as the last scan saw it", p), 2))
+	}
+	if rep.Report == nil {
+		if len(rep.Ignored)+len(rep.Unread) > 0 {
+			return ExitError, true
+		}
+		if !quiet {
+			fmt.Fprintln(stdout, "Nothing there, and nothing known of it.")
+		}
+		return ExitOK, true
+	}
+	if !quiet {
+		f := rep.Findings
+		fmt.Fprintf(stdout, "Read again; %d findings open, %d need attention.\n",
+			countRows(f, func(contract.Finding) bool { return true }), countRows(f, func(fd contract.Finding) bool { return fd.CountsForIcon }))
+		fmt.Fprintln(stdout, "Details: heedguard status")
 	}
 	return ExitOK, true
 }

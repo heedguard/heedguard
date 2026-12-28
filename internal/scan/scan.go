@@ -92,6 +92,11 @@ type Input struct {
 	// is installed without loading every package.
 	// They describe the whole input also when it was loaded in part.
 	Counts map[string]int `json:"counts"`
+	// Manifests are the package.json files and PythonEnvs the virtual
+	// environments the walk saw: what pins a runtime (Paths). nil in an input
+	// saved before they were kept.
+	Manifests  []string `json:"manifests"`
+	PythonEnvs []string `json:"python_envs"`
 	// PastEcosystems are those of the history, so that an update still
 	// downloads the advisories of an ecosystem with nothing left installed.
 	PastEcosystems []string `json:"past_ecosystems,omitempty"`
@@ -167,7 +172,8 @@ func Roots(home string, cfg contract.Config) (roots []walk.Root, skip []string) 
 // home and the watched folders, with their dependency scope.
 func Collect(env inventory.Env, cfg contract.Config, host string, now time.Time) Input {
 	in := Input{Version: inputVersion, Machine: Local, Name: host, StartedAt: now, Status: "ok",
-		Packages: []Package{}, Repos: []walk.Repo{}, NotVerif: []contract.NotVerifiable{}, Counts: map[string]int{}}
+		Packages: []Package{}, Repos: []walk.Repo{}, NotVerif: []contract.NotVerifiable{}, Counts: map[string]int{},
+		Manifests: []string{}, PythonEnvs: []string{}}
 	in.Excluded = cfg.ExcludedFolders
 	roots, skip := Roots(env.Home, cfg)
 	cands := map[string]walk.Candidate{}
@@ -243,20 +249,18 @@ func Collect(env inventory.Env, cfg contract.Config, host string, now time.Time)
 	if n := len(r.Unpinned); n > 0 {
 		in.NotVerif = append(in.NotVerif, fileCount("lockfile:requirements", "no_lockfile", n))
 	}
-	if n := inventory.PNPMGlobals(env); n > 0 {
-		in.NotVerif = append(in.NotVerif, detailed(contract.NotVerifiable{Machine: Local, Check: "global:pnpm", Reason: "unsupported"}, "count_packages", strconv.Itoa(n)))
-	}
 	addMCP(r, cands, ar)
 	if ar.Unpinned > 0 {
 		in.NotVerif = append(in.NotVerif, detailed(contract.NotVerifiable{Machine: Local, Check: "mcp:unpinned", Reason: "unpinned"}, "count_mcp", strconv.Itoa(ar.Unpinned)))
 	}
-	for _, ed := range inventory.UnknownEditors(env) {
-		in.NotVerif = append(in.NotVerif, detailed(contract.NotVerifiable{Machine: Local, Check: "extensions:" + ed.Folder, Reason: "unknown_editor"}, "count_extensions", strconv.Itoa(ed.Extensions)))
-	}
-	if n := inventory.SystemGems(env); n > 0 {
-		in.NotVerif = append(in.NotVerif, detailed(contract.NotVerifiable{Machine: Local, Check: "gems:system-ruby", Reason: "system_ruby"}, "count_gems", strconv.Itoa(n)))
-	}
+	in.NotVerif = append(in.NotVerif, globalsNotVerifiable(env)...)
 	in.add(r, cands)
+	for _, c := range files {
+		if filepath.Base(c.Path) == "package.json" {
+			in.Manifests = append(in.Manifests, c.Path)
+		}
+	}
+	in.PythonEnvs = append(in.PythonEnvs, pyEnvs...)
 	in.voltaPins(env.VoltaHome, cands)
 	in.defaultPins(env)
 	in.pythonPins(env, pyEnvs)
@@ -267,6 +271,21 @@ func Collect(env inventory.Env, cfg contract.Config, host string, now time.Time)
 		in.ReadAt = now
 	}
 	return in
+}
+
+// globalsNotVerifiable are the global packages that are seen and not read.
+func globalsNotVerifiable(env inventory.Env) []contract.NotVerifiable {
+	var out []contract.NotVerifiable
+	if n := inventory.PNPMGlobals(env); n > 0 {
+		out = append(out, detailed(contract.NotVerifiable{Machine: Local, Check: "global:pnpm", Reason: "unsupported"}, "count_packages", strconv.Itoa(n)))
+	}
+	for _, ed := range inventory.UnknownEditors(env) {
+		out = append(out, detailed(contract.NotVerifiable{Machine: Local, Check: "extensions:" + ed.Folder, Reason: "unknown_editor"}, "count_extensions", strconv.Itoa(ed.Extensions)))
+	}
+	if n := inventory.SystemGems(env); n > 0 {
+		out = append(out, detailed(contract.NotVerifiable{Machine: Local, Check: "gems:system-ruby", Reason: "system_ruby"}, "count_gems", strconv.Itoa(n)))
+	}
+	return out
 }
 
 // addMCP adds the pinned packages of the MCP servers, at the file that
@@ -609,6 +628,8 @@ type Options struct {
 	// remembered: the caller has already brought the history up to date
 	// with the whole inventory (Recheck).
 	remembered bool
+	// changes are what a read of some paths changed in the inventory (Paths).
+	changes *contract.ScanChanges
 }
 
 // Report is what Evaluate wrote.
@@ -774,6 +795,8 @@ func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed ma
 	exposed := map[ref]bool{}
 	seen := map[ref][2]string{} // of what is gone: from, until
 	tests := map[ref]findings.TestData{}
+	// By file: it looks at the disk, and a lockfile has many findings.
+	testFiles := map[[2]string]findings.TestData{}
 	for mi, m := range res.Matches {
 		for li, l := range m.Locations {
 			loc := fix.Location{Ecosystem: m.Ecosystem, Name: m.Package, Version: l.Version, Path: l.Path, Machine: l.Machine,
@@ -785,7 +808,11 @@ func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed ma
 				loc.Name, loc.Source, loc.Manager, loc.Tap, loc.Format, loc.Entry, loc.PathIssue = p.Name, p.Source, p.Manager, p.Tap, p.Format, p.Entry, p.PathIssue
 				loc.Owner, loc.Tool, loc.PinnedBy = p.Owner, p.Tool, p.PinnedBy
 				loc.Default, loc.Installed = p.Default, p.Installed
-				tests[ref{mi, li}] = testDataOf(p, testData)
+				file := [2]string{p.Machine, p.Path}
+				if _, ok := testFiles[file]; !ok {
+					testFiles[file] = testDataOf(p, testData)
+				}
+				tests[ref{mi, li}] = testFiles[file]
 				it.Repo, it.ModTime = p.Repo, p.ModTime
 				if p.Until != "" {
 					seen[ref{mi, li}] = [2]string{p.Since, p.Until}
@@ -952,7 +979,7 @@ func evaluate(st *store.Store, db *advisories.DB, in *Input, o Options) (*Report
 	}
 	switch {
 	case o.Full:
-		err = in.remember(st, prev, now)
+		err = in.remember(st, prev, nil, in.StartedAt, now)
 	case !o.remembered:
 		err = in.recall(st)
 	}
@@ -1085,6 +1112,9 @@ func evaluate(st *store.Store, db *advisories.DB, in *Input, o Options) (*Report
 		}
 		lines = append(lines, contract.Activity{Type: "scan", DurationMS: now.Sub(in.StartedAt.UTC()).Milliseconds(),
 			Machines: machines, Changes: changesSince(old, in)})
+	}
+	if c := o.changes; c != nil && c.Installed.Count+c.Updated.Count+c.Removed.Count > 0 {
+		lines = append(lines, contract.Activity{Type: "reread", Changes: c})
 	}
 	if len(o.Changed) > 0 {
 		l := res.Log

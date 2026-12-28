@@ -103,7 +103,7 @@ public struct ActivityRun: Sendable, Identifiable, Equatable {
     /// is a scan with the new advisories in it).
     public var kind: Kind {
         let types = Set(lines.map(\.type))
-        if types.contains("scan") { return .scan }
+        if types.contains("scan") || types.contains("reread") { return .scan }
         if types.contains("update") || types.contains("match") { return .advisories }
         if types.contains("decision") { return .decision }
         if types.contains("config") { return .settings }
@@ -113,6 +113,8 @@ public struct ActivityRun: Sendable, Identifiable, Equatable {
     func all(_ type: String) -> [ActivityLine] { lines.filter { $0.type == type } }
 
     public var scan: ActivityLine? { all("scan").first }
+    /// What changed in the inventory: a scan's, or that of reading some paths again.
+    var changes: ActivityLine.Changes? { (scan ?? all("reread").first)?.changes }
     public var match: ActivityLine? { all("match").first }
 
     /// Advisories that affect you, from the match.
