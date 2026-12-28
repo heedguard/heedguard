@@ -252,7 +252,7 @@ struct PanelView: View {
                        scan: { model.scan() }, update: { model.update() })
                 .padding(.horizontal, 14)
             if let r = model.newRelease {
-                NewReleaseRow(model: model, release: r).padding(.horizontal, 14)
+                NewReleaseCard(model: model, release: r)
             }
         }
         .padding(.top, 10).padding(.bottom, 8)

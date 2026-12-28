@@ -115,21 +115,29 @@ private struct StatusRow: View {
     }
 }
 
-/// A newer HeedGuard: an arrow in the header's gray, not a level's glyph,
-/// since nothing is wrong with the installed one.
-struct NewReleaseRow: View {
+/// A newer HeedGuard, on a card of its own: in the system's accent colour and
+/// with an arrow, not a level's glyph, since nothing is wrong with the
+/// installed one.
+struct NewReleaseCard: View {
+    /// From the panel's edge to the card, and from there to its content,
+    /// which lines up with the rows above.
+    static let outset: CGFloat = 5
+    private static let inset: CGFloat = 9
+
     @ObservedObject var model: AppModel
     let release: NewRelease
+    @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
         let line = model.text.newRelease(release)
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Image(systemName: "arrow.up.circle").frame(width: 18).foregroundStyle(.secondary).accessibilityHidden(true)
+        HStack(spacing: 8) {
+            Image(systemName: "arrow.up.circle.fill").font(.title3).frame(width: 18)
+                .foregroundStyle(Color.accentColor).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(line.title).foregroundStyle(.secondary).monospacedDigit().lineLimit(1).minimumScaleFactor(0.8)
+                Text(line.title).font(.callout.weight(.semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.8)
                 if let c = release.command {
                     Text(verbatim: c).font(.caption.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
-                        .lineLimit(1).minimumScaleFactor(0.8)
+                        .lineLimit(1).minimumScaleFactor(0.8).help(c)
                 } else if let why = line.detail {
                     Text(why).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
@@ -137,7 +145,11 @@ struct NewReleaseRow: View {
             Spacer(minLength: 4)
             if let c = release.command { CopyButton(model: model, text: c) }
         }
-        .font(.callout)
+        .padding(.horizontal, Self.inset).padding(.vertical, 6)
+        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color.accentColor.opacity(0.12)))
+        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
+            .strokeBorder(Color.accentColor.opacity(contrast == .increased ? 1 : 0.3), lineWidth: contrast == .increased ? 1 : 0.5))
+        .padding(.horizontal, Self.outset)
     }
 }
 
