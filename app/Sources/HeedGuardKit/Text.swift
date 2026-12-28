@@ -199,6 +199,8 @@ public struct PanelText: Sendable {
             return t == key ? l("title.posture", check) : "\(t) (\(check))"
         case "eol":
             return runtime(f.package) + " " + (f.support?.line ?? "") + " · " + l("title.eol")
+        case "recent":
+            return name + " · " + l("title.recent")
         case "outdated":
             // One finding lists every outdated cask, or every app.
             let n = f.locations.filter { $0.machine == r.machine }.count
@@ -262,6 +264,8 @@ public struct PanelText: Sendable {
         } else if f.kind == "eol", let s = f.support {
             if let since = s.since { parts.append(l("detail.eol_since", since)) }
             if let to = s.moveTo { parts.append(l("detail.eol_move_to", runtime(f.package) + " " + to)) }
+        } else if f.kind == "recent" {
+            if let at = f.published { parts.append(l("detail.recent", at.formatted(.iso8601.year().month().day()))) }
         } else if f.kind == "outdated" {
             let items = f.locations.filter { $0.machine == r.machine }.compactMap { loc -> String? in
                 guard let name = loc.package else { return nil }

@@ -34,6 +34,7 @@ const (
 	ReasonPosture     = "posture"
 	ReasonOutdated    = "outdated"
 	ReasonEOL         = "eol"
+	ReasonRecent      = "recent"
 	// ReasonWithdrawnRelease: the installed HeedGuard was withdrawn.
 	ReasonWithdrawnRelease = "withdrawn_release"
 	// ReasonTestData: every location is test data. It keeps its
@@ -291,6 +292,12 @@ func NewRelease(f *contract.Finding) bool {
 // no longer gets fixes; with no command it does not move the icon.
 func EOL() Assessment {
 	return Assessment{Level: Warning, Reasons: []string{ReasonEOL}}
+}
+
+// Recent is the level of a release published a few days ago: informational, a
+// hint and not a proof of anything.
+func Recent() Assessment {
+	return Assessment{Level: Info, Reasons: []string{ReasonRecent}}
 }
 
 func Posture() Assessment {

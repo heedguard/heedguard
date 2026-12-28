@@ -29,7 +29,7 @@ func Default() contract.Config {
 		Servers:         []contract.Server{},
 		Schedule:        contract.Schedule{AdvisoriesOnPower: "2h", AdvisoriesOnBattery: "6h", Scan: "24h", Watch: true},
 		SendToClaude:    contract.SendToClaude{Target: "desktop"},
-		Checks:          contract.Checks{AppVersions: true, AllCVEs: true, OwnVersion: true},
+		Checks:          contract.Checks{AppVersions: true, AllCVEs: true, OwnVersion: true, RecentDays: 7},
 	}
 }
 
@@ -354,6 +354,9 @@ func RemoveServer(c *contract.Config, alias string) error {
 	return nil
 }
 
+// MaxRecentDays bounds checks.recent_days.
+const MaxRecentDays = 30
+
 // Keys are the settings Set changes, with what each accepts.
 var Keys = map[string]string{
 	"schedule.advisories_on_power":   "a duration from 15m to 24h",
@@ -367,6 +370,7 @@ var Keys = map[string]string{
 	"checks.app_versions":            "true or false",
 	"checks.all_cves":                "true or false",
 	"checks.own_version":             "true or false",
+	"checks.recent_days":             "a number of days from 0 (off) to 30",
 }
 
 // Set changes one setting.
@@ -435,6 +439,12 @@ func Set(c *contract.Config, key, value string) error {
 			return fmt.Errorf("%s: %s", key, Keys[key])
 		}
 		c.Checks.OwnVersion = b
+	case "checks.recent_days":
+		n, perr := strconv.Atoi(value)
+		if perr != nil || n < 0 || n > MaxRecentDays {
+			return fmt.Errorf("%s: %s", key, Keys[key])
+		}
+		c.Checks.RecentDays = n
 	case "send_to_claude.target":
 		if !slices.Contains([]string{"desktop", "off"}, value) {
 			return fmt.Errorf("%s: %s", key, Keys[key])

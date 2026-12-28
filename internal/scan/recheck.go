@@ -140,7 +140,9 @@ func Recheck(ctx context.Context, st *store.Store, db *advisories.DB, env invent
 	if in == nil {
 		return nil, nil, ErrNoInput
 	}
+	dates := in.published()
 	unread = in.rereadLocal(env, cfg, c, now())
+	in.setPublished(dates)
 	in.replaceServers(remote)
 	o.Now, o.Read = now(), map[string]bool{}
 	for _, s := range c.servers {
