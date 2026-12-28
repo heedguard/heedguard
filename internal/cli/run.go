@@ -110,6 +110,8 @@ func runCmd(args []string, stdout, stderr io.Writer) int {
 			return fail(err)
 		}
 		code = max(code, doScan(st, true, true, changed, stdout, stderr))
+	} else if schedule.Look(power, scan.LastLook(st.Paths.Cache), now) {
+		code = max(code, readChanges(st, cfg, schedule.Rescan(state, power, now), stdout, stderr))
 	}
 	if plan.Update {
 		// The first download is large: only on power.
@@ -117,6 +119,58 @@ func runCmd(args []string, stdout, stderr io.Writer) int {
 		syncCVEs(st, run, power.Known && !power.OnBattery && !power.LowPower, stdout, stderr)
 	}
 	return code
+}
+
+// readChanges looks for new, changed and deleted lockfiles, manifests and
+// global packages, and reads only those. When it cannot tell what changed it
+// scans everything, if rescan allows it now.
+func readChanges(st *store.Store, cfg contract.Config, rescan bool, stdout, stderr io.Writer) int {
+	fail := func(err error) int {
+		fmt.Fprintln(stderr, "heedguard run: looking for changes:", err)
+		return ExitError
+	}
+	env, err := inventoryEnv()
+	if err != nil {
+		return fail(err)
+	}
+	c, err := scan.LookForChanges(st.Paths.Cache, env, cfg, clock())
+	if err == nil && len(c.Paths) > 0 {
+		progress.Phase("match", "", 0, 0)
+		var rep *scan.PathsReport
+		rep, err = scan.Paths(st, advisories.Open(st.Paths.Cache), env, cfg, c.Paths, clock,
+			scan.Options{EngineVersion: version.Version, Run: advisories.RunID(clock())})
+		if err == nil {
+			for _, p := range rep.Unread {
+				// It is read once it changes again, as when its package
+				// manager finishes writing it.
+				fmt.Fprint(stderr, wrap.Text("heedguard run: ", fmt.Sprintf("could not read %q: it stays as the last scan saw it", p), 2))
+			}
+			if rep.Report != nil {
+				fmt.Fprintln(stdout, "Read what changed on this Mac.")
+			}
+		}
+	}
+	switch {
+	case errors.Is(err, store.ErrBusy):
+		return ExitOK // the next run finds the same changes
+	case errors.Is(err, scan.ErrNoWatch), errors.Is(err, scan.ErrNoInput):
+		if !rescan {
+			return ExitOK
+		}
+		fmt.Fprintln(stdout, "Nothing to compare this Mac with: scanning it all.")
+		if err := schedule.MarkAttempt(st, "scan", clock()); errors.Is(err, store.ErrBusy) {
+			return ExitOK
+		} else if err != nil {
+			return fail(err)
+		}
+		return doScan(st, true, true, nil, stdout, stderr)
+	case err != nil:
+		return fail(err)
+	}
+	if err := c.Done(st.Paths.Cache, clock()); err != nil {
+		return fail(err)
+	}
+	return ExitOK
 }
 
 // otherEngine says whether another version of the engine wrote findings.json.

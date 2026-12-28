@@ -152,3 +152,28 @@ func TestMarkAttempt(t *testing.T) {
 		t.Error("unknown task accepted")
 	}
 }
+
+func TestLook(t *testing.T) {
+	now := time.Date(2026, 12, 11, 12, 0, 0, 0, time.UTC)
+	mains := Power{Known: true, Percent: 100}
+	battery := Power{Known: true, OnBattery: true, Percent: 80}
+	for _, c := range []struct {
+		name string
+		p    Power
+		ago  time.Duration
+		want bool
+	}{
+		{"power", mains, 0, true},
+		{"power source unknown", Power{Percent: -1}, 0, true},
+		{"low power mode on power", Power{Known: true, LowPower: true, Percent: 100}, 0, true},
+		{"battery, too soon", battery, 12 * time.Minute, false},
+		{"battery", battery, 15*time.Minute - time.Second, true},
+		{"battery, clock that went back", battery, -time.Hour, true},
+		{"battery low", Power{Known: true, OnBattery: true, Percent: 19}, time.Hour, false},
+		{"low power mode", Power{Known: true, OnBattery: true, Percent: 80, LowPower: true}, time.Hour, false},
+	} {
+		if got := Look(c.p, now.Add(-c.ago), now); got != c.want {
+			t.Errorf("%s: %v", c.name, got)
+		}
+	}
+}

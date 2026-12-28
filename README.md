@@ -134,7 +134,7 @@ flowchart LR
 ```
 
 - **Two parts.** A small engine written in Go (static binary, no CGO) does all the work. The SwiftUI app only displays its files and runs its commands. Both ship inside the same signed bundle.
-- **Scheduled by launchd.** Every 15 minutes, a LaunchAgent asks the engine whether an advisory update or a scan is due. Most of the time the answer is no, and it exits.
+- **Scheduled by launchd.** Every 4 minutes, a LaunchAgent asks the engine whether an advisory update or a scan is due, and whether a lockfile or a global package changed. Most of the time the answer is no, and it exits. Only what changed is read again.
 - **Incremental advisories.** After the first download, updates fetch only what changed.
 - **Agentless servers.** HeedGuard uses your `~/.ssh/config` and the system `ssh`. On the server it runs one fixed, read-only script from its own catalogue, through `/bin/sh`. It installs nothing, needs no root, and never runs anything a server sends back.
 - **Untrusted input everywhere.** Package names, versions, paths, advisories and server output are validated before they are used, and a value that does not fit is rejected and logged, never executed. Fix commands are built from templates, with every value quoted.
@@ -213,7 +213,7 @@ They are excellent at scanning a project or an image when you run them, and Heed
 <details>
 <summary><b>Does it slow my Mac down?</b></summary>
 
-It shouldn't. Advisories are updated every 2 hours on power and every 6 on battery, and your Mac is scanned once a day. The rest of the 15-minute runs only check whether something is due, and exit.
+It shouldn't. Advisories are updated every 2 hours on power and every 6 on battery, and your Mac is scanned once a day. In between, every 4 minutes on power and every 15 on battery, it compares the change dates of folders and lockfiles, which takes under a second of CPU, and reads only what changed. In low power mode it doesn't.
 </details>
 
 <details>

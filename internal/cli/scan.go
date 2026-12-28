@@ -240,6 +240,9 @@ func doScan(st *store.Store, quiet, scheduled bool, changed map[string][]string,
 	if err := scan.Save(st.Paths.Cache, in); err != nil {
 		return fail(err)
 	}
+	if err := in.SaveWatch(st.Paths.Cache, now); err != nil {
+		return fail(err)
+	}
 	if !quiet {
 		f := rep.Findings
 		read := in.PackagesRead()

@@ -166,6 +166,8 @@ type Options struct {
 	// it lists just the folders on the way to them, by the same rules, so
 	// that it returns those that a whole walk would.
 	Only []string
+	// Track keeps when every folder and candidate last changed, for Poll.
+	Track bool
 }
 
 // Candidate is a lockfile or manifest found.
@@ -213,14 +215,53 @@ type Result struct {
 	// Unreadable are the folders that gave another error, such as a failing
 	// disk. One deleted during the walk is not among them.
 	Unreadable []string
-	Dirs       int
-	Files      int
-	Duration   time.Duration
+	// Seen is what Poll compares with later; nil without Options.Track.
+	Seen     *Seen
+	Dirs     int
+	Files    int
+	Duration time.Duration
 }
 
 // Walk walks the roots.
 func Walk(roots []Root, o Options) Result {
 	start := time.Now()
+	w := newWalker(o)
+	seen := map[string]bool{}
+	for _, r := range roots {
+		abs, err := filepath.Abs(r.Path)
+		if err == nil {
+			// A watched folder the user chose may itself be a link; nothing
+			// below it is followed.
+			abs, err = filepath.EvalSymlinks(abs)
+		}
+		if err != nil {
+			w.errorf("%s: %v", r.Path, err)
+			continue
+		}
+		if seen[abs] {
+			continue
+		}
+		seen[abs] = true
+		w.wg.Add(1)
+		go w.dir(abs, 0, "", r.excluded())
+	}
+	w.wg.Wait()
+	return w.result(start)
+}
+
+// excluded are the folder names not entered under a root.
+func (r Root) excluded() map[string]bool {
+	excl := map[string]bool{}
+	for _, n := range AlwaysExcluded {
+		excl[n] = true
+	}
+	for _, n := range r.Exclude {
+		excl[n] = true
+	}
+	return excl
+}
+
+func newWalker(o Options) *walker {
 	if o.Now.IsZero() {
 		o.Now = time.Now()
 	}
@@ -247,34 +288,10 @@ func Walk(roots []Root, o Options) Result {
 			}
 		}
 	}
-	seen := map[string]bool{}
-	for _, r := range roots {
-		abs, err := filepath.Abs(r.Path)
-		if err == nil {
-			// A watched folder the user chose may itself be a link; nothing
-			// below it is followed.
-			abs, err = filepath.EvalSymlinks(abs)
-		}
-		if err != nil {
-			w.errorf("%s: %v", r.Path, err)
-			continue
-		}
-		if seen[abs] {
-			continue
-		}
-		seen[abs] = true
-		excl := map[string]bool{}
-		for _, n := range AlwaysExcluded {
-			excl[n] = true
-		}
-		for _, n := range r.Exclude {
-			excl[n] = true
-		}
-		w.wg.Add(1)
-		go w.dir(abs, 0, "", excl)
+	if o.Track {
+		w.res.Seen = newSeen()
 	}
-	w.wg.Wait()
-	return w.result(start)
+	return w
 }
 
 type walker struct {
@@ -290,6 +307,9 @@ type walker struct {
 	// repos by root; filled as they are found
 	repos   map[string]*Repo
 	stopped bool
+	// polling is true when the folders already in res.Seen look after
+	// themselves, so that a listing enters only new ones.
+	polling bool
 }
 
 func (w *walker) cloudOnly(path string) {
@@ -314,6 +334,11 @@ func (w *walker) errorf(format string, a ...any) {
 // workers are free and inline otherwise.
 func (w *walker) dir(path string, depth int, repo string, excl map[string]bool) {
 	defer w.wg.Done()
+	// Taken before listing it: a change meanwhile shows in the next Poll.
+	var changed int64
+	if w.res.Seen != nil {
+		changed, _ = changeTime(path)
+	}
 	w.sem <- struct{}{}
 	entries, err := readDir(path)
 	<-w.sem
@@ -340,6 +365,9 @@ func (w *walker) dir(path string, depth int, repo string, excl map[string]bool) 
 		w.mu.Unlock()
 		return
 	}
+	if w.res.Seen != nil {
+		w.res.Seen.Dirs[path] = changed
+	}
 	w.mu.Unlock()
 
 	for _, e := range entries {
@@ -359,6 +387,7 @@ func (w *walker) dir(path string, depth int, repo string, excl map[string]bool) 
 
 	var subdirs []string
 	var cands []Candidate
+	var times []int64
 	files := 0
 	for _, e := range entries {
 		name := e.Name()
@@ -375,7 +404,7 @@ func (w *walker) dir(path string, depth int, repo string, excl map[string]bool) 
 				continue
 			}
 			sub := filepath.Join(path, name)
-			if w.skip[sub] || w.only != nil && !w.through[sub] {
+			if w.skip[sub] || w.only != nil && !w.through[sub] || w.polling && w.known(sub) {
 				continue
 			}
 			if dataless(e) {
@@ -406,9 +435,19 @@ func (w *walker) dir(path string, depth int, repo string, excl map[string]bool) 
 				c.PathIssue = err.Error()
 			}
 			cands = append(cands, c)
+			if w.res.Seen != nil {
+				var t int64
+				if info != nil {
+					t = changeTimeOf(info)
+				}
+				times = append(times, t)
+			}
 		}
 	}
 	w.mu.Lock()
+	for i, t := range times {
+		w.res.Seen.Files[cands[i].Path] = t
+	}
 	w.res.Files += files
 	w.res.Candidates = append(w.res.Candidates, cands...)
 	w.mu.Unlock()

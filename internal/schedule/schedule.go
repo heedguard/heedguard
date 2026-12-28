@@ -55,6 +55,44 @@ func ParsePower(batt, settings string) Power {
 // MinBattery is the battery level under which no full scan starts.
 const MinBattery = 20
 
+// BatteryLook is how often changes are looked for on battery. On power, every
+// run does.
+const BatteryLook = 15 * time.Minute
+
+// lookSlack is how early a run may come and still count as on time.
+const lookSlack = 30 * time.Second
+
+// spare says why the power source leaves no room for reading this Mac, or "".
+func (p Power) spare() string {
+	switch {
+	case p.OnBattery && p.LowPower:
+		return "low power mode"
+	case p.OnBattery && p.Percent >= 0 && p.Percent < MinBattery:
+		return "battery at " + strconv.Itoa(p.Percent) + "%"
+	}
+	return ""
+}
+
+// Look says whether to look now for new and changed lockfiles, last looked
+// for at last.
+func Look(p Power, last, now time.Time) bool {
+	if p.spare() != "" {
+		return false
+	}
+	return !p.OnBattery || now.Before(last) || now.Sub(last) >= BatteryLook-lookSlack
+}
+
+// RescanAfter is how long after the last try a scan is repeated because there
+// is nothing to compare this Mac with. If saving that fails every time, it
+// must not become a scan on every run.
+const RescanAfter = time.Hour
+
+// Rescan says whether to scan for that reason.
+func Rescan(s contract.State, p Power, now time.Time) bool {
+	last := latest(s.LastScanAttemptAt, s.LastScanAt)
+	return p.spare() == "" && (last == nil || now.Before(*last) || now.Sub(*last) >= RescanAfter)
+}
+
 // Plan is what a run does, and why it skips what it skips.
 type Plan struct {
 	Update, Scan bool
@@ -100,14 +138,8 @@ func Decide(c contract.Config, s contract.State, p Power, now time.Time) Plan {
 	}
 	plan.Update = due(latest(s.LastUpdateAttemptAt, s.LastUpdateAt), upd)
 	if due(latest(s.LastScanAttemptAt, s.LastScanAt), every) {
-		switch {
-		case p.OnBattery && p.LowPower:
-			plan.Skipped = "low power mode"
-		case p.OnBattery && p.Percent >= 0 && p.Percent < MinBattery:
-			plan.Skipped = "battery at " + strconv.Itoa(p.Percent) + "%"
-		default:
-			plan.Scan = true
-		}
+		plan.Skipped = p.spare()
+		plan.Scan = plan.Skipped == ""
 	}
 	return plan
 }
