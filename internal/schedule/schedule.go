@@ -82,6 +82,26 @@ func Look(p Power, last, now time.Time) bool {
 	return !p.OnBattery || now.Before(last) || now.Sub(last) >= BatteryLook-lookSlack
 }
 
+// AskAgain is the least time between two downloads of an ecosystem's
+// advisories because of new packages. OSV publishes every 15 minutes.
+const AskAgain = 15 * time.Minute
+
+// Wanted are the ecosystems with new packages whose advisories are to be
+// asked for now, without waiting for the next update.
+func Wanted(s contract.State, p Power, now time.Time) []string {
+	if p.spare() != "" {
+		return nil
+	}
+	var out []string
+	for _, eco := range s.AdvisoriesWanted {
+		at, ok := s.AdvisoriesAskedAt[eco]
+		if !ok || now.Before(at) || now.Sub(at) >= AskAgain-lookSlack {
+			out = append(out, eco)
+		}
+	}
+	return out
+}
+
 // RescanAfter is how long after the last try a scan is repeated because there
 // is nothing to compare this Mac with. If saving that fails every time, it
 // must not become a scan on every run.

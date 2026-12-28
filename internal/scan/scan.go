@@ -641,6 +641,8 @@ type Options struct {
 	remembered bool
 	// changes are what a read of some paths changed in the inventory (Paths).
 	changes *contract.ScanChanges
+	// wanted go to the state's advisories_wanted (Paths).
+	wanted []string
 }
 
 // Report is what Evaluate wrote.
@@ -1107,6 +1109,11 @@ func evaluate(st *store.Store, db *advisories.DB, in *Input, o Options) (*Report
 	state.Identities, state.DecisionsSHA256 = res.Identities, sum
 	if o.Full {
 		state.LastScanAt = &now
+	}
+	for _, eco := range o.wanted {
+		if !slices.Contains(state.AdvisoriesWanted, eco) {
+			state.AdvisoriesWanted = append(state.AdvisoriesWanted, eco)
+		}
 	}
 	if err := st.WriteJSON(store.StateFile, state); err != nil {
 		return nil, err

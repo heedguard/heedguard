@@ -213,7 +213,7 @@ They are excellent at scanning a project or an image when you run them, and Heed
 <details>
 <summary><b>Does it slow my Mac down?</b></summary>
 
-It shouldn't. Advisories are updated every 2 hours on power and every 6 on battery, and your Mac is scanned once a day. In between, every 4 minutes on power and every 15 on battery, it compares the change dates of folders and lockfiles, which takes under a second of CPU, and reads only what changed. In low power mode it doesn't, and you can turn it off in Settings or with `heedguard config set schedule.watch false`.
+It shouldn't. Advisories are updated every 2 hours on power and every 6 on battery, and your Mac is scanned once a day. In between, every 4 minutes on power and every 15 on battery, it compares the change dates of folders and lockfiles, which takes under a second of CPU, and reads only what changed. When that brings a new package, its ecosystem's advisories are updated too, at most every 15 minutes. In low power mode it doesn't, and you can turn it off in Settings or with `heedguard config set schedule.watch false`.
 </details>
 
 <details>
