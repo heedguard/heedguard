@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// The app's LaunchAgent (app/bundle) wakes the engine every 15
+// The app's LaunchAgent (app/bundle) wakes the engine every 4
 // minutes and at login, in the background; run decides what is due.
 func TestBundledAgent(t *testing.T) {
 	data, err := os.ReadFile("../../app/bundle/dev.heedguard.agent.plist")
@@ -16,7 +16,7 @@ func TestBundledAgent(t *testing.T) {
 	for _, want := range []string{
 		"<key>BundleProgram</key><string>Contents/MacOS/heedguard</string>",
 		"<string>run</string>",
-		"<key>StartInterval</key><integer>900</integer>",
+		"<key>StartInterval</key><integer>240</integer>",
 		"<key>RunAtLoad</key><true/>",
 		"<key>ProcessType</key><string>Background</string>",
 		"<key>LowPriorityIO</key><true/>",

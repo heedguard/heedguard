@@ -104,6 +104,8 @@ type Input struct {
 	// the inventory that was loaded, nil for all of it.
 	past  []Package
 	scope *Scope
+	// watch is what LookForChanges compares with after this scan.
+	watch *watchList
 	// reread are the paths in Unread that were read later on their own
 	// (Recheck).
 	reread map[string]bool
@@ -176,12 +178,14 @@ func Collect(env inventory.Env, cfg contract.Config, host string, now time.Time)
 		Manifests: []string{}, PythonEnvs: []string{}}
 	in.Excluded = cfg.ExcludedFolders
 	roots, skip := Roots(env.Home, cfg)
+	in.watch = newWatchList(env, cfg)
 	cands := map[string]walk.Candidate{}
 	var files []walk.Candidate
 	var pyEnvs []string
 	cs := append(inventory.Collectors(), inventory.Installed{})
 	if len(roots) > 0 {
-		w := walk.Walk(roots, walk.Options{Now: now, Skip: skip})
+		w := walk.Walk(roots, walk.Options{Now: now, Skip: skip, Track: true})
+		in.watch.add(w.Seen)
 		for _, c := range w.Candidates {
 			cands[c.Path] = c
 		}
@@ -228,7 +232,9 @@ func Collect(env inventory.Env, cfg contract.Config, host string, now time.Time)
 		for _, d := range ar.PluginDirs {
 			pr = append(pr, walk.Root{Path: d})
 		}
-		w := walk.Walk(pr, walk.Options{Now: now})
+		w := walk.Walk(pr, walk.Options{Now: now, Track: true})
+		in.watch.Plugins = ar.PluginDirs
+		in.watch.add(w.Seen)
 		for _, c := range w.Candidates {
 			if _, ok := cands[c.Path]; ok {
 				continue
