@@ -120,6 +120,7 @@ struct PanelView: View {
             return
         }
         model.setup.checkAgent(register: false)
+        Task { await model.setup.checkNotifications() }
         defer { hidden = nil }
         guard PanelFocus.resets(hidden: hidden, now: Date()), model.checking == nil, !drafting else { return }
         returnTo = nil
@@ -206,7 +207,7 @@ struct PanelView: View {
                 Text(p).font(.callout).foregroundStyle(.secondary).padding(.horizontal, 14).padding(.bottom, 8)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            AgentNote(setup: model.setup)
+            PermissionNoteView(model: model, setup: model.setup)
             Divider()
             FittedScroll(maxHeight: 520, viewport: $viewport) {
                 ScrollViewReader { proxy in

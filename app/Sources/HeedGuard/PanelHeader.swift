@@ -153,16 +153,23 @@ struct NewReleaseCard: View {
     }
 }
 
-/// Nothing scans on its own: macOS keeps the agent off, or it could not be
-/// registered.
-struct AgentNote: View {
+/// What macOS keeps HeedGuard from doing, with the way to its settings.
+struct PermissionNoteView: View {
+    @ObservedObject var model: AppModel
     @ObservedObject var setup: Setup
 
     var body: some View {
-        if let why = setup.agentOff {
+        if let note = setup.note(model.document) {
+            let line = model.text.permission(note)
             VStack(alignment: .leading, spacing: 6) {
-                Text(why).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                Button(L("firstrun.open_login_items")) { setup.openLoginItems() }.controlSize(.small)
+                Text(line.text).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 8) {
+                    Button(line.open) { setup.openSettings(note) }
+                    if !note.ids.isEmpty {
+                        Button(L("permission.silence")) { setup.silence(note) }
+                    }
+                }
+                .controlSize(.small)
             }
             .font(.callout).padding(.horizontal, 14).padding(.bottom, 8)
         }

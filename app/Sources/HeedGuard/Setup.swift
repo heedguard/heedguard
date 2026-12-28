@@ -26,6 +26,11 @@ final class Setup: ObservableObject {
 
     /// Why nothing scans on its own, for the panel; nil when the agent is on.
     @Published private(set) var agentOff: String?
+    /// Notifications are denied in macOS; nil until it is read.
+    @Published private(set) var notificationsDenied: Bool?
+    /// The notes the user does not want again, by their IDs.
+    @Published private var silenced = Set(UserDefaults.standard.stringArray(forKey: silencedKey) ?? [])
+    private static let silencedKey = "silencedNotes"
 
     let model: AppModel
     private var window: NSWindow?
@@ -138,10 +143,42 @@ final class Setup: ObservableObject {
         }
     }
 
-    func openLoginItems() { SMAppService.openSystemSettingsLoginItems() }
+    /// When the panel opens, and Settings. Outside a bundle (swift run) there
+    /// is no notification centre.
+    func checkNotifications() async {
+        guard Bundle.main.bundleIdentifier != nil else { return }
+        let s = await UNUserNotificationCenter.current().notificationSettings()
+        notificationsDenied = s.authorizationStatus == .denied
+        keepSilenced(PermissionNote.standing(silenced, folders: nil, notificationsDenied: notificationsDenied))
+    }
 
-    /// The folders of home macOS protects: reading them asks the user.
-    nonisolated static let protectedFolders = ["Desktop", "Documents", "Downloads"]
+    /// Each findings.json read: a folder that can be read again is no longer
+    /// silenced.
+    func checkFolders(_ doc: FindingsDocument?) {
+        keepSilenced(PermissionNote.standing(silenced, folders: PermissionNote.denied(doc), notificationsDenied: nil))
+    }
+
+    /// The note for the panel, if any.
+    func note(_ doc: FindingsDocument?) -> PermissionNote? {
+        PermissionNote.current(background: agentOff, folders: PermissionNote.denied(doc) ?? [],
+                               notificationsDenied: notificationsDenied ?? false, silenced: silenced)
+    }
+
+    /// "Do not warn again".
+    func silence(_ n: PermissionNote) { keepSilenced(silenced.union(n.ids)) }
+
+    private func keepSilenced(_ ids: Set<String>) {
+        guard ids != silenced else { return }
+        silenced = ids
+        UserDefaults.standard.set(ids.sorted(), forKey: Self.silencedKey)
+    }
+
+    func openSettings(_ n: PermissionNote) {
+        if case .background = n { return openLoginItems() }
+        if let url = n.settings(bundleID: Bundle.main.bundleIdentifier) { NSWorkspace.shared.open(url) }
+    }
+
+    func openLoginItems() { SMAppService.openSystemSettingsLoginItems() }
 
     /// "Continue": the app lists the protected folders now, so that macOS
     /// asks right after the screen said why, and not later while the agent
@@ -151,7 +188,7 @@ final class Setup: ObservableObject {
         busy = true
         let home = FileManager.default.homeDirectoryForCurrentUser
         Task.detached {
-            for name in Setup.protectedFolders {
+            for name in PermissionNote.protectedFolders {
                 _ = try? FileManager.default.contentsOfDirectory(atPath: home.appendingPathComponent(name).path)
             }
             await MainActor.run {
