@@ -141,6 +141,12 @@ func Recheck(ctx context.Context, st *store.Store, db *advisories.DB, env invent
 		return nil, nil, ErrNoInput
 	}
 	dates := in.published()
+	was := []Package{} // what is read again, as it was
+	for i := range in.Packages {
+		if c.has(&in.Packages[i]) {
+			was = append(was, in.Packages[i])
+		}
+	}
 	unread = in.rereadLocal(env, cfg, c, now())
 	in.setPublished(dates)
 	in.replaceServers(remote)
@@ -148,7 +154,7 @@ func Recheck(ctx context.Context, st *store.Store, db *advisories.DB, env invent
 	for _, s := range c.servers {
 		o.Read[s] = true
 	}
-	rep, err = in.rematch(st, db, doc, nil, o, func(p *Package) bool { return c.has(p) || o.Read[p.Machine] })
+	rep, err = in.rematch(st, db, doc, was, o, func(p *Package) bool { return c.has(p) || o.Read[p.Machine] })
 	if err != nil {
 		return nil, nil, err
 	}
@@ -180,12 +186,20 @@ func (in *Input) rematch(st *store.Store, db *advisories.DB, doc *contract.Findi
 			part.Packages = append(part.Packages, *p)
 		}
 	}
+	// The whole inventory is written for the next update to match what was
+	// read now, but only after this match. It is encoded before, so that its
+	// memory is free meanwhile: with it, the limit leaves so little room that
+	// most of the time goes in collecting garbage.
+	saved, err := in.encode()
+	if err != nil {
+		return nil, err
+	}
+	in.Packages = nil
 	rep, err := evaluate(st, db, &part, o)
 	if err != nil {
 		return nil, err
 	}
-	// The next update matches what was read now.
-	if err := Save(st.Paths.Cache, *in); err != nil {
+	if err := saveInput(st.Paths.Cache, saved); err != nil {
 		return nil, err
 	}
 	return rep, nil

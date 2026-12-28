@@ -43,23 +43,31 @@ func parseVersion(eco, s string) (version, error) {
 	case "Homebrew":
 		return parseBrew(s), nil
 	case "npm", "PyPI", "Go", "crates.io", "RubyGems", "Node", "CPython", "macOS", "Safari", "VSCode", "VSMarketplace":
+		if n, ok := parsePlain(eco, s); ok {
+			return &plainVersion{eco: eco, raw: s, n: n}, nil
+		}
 		if !validVersion(eco, s) {
 			return nil, fmt.Errorf("%w: %q is not a %s version", errVersion, s, eco)
 		}
-		// Node.js releases are semver, as npm's; CPython's, PEP 440, which
-		// also orders Apple's 27.2 before 27.2.1.
-		rules := eco
-		// Extensions are semver, as npm's packages.
-		if r, ok := map[string]string{"Node": "npm", "CPython": "PyPI", "macOS": "PyPI", "Safari": "PyPI", "VSCode": "npm", "VSMarketplace": "npm"}[eco]; ok {
-			rules = r
-		}
-		v, err := semantic.Parse(s, rules)
-		if err != nil {
-			return nil, fmt.Errorf("%w: %v", errVersion, err)
-		}
-		return semVersion{eco, v}, nil
+		return parseFull(eco, s)
 	}
 	return nil, fmt.Errorf("%w: no comparison for %s", errVersion, eco)
+}
+
+// parseFull parses a valid version with osv-scalibr's rules for eco.
+func parseFull(eco, s string) (version, error) {
+	// Node.js releases are semver, as npm's; CPython's, PEP 440, which
+	// also orders Apple's 27.2 before 27.2.1.
+	rules := eco
+	// Extensions are semver, as npm's packages.
+	if r, ok := map[string]string{"Node": "npm", "CPython": "PyPI", "macOS": "PyPI", "Safari": "PyPI", "VSCode": "npm", "VSMarketplace": "npm"}[eco]; ok {
+		rules = r
+	}
+	v, err := semantic.Parse(s, rules)
+	if err != nil {
+		return nil, fmt.Errorf("%w: %v", errVersion, err)
+	}
+	return semVersion{eco, v}, nil
 }
 
 type semVersion struct {
@@ -72,6 +80,61 @@ func (s semVersion) cmp(o string) (int, error) {
 		return 0, fmt.Errorf("%w: %q is not a %s version", errVersion, o, s.eco)
 	}
 	return s.v.CompareStr(o)
+}
+
+// plain is a version of only numbers and dots, the most common by far, padded
+// with zeros.
+type plain [6]uint32
+
+// plainVersion compares plain versions without osv-scalibr, which reads both
+// with regular expressions and big integers every time: a match compares the
+// same few thousands of them hundreds of thousands of times. Every ecosystem
+// orders them alike: number by number, a missing one being zero.
+type plainVersion struct {
+	eco, raw string
+	n        plain
+	full     version // parsed when it meets one that is not plain
+}
+
+func (p *plainVersion) cmp(o string) (int, error) {
+	if n, ok := parsePlain(p.eco, o); ok {
+		return slices.Compare(p.n[:], n[:]), nil
+	}
+	if p.full == nil {
+		v, err := parseFull(p.eco, p.raw)
+		if err != nil {
+			return 0, err
+		}
+		p.full = v
+	}
+	return p.full.cmp(o)
+}
+
+// parsePlain reads a plain version, valid in eco (validVersion). Those with
+// more numbers, or larger ones, are left to osv-scalibr.
+func parsePlain(eco, s string) (n plain, ok bool) {
+	most, digits := 3, 9 // semver
+	switch eco {
+	case "PyPI", "CPython", "RubyGems":
+		most = len(n)
+	case "macOS", "Safari":
+		digits = 3
+	}
+	at, size := 0, 0
+	for i := range len(s) {
+		switch c := s[i]; {
+		case c >= '0' && c <= '9':
+			if size++; size > digits {
+				return plain{}, false
+			}
+			n[at] = n[at]*10 + uint32(c-'0')
+		case c == '.' && size > 0 && at+1 < most:
+			at, size = at+1, 0
+		default:
+			return plain{}, false
+		}
+	}
+	return n, size > 0
 }
 
 // osv-scalibr's parsers are lenient: PyPI takes any text as a "legacy"
@@ -153,14 +216,8 @@ func affects(r *advisories.Record, eco, key, raw string, v version) (bool, error
 
 // entryAffects is affects for one affected entry.
 func entryAffects(a advisories.Affected, eco, raw string, v version) (bool, error) {
-	for _, lv := range a.Versions {
-		if lv == raw {
-			return true, nil
-		}
-		if c, err := v.cmp(lv); err == nil && c == 0 {
-			return true, nil
-		}
-	}
+	// The ranges first: the list of versions may have hundreds, and most
+	// often it repeats what they say.
 	var errs []error
 	for _, rg := range a.Ranges {
 		in, err := inRange(eco, v, rg)
@@ -169,6 +226,14 @@ func entryAffects(a advisories.Affected, eco, raw string, v version) (bool, erro
 			continue
 		}
 		if in {
+			return true, nil
+		}
+	}
+	if slices.Contains(a.Versions, raw) {
+		return true, nil
+	}
+	for _, lv := range a.Versions {
+		if c, err := v.cmp(lv); err == nil && c == 0 {
 			return true, nil
 		}
 	}

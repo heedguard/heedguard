@@ -2,12 +2,14 @@ package cli
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"syscall"
 	"testing"
@@ -15,6 +17,7 @@ import (
 
 	"github.com/heedguard/heedguard/internal/advisories"
 	"github.com/heedguard/heedguard/internal/budget"
+	"github.com/heedguard/heedguard/internal/contract"
 	"github.com/heedguard/heedguard/internal/inventory"
 )
 
@@ -99,6 +102,25 @@ func TestBudgets(t *testing.T) {
 	// One lockfile read again, and everything installed outside repos.
 	path := child(t, home, srv.URL, "scan", "--path", filepath.Join(tree, "app-000", "package-lock.json"))
 	global := child(t, home, srv.URL, "scan", "--path", filepath.Join(home, ".vscode", "extensions"))
+	// A finding of a lockfile checked again, as the app does.
+	found, err := os.ReadFile(filepath.Join(home, "Library", "Application Support", "HeedGuard", "findings.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc contract.Findings
+	if err := json.Unmarshal(found, &doc); err != nil {
+		t.Fatal(err)
+	}
+	i := slices.IndexFunc(doc.Findings, func(f contract.Finding) bool {
+		return f.Kind == "advisory" && f.Ecosystem == "npm" && f.State == "open"
+	})
+	if i < 0 {
+		t.Fatal("no finding to check again")
+	}
+	again := child(t, home, srv.URL, "scan", "--finding", doc.Findings[i].ID)
+	if !strings.Contains(again.out, doc.Findings[i].ID+": open") {
+		t.Errorf("checked again:\n%s", again.out)
+	}
 	// What launchd runs every few minutes, when nothing changed.
 	child(t, home, srv.URL, "scan", "--quiet")
 	idle := child(t, home, srv.URL, "run")
@@ -128,6 +150,8 @@ func TestBudgets(t *testing.T) {
 		{"path time", path.wall.Seconds(), budget.PathWall.Seconds(), "s", "", 0},
 		{"path memory", mb(path.rss), mb(budget.ScanMemory), "MB", "", 0},
 		{"globals time", global.wall.Seconds(), budget.PathWall.Seconds(), "s", "", 0},
+		{"check time", again.wall.Seconds(), budget.RecheckWall.Seconds(), "s", "", 0},
+		{"check memory", mb(again.rss), mb(budget.ScanMemory), "MB", "", 0},
 		{"idle run CPU", idle.cpu.Seconds(), budget.LookCPU.Seconds(), "s", "", 0},
 		{"idle run memory", mb(idle.rss), mb(budget.UpdateMemory), "MB", "", 0},
 		{"update time", upd.wall.Seconds(), budget.UpdateWall.Seconds(), "s", "", 0},

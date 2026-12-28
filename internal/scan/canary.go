@@ -64,7 +64,7 @@ func canaryRecord() *advisories.Record {
 }
 
 // canary runs the pipeline over the canary and checks what comes out.
-func canary(cache string, now time.Time) error {
+func canary(cache string, shared *advisories.DB, now time.Time) error {
 	dir := filepath.Join(cache, canaryDir)
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return err
@@ -87,7 +87,7 @@ func canary(cache string, now time.Time) error {
 		map[string]walk.Candidate{lock: cand})
 
 	breakStage("inventory", &in)
-	db := advisories.Open(cache)
+	db := shared.Sibling()
 	db.AddSynthetic(canaryRecord())
 	// A baseline an hour old makes the canary a new finding, so it also
 	// checks the rule that moves the icon.
