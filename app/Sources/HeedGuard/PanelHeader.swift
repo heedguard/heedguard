@@ -127,9 +127,10 @@ struct HeaderCard<Content: View>: View {
     private let outset: CGFloat = 5, inset: CGFloat = 9
 
     var body: some View {
-        HStack(spacing: 8) {
-            Image(systemName: symbol).font(.title3).frame(width: 18).foregroundStyle(tint).accessibilityHidden(true)
-            content
+        // The symbol is level with the title, however high the card is.
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: symbol).font(.title3).frame(width: 18, height: 16).foregroundStyle(tint).accessibilityHidden(true)
+            HStack(spacing: 8) { content }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, inset).padding(.vertical, 6)
