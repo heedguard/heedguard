@@ -120,11 +120,37 @@ public struct Row: Sendable, Identifiable, Equatable {
     /// A row without a command offers only "Mute until…".
     public var onlyMute: Bool { commands.isEmpty }
 
+    /// The order of every list: by level, then what is worst inside it, then
+    /// by name, so that two equal scans give the same list. The engine sorts
+    /// the same way (findings.Sort).
+    static func worstFirst(_ a: Row, _ b: Row) -> Bool {
+        if a.level != b.level { return a.level < b.level }
+        let (x, y) = (a.finding.gravity, b.finding.gravity)
+        if x != y { return x < y }
+        let (p, q) = (a.finding.package ?? "", b.finding.package ?? "")
+        return p != q ? p < q : a.id < b.id
+    }
+
     /// Every location is test data: it never moves the icon.
     public var testData: Bool { finding.levelReasons.contains("test_data") }
 }
 
 extension FindingsDocument.Finding {
+    /// Its place inside a level, worst first: malicious, exploited,
+    /// exposed to the network, then by severity; without one, last.
+    var gravity: Int {
+        if kind == "malicious" { return 0 }
+        if kev != nil { return 1 }
+        if levelReasons.contains("exposed") { return 2 }
+        return switch severity?.bucket {
+        case "CRITICAL": 3
+        case "HIGH": 4
+        case "MODERATE": 5
+        case "LOW": 6
+        default: 7
+        }
+    }
+
     /// The identifier that names it: one in KEV, else the first CVE, else
     /// the first there is.
     var mainID: String? {
@@ -275,16 +301,13 @@ extension Panel {
             known.append(FindingsDocument.Machine(id: id, name: id, kind: id == "local" ? "mac" : "server",
                                                   scannedAt: nil, packages: nil, status: "ok", error: nil, errorCode: nil, distro: nil))
         }
-        let order: (Row, Row) -> Bool = { a, b in
-            a.finding.level != b.finding.level ? a.finding.level < b.finding.level : a.id < b.id
-        }
         // A server's own site: one command for all its findings.
         var serverCommand: [String: FindingsDocument.Command] = [:]
         for s in doc.sites where s.kind == "server" {
             if let c = s.command, serverCommand[s.machine] == nil { serverCommand[s.machine] = c }
         }
         var groups = known.map { m -> MachineGroup in
-            let rs = (rows[m.id] ?? []).sorted(by: order)
+            let rs = (rows[m.id] ?? []).sorted(by: Row.worstFirst)
             return MachineGroup(
                 id: m.id, name: m.name, isLocal: m.isLocal, status: m.status,
                 distro: m.isLocal ? nil : m.distro, error: m.error, errorCode: m.errorCode, scannedAt: m.scannedAt,

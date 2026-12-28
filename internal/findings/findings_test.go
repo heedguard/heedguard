@@ -12,6 +12,7 @@ import (
 	"github.com/heedguard/heedguard/internal/depscope"
 	"github.com/heedguard/heedguard/internal/fix"
 	"github.com/heedguard/heedguard/internal/identity"
+	"github.com/heedguard/heedguard/internal/level"
 	"github.com/heedguard/heedguard/internal/match"
 	"github.com/heedguard/heedguard/internal/store"
 )
@@ -353,5 +354,33 @@ func TestWrittenFileMeetsTheContract(t *testing.T) {
 	}
 	if !slices.Equal(states, []string{Open, Resolved}) {
 		t.Errorf("order %v", states)
+	}
+}
+
+// The same cases as insideALevelTheWorstGoesFirst of the app.
+func TestSortWorstFirst(t *testing.T) {
+	make := func(id, pkg string, sev *contract.Severity, reasons ...string) contract.Finding {
+		return contract.Finding{ID: id, Package: pkg, State: Open, Level: level.Warning, Severity: sev, LevelReasons: reasons}
+	}
+	text := func(s string) *contract.Severity { return &contract.Severity{Text: s} }
+	kev := make("F-08", "kev", nil)
+	kev.KEV = &contract.KEV{Added: "2026-01-01"}
+	fs := []contract.Finding{
+		make("F-01", "unscored", nil, level.ReasonUnscored),
+		make("F-02", "low", text("LOW")),
+		make("F-03", "zlib", text("HIGH")),
+		make("F-04", "scored", &contract.Severity{CVSSVector: "CVSS:3.1/x", CVSSScore: 9.8, Text: "LOW"}),
+		make("F-06", "bash", text("HIGH")),
+		make("F-05", "bash", text("HIGH")),
+		make("F-07", "exposed", text("MODERATE"), level.ReasonExposed),
+		kev,
+	}
+	Sort(fs)
+	var got []string
+	for _, f := range fs {
+		got = append(got, f.ID)
+	}
+	if want := []string{"F-08", "F-07", "F-04", "F-05", "F-06", "F-03", "F-02", "F-01"}; !slices.Equal(got, want) {
+		t.Errorf("order %v, want %v", got, want)
 	}
 }

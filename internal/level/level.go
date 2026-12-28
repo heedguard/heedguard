@@ -143,6 +143,22 @@ func bucketOf(s *contract.Severity) (int, bool) {
 	return textBucket(s.Text)
 }
 
+// Gravity is a finding's place inside its level, worst first: malicious,
+// exploited (KEV), exposed to the network, then by severity; without one,
+// last. The app sorts its lists the same way.
+func Gravity(f contract.Finding) int {
+	switch {
+	case slices.Contains(f.LevelReasons, ReasonMalicious):
+		return 0
+	case f.KEV != nil:
+		return 1
+	case slices.Contains(f.LevelReasons, ReasonExposed):
+		return 2
+	}
+	b, _ := bucketOf(f.Severity)
+	return 3 + bucketCritical - b
+}
+
 // KEV returns the earliest CISA KEV entry among the IDs and aliases of the
 // group, with every ID of the group in the catalog, or nil.
 func KEV(recs []*advisories.Record, kev map[string]advisories.KEVEntry) *contract.KEV {

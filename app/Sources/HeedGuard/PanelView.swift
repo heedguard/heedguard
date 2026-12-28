@@ -482,7 +482,9 @@ struct TwoLines: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(title).font(.callout).lineLimit(1).truncationMode(.middle)
+            // Two lines: a distribution's version leaves no room in one for
+            // the advisory and its severity, at the end.
+            Text(title).font(.callout).lineLimit(2).truncationMode(.middle).fixedSize(horizontal: false, vertical: true)
             if !detail.isEmpty { Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(2) }
         }
     }

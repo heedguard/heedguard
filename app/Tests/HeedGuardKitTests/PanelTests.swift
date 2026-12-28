@@ -522,3 +522,37 @@ func setCounts(_ doc: inout [String: Any], verdict: String, _ counts: [String: I
     #expect(es.machineStatus(staging, now: fixtureNow) ==
         "Leído en parte: no package database could be read. · sin leer aún: todavía no hay hallazgos")
 }
+
+// MARK: - Order
+
+/// The same cases as TestSortWorstFirst of internal/findings.
+@Test func insideALevelTheWorstGoesFirst() throws {
+    let doc = try variant { d in
+        let list = d["findings"] as! [[String: Any]]
+        let base = list.first { ($0["kind"] as? String) == "advisory" }!
+        func make(_ id: String, _ package: String, _ extra: [String: Any]) -> [String: Any] {
+            var f = base
+            f["id"] = id
+            f["package"] = package
+            f["level"] = "warning"
+            f["state"] = "open"
+            f["counts_for_icon"] = true
+            f["level_reasons"] = [String]()
+            for k in ["severity", "kev", "decision"] { f[k] = nil }
+            return f.merging(extra) { $1 }
+        }
+        func text(_ s: String) -> [String: Any] { ["severity": ["text": s]] }
+        d["findings"] = [
+            make("F-01", "unscored", ["level_reasons": ["unscored"]]),
+            make("F-02", "low", text("LOW")),
+            make("F-03", "zlib", text("HIGH")),
+            make("F-04", "scored", ["severity": ["cvss_vector": "CVSS:3.1/x", "cvss_score": 9.8, "text": "LOW"]]),
+            make("F-06", "bash", text("HIGH")),
+            make("F-05", "bash", text("HIGH")),
+            make("F-07", "exposed", ["level_reasons": ["exposed"], "severity": ["text": "MODERATE"]]),
+            make("F-08", "kev", ["kev": ["added": "2026-01-01"]]),
+        ]
+    }
+    let order = Panel(doc, now: fixtureNow).machines.flatMap(\.warning).map(\.finding.id)
+    #expect(order == ["F-08", "F-07", "F-04", "F-05", "F-06", "F-03", "F-02", "F-01"])
+}
