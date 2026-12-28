@@ -480,7 +480,7 @@ func setCounts(_ doc: inout [String: Any], verdict: String, _ counts: [String: I
 
 // Several packages: how many, up to three names, and how many it fixes.
 @Test func aServerCommandSaysWhichPackagesItUpdates() throws {
-    func server(_ packages: [String]) throws -> MachineGroup {
+    func server(_ packages: [String], oneAdvisory: Bool = false) throws -> MachineGroup {
         let doc = try variant { d in
             var list = d["findings"] as! [[String: Any]]
             let base = try! #require(list.first { $0["id"] as? String == "F-3HV8RT0QNM" })
@@ -488,6 +488,7 @@ func setCounts(_ doc: inout [String: Any], verdict: String, _ counts: [String: I
                 var f = base
                 f["id"] = "F-3HV8RT0QN\(i)"
                 f["package"] = p
+                if !oneAdvisory { f["advisories"] = [["id": "DSA-\(i)", "source": "osv", "modified": "2026-12-01T00:00:00Z"]] }
                 f["locations"] = (base["locations"] as! [[String: Any]]).map { l in var l = l; l["package"] = p; return l }
                 list.append(f)
             }
@@ -498,6 +499,8 @@ func setCounts(_ doc: inout [String: Any], verdict: String, _ counts: [String: I
     #expect(es.commandSummary(try server(["libssl3", "openssl"])) == "Actualiza 2 paquetes (libssl3 y openssl) y corrige 2 vulnerabilidades.")
     #expect(en.commandSummary(try server(["libssl3", "openssl", "curl"])) == "Updates 3 packages (curl, libssl3, and openssl) and fixes 3 vulnerabilities.")
     #expect(es.commandSummary(try server(["libssl3", "openssl", "curl", "zlib1g"])) == "Actualiza 4 paquetes (curl, libssl3 y 2 más) y corrige 4 vulnerabilidades.")
+    // The same advisory in two packages is one vulnerability.
+    #expect(en.commandSummary(try server(["libssl3", "openssl"], oneAdvisory: true)) == "Updates 2 packages (libssl3 and openssl) and fixes CVE-2026-90002.")
 }
 
 @Test func aServerLeftOutOrNeverReadSaysSo() throws {
@@ -538,6 +541,7 @@ func setCounts(_ doc: inout [String: Any], verdict: String, _ counts: [String: I
             f["state"] = "open"
             f["counts_for_icon"] = true
             f["level_reasons"] = [String]()
+            f["advisories"] = [["id": "A-\(id)", "source": "osv", "modified": "2026-12-01T00:00:00Z"]]
             for k in ["severity", "kev", "decision"] { f[k] = nil }
             return f.merging(extra) { $1 }
         }

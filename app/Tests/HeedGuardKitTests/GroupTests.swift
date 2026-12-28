@@ -162,3 +162,108 @@ private func partlyFixed(fixes: Int, command: String? = nil) throws -> (Findings
     #expect(link.text.contains("…and \(link.cut) more findings, left out of this link."))
     #expect(en.claudePrompt(subject).contains("60. npm `undici`"))
 }
+
+// MARK: - One advisory in several packages of a server
+
+/// The server's finding (libssl3) as `packages`, with the same advisory.
+private func onePerPackage(_ packages: [String], _ change: (inout [String: Any], Int) -> Void = { _, _ in }) throws -> FindingsDocument {
+    try variant { d in
+        let base = (d["findings"] as! [[String: Any]]).first { $0["id"] as? String == "F-3HV8RT0QNM" }!
+        d["findings"] = packages.enumerated().map { i, name in
+            var f = base
+            f["id"] = "F-3HV8RT0QN\(i)"
+            f["package"] = name
+            f["state"] = "open"
+            var loc = (f["locations"] as! [[String: Any]])[0]
+            loc["command"] = ["template": "apt-upgrade", "text": "sudo apt-get install --only-upgrade '\(name)'"]
+            loc["command_unavailable"] = nil
+            f["locations"] = [loc]
+            change(&f, i)
+            return f
+        }
+    }
+}
+
+private func serverRows(_ doc: FindingsDocument) -> [Row] {
+    Panel(doc, now: fixtureNow).machines.filter { !$0.isLocal }.flatMap { $0.urgent + $0.warning + $0.info }
+}
+
+@Test func oneAdvisoryInSeveralPackagesOfAServerIsOneRow() throws {
+    let doc = try onePerPackage(["vim", "xxd", "vim-common"])
+    let rows = serverRows(doc)
+    #expect(rows.count == 1)
+    let r = try #require(rows.first)
+    #expect(r.finding.package == "vim" && r.findings.map(\.package) == ["vim", "vim-common", "xxd"])
+    #expect(es.title(r).hasPrefix("vim y 2 más \(r.version!) · "))
+    #expect(en.title(r).hasPrefix("vim and 2 more \(r.version!) · "))
+    // The detail has each package with its command; copying takes them all.
+    let d = FindingDetail(r)
+    #expect(d.locations.map(\.package) == ["vim", "vim-common", "xxd"] && Set(d.locations.map(\.id)).count == 3)
+    #expect(d.locations.allSatisfy { $0.command?.contains("'\($0.package!)'") == true })
+    #expect(r.copyText?.split(separator: "\n").count == 3)
+    // It is found by any of its packages or IDs.
+    let index = SearchIndex(Panel(doc, now: fixtureNow), sites: doc.sites, text: en)
+    for q in ["xxd", "vim-common", "F-3HV8RT0QN1"] { #expect(index.find(q).open.map(\.id) == [r.id], "\(q)") }
+    // Claude gets every package and every ID.
+    let subject = ClaudeSubject.finding(ClaudeSend(r))
+    #expect(subject.findings.count == 3)
+    let p = en.claudePrompt(subject)
+    #expect(p.contains("`vim`, `vim-common`, `xxd`") && p.contains("`F-3HV8RT0QN1`") && p.contains("`xxd` · "))
+}
+
+/// What a row says must be true of all its packages. The same cases as
+/// TestRows of internal/status.
+@Test func rowsThatDoNotSayTheSameAreApart() throws {
+    func count(_ change: @escaping (inout [String: Any], Int) -> Void) throws -> Int { serverRows(try onePerPackage(["a", "b"], change)).count }
+    func location(_ f: inout [String: Any], _ key: String, _ v: Any?) {
+        var l = (f["locations"] as! [[String: Any]])[0]
+        l[key] = v
+        f["locations"] = [l]
+    }
+    #expect(try count { _, _ in } == 1)
+    #expect(try count { f, i in if i == 1 { location(&f, "version", "9") } } == 2)
+    #expect(try count { f, i in if i == 1 { location(&f, "fixed", "9") } } == 2)
+    #expect(try count { f, i in if i == 1 { location(&f, "command", nil) } } == 2)
+    #expect(try count { f, i in if i == 1 { f["level"] = "info" } } == 2)
+    #expect(try count { f, i in if i == 1 { f["counts_for_icon"] = false } } == 2)
+    #expect(try count { f, i in if i == 1 { f["advisories"] = [["id": "OTHER-1", "source": "osv", "modified": "2026-12-01T00:00:00Z"]] } } == 2)
+    // On this Mac, two packages are two things to fix.
+    let mac = try onePerPackage(["a", "b"]) { f, _ in
+        f["machine"] = "local"
+        location(&f, "machine", "local")
+    }
+    #expect(Panel(mac, now: fixtureNow).machines.first { $0.isLocal }.map { $0.urgent.count + $0.warning.count + $0.info.count } == 2)
+}
+
+/// Muting the row decides each of its findings, and the line for the
+/// terminal does the same.
+@Test func aRowOfSeveralPackagesIsMutedWhole() throws {
+    let r = try #require(serverRows(try onePerPackage(["git", "git-man"])).first)
+    var form = MuteForm(row: r)
+    form.reason = "why"
+    #expect(form.findingIDs == ["F-3HV8RT0QN0", "F-3HV8RT0QN1"])
+    let lines = form.terminal(now: fixtureNow).components(separatedBy: " &&\n")
+    #expect(lines.count == 2 && lines[0].hasPrefix("heedguard mute F-3HV8RT0QN0 ") && lines[1].hasPrefix("heedguard mute F-3HV8RT0QN1 "))
+}
+
+/// "Check again" says it is fixed only when every package is.
+@Test func aRowIsFixedWhenEveryPackageIs() throws {
+    let ids = ["F-3HV8RT0QN0", "F-3HV8RT0QN1"]
+    func resolved(_ which: Set<Int>) throws -> FindingsDocument {
+        try onePerPackage(["git", "git-man"]) { f, i in if which.contains(i) { f["state"] = "resolved" } }
+    }
+    #expect(CheckOutcome(ids, in: try resolved([0])).isStillOpen)
+    #expect(CheckOutcome(ids, in: try resolved([0, 1])) == .fixed)
+    #expect(CheckOutcome(ids, in: nil) == .gone)
+}
+
+@Test func oneAdvisoryInSeveralPackagesNotifiesOnce() throws {
+    let doc = try onePerPackage(["git", "git-man"]) { f, _ in
+        f["level"] = "urgent"
+        f["counts_for_icon"] = true
+    }
+    let first = UrgentNotes.plan(doc, notified: [], text: en)
+    #expect(first.notes.count == 1 && first.notes[0].title.contains("git and 1 more"))
+    #expect(first.notified.count == 2)
+    #expect(UrgentNotes.plan(doc, notified: first.notified, text: en).notes.isEmpty)
+}

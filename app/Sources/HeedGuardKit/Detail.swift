@@ -20,7 +20,8 @@ public struct FindingDetail: Sendable, Equatable {
         public let id: Int
         public let path: String?
         public let version: String?
-        /// Of an outdated cask or app.
+        /// Of an outdated cask or app, and of each package when the row
+        /// joins several.
         public let package: String?
         public let latest: String?
         public var fixed: String? = nil
@@ -36,14 +37,16 @@ public struct FindingDetail: Sendable, Equatable {
     public init(_ row: Row) {
         self.row = row
         let f = row.finding
-        func list(_ ls: [FindingsDocument.Location]) -> [Location] { ls.enumerated().map { i, l in
-            Location(id: i, path: l.path, version: l.version, package: l.package, latest: l.latest,
+        func list(_ of: (FindingsDocument.Finding) -> [FindingsDocument.Location]) -> [Location] {
+            row.findings.flatMap { f in of(f).map { (row.also.isEmpty ? $0.package : f.package, $0) } }.enumerated().map { i, p in
+            let (package, l) = p
+            return Location(id: i, path: l.path, version: l.version, package: package, latest: l.latest,
                      fixed: l.fixed, fixedMajor: l.fixedMajor == true, command: l.command?.text, commandUnavailable: l.commandUnavailable,
                      unavailableReasons: l.unavailableReasons,
                      commandNote: l.commandNote, noteReasons: l.noteReasons, pinnedBy: l.pinnedBy)
         } }
-        locations = list(f.places(on: row.machine) + f.pastPlaces(on: row.machine))
-        testLocations = list(f.testPlaces(on: row.machine))
+        locations = list { $0.places(on: row.machine) + $0.pastPlaces(on: row.machine) }
+        testLocations = list { $0.testPlaces(on: row.machine) }
         identifiers = f.identifiers
     }
 
@@ -72,15 +75,20 @@ public struct FindingDetail: Sendable, Equatable {
 public struct MuteForm: Sendable, Equatable {
     public enum Action: String, Sendable, CaseIterable { case mute, acceptRisk }
 
-    public let findingID: String
+    /// One, or every finding of a row that joins several: they are decided
+    /// together, each with its own decision.
+    public let findingIDs: [String]
     public let urgent: Bool
     public var action: Action = .mute
     public var reason: String = ""
     public var days: Int
 
-    public init(finding: FindingsDocument.Finding) {
-        findingID = finding.id
-        urgent = finding.level == .urgent
+    public init(row: Row) { self.init(row.findings) }
+    public init(finding: FindingsDocument.Finding) { self.init([finding]) }
+
+    private init(_ findings: [FindingsDocument.Finding]) {
+        findingIDs = findings.map(\.id)
+        urgent = findings.contains { $0.level == .urgent }
         days = 30
     }
 
@@ -100,7 +108,7 @@ public struct MuteForm: Sendable, Equatable {
         return calendar.dateComponents([.year, .month, .day], from: d)
     }
 
-    public func invocation(_ engine: Engine, now: Date, calendar: Calendar = .current) throws -> Invocation {
+    public func invocation(_ engine: Engine, finding findingID: String, now: Date, calendar: Calendar = .current) throws -> Invocation {
         switch action {
         case .mute: return try engine.mute(finding: findingID, until: until(now: now, calendar: calendar), reason: reason)
         case .acceptRisk: return try engine.acceptRisk(finding: findingID, reason: reason)
@@ -112,7 +120,7 @@ public struct MuteForm: Sendable, Equatable {
     /// `command` is Engine.terminalName.
     public func terminal(_ command: String = "heedguard", now: Date, calendar: Calendar = .current) -> String {
         let r = reason.trimmingCharacters(in: .whitespacesAndNewlines)
-        var parts = [command, "mute", findingID]
+        var parts: [String] = []
         switch action {
         case .mute:
             let u = until(now: now, calendar: calendar)
@@ -121,7 +129,7 @@ public struct MuteForm: Sendable, Equatable {
             parts.append("--accept-risk")
         }
         parts += ["--reason", r.isEmpty ? "'…'" : shellQuote(r)]
-        return parts.joined(separator: " ")
+        return findingIDs.map { ([command, "mute", $0] + parts).joined(separator: " ") }.joined(separator: " &&\n")
     }
 }
 
@@ -246,6 +254,15 @@ public enum CheckOutcome: Sendable, Equatable {
     public var isStillOpen: Bool {
         if case .stillOpen = self { return true }
         return false
+    }
+
+    /// The findings of a row: still open while one is, else what the first
+    /// one says that is not gone.
+    public init(_ ids: [String], in doc: FindingsDocument?) {
+        let all = ids.map { CheckOutcome($0, in: doc) }
+        var seen = Set<String>()
+        let places = all.flatMap { o -> [String] in if case .stillOpen(let p) = o { p } else { [] } }.filter { seen.insert($0).inserted }
+        self = all.contains(where: \.isStillOpen) ? .stillOpen(places) : all.first { $0 != .gone } ?? .gone
     }
 
     /// The finding `id` as `doc`, read after the scan, has it.

@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -292,5 +293,78 @@ func TestPrintSaysOnceWhatUsesAVoltaNode(t *testing.T) {
 	}
 	if out := print(); strings.Count(out, "nothing found that asks Volta for this version") != 1 {
 		t.Errorf("does not say that nothing asks for it:\n%s", out)
+	}
+}
+
+// onePerPackage is the example's server finding (libssl3) as packages, with
+// the same advisory.
+func onePerPackage(t *testing.T, packages ...string) *contract.Findings {
+	t.Helper()
+	f := example(t)
+	i := slices.IndexFunc(f.Findings, func(fd contract.Finding) bool { return fd.ID == "F-3HV8RT0QNM" })
+	base := f.Findings[i]
+	f.Findings = nil
+	for n, name := range packages {
+		fd := base
+		fd.ID, fd.Package, fd.State = fmt.Sprintf("F-%dHV8RT0QNM", n), name, "open"
+		fd.Locations = slices.Clone(base.Locations[:1])
+		fd.Locations[0].Command = &contract.Command{Template: "apt-upgrade", Text: "sudo apt-get install --only-upgrade '" + name + "'"}
+		f.Findings = append(f.Findings, fd)
+	}
+	return f
+}
+
+// The same cases as rowsThatDoNotSayTheSameAreApart of the app.
+func TestRows(t *testing.T) {
+	for _, c := range []struct {
+		name   string
+		change func(*contract.Finding)
+		want   int
+	}{
+		{"the same", func(*contract.Finding) {}, 1},
+		{"version", func(f *contract.Finding) { f.Locations[0].Version = "9" }, 2},
+		{"fixed", func(f *contract.Finding) { f.Locations[0].Fixed = "9" }, 2},
+		{"command", func(f *contract.Finding) { f.Locations[0].Command = nil }, 2},
+		{"level", func(f *contract.Finding) { f.Level = "info" }, 2},
+		{"icon", func(f *contract.Finding) { f.CountsForIcon = !f.CountsForIcon }, 2},
+		{"advisory", func(f *contract.Finding) { f.Advisories = []contract.AdvisoryRef{{ID: "OTHER-1"}} }, 2},
+		{"muted", func(f *contract.Finding) { f.State = "muted" }, 2},
+	} {
+		f := onePerPackage(t, "a", "b")
+		c.change(&f.Findings[1])
+		if got := len(Rows(f.Findings)); got != c.want {
+			t.Errorf("%s: %d rows, want %d", c.name, got, c.want)
+		}
+	}
+	mac := onePerPackage(t, "a", "b")
+	for i := range mac.Findings {
+		mac.Findings[i].Locations[0].Machine = "local"
+	}
+	if got := len(Rows(mac.Findings)); got != 2 {
+		t.Errorf("on this Mac: %d rows, want 2", got)
+	}
+}
+
+func TestPrintJoinsThePackagesOfAnAdvisory(t *testing.T) {
+	f := onePerPackage(t, "git", "git-man")
+	for i := range f.Findings {
+		f.Findings[i].Level, f.Findings[i].CountsForIcon = "urgent", true
+	}
+	f.Summary.Verdict = "urgent"
+	var b bytes.Buffer
+	Print(&b, f, fresh, "")
+	out := b.String()
+	if !strings.HasPrefix(out, "Urgent: 1 urgent · ") || !strings.Contains(out, "also in git-man (F-1HV8RT)") || strings.Count(out, "URGENT") != 1 {
+		t.Errorf("%s", out)
+	}
+	// The informational ones are counted the same way.
+	for i := range f.Findings {
+		f.Findings[i].Level, f.Findings[i].CountsForIcon = "info", false
+	}
+	f.Summary.Verdict, f.Summary.Counts = "clear", contract.Counts{Info: 2}
+	b.Reset()
+	Print(&b, f, fresh, "")
+	if out := b.String(); !strings.Contains(out, "· 1 informational") || !strings.Contains(out, "1 more open findings") {
+		t.Errorf("%s", out)
 	}
 }

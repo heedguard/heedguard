@@ -33,10 +33,10 @@ public struct SearchIndex: Sendable {
         var names: [String: String] = [:]
         for s in sites where names[s.id] == nil { names[s.id] = s.name }
         let machines = Dictionary(panel.machines.map { ($0.id, $0.name) }, uniquingKeysWith: { a, _ in a })
-        func entry(_ f: FindingsDocument.Finding, machine: String, title: String) -> Entry {
-            let ids = [f.id] + f.aliases + f.advisories.map(\.id)
-            var parts = [title, machines[machine] ?? machine, f.ecosystem ?? "", f.package ?? "", f.check ?? ""] + ids
-            for l in f.locations {
+        func entry(_ fs: [FindingsDocument.Finding], machine: String, title: String) -> Entry {
+            let ids = fs.flatMap { f in [f.id] + f.aliases + f.advisories.map(\.id) }
+            var parts = [title, machines[machine] ?? machine] + fs.flatMap { [$0.ecosystem ?? "", $0.package ?? "", $0.check ?? ""] } + ids
+            for l in fs.flatMap(\.locations) {
                 parts += [l.path ?? "", l.version ?? "", l.package ?? "", l.site.flatMap { names[$0] } ?? ""]
             }
             return Entry(text: SearchIndex.fold(parts.joined(separator: "\n")), ids: Set(ids.map { $0.uppercased() }))
@@ -45,10 +45,10 @@ public struct SearchIndex: Sendable {
         var open: [(Row, Entry)] = []
         let rows = panel.machines.flatMap { $0.urgent + $0.warning + $0.info + $0.testData } + panel.muted
         for r in rows where seen.insert(r.id).inserted {
-            open.append((r, entry(r.finding, machine: r.machine, title: t.title(r))))
+            open.append((r, entry(r.findings, machine: r.machine, title: t.title(r))))
         }
         self.open = open
-        resolved = panel.resolved.map { ($0, entry($0.finding, machine: $0.finding.machine ?? "local", title: t.title($0.finding))) }
+        resolved = panel.resolved.map { ($0, entry([$0.finding], machine: $0.finding.machine ?? "local", title: t.title($0.finding))) }
     }
 
     /// Every word must be in a finding. A text with advisory IDs, such as

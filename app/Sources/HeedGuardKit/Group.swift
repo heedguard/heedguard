@@ -19,11 +19,11 @@ public struct SiteGroup: Sendable, Identifiable, Equatable {
     /// another level, or muted.
     public var more: Int {
         // The engine counts a finding when it fixes one of its places.
-        let counted = rows.filter { $0.finding.locations.contains { $0.site == site.id && Self.hasShell($0) } }
+        let counted = rows.flatMap(\.findings).filter { $0.locations.contains { $0.site == site.id && Self.hasShell($0) } }
         return max(0, (site.command?.fixes ?? 0) - counted.count)
     }
 
-    static func covered(_ r: Row) -> Bool { r.finding.places(on: r.machine).allSatisfy(hasShell) }
+    static func covered(_ r: Row) -> Bool { r.findings.flatMap { $0.places(on: r.machine) }.allSatisfy(hasShell) }
 
     private static func hasShell(_ l: FindingsDocument.Location) -> Bool { l.command != nil && l.command?.paste != true }
 
@@ -34,7 +34,7 @@ public struct SiteGroup: Sendable, Identifiable, Equatable {
     /// title can name it; otherwise the site's name.
     public var package: (name: String, version: String?)? {
         guard let f = rows.first, let name = f.finding.package else { return nil }
-        return rows.allSatisfy({ $0.finding.package == name && $0.version == f.version }) ? (name, f.version) : nil
+        return rows.allSatisfy({ $0.finding.package == name && $0.also.isEmpty && $0.version == f.version }) ? (name, f.version) : nil
     }
 
     public static func == (a: SiteGroup, b: SiteGroup) -> Bool { a.id == b.id && a.rows == b.rows }
@@ -62,7 +62,7 @@ extension SiteGroup {
         var byID: [String: FindingsDocument.Site] = [:]
         for s in sites where s.command != nil { byID[s.id] = s }
         func siteOf(_ r: Row) -> String? {
-            let ids = Set(r.finding.places(on: r.machine).map { $0.site ?? "" })
+            let ids = Set(r.findings.flatMap { $0.places(on: r.machine) }.map { $0.site ?? "" })
             guard ids.count == 1, let id = ids.first, byID[id] != nil else { return nil }
             return id
         }

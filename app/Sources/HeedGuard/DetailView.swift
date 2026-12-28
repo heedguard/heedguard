@@ -102,7 +102,7 @@ struct DetailView: View {
 
     private var locations: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(L("detail.locations", detail.locations.count)).font(.caption.weight(.semibold))
+            Text(row.also.isEmpty ? L("detail.locations", detail.locations.count) : L("detail.packages", detail.locations.count)).font(.caption.weight(.semibold))
             if let label = t.commandLabel(detail) { Text(label).font(.caption.weight(.medium)) }
             // A line between locations: each has its path, versions and
             // command, and long lists run together without it.
@@ -127,7 +127,7 @@ struct DetailView: View {
         VStack(alignment: .leading, spacing: 3) {
             if let o = t.outdated(loc) {
                 Text(o).font(.caption)
-            } else if let p = loc.path {
+            } else if let p = loc.path, !p.isEmpty {
                 Text(p).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -169,7 +169,7 @@ struct DetailView: View {
     private var footer: some View {
         HStack {
             if detail.canCheck {
-                Button { model.check(row.finding.id) } label: {
+                Button { model.check(row) } label: {
                     BusyLabel(title: model.checking == row.finding.id ? L("action.checking") : L("action.check_again"),
                               busy: model.checking == row.finding.id)
                 }
@@ -179,7 +179,7 @@ struct DetailView: View {
             }
             Spacer(minLength: 8)
             if detail.canDecide && !fixedHere && !row.finding.locations.isEmpty {
-                ClaudeMenu(model: model, subject: { .finding(ClaudeSend(row.finding)) }, copyOnly: row.finding.kind == "malicious") {
+                ClaudeMenu(model: model, subject: { .finding(ClaudeSend(row)) }, copyOnly: row.finding.kind == "malicious") {
                     page = .claude(row)
                 }
             }

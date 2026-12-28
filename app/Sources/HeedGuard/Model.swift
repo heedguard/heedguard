@@ -128,14 +128,15 @@ final class AppModel: ObservableObject {
     /// "Check again" in a finding's detail: the engine reads only what it
     /// is about, and what it found is said in place.
     /// The app runs no fix: it only looks again.
-    func check(_ id: String) {
+    func check(_ row: Row) {
+        let id = row.finding.id, ids = row.findings.map(\.id)
         lastCheck = nil
         checking = id
         Task {
-            let ok = await recheck([id])
+            let ok = await recheck(ids)
             checking = nil
             guard ok else { return }
-            let o = CheckOutcome(id, in: document)
+            let o = CheckOutcome(ids, in: document)
             lastCheck = (id, o)
             announce(text.check(o))
         }
@@ -145,7 +146,7 @@ final class AppModel: ObservableObject {
     func check(_ g: SiteGroup) {
         let before = panel
         Task {
-            if await recheck(g.rows.map(\.finding.id)) { announce(text.scanFinished(before: before, after: panel, now: now)) }
+            if await recheck(g.rows.flatMap(\.findings).map(\.id)) { announce(text.scanFinished(before: before, after: panel, now: now)) }
         }
     }
 
@@ -230,9 +231,14 @@ final class AppModel: ObservableObject {
     func decide(_ form: MuteForm) async -> String? {
         guard let engine else { return L("panel.no_engine") }
         do {
-            let r = await Runner.run(try form.invocation(engine, now: Date()))
-            reload()
-            return r.ok ? nil : L("mute.failed", r.message)
+            // One decision per finding. After one that failed, trying again
+            // leaves out those already decided.
+            for id in form.findingIDs where form.findingIDs.count == 1 || document?.findings.first(where: { $0.id == id })?.state == "open" {
+                let r = await Runner.run(try form.invocation(engine, finding: id, now: Date()))
+                reload()
+                if !r.ok { return L("mute.failed", r.message) }
+            }
+            return nil
         } catch {
             return L("mute.failed", String(describing: error))
         }

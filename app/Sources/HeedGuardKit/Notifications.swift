@@ -29,15 +29,21 @@ public enum UrgentNotes {
         let fresh = urgent.filter { !notified.contains($0.id) }
         let keep = standing(doc, notified: notified).union(fresh.map(\.id))
         guard !fresh.isEmpty else { return ([], keep) }
-        if fresh.count > groupAbove {
-            let titles = fresh.prefix(groupAbove).map { t.title($0) }
+        // One for the packages of an advisory, as the panel shows them.
+        let joined = Row.joined(fresh.compactMap { Panel.rows($0).first })
+        let hidden = Set(joined.flatMap(\.also).map(\.finding.id))
+        let rows = Dictionary(joined.map { ($0.finding.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let shown = fresh.filter { !hidden.contains($0.id) }
+        func title(_ f: FindingsDocument.Finding) -> String { rows[f.id].map(t.title) ?? t.title(f) }
+        if shown.count > groupAbove {
+            let titles = shown.prefix(groupAbove).map(title)
             var body = titles.joined(separator: "\n")
-            if fresh.count > groupAbove { body += "\n" + t.andMore(fresh.count - groupAbove) }
+            body += "\n" + t.andMore(shown.count - groupAbove)
             return ([UrgentNote(id: fresh.map(\.id).sorted().joined(separator: ","),
-                                title: t.notifyMany(fresh.count), body: body)], keep)
+                                title: t.notifyMany(shown.count), body: body)], keep)
         }
-        return (fresh.map { f in
-            UrgentNote(id: f.id, title: t.notifyUrgent(t.title(f)), body: body(f, t))
+        return (shown.map { f in
+            UrgentNote(id: f.id, title: t.notifyUrgent(title(f)), body: body(f, t))
         }, keep)
     }
 

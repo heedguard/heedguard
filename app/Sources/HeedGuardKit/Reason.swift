@@ -78,7 +78,7 @@ extension PanelText {
     /// The same for a group's command, each once.
     public func notes(_ g: SiteGroup) -> [String] {
         var out: [String] = []
-        for l in g.fixed.flatMap({ $0.finding.places(on: $0.machine) }) {
+        for l in g.fixed.flatMap({ r in r.findings.flatMap { $0.places(on: r.machine) } }) {
             if let n = note(l.noteReasons, or: l.commandNote), !out.contains(n) { out.append(n) }
         }
         return out

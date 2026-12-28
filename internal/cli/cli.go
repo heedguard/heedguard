@@ -15,6 +15,7 @@ import (
 	"github.com/heedguard/heedguard/internal/advisories"
 	"github.com/heedguard/heedguard/internal/config"
 	"github.com/heedguard/heedguard/internal/contract"
+	"github.com/heedguard/heedguard/internal/level"
 	"github.com/heedguard/heedguard/internal/progress"
 	"github.com/heedguard/heedguard/internal/safeio"
 	"github.com/heedguard/heedguard/internal/scan"
@@ -258,8 +259,10 @@ func doUpdate(st *store.Store, head *scan.Input, list []string, run string, rema
 			fmt.Fprintln(stderr, "heedguard update: matching again:", merr)
 			return ExitError, changed
 		}
-		c := rep.Findings.Summary.Counts
-		fmt.Fprintf(stdout, "Matched again: %d urgent, %d warnings, %d informational.\n", c.Urgent, c.Warning, c.Info)
+		at := func(l string) int {
+			return countRows(rep.Findings, func(fd contract.Finding) bool { return fd.Level == l })
+		}
+		fmt.Fprintf(stdout, "Matched again: %d urgent, %d warnings, %d informational.\n", at(level.Urgent), at(level.Warning), at(level.Info))
 	}
 	if !rematch || !any || head == nil {
 		if rerr := scan.RefreshAdvisories(st); rerr != nil {

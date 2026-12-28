@@ -19,7 +19,7 @@ struct MuteView: View {
         self.row = row
         _page = page
         _drafting = drafting
-        _form = State(initialValue: MuteForm(finding: row.finding))
+        _form = State(initialValue: MuteForm(row: row))
     }
 
     private var t: PanelText { model.text }
