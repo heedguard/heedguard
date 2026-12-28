@@ -219,7 +219,7 @@ func setCounts(_ doc: inout [String: Any], verdict: String, _ counts: [String: I
     let colrs = p.machines[0].urgent[0]
     #expect(es.level(colrs.level) == "Urgente")
     #expect(es.title(colrs) == "colrs-term 2.1.4 · paquete malicioso")
-    #expect(es.detail(colrs) == "Ya se ha ejecutado · desinstálalo y rota credenciales")
+    #expect(es.detail(colrs) == "Pudo ejecutarse al instalarse · desinstálalo y rota credenciales")
     #expect(colrs.commands == ["cd -- '/Users/ana/code/tienda-web' && npm uninstall colrs-term"])
 
     let ssl = p.machines[1].urgent[0]
@@ -301,11 +301,11 @@ func setCounts(_ doc: inout [String: Any], verdict: String, _ counts: [String: I
     let doc = try variant { d in
         findings(&d) { f in
             guard f["package"] as? String == "colrs-term" else { return }
-            f["executed"] = false
             f["fix"] = ["status": "available", "versions": ["2.1.5"]]
             f["locations"] = (f["locations"] as! [[String: Any]]).map { l in
                 var l = l
                 l["fixed"] = "2.1.5"
+                l["install"] = nil
                 return l
             }
         }

@@ -1312,6 +1312,12 @@ npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-wf5p-g6vw-rhxx direct/production
 npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-xhjh-pmcv-23jw direct/production
 npm axios 0.21.0 npm/pnpm/pnpm-lock.yaml GHSA-xx6v-rp6x-q39c direct/production
 npm event-stream 3.3.6 npm/malicious/package-lock.json GHSA-mh6f-8j2x-4483 direct/production malicious
+npm flatmap-stream 0.1.1 npm/malicious-plain/package-lock.json GHSA-9x64-5r7x-2q53 direct/production malicious
+npm flatmap-stream 0.1.1 npm/malicious-plain/package-lock.json GHSA-mh6f-8j2x-4483 direct/production malicious
+npm flatmap-stream 0.1.1 npm/malicious-plain/package-lock.json MAL-2025-20690 direct/production malicious
+npm flatmap-stream 0.1.1 npm/malicious-script/package-lock.json GHSA-9x64-5r7x-2q53 direct/production malicious
+npm flatmap-stream 0.1.1 npm/malicious-script/package-lock.json GHSA-mh6f-8j2x-4483 direct/production malicious
+npm flatmap-stream 0.1.1 npm/malicious-script/package-lock.json MAL-2025-20690 direct/production malicious
 npm flatmap-stream 0.1.1 npm/malicious/package-lock.json GHSA-9x64-5r7x-2q53 transitive/production malicious
 npm flatmap-stream 0.1.1 npm/malicious/package-lock.json GHSA-mh6f-8j2x-4483 transitive/production malicious
 npm flatmap-stream 0.1.1 npm/malicious/package-lock.json MAL-2025-20690 transitive/production malicious

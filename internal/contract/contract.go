@@ -229,7 +229,6 @@ type Finding struct {
 	ResolvedAt      *time.Time    `json:"resolved_at,omitempty"`
 	Resolution      *Resolution   `json:"resolution,omitempty"`
 	WithdrawnReason string        `json:"withdrawn_reason,omitempty"`
-	Executed        bool          `json:"executed,omitempty"`
 	// Support is set in an eol finding: the runtime line without support.
 	Support   *Support   `json:"support,omitempty"`
 	Locations []Location `json:"locations"`
@@ -322,12 +321,25 @@ type Location struct {
 	// installed: the first and last scans that saw it there.
 	SeenFrom  string `json:"seen_from,omitempty"`
 	SeenUntil string `json:"seen_until,omitempty"`
+	// Install is what the disk says of a malicious npm package that a
+	// lockfile of this Mac names, InstallAbsent or InstallScript. Empty when
+	// neither is known.
+	Install string `json:"install,omitempty"`
 	// NamedVersions are the versions the malware reports list, five at
 	// most, when Version is not one: they only include it by saying that
 	// every version is affected. MoreNamed is how many were left out.
 	NamedVersions []string `json:"named_versions,omitempty"`
 	MoreNamed     int      `json:"more_named,omitempty"`
 }
+
+// Values of Location.Install.
+const (
+	// InstallAbsent: there is no copy in the project's folder.
+	InstallAbsent = "absent"
+	// InstallScript: there is a copy, with an install script that may have
+	// run. Whether it did leaves no trace.
+	InstallScript = "script"
+)
 
 // HistoryEntry is a line of history.jsonl.gz: a version that was installed
 // at a place of this Mac and is gone.

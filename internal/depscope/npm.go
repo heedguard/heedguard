@@ -3,6 +3,7 @@ package depscope
 import (
 	"encoding/json"
 	"fmt"
+	"slices"
 	"strings"
 )
 
@@ -114,6 +115,45 @@ func npmGraph(path string, read func() ([]byte, error), l *Lockfile) (*graph, er
 		}
 	}
 	return g, nil
+}
+
+// NPMPaths returns where a package-lock.json or npm-shrinkwrap.json puts a
+// package, as paths under its folder with forward slashes, sorted, and
+// whether it marks any with an install script. ok is false when the format,
+// version 1, does not say, or the file cannot be read.
+func NPMPaths(file, name, version string) (paths []string, script, ok bool) {
+	b, err := readLimited(file)
+	if err != nil {
+		return nil, false, false
+	}
+	var lock struct {
+		Packages map[string]struct {
+			Name             string `json:"name"`
+			Version          string `json:"version"`
+			Link             bool   `json:"link"`
+			HasInstallScript bool   `json:"hasInstallScript"`
+		} `json:"packages"`
+	}
+	if json.Unmarshal(b, &lock) != nil || lock.Packages == nil {
+		return nil, false, false
+	}
+	for k, p := range lock.Packages {
+		_, last, in := cutLast(k, "node_modules/")
+		if !in || p.Link || p.Version != version || p.Name != name && (p.Name != "" || last != name) {
+			continue
+		}
+		paths, script = append(paths, k), script || p.HasInstallScript
+	}
+	slices.Sort(paths)
+	return paths, script, true
+}
+
+func cutLast(s, sep string) (before, after string, found bool) {
+	i := strings.LastIndex(s, sep)
+	if i < 0 {
+		return s, "", false
+	}
+	return s[:i], s[i+len(sep):], true
 }
 
 // npmResolve finds the package name required from the install path from,

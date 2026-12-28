@@ -248,11 +248,14 @@ public struct PanelText: Sendable {
             }
             if f.past {
                 parts.append(l("detail.past"))
-            } else if f.executed {
-                parts.append(l("detail.executed"))
             } else if let update {
+                if f.onlyInLockfiles { parts.append(l("detail.only_lockfile")) }
                 if f.fix?.blocked == true { parts.append(l("detail.depends_on", f.fix?.dependsOn ?? "")) } else { parts.append(update) }
-                parts.append(l("detail.rotate"))
+                if !f.onlyInLockfiles { parts.append(l("detail.rotate")) }
+            } else if f.mayHaveRunOnInstall {
+                parts.append(l("detail.install_script"))
+            } else if f.onlyInLockfiles {
+                parts += [l("detail.only_lockfile"), l("detail.remove_from_project")]
             } else {
                 parts.append(l("detail.uninstall"))
             }

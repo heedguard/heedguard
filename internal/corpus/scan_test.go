@@ -2,6 +2,7 @@ package corpus
 
 import (
 	"encoding/json"
+	"maps"
 	"path/filepath"
 	"slices"
 	"sort"
@@ -97,6 +98,20 @@ func TestScanPipeline(t *testing.T) {
 				t.Errorf("%s at %s %s: none of its advisories was found by the matcher", f.ID, rel, l.Version)
 			}
 		}
+	}
+	// What the disk says of the malicious package in each project.
+	install := map[string]string{}
+	for _, f := range first.Findings {
+		for _, l := range f.Locations {
+			if f.Package == "flatmap-stream" && f.Kind == "malicious" {
+				install[filepath.Base(filepath.Dir(l.Path))] = l.Install
+			} else if l.Install != "" && f.Kind != "malicious" {
+				t.Errorf("%s %s: install is %q", f.Kind, f.Package, l.Install)
+			}
+		}
+	}
+	if want := map[string]string{"malicious": "absent", "malicious-script": "script", "malicious-plain": ""}; !maps.Equal(install, want) {
+		t.Errorf("installed: %v, want %v", install, want)
 	}
 	var miss []string
 	for k := range want {

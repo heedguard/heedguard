@@ -8,6 +8,7 @@ Known vulnerable packages in every lockfile format the engine reads. `internal/c
 | `npm/boundary` | versions equal to a `fixed` event, the prerelease that fixes a prerelease range, a withdrawn record |
 | `npm/pnpm`, `npm/yarn`, `npm/bun` | the other npm lockfiles; two versions of one package in one `yarn.lock`; in `bun`, a hijacked release that is malicious by GitHub's mark, without a `MAL-` record |
 | `npm/malicious` | a `MAL-` record, transitive, and the hijacked release that brings it in |
+| `npm/malicious-script`, `npm/malicious-plain` | the same malicious package installed, with and without an install script: `node_modules` holds only its `package.json`, whose script is `true`. In `npm/malicious` it is not installed, so the engine says that only the lockfile names it |
 | `pypi/*` | `requirements.txt`, poetry, uv, Pipfile.lock and an installed `site-packages`; PEP 503 names and PEP 440 prereleases |
 | `go/go.mod` | pseudo-versions, `+incompatible`, `last_affected`, a range with no fix |
 | `cargo/` | `Cargo.lock` with its manifest: a direct crate, a transitive one, a dev-dependency, two versions of one crate on both sides of a reopened range, and a crate from git that is not inventoried; `cargo/boundary` has fixed versions, one from the sparse index |

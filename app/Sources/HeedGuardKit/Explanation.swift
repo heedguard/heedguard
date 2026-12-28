@@ -19,13 +19,15 @@ extension PanelText {
         var parts = Self.explainedReasons.filter(f.levelReasons.contains).map { reason in
             guard reason == "malicious" else { return l("explain.\(reason)") }
             let unnamed = f.locations.first { $0.namedVersions?.isEmpty == false }
-            // Said instead when no place has a listed version, and besides
-            // when what is known of it goes first.
-            if let u = unnamed, !f.past, !f.executed, f.locations.allSatisfy({ $0.namedVersions?.isEmpty == false }) {
-                return l("explain.malicious_unnamed", namedVersions(u), u.version ?? "")
+            // What the disk says of its copies goes last.
+            let copies = f.mayHaveRunOnInstall ? " " + l("explain.malicious_script")
+                : f.onlyInLockfiles ? " " + l("explain.malicious_absent") : ""
+            // Said instead when no place has a listed version.
+            if let u = unnamed, !f.past, f.locations.allSatisfy({ $0.namedVersions?.isEmpty == false }) {
+                return l("explain.malicious_unnamed", namedVersions(u), u.version ?? "") + copies
             }
             let also = unnamed.map { " " + l("explain.malicious_also_unnamed", namedVersions($0), $0.version ?? "") } ?? ""
-            return maliciousText(f) + also
+            return maliciousText(f) + also + copies
         }
         // What to do with a malicious package is said above.
         if f.kind == "advisory" {
@@ -44,7 +46,6 @@ extension PanelText {
 
     private func maliciousText(_ f: FindingsDocument.Finding) -> String {
         if f.past { return l("explain.malicious_past") }
-        if f.executed { return l("explain.malicious_executed") }
         // A hijacked release with a clean one above it.
         return f.fix?.versions?.isEmpty == false ? l("explain.malicious_update") : l("explain.malicious")
     }

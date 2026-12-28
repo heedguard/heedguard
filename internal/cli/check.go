@@ -440,8 +440,10 @@ func printCheck(w io.Writer, c contract.Check, noScan bool, home string) {
 				break
 			}
 			say("    "+l.Version+"  ", status.Shorten(l.Path, home), 6)
-			if t := status.Named(l); t != "" {
-				say("      ", t, 8)
+			for _, t := range []string{status.Named(l), status.Installed(l)} {
+				if t != "" {
+					say("      ", t, 8)
+				}
 			}
 			if l.Command != nil {
 				fmt.Fprint(w, status.Fix("      "+m["fix"]+": ", l.Command, 8))

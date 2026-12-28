@@ -799,6 +799,7 @@ func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed ma
 	var refs []ref
 	exposed := map[ref]bool{}
 	seen := map[ref][2]string{} // of what is gone: from, until
+	install := map[ref]string{} // of the malicious ones
 	tests := map[ref]findings.TestData{}
 	// By file: it looks at the disk, and a lockfile has many findings.
 	testFiles := map[[2]string]findings.TestData{}
@@ -819,6 +820,9 @@ func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed ma
 				}
 				tests[ref{mi, li}] = testFiles[file]
 				it.Repo, it.ModTime = p.Repo, p.ModTime
+				if m.Malicious {
+					install[ref{mi, li}] = installOf(p)
+				}
 				if p.Until != "" {
 					seen[ref{mi, li}] = [2]string{p.Since, p.Until}
 				}
@@ -904,7 +908,7 @@ func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed ma
 			machine = l.Machine
 		}
 		located[r.match] = append(located[r.match], findings.Located{Machine: machine, Site: siteIDs[i], Location: res.Matches[r.match].Locations[r.loc], Plan: items[i].Plan, Exposed: exposed[r], TestData: tests[r],
-			SeenFrom: seen[r][0], SeenUntil: seen[r][1]})
+			SeenFrom: seen[r][0], SeenUntil: seen[r][1], Install: install[r]})
 	}
 
 	// Findings.

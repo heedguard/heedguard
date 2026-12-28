@@ -44,10 +44,10 @@
       "aliases": ["MAL-2026-99901"],
       "level": "urgent", "level_reasons": ["malicious"],
       "fix": { "status": "available" },
-      "state": "open", "new": true, "counts_for_icon": true, "executed": true,
+      "state": "open", "new": true, "counts_for_icon": true,
       "first_seen": "2026-12-09T09:31:04Z", "last_seen": "2026-12-09T09:31:04Z",
       "locations": [
-        { "machine": "local", "site": "s1", "path": "/Users/ana/code/tienda-web/package-lock.json", "version": "2.1.4",
+        { "machine": "local", "site": "s1", "path": "/Users/ana/code/tienda-web/package-lock.json", "version": "2.1.4", "install": "script",
           "relation": "direct", "scope": "production", "fix_kind": "direct",
           "command": { "template": "npm-uninstall", "text": "cd -- '/Users/ana/code/tienda-web' && npm uninstall colrs-term" } }
       ]

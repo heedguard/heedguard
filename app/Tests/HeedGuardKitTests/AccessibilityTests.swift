@@ -8,7 +8,7 @@ import Testing
     let p = Panel(try fixture(), now: fixtureNow)
     let mac = try #require(p.machines.first { $0.isLocal })
     #expect(es.accessibilityLabel(mac.urgent[0])
-        == "Urgente. colrs-term 2.1.4, paquete malicioso, en este Mac. Ya se ha ejecutado, desinstálalo y rota credenciales.")
+        == "Urgente. colrs-term 2.1.4, paquete malicioso, en este Mac. Pudo ejecutarse al instalarse, desinstálalo y rota credenciales.")
     #expect(es.accessibilityLabel(mac.warning[0]) == "Aviso. undici 6.19.2, CVE-2026-90003 (alta), en este Mac. Actualiza a 6.21.1.")
     let web = try #require(p.machines.first { $0.id == "web-01" })
     #expect(en.accessibilityLabel(web.urgent[0]).hasPrefix("Urgent. libssl3 3.0.13-1~deb12u1, CVE-2026-90002 (critical), on web-01. Update to"))
