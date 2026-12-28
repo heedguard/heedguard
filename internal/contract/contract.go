@@ -569,9 +569,9 @@ type Activity struct {
 	Header
 	At   time.Time `json:"at"`
 	Run  string    `json:"run"`
-	Type string    `json:"type"` // scan, update, match, identity, resolution, decision, config, claude, triage, error
+	Type string    `json:"type"` // scan, reread, update, match, identity, resolution, decision, config, claude, triage, error
 
-	// scan
+	// scan, and reread its changes
 	Machines   []ScanMachine `json:"machines,omitempty"`
 	DurationMS int64         `json:"duration_ms,omitempty"`
 	Changes    *ScanChanges  `json:"changes,omitempty"`

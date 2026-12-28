@@ -142,40 +142,51 @@ func Recheck(ctx context.Context, st *store.Store, db *advisories.DB, env invent
 	}
 	unread = in.rereadLocal(env, cfg, c, now())
 	in.replaceServers(remote)
+	o.Now, o.Read = now(), map[string]bool{}
+	for _, s := range c.servers {
+		o.Read[s] = true
+	}
+	rep, err = in.rematch(st, db, doc, nil, o, func(p *Package) bool { return c.has(p) || o.Read[p.Machine] })
+	if err != nil {
+		return nil, nil, err
+	}
+	return rep, unread, nil
+}
+
+// rematch matches an input that was read again in part and saves it, with
+// the lock taken. The match needs only the packages read now and those of
+// the findings. replaced is as in remember.
+func (in *Input) rematch(st *store.Store, db *advisories.DB, doc *contract.Findings, replaced []Package, o Options, read func(*Package) bool) (*Report, error) {
 	sortPackages(in.Packages)
 	in.Counts = map[string]int{}
 	for i := range in.Packages {
 		in.Counts[in.Packages[i].Ecosystem]++
 	}
-
-	// The match needs only these packages and those of the findings.
 	scope, err := ScopeFor(st, db, nil, nil)
 	if err != nil {
-		return nil, nil, err
+		return nil, err
 	}
-	if err := in.remember(st, doc, now()); err != nil {
-		return nil, nil, err
+	if err := in.remember(st, doc, replaced, o.Now, o.Now); err != nil {
+		return nil, err
 	}
 	part := *in
 	part.Packages = nil
-	o.Full, o.Now, o.Read, o.remembered = false, now(), map[string]bool{}, true
-	for _, s := range c.servers {
-		o.Read[s] = true
-	}
+	o.Full, o.remembered = false, true
 	for i := range in.Packages {
 		p := &in.Packages[i]
-		if c.has(p) || o.Read[p.Machine] || scope.Has(p.Ecosystem, p.Name, p.Path, p.Version) {
+		if read(p) || scope.Has(p.Ecosystem, p.Name, p.Path, p.Version) {
 			part.Packages = append(part.Packages, *p)
 		}
 	}
-	if rep, err = evaluate(st, db, &part, o); err != nil {
-		return nil, nil, err
+	rep, err := evaluate(st, db, &part, o)
+	if err != nil {
+		return nil, err
 	}
 	// The next update matches what was read now.
 	if err := Save(st.Paths.Cache, *in); err != nil {
-		return nil, nil, err
+		return nil, err
 	}
-	return rep, unread, nil
+	return rep, nil
 }
 
 // rereadLocal replaces in the input what the findings are about on this
@@ -332,6 +343,10 @@ func unreadable(path string, cfg contract.Config) bool {
 	}
 	if walk.CloudOnly(path) {
 		return true
+	}
+	// Opening a pipe would wait for its other end.
+	if info, err := os.Stat(path); err == nil && !info.Mode().IsRegular() && !info.IsDir() {
+		return false
 	}
 	f, err := os.Open(path)
 	if err == nil {

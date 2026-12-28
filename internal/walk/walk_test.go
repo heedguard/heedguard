@@ -277,3 +277,33 @@ func TestPythonEnvs(t *testing.T) {
 		t.Errorf("%v %v", r.PythonEnvs, r.Candidates)
 	}
 }
+
+// A walk limited to some files gives those that a whole walk would.
+func TestWalkOnly(t *testing.T) {
+	root, _ := filepath.EvalSymlinks(t.TempDir())
+	for _, p := range []string{"a/.git/HEAD", "a/package-lock.json", "a/sub/go.mod", "a/node_modules/x/package.json", "b/package-lock.json", "skip/package-lock.json"} {
+		os.MkdirAll(filepath.Join(root, filepath.Dir(p)), 0o755)
+		os.WriteFile(filepath.Join(root, p), nil, 0o644)
+	}
+	o := Options{Skip: []string{filepath.Join(root, "skip")}}
+	whole := map[string]Candidate{}
+	for _, c := range Walk([]Root{{Path: root}}, o).Candidates {
+		whole[c.Path] = c
+	}
+	if len(whole) != 3 {
+		t.Fatalf("%v", whole)
+	}
+	for _, p := range []string{"a/package-lock.json", "a/sub/go.mod", "a/node_modules/x/package.json", "b/package-lock.json", "skip/package-lock.json", "gone/go.mod"} {
+		p = filepath.Join(root, p)
+		o.Only = []string{p}
+		got := Walk([]Root{{Path: root}}, o)
+		want, ok := whole[p]
+		if len(got.Candidates) != map[bool]int{true: 1}[ok] || ok && got.Candidates[0] != want {
+			t.Errorf("%s: %+v, want %+v", p, got.Candidates, want)
+		}
+	}
+	o.Only = []string{}
+	if got := Walk([]Root{{Path: root}}, o); len(got.Candidates) != 0 {
+		t.Errorf("nothing asked for: %+v", got.Candidates)
+	}
+}

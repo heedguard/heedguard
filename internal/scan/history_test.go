@@ -208,7 +208,7 @@ func TestRemember(t *testing.T) {
 		defer st.Unlock()
 		// Twice, as when a scan dies before it saves the inventory.
 		for range 2 {
-			if err := in.remember(st, nil, in.ReadAt); err != nil {
+			if err := in.remember(st, nil, nil, in.StartedAt, in.ReadAt); err != nil {
 				t.Fatal(err)
 			}
 		}

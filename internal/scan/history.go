@@ -64,11 +64,14 @@ func (in *Input) at(p *Package) []Package {
 // each package from when it was first seen, and moves to the history those
 // that are gone. It runs before the match, so that an advisory
 // that arrives with the scan that misses the package finds it. It holds the
-// store's lock, and doing it twice gives the same.
+// store's lock, and doing it twice gives the same. readAt is when what is new
+// was read: the scan's start, or now when only a part was read again. replaced
+// are then the packages of the saved inventory that were read again, the only
+// ones that may be gone; nil to look at all of it.
 //
 // A package that a finding already called malicious is not remembered: the
 // user was told, and its finding resolves as uninstalled.
-func (in *Input) remember(st *store.Store, prev *contract.Findings, now time.Time) error {
+func (in *Input) remember(st *store.Store, prev *contract.Findings, replaced []Package, readAt, now time.Time) error {
 	old, err := readHistory(st, nil)
 	if err != nil {
 		return err
@@ -114,8 +117,8 @@ func (in *Input) remember(st *store.Store, prev *contract.Findings, now time.Tim
 		}
 	}
 
-	seen := ""
-	err = read(st.Paths.Cache, func(h Input) bool { seen = h.ReadAt.Local().Format(dayLayout); return true }, func(eco, _, _, _ string) bool { return remembered(eco) }, func(p Package) {
+	seen := in.ReadAt.Local().Format(dayLayout)
+	saved := func(p Package) {
 		if p.Machine != "" {
 			return
 		}
@@ -126,16 +129,26 @@ func (in *Input) remember(st *store.Store, prev *contract.Findings, now time.Tim
 			date(same, p.Since)
 			return
 		}
-		if seen < first || walk.Within(p.Path, in.Excluded) || told[keyOf(Local, p.Path, p.Ecosystem, p.Name, p.Version)] {
+		// Read again on its own after that scan.
+		until := max(seen, p.Since)
+		if until < first || walk.Within(p.Path, in.Excluded) || told[keyOf(Local, p.Path, p.Ecosystem, p.Name, p.Version)] {
 			return
 		}
 		add(Package{Ecosystem: p.Ecosystem, Name: p.Name, Version: p.Version, Path: p.Path, Source: p.Source,
-			Manager: p.Manager, Owner: p.Owner, Repo: p.Repo, Since: p.Since, Until: seen})
-	})
-	if err != nil {
-		return err
+			Manager: p.Manager, Owner: p.Owner, Repo: p.Repo, Since: p.Since, Until: until})
 	}
-	today := in.StartedAt.Local().Format(dayLayout)
+	if replaced == nil {
+		err = read(st.Paths.Cache, func(h Input) bool { seen = h.ReadAt.Local().Format(dayLayout); return true }, func(eco, _, _, _ string) bool { return remembered(eco) }, saved)
+		if err != nil {
+			return err
+		}
+	}
+	for _, p := range replaced {
+		if remembered(p.Ecosystem) {
+			saved(p)
+		}
+	}
+	today := readAt.Local().Format(dayLayout)
 	for i := range in.Packages {
 		if p := &in.Packages[i]; p.Since == "" && p.Machine == "" && remembered(p.Ecosystem) {
 			p.Since = today

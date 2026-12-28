@@ -95,6 +95,9 @@ func TestBudgets(t *testing.T) {
 	if !strings.Contains(upd.out, "incremental") || !strings.Contains(upd.out, "Matched again") {
 		t.Fatalf("the update was not incremental with a match:\n%s", upd.out)
 	}
+	// One lockfile read again, and everything installed outside repos.
+	path := child(t, home, srv.URL, "scan", "--path", filepath.Join(tree, "app-000", "package-lock.json"))
+	global := child(t, home, srv.URL, "scan", "--path", filepath.Join(home, ".vscode", "extensions"))
 	disk, err := budget.DirSize(home)
 	if err != nil {
 		t.Fatal(err)
@@ -115,6 +118,9 @@ func TestBudgets(t *testing.T) {
 		{"scan time", scan.wall.Seconds(), budget.ScanWall.Seconds(), "s", "", 0},
 		{"scan CPU", scan.cpu.Seconds(), budget.ScanCPU.Seconds(), "s", "", 0},
 		{"scan memory", mb(scan.rss), mb(budget.ScanMemory), "MB", "", 0},
+		{"path time", path.wall.Seconds(), budget.PathWall.Seconds(), "s", "", 0},
+		{"path memory", mb(path.rss), mb(budget.ScanMemory), "MB", "", 0},
+		{"globals time", global.wall.Seconds(), budget.PathWall.Seconds(), "s", "", 0},
 		{"update time", upd.wall.Seconds(), budget.UpdateWall.Seconds(), "s", "", 0},
 		{"update memory", mb(upd.rss), mb(budget.UpdateMemory), "MB", "", 0},
 		{"disk", mb(disk), mb(budget.Disk), "MB", "", 0},

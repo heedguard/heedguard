@@ -6,3 +6,4 @@
 {"kind":"activity","schema_version":1,"at":"2026-12-09T10:05:00Z","run":"R-20261209T100500Z","type":"config","key":"watched_folders","origin":{"via":"app","interactive":false}}
 {"kind":"activity","schema_version":1,"at":"2026-12-09T09:31:05Z","run":"R-20261209T093041Z","type":"identity","finding":"F-7KQ2M9X4BD","change":"merged","from":["F-2BCD3FGH4J"]}
 {"kind":"activity","schema_version":1,"at":"2026-12-09T09:14:40Z","run":"R-20261209T091400Z","type":"cve_list","sources":[{"name":"cvelist","mode":"incremental","records_changed":96,"records":453611,"bytes":281647,"newest_modified":"2026-12-09T09:10:00Z"}]}
+{"kind":"activity","schema_version":1,"at":"2026-12-09T08:20:00Z","run":"R-20261209T082000Z","type":"reread","changes":{"installed":{"count":1,"first":["npm left-pad 1.3.0"]},"updated":{"count":0},"removed":{"count":0}}}
