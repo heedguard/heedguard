@@ -9231,13 +9231,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It will no longer be checked and its findings leave the list at the next scan. Nothing changes on the server."
+            "value": "It will no longer be checked and its findings leave the list. Nothing changes on the server."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dejará de comprobarse y sus hallazgos dejan de mostrarse en el siguiente escaneo. En el servidor no cambia nada."
+            "value": "Dejará de comprobarse y sus hallazgos dejan de mostrarse. En el servidor no cambia nada."
           }
         }
       }

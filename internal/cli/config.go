@@ -10,10 +10,13 @@ import (
 	"os"
 	"sort"
 	"strings"
+	"time"
 
 	"github.com/heedguard/heedguard/internal/advisories"
 	"github.com/heedguard/heedguard/internal/config"
 	"github.com/heedguard/heedguard/internal/contract"
+	"github.com/heedguard/heedguard/internal/findings"
+	"github.com/heedguard/heedguard/internal/scan"
 	"github.com/heedguard/heedguard/internal/sshconf"
 	"github.com/heedguard/heedguard/internal/store"
 	"github.com/heedguard/heedguard/internal/wrap"
@@ -227,6 +230,16 @@ func configCmd(args []string, stdout, stderr io.Writer) int {
 		return fail(err)
 	}
 	now := clock()
+	done := "Saved. It applies from the next scan."
+	if args[0] == "remove-server" {
+		// Without waiting for a scan. The server is out of the configuration
+		// already, so if this fails the next match does it.
+		done = "Saved. Its findings are gone from HeedGuard."
+		if err := forgetRemoved(st, c, now); err != nil {
+			fmt.Fprintln(stderr, "heedguard config: its findings stay until the next match:", err)
+			done = "Saved."
+		}
+	}
 	line := contract.Activity{
 		Header: contract.Header{Kind: contract.KindActivity, SchemaVersion: contract.Versions[contract.KindActivity]},
 		At:     now.UTC(), Run: advisories.RunID(now), Type: "config", Key: key,
@@ -256,8 +269,26 @@ func configCmd(args []string, stdout, stderr io.Writer) int {
 		}
 	}
 	fmt.Fprint(stdout, saved)
-	fmt.Fprintln(stdout, "Saved. It applies from the next scan.")
+	fmt.Fprintln(stdout, done)
 	return ExitOK
+}
+
+// forgetRemoved drops from findings.json what is about servers that are not
+// in the configuration. The caller holds the lock.
+func forgetRemoved(st *store.Store, c contract.Config, now time.Time) error {
+	f, err := findings.Read(st)
+	if err != nil || f == nil {
+		return err
+	}
+	ids := map[string]bool{scan.Local: true}
+	for _, s := range c.Servers {
+		ids[s.Alias] = true
+	}
+	if !findings.KeepMachines(f, ids, now.UTC()) {
+		return nil
+	}
+	f.GeneratedAt = now.UTC()
+	return findings.Write(st, f)
 }
 
 // confirmed is nil once the user agreed to a change that makes HeedGuard see

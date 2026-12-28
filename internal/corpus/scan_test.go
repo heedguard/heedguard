@@ -37,6 +37,18 @@ func TestScanPipeline(t *testing.T) {
 	}
 	cfg := config.Default()
 	cfg.WatchedFolders = []contract.WatchedFolder{{Path: root, Exclude: []string{"advisories", "servers"}}}
+	for _, a := range serverAliases(t) {
+		cfg.Servers = append(cfg.Servers, contract.Server{Alias: a, Mode: "agentless", DeployPaths: []string{}})
+	}
+	// The match forgets the servers that are not in the configuration.
+	if err := st.Lock(); err != nil {
+		t.Fatal(err)
+	}
+	err = config.Save(st, cfg)
+	st.Unlock()
+	if err != nil {
+		t.Fatal(err)
+	}
 	env := corpusEnv(t, root)
 	now := time.Now().UTC().Truncate(time.Second)
 	in := engine.Collect(env, cfg, "test", now)
