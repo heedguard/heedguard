@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/heedguard/heedguard/internal/advisories"
 	"github.com/heedguard/heedguard/internal/contract"
 	"github.com/heedguard/heedguard/internal/findings"
 	"github.com/heedguard/heedguard/internal/store"
@@ -16,7 +17,7 @@ import (
 // The canary is found with no advisories downloaded at all: its record
 // lives only in memory.
 func TestCanaryFound(t *testing.T) {
-	if err := canary(t.TempDir(), time.Now()); err != nil {
+	if err := canary(t.TempDir(), advisories.Open(t.TempDir()), time.Now()); err != nil {
 		t.Fatal(err)
 	}
 }

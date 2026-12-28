@@ -454,29 +454,41 @@ func (in *Input) Versions() Versions {
 // a header line, then one line per package, gzip-compressed, so that
 // reading it back never holds the whole document at once.
 func Save(cache string, in Input) error {
+	b, err := in.encode()
+	if err != nil {
+		return err
+	}
+	return saveInput(cache, b)
+}
+
+func saveInput(cache string, b []byte) error {
+	if err := os.MkdirAll(cache, 0o700); err != nil {
+		return err
+	}
+	return store.WriteAtomic(filepath.Join(cache, InputFile), b)
+}
+
+func (in *Input) encode() ([]byte, error) {
 	var b bytes.Buffer
-	zw := gzip.NewWriter(&b)
+	zw, _ := gzip.NewWriterLevel(&b, gzip.BestSpeed) // a quarter larger, in half the time
 	enc := json.NewEncoder(zw)
-	head := in
+	head := *in
 	head.Packages, head.Counts = nil, map[string]int{}
 	for i := range in.Packages {
 		head.Counts[in.Packages[i].Ecosystem]++
 	}
 	if err := enc.Encode(head); err != nil {
-		return err
+		return nil, err
 	}
 	for i := range in.Packages {
 		if err := enc.Encode(&in.Packages[i]); err != nil {
-			return err
+			return nil, err
 		}
 	}
 	if err := zw.Close(); err != nil {
-		return err
+		return nil, err
 	}
-	if err := os.MkdirAll(cache, 0o700); err != nil {
-		return err
-	}
-	return store.WriteAtomic(filepath.Join(cache, InputFile), b.Bytes())
+	return b.Bytes(), nil
 }
 
 // Load returns the last saved input, or nil when there is none, it is of
@@ -505,7 +517,14 @@ func LoadScoped(cache string, scope *Scope) (*Input, error) {
 	if scope != nil {
 		want = scope.Has
 	}
-	err := read(cache, func(head Input) bool { in = &head; return true }, want, func(p Package) { in.Packages = append(in.Packages, p) })
+	err := read(cache, func(head Input) bool {
+		in = &head
+		if scope == nil {
+			// Growing it would take twice the memory. The count is only a hint.
+			in.Packages = make([]Package, 0, min(max(in.Total(), 0), 1<<20))
+		}
+		return true
+	}, want, func(p Package) { in.Packages = append(in.Packages, p) })
 	if err != nil || in == nil {
 		return nil, err
 	}
@@ -966,7 +985,7 @@ func evaluate(st *store.Store, db *advisories.DB, in *Input, o Options) (*Report
 		db.Now = now
 	}
 	// The canary first: a run that cannot find it changes no file.
-	if err := canary(st.Paths.Cache, now); err != nil {
+	if err := canary(st.Paths.Cache, db, now); err != nil {
 		line := contract.Activity{Header: contract.Header{Kind: contract.KindActivity, SchemaVersion: contract.Versions[contract.KindActivity]},
 			At: now, Run: o.Run, Type: "error", Source: "canary", Message: err.Error()}
 		if lerr := st.AppendActivity(today, line); lerr != nil {

@@ -172,6 +172,28 @@ func readShard(dir string, s int) (map[string]*Record, error) {
 	return m, err
 }
 
+// readShardOnly is readShard for a few of its records: decoding the rest takes
+// most of the time and memory of reading it.
+func readShardOnly(dir string, s int, ids []string) (map[string]*Record, error) {
+	raw := map[string]json.RawMessage{}
+	if err := readGz(shardPath(dir, s), &raw); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return nil, err
+	}
+	m := make(map[string]*Record, len(ids))
+	for _, id := range ids {
+		b, ok := raw[id]
+		if !ok {
+			continue
+		}
+		var r *Record
+		if err := json.Unmarshal(b, &r); err != nil {
+			return nil, err
+		}
+		m[id] = r
+	}
+	return m, nil
+}
+
 // writeCopy writes a whole ecosystem copy into dir, which must not exist,
 // one shard at a time.
 func writeCopy(dir, eco string, recs map[string]*Record, m ecoMeta) error {
@@ -339,6 +361,14 @@ func Open(cache string) *DB {
 	return &DB{dir: cacheDir(cache), indexes: map[string]map[string][]string{}, shards: map[string]map[int]map[string]*Record{},
 		picked: map[string]map[string]*Record{}, pickedNames: map[string]map[string]bool{},
 		missing: map[string]bool{}, synthetic: map[string]map[string][]*Record{}}
+}
+
+// Sibling returns another reader of the same copy, without the records added
+// to this one. They share what is read of the indexes, which takes a while.
+func (d *DB) Sibling() *DB {
+	s := Open("")
+	s.dir, s.indexes, s.shards, s.missing, s.Now = d.dir, d.indexes, d.shards, d.missing, d.Now
+	return s
 }
 
 // AddSynthetic adds a record that exists only in this reader, found by
@@ -517,7 +547,7 @@ func (d *DB) Prefetch(eco string, names, ids []string) error {
 			sh, ok := d.shards[eco][s]
 			var err error
 			if !ok {
-				sh, err = readShard(dir, s)
+				sh, err = readShardOnly(dir, s, need)
 			}
 			mu.Lock()
 			defer mu.Unlock()

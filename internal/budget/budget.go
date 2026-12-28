@@ -28,6 +28,7 @@ const (
 	ScanCPU      = 60 * time.Second
 	ScanMemory   = 300 << 20
 	PathWall     = 10 * time.Second // some paths read again, with their match (scan --path)
+	RecheckWall  = 2 * time.Second  // findings checked again (scan --finding), while the user waits
 	LookCPU      = 1 * time.Second  // a scheduled run with nothing due and nothing changed
 	UpdateWall   = 10 * time.Second // incremental update, with its match
 	UpdateMemory = 150 << 20
