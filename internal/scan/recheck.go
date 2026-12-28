@@ -202,11 +202,11 @@ func (in *Input) rereadLocal(env inventory.Env, cfg contract.Config, c *recheck,
 			in.reread[p] = true
 		}
 	}
-	slices.Sort(unread)
 
 	// Where each package came from says what to read.
 	cands := map[string]walk.Candidate{}
 	var pyEnvs []string
+	was := map[string][]Package{} // of each lockfile
 	installed, config := c.apps || c.runtimes || c.rules[macos.RuleSupported], false
 	in.Packages = slices.DeleteFunc(in.Packages, func(p Package) bool {
 		if !c.has(&p) || kept[p.Path] {
@@ -215,6 +215,7 @@ func (in *Input) rereadLocal(env inventory.Env, cfg contract.Config, c *recheck,
 		switch {
 		case fromLockfile(p.Source):
 			cands[p.Path] = candidateOf(p)
+			was[p.Path] = append(was[p.Path], p)
 		case p.Source == mcpSource:
 			config = true
 		default:
@@ -249,6 +250,14 @@ func (in *Input) rereadLocal(env inventory.Env, cfg contract.Config, c *recheck,
 		cs = append(cs, inventory.Lockfiles{Files: files})
 	}
 	r := inventory.Collect(env, cs)
+	// A broken lockfile, or one still being written, keeps what it had.
+	for _, p := range r.Unread {
+		kept[p] = true
+		delete(in.reread, p)
+		unread = append(unread, p)
+		in.Packages = append(in.Packages, was[p]...)
+	}
+	slices.Sort(unread)
 
 	isConfig := func(f agents.Failure) bool { return c.rules[f.Rule] && c.paths[f.Path] && !kept[f.Path] }
 	if config = config || slices.ContainsFunc(in.Posture, isConfig); config {

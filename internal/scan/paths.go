@@ -182,7 +182,7 @@ func (in *Input) rereadPaths(env inventory.Env, cfg contract.Config, paths []str
 			// One at a time, to know which one fails: a lockfile that its
 			// package manager is still writing keeps what it had.
 			r := inventory.Collect(env, []inventory.Collector{inventory.Lockfiles{Files: []walk.Candidate{f}}})
-			if len(r.Errors) > 0 {
+			if len(r.Unread) > 0 {
 				c.unread = append(c.unread, p)
 				continue
 			}
@@ -226,6 +226,11 @@ func (in *Input) rereadPaths(env inventory.Env, cfg contract.Config, paths []str
 		return true
 	})
 	in.Carried = max(in.Carried, 0)
+	// A lockfile the last scan could not read is no longer unread.
+	in.Unread = slices.DeleteFunc(in.Unread, func(p string) bool { return c.files[p] })
+	in.NotVerif = slices.DeleteFunc(in.NotVerif, func(n contract.NotVerifiable) bool {
+		return n.Machine == Local && n.Check == "lockfile" && c.files[n.Detail]
+	})
 	in.Packages = append(in.Packages, fresh.Packages...)
 	if c.pins {
 		manifests := map[string]walk.Candidate{}

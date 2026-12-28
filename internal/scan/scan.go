@@ -246,6 +246,11 @@ func Collect(env inventory.Env, cfg contract.Config, host string, now time.Time)
 		in.NotVerif = append(in.NotVerif, fileCount("lockfile:deno", "unsupported", n))
 	}
 	r := inventory.Collect(env, cs)
+	// A lockfile that could not be read keeps what it had (CarryUnread).
+	for _, p := range r.Unread {
+		in.NotVerif = append(in.NotVerif, contract.NotVerifiable{Machine: Local, Check: "lockfile", Reason: "unreadable", Detail: p})
+	}
+	in.Unread = append(in.Unread, r.Unread...)
 	if n := len(r.Unpinned); n > 0 {
 		in.NotVerif = append(in.NotVerif, fileCount("lockfile:requirements", "no_lockfile", n))
 	}

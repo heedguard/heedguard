@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"syscall"
 	"testing"
 	"time"
@@ -50,6 +51,9 @@ func npmLock(version string) string {
 func (l *pathsLab) scan() {
 	l.t.Helper()
 	in := Collect(l.env, l.cfg, "mac", l.now)
+	if err := in.CarryUnread(l.st.Paths.Cache); err != nil {
+		l.t.Fatal(err)
+	}
 	if _, err := Evaluate(l.st, newDB(l.st), &in, Options{Run: "r", Now: l.now, Full: true}); err != nil {
 		l.t.Fatal(err)
 	}
@@ -163,6 +167,55 @@ func TestPathsUnread(t *testing.T) {
 	os.WriteFile(lock, []byte(npmLock("2.0.0")), 0o644)
 	if rep := l.read(lock); len(rep.Unread) != 0 || l.versions("left-pad")[lock] != "2.0.0" {
 		t.Errorf("unread %q, %v", rep.Unread, l.versions("left-pad"))
+	}
+}
+
+// A full scan does the same, and says which files they are.
+func TestScanUnreadLockfile(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("root reads any file")
+	}
+	l := newPathsLab(t)
+	denied := l.write("code/a/package-lock.json", npmLock("1.0.0"))
+	broken := l.write("code/b/package-lock.json", npmLock("1.0.0"))
+	fine := l.write("code/c/package-lock.json", npmLock("1.0.0"))
+	l.scan()
+	os.Chmod(denied, 0)
+	os.WriteFile(broken, []byte(npmLock("2.0.0")[:60]), 0o644)
+	os.WriteFile(fine, []byte(npmLock("2.0.0")), 0o644)
+	for range 2 { // and the one after
+		l.scan()
+		in, got := l.input(), l.versions("left-pad")
+		if !slices.Equal(in.Unread, []string{denied, broken}) || in.Carried != 2 {
+			t.Errorf("unread %q, %d carried", in.Unread, in.Carried)
+		}
+		if got[denied] != "1.0.0" || got[broken] != "1.0.0" || got[fine] != "2.0.0" {
+			t.Errorf("%v", got)
+		}
+		var said []string
+		for _, n := range in.NotVerif {
+			if n.Check == "lockfile" && n.Reason == "unreadable" {
+				said = append(said, n.Detail)
+			}
+		}
+		if !slices.Equal(said, in.Unread) {
+			t.Errorf("not verifiable: %q", said)
+		}
+		if len(in.Errors) != 2 || !strings.Contains(in.Errors[0], denied) || !strings.Contains(in.Errors[1], broken) {
+			t.Errorf("errors %q", in.Errors)
+		}
+	}
+	// Read on its own later, it is no longer unread.
+	os.WriteFile(broken, []byte(npmLock("2.0.0")), 0o644)
+	l.read(broken)
+	if in := l.input(); !slices.Equal(in.Unread, []string{denied}) || in.Carried != 1 || l.versions("left-pad")[broken] != "2.0.0" ||
+		slices.ContainsFunc(in.NotVerif, func(n contract.NotVerifiable) bool { return n.Detail == broken }) {
+		t.Errorf("unread %q, %d carried, %v", in.Unread, in.Carried, in.NotVerif)
+	}
+	os.Chmod(denied, 0o644)
+	os.WriteFile(denied, []byte(npmLock("2.0.0")), 0o644)
+	if l.scan(); len(l.input().Unread) != 0 || l.versions("left-pad")[denied] != "2.0.0" {
+		t.Errorf("unread %q, %v", l.input().Unread, l.versions("left-pad"))
 	}
 }
 

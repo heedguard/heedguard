@@ -11,8 +11,10 @@ package inventory
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io/fs"
+	"os"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -154,13 +156,63 @@ func (l Lockfiles) Collect(_ Env, r *Result) {
 	for _, key := range keys {
 		k := kinds[key]
 		reg := registries{}
-		for _, p := range runExtractor(r, "/", groups[key], k.ext) {
+		for _, p := range readLockfiles(r, groups[key], k.ext) {
 			if (k.eco == "crates.io" || k.eco == "RubyGems") && !reg.has(filepath.Join("/", p.Location.PathOrEmpty()), p.Name, p.Version) {
 				continue // the project's own crates and gems, or from git
 			}
 			r.add(k.eco, k.source, p, "/")
 		}
 	}
+}
+
+// readLockfiles runs an extractor over lockfiles of its kind. Those it got
+// nothing from because of an error go to Unread. One read in part, such as a
+// pnpm lockfile with an entry the extractor does not know, counts as read:
+// otherwise what is fixed in it would never be seen.
+func readLockfiles(r *Result, paths []string, newFn newExtractor) []*extractor.Package {
+	ps, failed, err := extract("/", paths, newFn)
+	if err != nil && len(paths) > 1 {
+		// The whole run failed: one at a time, only the culprit is lost.
+		ps, failed = nil, nil
+		for _, p := range paths {
+			one, bad, err := extract("/", []string{p}, newFn)
+			if err != nil {
+				one, bad = nil, []string{p}
+			}
+			ps, failed = append(ps, one...), append(failed, bad...)
+		}
+	} else if err != nil {
+		failed = paths
+	}
+	if len(failed) == 0 {
+		return ps
+	}
+	read := map[string]bool{}
+	for _, p := range ps {
+		read[filepath.Join("/", p.Location.PathOrEmpty())] = true
+	}
+	for _, p := range failed {
+		p = filepath.Join("/", p)
+		f, err := os.Open(p)
+		if err == nil {
+			f.Close()
+		}
+		switch {
+		case errors.Is(err, fs.ErrNotExist):
+			continue // deleted since the walk
+		case err != nil:
+			r.Errors = append(r.Errors, err.Error())
+		case read[p]:
+			r.Errors = append(r.Errors, p+": read only in part")
+		default:
+			// Without the parser's message, which can quote the file.
+			r.Errors = append(r.Errors, p+": not a valid lockfile")
+		}
+		if !read[p] {
+			r.Unread = append(r.Unread, p)
+		}
+	}
+	return ps
 }
 
 // Installed reads what is installed outside repos: Homebrew formulae,
@@ -258,19 +310,32 @@ func (r regularFS) Open(name string) (fs.File, error) {
 	return r.FS.Open(name)
 }
 
-// runExtractor runs one extractor over root, or only over paths when given.
-// A file that makes the extractor panic costs that run, not the scan.
-func runExtractor(r *Result, root string, paths []string, newFn newExtractor) (ps []*extractor.Package) {
+// runExtractor is extract for what is not a lockfile: the errors are noted
+// without telling the files apart.
+func runExtractor(r *Result, root string, paths []string, newFn newExtractor) []*extractor.Package {
+	ps, failed, err := extract(root, paths, newFn)
+	if err != nil {
+		r.Errors = append(r.Errors, fmt.Sprintf("%s: %v", root, err))
+	}
+	if n := len(failed); n > 0 {
+		r.Errors = append(r.Errors, fmt.Sprintf("%s: %d files could not be read, such as %s", root, n, failed[0]))
+	}
+	return ps
+}
+
+// extract runs one extractor over root, or only over paths when given.
+// failed are the files that gave an error, relative to root and sorted; err
+// is of the whole run. A file that makes the extractor panic costs that run,
+// not the scan.
+func extract(root string, paths []string, newFn newExtractor) (ps []*extractor.Package, failed []string, err error) {
 	defer func() {
 		if e := recover(); e != nil {
-			ps = nil
-			r.Errors = append(r.Errors, fmt.Sprintf("%s: the extractor failed: %v", root, e))
+			ps, failed, err = nil, nil, fmt.Errorf("the extractor failed: %v", e)
 		}
 	}()
 	ex, err := newFn(&cpb.PluginConfig{})
 	if err != nil {
-		r.Errors = append(r.Errors, err.Error())
-		return nil
+		return nil, nil, err
 	}
 	cfg := &filesystem.Config{
 		Extractors: []filesystem.Extractor{ex},
@@ -283,14 +348,21 @@ func runExtractor(r *Result, root string, paths []string, newFn newExtractor) (p
 	}
 	res, st, err := filesystem.Run(context.Background(), cfg)
 	if err != nil {
-		r.Errors = append(r.Errors, fmt.Sprintf("%s: %s: %v", root, ex.Name(), err))
+		err = fmt.Errorf("%s: %w", ex.Name(), err)
 	}
 	for _, s := range st {
-		if s.Status != nil && s.Status.Status == plugin.ScanStatusFailed {
-			r.Errors = append(r.Errors, fmt.Sprintf("%s: %s: %s", root, s.Name, s.Status.FailureReason))
+		if s.Status == nil {
+			continue
+		}
+		for _, f := range s.Status.FileErrors {
+			failed = append(failed, f.FilePath)
+		}
+		if err == nil && s.Status.Status == plugin.ScanStatusFailed && len(s.Status.FileErrors) == 0 {
+			err = fmt.Errorf("%s: %s", s.Name, s.Status.FailureReason)
 		}
 	}
-	return res.Packages
+	sort.Strings(failed)
+	return res.Packages, failed, err
 }
 
 // add validates one package found by an extractor and records it.
