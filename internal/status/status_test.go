@@ -14,6 +14,7 @@ import (
 
 	"github.com/heedguard/heedguard/internal/contract"
 	"github.com/heedguard/heedguard/internal/fix"
+	"github.com/heedguard/heedguard/internal/level"
 	"github.com/heedguard/heedguard/internal/wrap"
 )
 
@@ -366,5 +367,40 @@ func TestPrintJoinsThePackagesOfAnAdvisory(t *testing.T) {
 	Print(&b, f, fresh, "")
 	if out := b.String(); !strings.Contains(out, "· 1 informational") || !strings.Contains(out, "1 more open findings") {
 		t.Errorf("%s", out)
+	}
+}
+
+// A newer HeedGuard has a line of its own and is in no count.
+func TestPrintSaysANewReleaseApart(t *testing.T) {
+	f := &contract.Findings{Summary: contract.Summary{Verdict: "clear"}, Findings: []contract.Finding{{
+		ID: "F-OWNVERSION", Kind: "outdated", Check: level.CheckOwnVersion, Package: "HeedGuard", State: "open", Level: level.Info,
+		LevelReasons: []string{level.ReasonOutdated},
+		Locations: []contract.Location{{Machine: "local", Version: "0.1.0", Latest: "0.2.0",
+			Command: &contract.Command{Template: "brew-upgrade-cask", Text: "brew upgrade --cask 'heedguard'"}}},
+	}}}
+	var b strings.Builder
+	Print(&b, f, time.Now(), "/Users/ana")
+	out := b.String()
+	if !strings.Contains(out, "HeedGuard 0.2.0 is available\n  upgrade: brew upgrade --cask 'heedguard'\n") {
+		t.Errorf("no line for the new release:\n%s", out)
+	}
+	if strings.Contains(out, "informational") || strings.Contains(out, "more open findings") {
+		t.Errorf("the new release is counted:\n%s", out)
+	}
+
+	f.Findings[0].Locations[0].Command, f.Findings[0].Locations[0].CommandUnavailable = nil, "not installed with Homebrew"
+	b.Reset()
+	Print(&b, f, time.Now(), "/Users/ana")
+	if !strings.Contains(b.String(), "is available\n  not installed with Homebrew\n") {
+		t.Errorf("no reason:\n%s", b.String())
+	}
+
+	// Withdrawn, it is a finding like any other.
+	f.Findings[0].LevelReasons, f.Findings[0].Level, f.Findings[0].CountsForIcon = []string{level.ReasonWithdrawnRelease}, level.Urgent, true
+	f.Summary.Verdict = "urgent"
+	b.Reset()
+	Print(&b, f, time.Now(), "/Users/ana")
+	if out := b.String(); strings.Contains(out, "is available") || !strings.Contains(out, "release withdrawn") || !strings.Contains(out, "1 urgent") {
+		t.Errorf("withdrawn:\n%s", out)
 	}
 }

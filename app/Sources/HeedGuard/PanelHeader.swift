@@ -114,3 +114,45 @@ private struct StatusRow: View {
         }
     }
 }
+
+/// A newer HeedGuard: an arrow in the header's gray, not a level's glyph,
+/// since nothing is wrong with the installed one.
+struct NewReleaseRow: View {
+    @ObservedObject var model: AppModel
+    let release: NewRelease
+
+    var body: some View {
+        let line = model.text.newRelease(release)
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: "arrow.up.circle").frame(width: 18).foregroundStyle(.secondary).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(line.title).foregroundStyle(.secondary).monospacedDigit().lineLimit(1).minimumScaleFactor(0.8)
+                if let c = release.command {
+                    Text(verbatim: c).font(.caption.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                } else if let why = line.detail {
+                    Text(why).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: 4)
+            if let c = release.command { CopyButton(model: model, text: c) }
+        }
+        .font(.callout)
+    }
+}
+
+/// Nothing scans on its own: macOS keeps the agent off, or it could not be
+/// registered.
+struct AgentNote: View {
+    @ObservedObject var setup: Setup
+
+    var body: some View {
+        if let why = setup.agentOff {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(why).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Button(L("firstrun.open_login_items")) { setup.openLoginItems() }.controlSize(.small)
+            }
+            .font(.callout).padding(.horizontal, 14).padding(.bottom, 8)
+        }
+    }
+}

@@ -276,6 +276,17 @@ func WithdrawnRelease() Assessment {
 	return Assessment{Level: Urgent, Reasons: []string{ReasonWithdrawnRelease}}
 }
 
+// CheckOwnVersion is the check of HeedGuard's own version.
+const CheckOwnVersion = "outdated:heedguard"
+
+// NewRelease says whether a finding is only a newer release of HeedGuard:
+// nothing is wrong with the installed one, so it is said apart and is in no
+// count, nor is having upgraded a problem solved. A withdrawn release is a
+// finding like any other.
+func NewRelease(f *contract.Finding) bool {
+	return f.Check == CheckOwnVersion && !slices.Contains(f.LevelReasons, ReasonWithdrawnRelease)
+}
+
 // EOL is the level of a runtime line without support: a Warning, as it
 // no longer gets fixes; with no command it does not move the icon.
 func EOL() Assessment {
@@ -367,6 +378,9 @@ func Summarize(findings []contract.Finding, packages, notVerifiable int, now tim
 	s.Counts.NotVerifiable = notVerifiable
 	for i := range findings {
 		f := &findings[i]
+		if NewRelease(f) && (f.State == "open" || f.State == "resolved") {
+			continue
+		}
 		switch f.State {
 		case "open":
 			switch f.Level {

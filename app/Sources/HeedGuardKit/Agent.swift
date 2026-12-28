@@ -7,6 +7,23 @@ public enum BundledAgent {
     public static let plistName = "dev.heedguard.agent.plist"
     /// Its launchd label.
     public static let label = "dev.heedguard.agent"
+
+    /// Its status in macOS, as the app needs it.
+    public enum Status: Sendable { case enabled, missing, waitsForApproval }
+    public enum Launch: Equatable, Sendable { case nothing, register, askForApproval }
+
+    /// What to do about it when the app opens. The welcome registers it, but
+    /// uninstalling with Homebrew and installing again leaves the welcome
+    /// done and no agent, and nothing would scan. Turned off in System
+    /// Settings, it waits for approval: that is the user's choice, so the
+    /// app only says it.
+    public static func atLaunch(welcomeDone: Bool, _ status: Status) -> Launch {
+        switch status {
+        case _ where !welcomeDone, .enabled: .nothing
+        case .missing: .register
+        case .waitsForApproval: .askForApproval
+        }
+    }
 }
 
 /// The marker `--unregister` leaves for `--reregister`.

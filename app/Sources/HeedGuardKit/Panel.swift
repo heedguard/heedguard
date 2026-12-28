@@ -44,6 +44,26 @@ public struct Panel: Sendable {
     public let warningsFolded: Bool
     public let resolved: [ResolvedRow]
     public let muted: [Row]
+    /// A newer HeedGuard, in a row of its own: nothing is wrong with the
+    /// installed one, so it is in no list, count or verdict.
+    public let newRelease: NewRelease?
+}
+
+/// A newer release of HeedGuard.
+public struct NewRelease: Equatable, Sendable {
+    public let version: String
+    public let command: String?
+    /// Why there is no command, when the engine said.
+    let commandUnavailable: String?
+    let unavailableReasons: [FindingsDocument.Reason]?
+
+    init?(_ f: FindingsDocument.Finding) {
+        guard f.isNewRelease, let at = f.locations.first, let latest = at.latest else { return nil }
+        version = latest
+        command = at.command?.text
+        commandUnavailable = at.commandUnavailable
+        unavailableReasons = at.unavailableReasons
+    }
 }
 
 /// A machine whose inventory is out of date. No name is this Mac.
@@ -176,6 +196,10 @@ public struct Row: Sendable, Identifiable, Equatable {
 }
 
 extension FindingsDocument.Finding {
+    /// Only a newer HeedGuard. A withdrawn one that is installed is a
+    /// finding like any other (level.NewRelease in the engine).
+    var isNewRelease: Bool { check == "outdated:heedguard" && !levelReasons.contains("withdrawn_release") }
+
     /// Its place inside a level, worst first: malicious, exploited,
     /// exposed to the network, then by severity; without one, last.
     var gravity: Int {
@@ -281,7 +305,7 @@ extension Panel {
                       staleMachine: nil, advisoriesStale: false, advisoriesAt: nil,
                       summary: Summary(lastScan: nil, packages: 0, machines: 0, notVerifiable: 0, muted: 0, accepted: 0),
                       machines: [], infoCount: 0, notVerifiableCount: 0, backgroundCount: 0,
-                      warningsFolded: false, resolved: [], muted: [])
+                      warningsFolded: false, resolved: [], muted: [], newRelease: nil)
             return
         }
 
@@ -315,6 +339,8 @@ extension Panel {
         var muted: [Row] = []
         var resolved: [ResolvedRow] = []
         for f in doc.findings {
+            // Having upgraded is no problem solved either: no shield.
+            if f.isNewRelease, f.state == "open" || f.state == "resolved" { continue }
             switch f.state {
             case "open":
                 for r in Self.rows(f) { rows[r.machine, default: []].append(r) }
@@ -404,7 +430,8 @@ extension Panel {
             backgroundCount: info.filter(\.background).count,
             warningsFolded: urgent > 0,
             resolved: resolved.sorted { $0.resolvedAt > $1.resolvedAt },
-            muted: muted)
+            muted: muted,
+            newRelease: doc.findings.first { $0.state == "open" && $0.isNewRelease }.flatMap(NewRelease.init))
     }
 
     /// One row per machine the finding is on.

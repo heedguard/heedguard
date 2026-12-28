@@ -50,7 +50,10 @@ final class AppModel: ObservableObject {
             DispatchQueue.main.async { [weak self] in self?.setup.show() }
         } else {
             // An update from the command-line beta, or a retirement a busy engine put off.
-            Task { await setup.retirePhase1Agent(say: false) }
+            Task {
+                setup.checkAgent(register: true)
+                await setup.retirePhase1Agent(say: false)
+            }
         }
         // Every few seconds: the time in the panel, whether another run
         // holds the lock, and whether findings.json changed under us.

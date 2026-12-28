@@ -37,3 +37,14 @@ func unreadableMarker(text: String) {
     #expect(String(decoding: data, as: UTF8.self)
         == #"{"agents":["a.plist"],"written_at":"2027-01-15T08:00:00Z"}"#)
 }
+
+@Test func registersAMissingAgentAtLaunch() {
+    #expect(BundledAgent.atLaunch(welcomeDone: true, .missing) == .register)
+    #expect(BundledAgent.atLaunch(welcomeDone: true, .enabled) == .nothing)
+    // Turned off by the user: said, never turned on again.
+    #expect(BundledAgent.atLaunch(welcomeDone: true, .waitsForApproval) == .askForApproval)
+    // Before the welcome, which asks first.
+    for s in [BundledAgent.Status.missing, .enabled, .waitsForApproval] {
+        #expect(BundledAgent.atLaunch(welcomeDone: false, s) == .nothing)
+    }
+}

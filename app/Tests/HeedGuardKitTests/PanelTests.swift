@@ -351,40 +351,77 @@ func setCounts(_ doc: inout [String: Any], verdict: String, _ counts: [String: I
     #expect(es.detail(row) == "kid3 3.9.7 → 3.10.2, skim 1.7.13 → 1.7.20")
 }
 
-// HeedGuard's own version: informational when there is a newer one, and it
-// says so when the installed one was withdrawn.
-@Test func ownVersionSaysWhetherItWasWithdrawn() throws {
-    for (level, reason, inSpanish, inEnglish) in [
-        ("info", "outdated", "HeedGuard 0.1.0 · desactualizado", "HeedGuard 0.1.0 · out of date"),
-        ("urgent", "withdrawn_release", "HeedGuard 0.1.0 · versión retirada", "HeedGuard 0.1.0 · withdrawn version"),
-    ] {
-        let p = Panel(try variant { doc in
-            var list = doc["findings"] as! [[String: Any]]
-            var f = list.first { ($0["level"] as? String) == "info" }!
-            for k in ["advisories", "fix", "severity"] { f.removeValue(forKey: k) }
-            f["id"] = "F-OWNVERSION"
-            f["kind"] = "outdated"
-            f["check"] = "outdated:heedguard"
-            f["ecosystem"] = "HeedGuard"
-            f["package"] = "HeedGuard"
-            f["machine"] = "local"
-            f["level"] = level
-            f["level_reasons"] = [reason]
-            f["counts_for_icon"] = level == "urgent"
-            f["locations"] = [
-                ["machine": "local", "path": "/Applications/HeedGuard.app", "version": "0.1.0", "package": "HeedGuard", "latest": "0.2.0", "fix_kind": "direct",
-                 "command": ["template": "brew-upgrade-cask", "text": "brew upgrade --cask 'heedguard'"]],
-            ]
-            list.append(f)
-            doc["findings"] = list
-        }, now: fixtureNow)
-        let m = p.machines[0]
-        let row = try #require((m.urgent + m.info).first { $0.finding.check == "outdated:heedguard" })
-        #expect(es.title(row) == inSpanish)
-        #expect(en.title(row) == inEnglish)
-        #expect(es.detail(row) == "HeedGuard 0.1.0 → 0.2.0")
-        #expect(en.explanation(row.finding)?.isEmpty == false)
+private func ownVersion(_ level: String, _ reason: String, state: String = "open", command: Bool = true) throws -> FindingsDocument {
+    try variant { doc in
+        var list = doc["findings"] as! [[String: Any]]
+        var f = list.first { ($0["level"] as? String) == "info" }!
+        for k in ["advisories", "fix", "severity"] { f.removeValue(forKey: k) }
+        f["id"] = "F-OWNVERSION"
+        f["kind"] = "outdated"
+        f["check"] = "outdated:heedguard"
+        f["ecosystem"] = "HeedGuard"
+        f["package"] = "HeedGuard"
+        f["machine"] = "local"
+        f["level"] = level
+        f["level_reasons"] = [reason]
+        f["counts_for_icon"] = level == "urgent"
+        f["state"] = state
+        if state == "resolved" { f["resolved_at"] = "2026-12-09T07:00:00Z" }
+        var at: [String: Any] = ["machine": "local", "path": "/Applications/HeedGuard.app", "version": "0.1.0", "package": "HeedGuard",
+                                 "latest": "0.2.0", "fix_kind": "direct"]
+        if command {
+            at["command"] = ["template": "brew-upgrade-cask", "text": "brew upgrade --cask 'heedguard'"]
+        } else {
+            at["command_unavailable"] = "not installed with Homebrew: install HeedGuard 0.2.0 from heedguard/tap"
+            at["command_unavailable_reasons"] = [["code": "own_no_cask", "args": ["0.2.0"]]]
+        }
+        f["locations"] = [at]
+        list.append(f)
+        doc["findings"] = list
     }
+}
+
+private func lists(_ p: Panel) -> [String] {
+    p.machines.flatMap { $0.urgent + $0.warning + $0.info + $0.testData }.map(\.finding.id) + p.muted.map(\.finding.id) + p.resolved.map(\.id)
+}
+
+// A newer HeedGuard is no problem of the installed one: a row of its own,
+// in no list or count, and the verdict and the icon stay.
+@Test func newReleaseHasItsOwnRow() throws {
+    let before = Panel(try variant { _ in }, now: fixtureNow)
+    let p = Panel(try ownVersion("info", "outdated"), now: fixtureNow)
+    let r = try #require(p.newRelease)
+    #expect(r.command == "brew upgrade --cask 'heedguard'")
+    #expect(es.newRelease(r).title == "HeedGuard 0.2.0 disponible")
+    #expect(en.newRelease(r).title == "HeedGuard 0.2.0 is available")
+    #expect(en.newRelease(r).detail == nil)
+    #expect(lists(p) == lists(before))
+    #expect(p.icon == before.icon && p.verdict == before.verdict && p.infoCount == before.infoCount)
+    #expect(before.newRelease == nil)
+
+    let manual = try #require(Panel(try ownVersion("info", "outdated", command: false), now: fixtureNow).newRelease)
+    #expect(manual.command == nil)
+    #expect(es.newRelease(manual).detail?.contains("0.2.0") == true)
+}
+
+// Nor is having upgraded a problem solved: no shield.
+@Test func upgradingHeedGuardIsNotResolved() throws {
+    let p = Panel(try ownVersion("info", "outdated", state: "resolved"), now: fixtureNow)
+    #expect(p.newRelease == nil)
+    #expect(!lists(p).contains("F-OWNVERSION"))
+    let left = Panel(try ownVersion("urgent", "withdrawn_release", state: "resolved"), now: fixtureNow)
+    #expect(left.resolved.contains { $0.id == "F-OWNVERSION" })
+}
+
+// The installed one withdrawn is a finding like any other.
+@Test func withdrawnOwnVersionIsUrgent() throws {
+    let p = Panel(try ownVersion("urgent", "withdrawn_release"), now: fixtureNow)
+    #expect(p.newRelease == nil)
+    let row = try #require(p.machines[0].urgent.first { $0.finding.check == "outdated:heedguard" })
+    #expect(es.title(row) == "HeedGuard 0.1.0 · versión retirada")
+    #expect(en.title(row) == "HeedGuard 0.1.0 · withdrawn version")
+    #expect(es.detail(row) == "HeedGuard 0.1.0 → 0.2.0")
+    #expect(en.explanation(row.finding)?.isEmpty == false)
 }
 
 // A runtime line without support is one row per line.

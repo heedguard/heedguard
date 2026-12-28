@@ -81,6 +81,7 @@ var messages = map[string]string{
 	"stale":            "Data is out of date: what follows is the last known state. Run: heedguard update && heedguard scan",
 	"server_error":     "Not read %s since %s: %s",
 	"fix":              "fix",
+	"fix_new":          "upgrade",
 	"run_on":           "run it on %s",
 	"no_command":       "no command: %s",
 	"no_command_same":  "no command: same as %s",
@@ -94,6 +95,7 @@ var messages = map[string]string{
 	"more":             "… and %d more",
 	"also":             "also in %s",
 	"pending":          "pending confirmation in the app",
+	"new_release":      "HeedGuard %s is available",
 	"withdrawn":        "release withdrawn: do not use it",
 	"alma":             "AlmaLinux advisory, same RHEL fix",
 	"info_hint":        "%d more open findings that do not move the icon (informational, known before the first scan, in inactive repos or in test data): heedguard status --json lists them",
@@ -158,7 +160,7 @@ func headline(f *contract.Findings) counts {
 	var c counts
 	for _, row := range Rows(f.Findings) {
 		fd := row[0]
-		if fd.State != "open" && !(fd.Decision != nil && fd.Decision.PendingConfirmation) {
+		if fd.State != "open" && !(fd.Decision != nil && fd.Decision.PendingConfirmation) || level.NewRelease(&fd) {
 			continue
 		}
 		switch {
@@ -251,6 +253,20 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 		say("", fmt.Sprintf(m["server_error"], mc.Name, when(mc.ScannedAt), mc.Error), 2)
 	}
 
+	// A newer HeedGuard is no finding of the user's: a line of its own.
+	for _, fd := range f.Findings {
+		if fd.State != "open" || !level.NewRelease(&fd) || len(fd.Locations) == 0 {
+			continue
+		}
+		l := fd.Locations[0]
+		say("", fmt.Sprintf(m["new_release"], l.Latest), 2)
+		if l.Command != nil {
+			fmt.Fprint(w, command("  "+m["fix_new"]+": ", l.Command, 4))
+		} else if l.CommandUnavailable != "" {
+			say("  ", l.CommandUnavailable, 4)
+		}
+	}
+
 	sites := map[string]contract.Site{}
 	for _, s := range f.Sites {
 		sites[s.ID] = s
@@ -259,6 +275,9 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 	var quiet []contract.Finding
 	for _, fd := range f.Findings {
 		if fd.State != "open" && !(fd.Decision != nil && fd.Decision.PendingConfirmation) {
+			continue
+		}
+		if level.NewRelease(&fd) {
 			continue
 		}
 		if !fd.CountsForIcon {
