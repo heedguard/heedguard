@@ -97,7 +97,7 @@ func runCmd(args []string, stdout, stderr io.Writer) int {
 		var c int
 		// A scan or a full match right after covers everything, so the
 		// update does not match.
-		c, changed = doUpdate(st, in, list, run, !plan.Scan && !renewed, stdout, stderr)
+		c, changed = doUpdate(st, in, list, run, !plan.Scan && !renewed, false, stdout, stderr)
 		code = max(code, c)
 	}
 	if renewed {
@@ -121,6 +121,9 @@ func runCmd(args []string, stdout, stderr io.Writer) int {
 		}
 		code = max(code, c)
 		noteWatch(st, doc, err, stderr)
+		if err == nil {
+			code = max(code, freshen(st, power, stdout, stderr))
+		}
 	}
 	if plan.Update {
 		// The first download is large: only on power.
@@ -176,6 +179,30 @@ func readChanges(st *store.Store, cfg contract.Config, rescan bool, stdout, stde
 		return ExitError, err
 	}
 	return ExitOK, nil
+}
+
+// freshen asks now for the advisories of the ecosystems that got new packages,
+// instead of at the next update, and matches again with what they bring. It is
+// the usual incremental download: the server sees the ecosystem, never the
+// package. Without a connection the match with the copy there was stands.
+func freshen(st *store.Store, power schedule.Power, stdout, stderr io.Writer) int {
+	var state contract.State
+	if err := st.ReadJSON(store.StateFile, contract.KindState, &state); err != nil {
+		fmt.Fprintln(stderr, "heedguard run:", err)
+		return ExitError
+	}
+	now := clock()
+	list := schedule.Wanted(state, power, now)
+	if len(list) == 0 {
+		return ExitOK
+	}
+	in, err := scan.LoadHeader(st.Paths.Cache)
+	if err != nil {
+		fmt.Fprintln(stderr, "heedguard run:", err)
+		return ExitError
+	}
+	code, _ := doUpdate(st, in, list, advisories.RunID(now), true, true, stdout, stderr)
+	return code
 }
 
 // noteWatch leaves in findings.json whether looking for changes failed, so

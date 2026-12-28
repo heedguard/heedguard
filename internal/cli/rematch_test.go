@@ -117,6 +117,7 @@ func TestScopedRematch(t *testing.T) {
 		}
 		if m, ok := v.(map[string]any); ok {
 			delete(m, "last_update_at")
+			delete(m, "advisories_asked_at")
 			if a, ok := m["advisories"].(map[string]any); ok {
 				delete(a, "updated_at")
 			}

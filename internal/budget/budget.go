@@ -342,6 +342,16 @@ func (s *Source) Change(at time.Time) {
 	s.changed += s.spec.Changed
 }
 
+// Publish adds a malware advisory of one version of an npm package.
+func (s *Source) Publish(id, pkg, version string, at time.Time) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.recs["npm"][id] = map[string]any{"id": id, "modified": at.Format(time.RFC3339),
+		"affected": []any{map[string]any{"package": map[string]string{"ecosystem": "npm", "name": pkg}, "versions": []string{version}}}}
+	s.times["npm"][id] = at
+	s.changed++
+}
+
 // Rework changes n npm advisories the way OSV can, for the tests that
 // compare a scoped match with a full one: in turn it widens a range to
 // every installed version, narrows one to none, withdraws one, moves one

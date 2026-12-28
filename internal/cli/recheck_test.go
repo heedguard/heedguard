@@ -47,6 +47,7 @@ type lab struct {
 	dir, tree string
 	st        *store.Store // that of the next command
 	now       time.Time
+	src       *budget.Source
 }
 
 func newLab(t *testing.T) *lab {
@@ -57,7 +58,8 @@ func newLab(t *testing.T) *lab {
 	if err := budget.Tree(l.tree, spec); err != nil {
 		t.Fatal(err)
 	}
-	srv := httptest.NewServer(budget.NewSource(spec))
+	l.src = budget.NewSource(spec)
+	srv := httptest.NewServer(l.src)
 	oldStore, oldClock, oldUpd, oldEnv := openStore, clock, newUpdater, inventoryEnv
 	t.Cleanup(func() {
 		srv.Close()

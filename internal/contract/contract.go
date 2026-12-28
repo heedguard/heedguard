@@ -534,6 +534,11 @@ type State struct {
 	// (internal/schedule).
 	LastScanAttemptAt   *time.Time `json:"last_scan_attempt_at,omitempty"`
 	LastUpdateAttemptAt *time.Time `json:"last_update_attempt_at,omitempty"`
+	// AdvisoriesAskedAt is when each ecosystem's advisories were last asked
+	// for, successfully or not, and AdvisoriesWanted the ecosystems with new
+	// packages since then.
+	AdvisoriesAskedAt map[string]time.Time `json:"advisories_asked_at,omitempty"`
+	AdvisoriesWanted  []string             `json:"advisories_wanted,omitempty"`
 	// RejectedAdvisories are advisories left out of the match because their
 	// ranges cannot be compared, already logged once each.
 	RejectedAdvisories []RejectedAdvisory `json:"rejected_advisories,omitempty"`

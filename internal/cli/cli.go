@@ -141,7 +141,7 @@ func update(args []string, stdout, stderr io.Writer) int {
 		list = advisories.Known()
 	}
 	run := advisories.RunID(clock())
-	code, _ := doUpdate(st, in, list, run, true, stdout, stderr)
+	code, _ := doUpdate(st, in, list, run, true, false, stdout, stderr)
 	end()
 	if !syncCVEs(st, run, *cves, stdout, stderr) && *cves {
 		return ExitError
@@ -208,9 +208,12 @@ func printSource(w io.Writer, r advisories.Result) {
 // skips the match when a scan follows. head is the saved input's header
 // (scan.LoadHeader), nil before the first scan; the match loads only the
 // packages the changes can affect (scan.ScopeFor).
+// partial says that list is not every ecosystem installed
+// (advisories.Updater.Partial).
 // It returns the exit code and the advisories that changed, by ecosystem.
-func doUpdate(st *store.Store, head *scan.Input, list []string, run string, rematch bool, stdout, stderr io.Writer) (int, map[string][]string) {
+func doUpdate(st *store.Store, head *scan.Input, list []string, run string, rematch, partial bool, stdout, stderr io.Writer) (int, map[string][]string) {
 	u := newUpdater(st.Paths.Cache)
+	u.Partial = partial
 	// The list of casks and HeedGuard's own releases are fetched only while
 	// their check is on.
 	if cfg, err := config.Load(st); err == nil {

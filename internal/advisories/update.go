@@ -9,6 +9,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"slices"
 	"sync"
 	"time"
 
@@ -80,6 +81,10 @@ type Updater struct {
 	CVEListBase        string
 	MinCVEs            int
 	CVEStall, CVERetry time.Duration
+
+	// Partial is an update of some ecosystems only: without KEV, and
+	// last_update_at stays, as the others are no newer.
+	Partial bool
 
 	dir string
 }
@@ -166,7 +171,9 @@ func (u *Updater) Run(ctx context.Context, st *store.Store, ecosystems []string,
 	}
 
 	var results []Result
+	asked := map[string]int{} // the result of each ecosystem
 	for i, eco := range ecosystems {
+		asked[eco] = i
 		progress.Phase("advisories", eco, i, len(ecosystems)+1)
 		switch eco {
 		case Homebrew:
@@ -208,13 +215,28 @@ func (u *Updater) Run(ctx context.Context, st *store.Store, ecosystems []string,
 		r := u.syncEcosystem(ctx, eco, findWatermark(state, "osv-"+eco))
 		results = append(results, r)
 	}
-	progress.Phase("advisories", "KEV", len(ecosystems), len(ecosystems)+1)
-	results = append(results, u.syncKEV(ctx, findWatermark(state, "kev")))
+	if !u.Partial {
+		progress.Phase("advisories", "KEV", len(ecosystems), len(ecosystems)+1)
+		results = append(results, u.syncKEV(ctx, findWatermark(state, "kev")))
+	}
 
 	now := u.Now().UTC()
 	line := contract.Activity{
 		Header: contract.Header{Kind: contract.KindActivity, SchemaVersion: contract.Versions[contract.KindActivity]},
 		At:     now, Run: run, Type: "update",
+	}
+	for eco, i := range asked {
+		if !slices.Contains(Ecosystems, eco) {
+			continue
+		}
+		if state.AdvisoriesAskedAt == nil {
+			state.AdvisoriesAskedAt = map[string]time.Time{}
+		}
+		state.AdvisoriesAskedAt[eco] = now
+		// A cache that has not caught up yet is asked again.
+		if results[i].Mode != "stale_index" {
+			state.AdvisoriesWanted = slices.DeleteFunc(state.AdvisoriesWanted, func(e string) bool { return e == eco })
+		}
 	}
 	var failed []error
 	behind := false
@@ -247,7 +269,7 @@ func (u *Updater) Run(ctx context.Context, st *store.Store, ecosystems []string,
 	}
 	// A source served from a stale cache is not up to date: the date does
 	// not move, so that one stuck behind ends up as stale advisories.
-	if len(failed) == 0 && !behind {
+	if len(failed) == 0 && !behind && !u.Partial {
 		state.LastUpdateAt = &now
 	}
 	if err := st.WriteJSON(store.StateFile, state); err != nil {

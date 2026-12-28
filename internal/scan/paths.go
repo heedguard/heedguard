@@ -58,6 +58,7 @@ func Paths(st *store.Store, db *advisories.DB, env inventory.Env, cfg contract.C
 	if len(c.files) == 0 && !c.globals && !c.pins {
 		return rep, nil
 	}
+	o.wanted = c.newIn(in)
 	o.Now, o.changes = now(), changesSince(c.before.Versions(), &Input{Packages: c.after(in)})
 	rep.Report, err = in.rematch(st, db, doc, c.before.Packages, o, c.has)
 	if err != nil {
@@ -90,6 +91,35 @@ func (c *reread) has(p *Package) bool {
 		return c.files[p.Path]
 	}
 	return c.globals || c.pins && p.Source == "runtime" && p.Manager == "volta"
+}
+
+// newIn are the ecosystems, among those of OSV, with a package or a version
+// that was nowhere on this Mac before. This match has only the copy of the
+// advisories there is: state.json keeps them in advisories_wanted for the
+// scheduled run to ask for what was published since.
+func (c *reread) newIn(in *Input) []string {
+	type version struct{ eco, name, version string }
+	had := map[version]bool{}
+	for _, p := range c.before.Packages {
+		had[version{p.Ecosystem, p.Name, p.Version}] = true
+	}
+	var fresh []version
+	for i := range in.Packages {
+		p := &in.Packages[i]
+		if v := (version{p.Ecosystem, p.Name, p.Version}); !c.replaces(p) {
+			had[v] = true
+		} else {
+			fresh = append(fresh, v)
+		}
+	}
+	var out []string
+	for _, v := range fresh {
+		if !had[v] && slices.Contains(advisories.Ecosystems, v.eco) && !slices.Contains(out, v.eco) {
+			out = append(out, v.eco)
+		}
+	}
+	slices.Sort(out)
+	return out
 }
 
 func (c *reread) after(in *Input) []Package {
