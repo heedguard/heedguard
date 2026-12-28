@@ -5,6 +5,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/heedguard/heedguard/internal/advisories"
 	"github.com/heedguard/heedguard/internal/contract"
 	"github.com/heedguard/heedguard/internal/findings"
 	"github.com/heedguard/heedguard/internal/fix"
@@ -23,7 +24,41 @@ func (in *Input) datePublished(env inventory.Env, days int, now time.Time) {
 	if days <= 0 {
 		return
 	}
-	in.setPublished(inventory.Published(env, now.Add(-time.Duration(days)*day), now))
+	names := map[string]bool{}
+	for i := range in.Packages {
+		if in.Packages[i].Ecosystem == "npm" {
+			names[in.Packages[i].Name] = true
+		}
+	}
+	in.setPublished(inventory.Published(env, names, now.Add(-time.Duration(days)*day), now))
+}
+
+// dateFromLists does the same from the registries' lists of new releases, on
+// every match: an update may have brought the date of what was read before.
+func (in *Input) dateFromLists(cache string, days int, now time.Time) {
+	if days <= 0 {
+		return
+	}
+	var ecosystems []string
+	for _, eco := range advisories.PublishedEcosystems {
+		if slices.ContainsFunc(in.Packages, func(p Package) bool { return p.Machine == "" && p.Ecosystem == eco }) {
+			ecosystems = append(ecosystems, eco)
+		}
+	}
+	if len(ecosystems) == 0 {
+		return
+	}
+	since := now.Add(-time.Duration(days) * day)
+	dates := advisories.ReadPublished(cache, ecosystems, since)
+	for i := range in.Packages {
+		p := &in.Packages[i]
+		if p.Machine != "" || !slices.Contains(ecosystems, p.Ecosystem) {
+			continue
+		}
+		if at, ok := dates.Of(p.Ecosystem, p.Name, p.Version); ok && at.After(since) {
+			p.Published = at
+		}
+	}
 }
 
 // published are the dates already known, for Recheck: it has no time to read

@@ -103,6 +103,7 @@ func extName(i int) string { return fmt.Sprintf("budget.ext-%04d", i) }
 func Point(u *advisories.Updater, base string) {
 	u.OSVBase, u.KEVURL, u.HomebrewURL, u.NodeURL = base, base+"/kev.json", base+"/brew.json", base+"/node/main.tar.gz"
 	u.OSVQueryURL = base + "/v1/querybatch"
+	u.PyPIURL, u.GoIndexURL, u.RubyGemsURL = base+"/published/pypi", base+"/published/go", base+"/published/gems"
 	u.MacOSURL, u.SafariURL, u.VSMarketplaceURL = base+"/sofa/macOS.json", base+"/sofa/Safari.json", base+"/vsm/RemovedPackages.md"
 	u.HomebrewCaskURL, u.ReleasesURL = base+"/api/cask.json", base+"/releases.json"
 	u.EOLNodeURL, u.EOLPythonURL, u.EOLGoURL = base+"/eol/node.json", base+"/eol/python.json", base+"/eol/go.json"
@@ -405,6 +406,11 @@ func (s *Source) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		json.NewEncoder(w).Encode(s.node)
 	case p == "/api/cask.json":
 		fmt.Fprint(w, `[{"token":"budget-cask","version":"2.0","artifacts":[{"app":["Budget.app"]}]}]`)
+	case p == "/published/pypi":
+		fmt.Fprint(w, `<methodResponse><params><param><value><int>1</int></value></param></params></methodResponse>`)
+	case p == "/published/go":
+	case p == "/published/gems":
+		fmt.Fprint(w, "[]")
 	case p == "/releases.json":
 		fmt.Fprint(w, `{"kind":"heedguard-releases","schema_version":1,"updated":"2026-12-01T00:00:00Z","latest":"0.1.0","withdrawn":[]}`)
 	case p == "/eol/node.json":

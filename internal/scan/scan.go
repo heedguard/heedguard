@@ -1031,6 +1031,7 @@ func evaluate(st *store.Store, db *advisories.DB, in *Input, o Options) (*Report
 	} else if prev != nil {
 		prev.Findings = slices.DeleteFunc(prev.Findings, func(f contract.Finding) bool { return f.Check == ownCheck })
 	}
+	in.dateFromLists(st.Paths.Cache, cfg.Checks.RecentDays, now)
 	a, err := assess(db, in, state.Identities, o.Changed, now, appVersions, own, cfg.Checks.RecentDays, cfg.TestData, func(full bool) *time.Time {
 		if state.BaselineAt == nil && full {
 			b := now
