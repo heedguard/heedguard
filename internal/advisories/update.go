@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"slices"
+	"strings"
 	"sync"
 	"time"
 
@@ -86,6 +87,12 @@ type Updater struct {
 	// last_update_at stays, as the others are no newer.
 	Partial bool
 
+	// Published are the ecosystems whose list of new releases to follow, and
+	// PublishedDays for how long to keep them.
+	Published                        []string
+	PublishedDays                    int
+	PyPIURL, GoIndexURL, RubyGemsURL string
+
 	dir string
 }
 
@@ -113,6 +120,9 @@ func NewUpdater(cache string) *Updater {
 		VSMarketplaceURL: DefaultVSMarketplaceURL,
 		MaxVSMarketplace: 8 << 20,
 		HomebrewCaskURL:  DefaultHomebrewCaskURL,
+		PyPIURL:          DefaultPyPIURL,
+		GoIndexURL:       DefaultGoIndexURL,
+		RubyGemsURL:      DefaultRubyGemsURL,
 		ReleasesURL:      DefaultReleasesURL,
 		MaxHomebrewCasks: 128 << 20,
 		EOLNodeURL:       DefaultEOLNodeURL,
@@ -170,6 +180,14 @@ func (u *Updater) Run(ctx context.Context, st *store.Store, ecosystems []string,
 		return nil, err
 	}
 
+	// The lists of new releases, slow and small, meanwhile.
+	published := make([]Result, len(u.Published))
+	var wg sync.WaitGroup
+	for i, eco := range u.Published {
+		wg.Go(func() { published[i] = u.syncPublished(ctx, eco) })
+	}
+	defer wg.Wait()
+
 	var results []Result
 	asked := map[string]int{} // the result of each ecosystem
 	for i, eco := range ecosystems {
@@ -220,6 +238,9 @@ func (u *Updater) Run(ctx context.Context, st *store.Store, ecosystems []string,
 		results = append(results, u.syncKEV(ctx, findWatermark(state, "kev")))
 	}
 
+	wg.Wait()
+	results = append(results, published...)
+
 	now := u.Now().UTC()
 	line := contract.Activity{
 		Header: contract.Header{Kind: contract.KindActivity, SchemaVersion: contract.Versions[contract.KindActivity]},
@@ -258,11 +279,12 @@ func (u *Updater) Run(ctx context.Context, st *store.Store, ecosystems []string,
 				wm.Drop = heldDrop(wm, drop.count, now)
 				setWatermark(&state, wm)
 			}
-			// Without its own releases the advisories are up to date.
-			if r.Name != releasesSource {
+			// Without its own releases, or the dates of others, the
+			// advisories are up to date.
+			if r.Name != releasesSource && !strings.HasPrefix(r.Name, publishedPrefix) {
 				failed = append(failed, fmt.Errorf("%s: %w", r.Name, r.Err))
 			}
-		} else {
+		} else if !strings.HasPrefix(r.Name, publishedPrefix) {
 			setWatermark(&state, contract.Watermark{Name: r.Name, NewestModified: r.NewestModified.UTC(), Records: r.Records, SHA256: r.SHA256})
 		}
 		line.Sources = append(line.Sources, src)
@@ -378,12 +400,16 @@ func (u *Updater) get(ctx context.Context, url string, hdr map[string]string) (*
 
 // post sends a JSON body.
 func (u *Updater) post(ctx context.Context, url string, body []byte) (*http.Response, error) {
+	return u.postAs(ctx, url, "application/json", body)
+}
+
+func (u *Updater) postAs(ctx context.Context, url, contentType string, body []byte) (*http.Response, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(body))
 	if err != nil {
 		return nil, err
 	}
 	req.Header.Set("User-Agent", userAgent)
-	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Content-Type", contentType)
 	return u.Client.Do(req)
 }
 

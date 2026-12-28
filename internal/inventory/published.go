@@ -17,19 +17,20 @@ type Release struct{ Ecosystem, Name, Version string }
 
 const (
 	// maxPublishedFile bounds each cache file read.
-	maxPublishedFile = 8 << 20
+	maxPublishedFile = 32 << 20
 	npmRegistryKey   = "make-fetch-happen:request-cache:https://registry.npmjs.org/"
 	cratesIndex      = "index.crates.io-"
 )
 
 // Published are the dates of the releases published since a moment, from what
-// npm and Cargo keep on this Mac: no registry is asked, as that would tell it
+// npm, pnpm, Yarn and Cargo keep on this Mac: no registry is asked, as that would tell it
 // what is installed. It is partial: a release with no date here is unknown,
 // not old.
 //
 // A file older than since cannot know of a release newer than that, so only
-// the files written after it are read.
-func Published(env Env, since, now time.Time) map[Release]time.Time {
+// the files written after it are read. names are the npm packages of interest:
+// pnpm has a file per package, some of megabytes.
+func Published(env Env, names map[string]bool, since, now time.Time) map[Release]time.Time {
 	out := map[Release]time.Time{}
 	add := func(r Release, at time.Time) {
 		if at.Before(since) || at.After(now) || r.Name == "" || r.Version == "" {
@@ -41,23 +42,68 @@ func Published(env Env, since, now time.Time) map[Release]time.Time {
 		}
 	}
 	if env.Home != "" {
-		recentFiles(filepath.Join(env.Home, ".npm", "_cacache", "index-v5"), since, func(b []byte) { npmDates(b, add) })
+		recentFiles(filepath.Join(env.Home, ".npm", "_cacache", "index-v5"), since, nil, func(b []byte) { npmDates(b, add) })
+		documentDates(env.Home, names, since, add)
 	}
 	if env.CargoHome != "" {
 		index := filepath.Join(env.CargoHome, "registry", "index")
 		dirs, _ := os.ReadDir(index)
 		for _, d := range dirs {
 			if d.IsDir() && strings.HasPrefix(d.Name(), cratesIndex) {
-				recentFiles(filepath.Join(index, d.Name(), ".cache"), since, func(b []byte) { cargoDates(b, add) })
+				recentFiles(filepath.Join(index, d.Name(), ".cache"), since, nil, func(b []byte) { cargoDates(b, add) })
 			}
 		}
 	}
 	return out
 }
 
-func recentFiles(root string, since time.Time, read func([]byte)) {
+// documentDates reads the documents of packages, with the time of each version,
+// that pnpm and Yarn 2 and later keep. Those of registries other than npm's are
+// left out. Yarn 1 and Bun keep no date that can be read.
+func documentDates(home string, names map[string]bool, since time.Time, add func(Release, time.Time)) {
+	type document struct {
+		Name string               `json:"name"`
+		Time map[string]time.Time `json:"time"`
+	}
+	dates := func(d document) {
+		for v, at := range d.Time {
+			if v != "created" && v != "modified" {
+				add(Release{"npm", d.Name, v}, at)
+			}
+		}
+	}
+	dirs := func(patterns ...string) (out []string) {
+		for _, p := range patterns {
+			m, _ := filepath.Glob(filepath.Join(home, p))
+			out = append(out, m...)
+		}
+		return out
+	}
+	for _, dir := range dirs("Library/Caches/pnpm/metadata-f*/registry.npmjs.org") {
+		wanted := func(p string) bool {
+			rel, err := filepath.Rel(dir, strings.TrimSuffix(p, ".json"))
+			return err == nil && names[strings.Replace(rel, "%2f", "/", 1)]
+		}
+		recentFiles(dir, since, wanted, func(b []byte) {
+			var d document
+			if json.Unmarshal(b, &d) == nil {
+				dates(d)
+			}
+		})
+	}
+	for _, dir := range dirs(".yarn/berry/metadata/npm/*/registry.yarnpkg.com", ".yarn/berry/metadata/npm/*/registry.npmjs.org") {
+		recentFiles(dir, since, nil, func(b []byte) {
+			var d struct{ Metadata document }
+			if json.Unmarshal(b, &d) == nil && names[d.Metadata.Name] {
+				dates(d.Metadata)
+			}
+		})
+	}
+}
+
+func recentFiles(root string, since time.Time, wanted func(path string) bool, read func([]byte)) {
 	filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
-		if err != nil || !d.Type().IsRegular() {
+		if err != nil || !d.Type().IsRegular() || wanted != nil && !wanted(p) {
 			return nil
 		}
 		info, err := d.Info()

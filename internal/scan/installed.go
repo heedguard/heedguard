@@ -68,6 +68,43 @@ func installOf(p *Package) string {
 	return ""
 }
 
+// hasScript reports whether a package brings a script that runs when it is
+// installed, by the mark of its lockfile or the copy on disk. Only npm's: in
+// crates.io and RubyGems one package in five or ten builds something, so it
+// says nothing there. What pnpm did not run does not count. builds keeps what
+// was read of each pnpm lockfile.
+func hasScript(p *Package, builds map[string]map[string]bool) bool {
+	if p.Machine != "" || p.Until != "" || p.Ecosystem != "npm" || walk.CloudOnly(p.Path) {
+		return false
+	}
+	if !fromLockfile(p.Source) {
+		if filepath.Base(p.Path) != "package.json" {
+			return false
+		}
+		dir := filepath.Dir(p.Path) // a global package's
+		version, script, err := readPackage(dir)
+		return err == nil && version == p.Version && script &&
+			!blocked(strings.TrimSuffix(dir, string(filepath.Separator)+filepath.FromSlash(p.Name)), p)
+	}
+	dir := filepath.Dir(p.Path)
+	modules := filepath.Join(dir, "node_modules")
+	copies, script, _ := copiesOf(p, dir, modules)
+	if filepath.Base(p.Path) == "pnpm-lock.yaml" {
+		if _, ok := builds[p.Path]; !ok {
+			builds[p.Path] = depscope.PNPMBuilds(p.Path)
+		}
+		script = builds[p.Path][p.Name+"@"+p.Version]
+	}
+	for _, c := range copies {
+		if script {
+			break
+		}
+		version, s, err := readPackage(c)
+		script = err == nil && version == p.Version && s
+	}
+	return script && !blocked(modules, p)
+}
+
 // copiesOf returns the folders where a package would be installed, whether
 // the lockfile says that it has an install script, and whether those are all
 // the places it can be.
@@ -112,12 +149,20 @@ func readPackage(dir string) (version string, script bool, err error) {
 	var man struct {
 		Version string         `json:"version"`
 		Scripts map[string]any `json:"scripts"`
+		Gypfile *bool          `json:"gypfile"`
 	}
 	if err := json.Unmarshal(b, &man); err != nil {
 		return "", false, err
 	}
 	for _, s := range []string{"preinstall", "install", "postinstall"} {
 		if _, ok := man.Scripts[s]; ok {
+			return man.Version, true, nil
+		}
+	}
+	// With a binding.gyp and no script of its own, the install script is
+	// node-gyp's.
+	if man.Gypfile == nil || *man.Gypfile {
+		if info, err := os.Lstat(filepath.Join(dir, "binding.gyp")); err == nil && info.Mode().IsRegular() {
 			return man.Version, true, nil
 		}
 	}

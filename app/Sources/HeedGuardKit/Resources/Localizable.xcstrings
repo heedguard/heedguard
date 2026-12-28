@@ -4413,6 +4413,23 @@
         }
       }
     },
+    "detail.recent_script": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "published on %1$@, with an install script"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "publicada el %1$@, con script de instalación"
+          }
+        }
+      }
+    },
     "detail.remove_from_project": {
       "extractionState": "manual",
       "localizations": {
@@ -4613,6 +4630,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Severidad alta: explotarla puede causar un daño serio, aunque a menudo solo en ciertas condiciones. Parte de aviso."
+          }
+        }
+      }
+    },
+    "explain.install_script": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This version was published only a few days ago and brings a script that runs when it is installed. Hijacked releases often arrive like this, though many legitimate packages do the same: it is a hint, not a proof. Unless you need it now, stay on the previous version for a few days. If you did not expect this package, look into it before you install it again. This goes away on its own."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta versión se publicó hace solo unos días y trae un script que se ejecuta al instalarla. Las versiones secuestradas suelen llegar así, aunque muchos paquetes legítimos hacen lo mismo: es un indicio, no una prueba. Si no la necesitas ya, quédate unos días en la versión anterior. Si no esperabas este paquete, investígalo antes de volver a instalarlo. Esto desaparece solo."
           }
         }
       }
@@ -12833,6 +12867,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "publicada el %1$@, así que un problema suyo puede no conocerse aún; esto desaparece el %2$@"
+          }
+        }
+      }
+    },
+    "why.recent_script": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "published on %1$@ with a script that runs when it is installed, as hijacked releases often are: unless you need it now, stay on the previous version. This goes away on %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "publicada el %1$@ con un script que se ejecuta al instalarla, como suelen llegar las versiones secuestradas: si no la necesitas ya, quédate en la anterior. Esto desaparece el %2$@"
           }
         }
       }

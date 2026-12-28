@@ -265,7 +265,9 @@ public struct PanelText: Sendable {
             if let since = s.since { parts.append(l("detail.eol_since", since)) }
             if let to = s.moveTo { parts.append(l("detail.eol_move_to", runtime(f.package) + " " + to)) }
         } else if f.kind == "recent" {
-            if let at = f.published { parts.append(l("detail.recent", at.formatted(.iso8601.year().month().day()))) }
+            if let day = f.published?.formatted(.iso8601.year().month().day()) {
+                parts.append(f.levelReasons.contains("install_script") ? l("detail.recent_script", day) : l("detail.recent", day))
+            }
         } else if f.kind == "outdated" {
             let items = f.locations.filter { $0.machine == r.machine }.compactMap { loc -> String? in
                 guard let name = loc.package else { return nil }

@@ -146,6 +146,7 @@ Your inventory stays on your Mac. The engine only downloads public data, and nev
 | Host | What for |
 |---|---|
 | `osv-vulnerabilities.storage.googleapis.com`, `api.osv.dev` | OSV advisories. The API is asked for CPython's advisory list only, with no versions |
+| `pypi.org`, `index.golang.org`, `rubygems.org` | The public list of everything newly published, to say when something you have is only a few days old. Only for the ecosystems you use, and Go's (about 15 MB a day) only on power; turn it off with `heedguard config set checks.recent_days 0` |
 | `www.cisa.gov` | Known Exploited Vulnerabilities catalog |
 | `formulae.brew.sh` | Homebrew advisories and cask versions |
 | `github.com`, `release-assets.githubusercontent.com` | The [CVE list](https://github.com/CVEProject/cvelistV5), so that looking up any CVE needs no connection. About 700 MB the first time, only on power; turn it off with `heedguard config set checks.all_cves false` |

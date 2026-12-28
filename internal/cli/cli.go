@@ -220,6 +220,14 @@ func doUpdate(st *store.Store, head *scan.Input, list []string, run string, rema
 		list = slices.DeleteFunc(slices.Clone(list), func(e string) bool {
 			return e == advisories.HomebrewCasks && !cfg.Checks.AppVersions || e == advisories.Releases && !cfg.Checks.OwnVersion
 		})
+		if u.PublishedDays = cfg.Checks.RecentDays; u.PublishedDays > 0 {
+			for _, eco := range advisories.PublishedEcosystems {
+				// Go's list is some 15 MB a day.
+				if slices.Contains(list, eco) && (eco != "Go" || !readPower().OnBattery) {
+					u.Published = append(u.Published, eco)
+				}
+			}
+		}
 	}
 	results, err := u.Run(context.Background(), st, list, run)
 	changed := map[string][]string{}
@@ -289,6 +297,9 @@ func loadForMatch(st *store.Store, db *advisories.DB, changed map[string][]strin
 	scope, err := scan.ScopeFor(st, db, changed, whole)
 	if err != nil {
 		return nil, err
+	}
+	if cfg, err := config.Load(st); err == nil {
+		scope.AddRecent(st.Paths.Cache, cfg.Checks.RecentDays, clock())
 	}
 	return scan.LoadScoped(st.Paths.Cache, scope)
 }

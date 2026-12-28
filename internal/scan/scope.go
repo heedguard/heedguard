@@ -2,6 +2,8 @@ package scan
 
 import (
 	"errors"
+	"slices"
+	"time"
 
 	"github.com/heedguard/heedguard/internal/advisories"
 	"github.com/heedguard/heedguard/internal/findings"
@@ -29,12 +31,29 @@ type Scope struct {
 	places   map[string]bool
 	// paths hold every package there, whatever it is called.
 	paths map[string]bool
+	// recent are the releases just published, since a moment.
+	recent *advisories.PublishedDates
+	since  time.Time
+}
+
+// AddRecent puts in the scope the packages published in the last days, by the
+// registries' lists: an update may have brought their date.
+func (s *Scope) AddRecent(cache string, days int, now time.Time) {
+	if days > 0 {
+		s.since = now.Add(-time.Duration(days) * day)
+		s.recent = advisories.ReadPublished(cache, advisories.PublishedEcosystems, s.since)
+	}
 }
 
 // Has says whether the package is in the scope.
 func (s *Scope) Has(eco, name, path, version string) bool {
 	if s == nil {
 		return true
+	}
+	if s.recent != nil && slices.Contains(advisories.PublishedEcosystems, eco) {
+		if at, ok := s.recent.Of(eco, name, version); ok && at.After(s.since) {
+			return true
+		}
 	}
 	key := advisories.Normalize(eco, name)
 	return s.whole[eco] || s.subjects[eco][key] || s.places[placeKey(eco, key, path, version)] || s.paths[path]

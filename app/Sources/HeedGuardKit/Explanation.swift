@@ -8,7 +8,7 @@ extension PanelText {
     /// first: the order of the sentences. Each has its "explain." key.
     static let explainedReasons = [
         "malicious", "withdrawn_release", "kev", "exposed", "critical", "high", "unscored",
-        "eol", "posture", "outdated", "recent", "lowered_development", "test_data",
+        "eol", "posture", "install_script", "outdated", "recent", "lowered_development", "test_data",
     ]
 
     /// One sentence or two per reason, then what to do while there is no
@@ -16,7 +16,11 @@ extension PanelText {
     /// nothing is known of it: a reason newer than the app is left out.
     public func explanation(_ f: FindingsDocument.Finding) -> String? {
         guard f.state != "resolved", f.state != "withdrawn" else { return nil }
-        var parts = Self.explainedReasons.filter(f.levelReasons.contains).map { reason in
+        // A script says more than being recent, and why both matter.
+        let reasons = Self.explainedReasons.filter {
+            f.levelReasons.contains($0) && !($0 == "recent" && f.levelReasons.contains("install_script"))
+        }
+        var parts = reasons.map { reason in
             guard reason == "malicious" else { return l("explain.\(reason)") }
             let unnamed = f.locations.first { $0.namedVersions?.isEmpty == false }
             // What the disk says of its copies goes last.

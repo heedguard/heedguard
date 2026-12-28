@@ -199,6 +199,8 @@ func TestCountsForIcon(t *testing.T) {
 		{"warning, accepted", f(Warning, "accepted", true, loc("active", "direct")), false},
 		{"warning, resolved", f(Warning, "resolved", true, loc("active", "direct")), false},
 		{"info never", f(Info, "open", true, loc("active", "direct")), false},
+		{"recent with a script", contract.Finding{Kind: "recent", Level: Warning, State: "open", New: true, Locations: []contract.Location{loc("active", "none")}}, true},
+		{"recent with a script, inactive repo", contract.Finding{Kind: "recent", Level: Warning, State: "open", New: true, Locations: []contract.Location{loc("inactive", "none")}}, false},
 		{"posture, new", contract.Finding{Kind: "posture", Level: Warning, State: "open", New: true}, true},
 		{"posture in the baseline", contract.Finding{Kind: "posture", Level: Warning, State: "open"}, false},
 	} {

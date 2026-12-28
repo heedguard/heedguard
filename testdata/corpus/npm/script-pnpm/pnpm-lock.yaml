@@ -1,0 +1,18 @@
+lockfileVersion: '9.0'
+
+importers:
+
+  .:
+    dependencies:
+      hg-script-pnpm:
+        specifier: 1.0.0
+        version: 1.0.0
+
+packages:
+
+  hg-script-pnpm@1.0.0:
+    resolution: {integrity: sha512-x}
+
+snapshots:
+
+  hg-script-pnpm@1.0.0: {}

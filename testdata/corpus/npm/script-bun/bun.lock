@@ -1,0 +1,14 @@
+{
+  "lockfileVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "corpus-script-bun",
+      "dependencies": {
+        "hg-script-bun": "1.0.0",
+      },
+    },
+  },
+  "packages": {
+    "hg-script-bun": ["hg-script-bun@1.0.0", "", {}, "sha512-x"],
+  }
+}

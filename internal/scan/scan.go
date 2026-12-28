@@ -914,8 +914,9 @@ func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed ma
 	// Releases too new to trust.
 	recentAt := len(items)
 	recent := findRecent(in, &res, testData, recentDays, now)
+	scripts := withScript(recent)
 	for _, p := range recent {
-		items = append(items, recentFixItem(p, recentDays))
+		items = append(items, recentFixItem(p, recentDays, scripts[release{p.Ecosystem, p.Name, p.Version}]))
 	}
 	sites, siteIDs := fix.Sites(items, in.Repos, in.Machine, now)
 	located := make([][]findings.Located, len(res.Matches))
@@ -943,7 +944,7 @@ func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed ma
 	if self != nil {
 		cur = append(cur, ownFinding(&res, in, self, siteIDs[ownAt], now, baseline)...)
 	}
-	cur = append(cur, recentFindings(&res, in, recent, siteIDs[recentAt:], recentDays, now, baseline)...)
+	cur = append(cur, recentFindings(&res, in, recent, scripts, siteIDs[recentAt:], recentDays, now, baseline)...)
 	return &assessed{mac: mac, res: res, kev: kev, notVerif: notVerif, sites: sites, cur: cur, ownUnknown: ownUnknown}, nil
 }
 
@@ -1031,6 +1032,7 @@ func evaluate(st *store.Store, db *advisories.DB, in *Input, o Options) (*Report
 	} else if prev != nil {
 		prev.Findings = slices.DeleteFunc(prev.Findings, func(f contract.Finding) bool { return f.Check == ownCheck })
 	}
+	in.dateFromLists(st.Paths.Cache, cfg.Checks.RecentDays, now)
 	a, err := assess(db, in, state.Identities, o.Changed, now, appVersions, own, cfg.Checks.RecentDays, cfg.TestData, func(full bool) *time.Time {
 		if state.BaselineAt == nil && full {
 			b := now
