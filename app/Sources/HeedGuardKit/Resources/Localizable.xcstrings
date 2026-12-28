@@ -4304,6 +4304,47 @@
         }
       }
     },
+    "detail.packages": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Package (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Packages (%lld)"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Paquete (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Paquetes (%lld)"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "detail.past": {
       "extractionState": "manual",
       "localizations": {
@@ -7762,6 +7803,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Riesgo aceptado"
+          }
+        }
+      }
+    },
+    "row.and_more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ and %2$lld more"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ y %2$lld más"
           }
         }
       }

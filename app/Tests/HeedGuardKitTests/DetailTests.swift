@@ -319,14 +319,14 @@ private let utc: Calendar = {
     form.reason = "waiting for Starlette's fix; it's not exposed"
     let now = fixtureNow
     #expect(form.until(now: now, calendar: utc) == DateComponents(year: 2027, month: 1, day: 8))
-    #expect(try form.invocation(engine, now: now, calendar: utc).arguments
+    #expect(try form.invocation(engine, finding: form.findingIDs[0], now: now, calendar: utc).arguments
         == ["mute", "F-6PB3XD8VWE", "--reason", "waiting for Starlette's fix; it's not exposed", "--until", "2027-01-08"])
     #expect(form.terminal(now: now, calendar: utc)
         == #"heedguard mute F-6PB3XD8VWE --until 2027-01-08 --reason 'waiting for Starlette'\''s fix; it'\''s not exposed'"#)
     form.days = 90
     #expect(form.terminal(now: now, calendar: utc).contains("--until 2027-03-09"))
     form.action = .acceptRisk
-    #expect(try form.invocation(engine, now: now).arguments.suffix(1) == ["--accept-risk"])
+    #expect(try form.invocation(engine, finding: form.findingIDs[0], now: now).arguments.suffix(1) == ["--accept-risk"])
     form.reason = ""
     #expect(form.terminal(now: now) == "heedguard mute F-6PB3XD8VWE --accept-risk --reason '…'")
     #expect(form.terminal("'/Applications/HeedGuard.app/Contents/MacOS/heedguard'", now: now)

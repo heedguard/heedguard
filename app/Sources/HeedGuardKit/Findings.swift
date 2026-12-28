@@ -189,11 +189,28 @@ public struct FindingsDocument: Decodable, Sendable {
     }
 
     public struct Severity: Decodable, Sendable, Equatable {
+        public let cvssVector: String?
         public let cvssScore: Double?
         public let text: String?
         /// The identifier it comes from.
         public let from: String?
-        enum CodingKeys: String, CodingKey { case cvssScore = "cvss_score", text, from }
+        enum CodingKeys: String, CodingKey { case cvssVector = "cvss_vector", cvssScore = "cvss_score", text, from }
+
+        /// CRITICAL, HIGH, MODERATE or LOW, as the engine ranks it: by its
+        /// score when there is one, else by its text. Nil is unscored.
+        var bucket: String? {
+            if cvssVector != nil {
+                switch cvssScore ?? 0 {
+                case 9...: return "CRITICAL"
+                case 7..<9: return "HIGH"
+                case 4..<7: return "MODERATE"
+                case let s where s > 0: return "LOW"
+                default: return nil
+                }
+            }
+            let t = text?.uppercased()
+            return t == "MEDIUM" ? "MODERATE" : t
+        }
     }
 
     /// In CISA KEV: since when, and which of its IDs.

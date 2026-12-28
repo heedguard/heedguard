@@ -18,6 +18,7 @@ import (
 	"github.com/heedguard/heedguard/internal/progress"
 	"github.com/heedguard/heedguard/internal/scan"
 	"github.com/heedguard/heedguard/internal/sshconf"
+	"github.com/heedguard/heedguard/internal/status"
 	"github.com/heedguard/heedguard/internal/store"
 	"github.com/heedguard/heedguard/internal/version"
 	"github.com/heedguard/heedguard/internal/wrap"
@@ -179,8 +180,8 @@ func doScan(st *store.Store, quiet, scheduled bool, changed map[string][]string,
 		f := rep.Findings
 		read := in.PackagesRead()
 		fmt.Fprintf(stdout, "%d packages read in %s; %d findings open, %d need attention.\n",
-			read, now.Sub(start).Round(100*time.Millisecond), f.Summary.Counts.Urgent+f.Summary.Counts.Warning+f.Summary.Counts.Info,
-			countForIcon(f))
+			read, now.Sub(start).Round(100*time.Millisecond), countRows(f, func(contract.Finding) bool { return true }),
+			countRows(f, func(fd contract.Finding) bool { return fd.CountsForIcon }))
 		var missing []string
 		for _, nv := range f.NotVerifiable {
 			if nv.Reason == "not_downloaded" {
@@ -210,11 +211,12 @@ func doScan(st *store.Store, quiet, scheduled bool, changed map[string][]string,
 // hostPrompts is sshconf.Prompts; a seam for the tests.
 var hostPrompts = sshconf.Prompts
 
-// countForIcon counts the open findings that move the icon.
-func countForIcon(f *contract.Findings) int {
+// countRows counts the open findings that pass, as status and the app show
+// them.
+func countRows(f *contract.Findings, pass func(contract.Finding) bool) int {
 	n := 0
-	for _, fd := range f.Findings {
-		if fd.State == "open" && fd.CountsForIcon {
+	for _, row := range status.Rows(f.Findings) {
+		if row[0].State == "open" && pass(row[0]) {
 			n++
 		}
 	}

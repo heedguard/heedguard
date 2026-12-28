@@ -480,7 +480,7 @@ func setCounts(_ doc: inout [String: Any], verdict: String, _ counts: [String: I
 
 // Several packages: how many, up to three names, and how many it fixes.
 @Test func aServerCommandSaysWhichPackagesItUpdates() throws {
-    func server(_ packages: [String]) throws -> MachineGroup {
+    func server(_ packages: [String], oneAdvisory: Bool = false) throws -> MachineGroup {
         let doc = try variant { d in
             var list = d["findings"] as! [[String: Any]]
             let base = try! #require(list.first { $0["id"] as? String == "F-3HV8RT0QNM" })
@@ -488,6 +488,7 @@ func setCounts(_ doc: inout [String: Any], verdict: String, _ counts: [String: I
                 var f = base
                 f["id"] = "F-3HV8RT0QN\(i)"
                 f["package"] = p
+                if !oneAdvisory { f["advisories"] = [["id": "DSA-\(i)", "source": "osv", "modified": "2026-12-01T00:00:00Z"]] }
                 f["locations"] = (base["locations"] as! [[String: Any]]).map { l in var l = l; l["package"] = p; return l }
                 list.append(f)
             }
@@ -498,6 +499,8 @@ func setCounts(_ doc: inout [String: Any], verdict: String, _ counts: [String: I
     #expect(es.commandSummary(try server(["libssl3", "openssl"])) == "Actualiza 2 paquetes (libssl3 y openssl) y corrige 2 vulnerabilidades.")
     #expect(en.commandSummary(try server(["libssl3", "openssl", "curl"])) == "Updates 3 packages (curl, libssl3, and openssl) and fixes 3 vulnerabilities.")
     #expect(es.commandSummary(try server(["libssl3", "openssl", "curl", "zlib1g"])) == "Actualiza 4 paquetes (curl, libssl3 y 2 más) y corrige 4 vulnerabilidades.")
+    // The same advisory in two packages is one vulnerability.
+    #expect(en.commandSummary(try server(["libssl3", "openssl"], oneAdvisory: true)) == "Updates 2 packages (libssl3 and openssl) and fixes CVE-2026-90002.")
 }
 
 @Test func aServerLeftOutOrNeverReadSaysSo() throws {
@@ -521,4 +524,39 @@ func setCounts(_ doc: inout [String: Any], verdict: String, _ counts: [String: I
         "Debian GNU/Linux 12 (bookworm) · Left out of the scheduled scan: connecting may ask for approval. · its findings are from the previous read")
     #expect(es.machineStatus(staging, now: fixtureNow) ==
         "Leído en parte: no package database could be read. · sin leer aún: todavía no hay hallazgos")
+}
+
+// MARK: - Order
+
+/// The same cases as TestSortWorstFirst of internal/findings.
+@Test func insideALevelTheWorstGoesFirst() throws {
+    let doc = try variant { d in
+        let list = d["findings"] as! [[String: Any]]
+        let base = list.first { ($0["kind"] as? String) == "advisory" }!
+        func make(_ id: String, _ package: String, _ extra: [String: Any]) -> [String: Any] {
+            var f = base
+            f["id"] = id
+            f["package"] = package
+            f["level"] = "warning"
+            f["state"] = "open"
+            f["counts_for_icon"] = true
+            f["level_reasons"] = [String]()
+            f["advisories"] = [["id": "A-\(id)", "source": "osv", "modified": "2026-12-01T00:00:00Z"]]
+            for k in ["severity", "kev", "decision"] { f[k] = nil }
+            return f.merging(extra) { $1 }
+        }
+        func text(_ s: String) -> [String: Any] { ["severity": ["text": s]] }
+        d["findings"] = [
+            make("F-01", "unscored", ["level_reasons": ["unscored"]]),
+            make("F-02", "low", text("LOW")),
+            make("F-03", "zlib", text("HIGH")),
+            make("F-04", "scored", ["severity": ["cvss_vector": "CVSS:3.1/x", "cvss_score": 9.8, "text": "LOW"]]),
+            make("F-06", "bash", text("HIGH")),
+            make("F-05", "bash", text("HIGH")),
+            make("F-07", "exposed", ["level_reasons": ["exposed"], "severity": ["text": "MODERATE"]]),
+            make("F-08", "kev", ["kev": ["added": "2026-01-01"]]),
+        ]
+    }
+    let order = Panel(doc, now: fixtureNow).machines.flatMap(\.warning).map(\.finding.id)
+    #expect(order == ["F-08", "F-07", "F-04", "F-05", "F-06", "F-03", "F-02", "F-01"])
 }

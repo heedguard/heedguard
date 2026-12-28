@@ -66,7 +66,7 @@ struct PanelView: View {
             case .mute(let r):
                 MuteView(model: model, row: current(r), page: $page, drafting: $drafting)
             case .claude(let r):
-                ClaudeView(model: model, subject: .finding(ClaudeSend(current(r).finding)), back: .detail(r), page: $page)
+                ClaudeView(model: model, subject: .finding(ClaudeSend(current(r))), back: .detail(r), page: $page)
             case .claudeGroup(let g):
                 let now = currentGroup(g) ?? g
                 ClaudeView(model: model, subject: .group(ClaudeGroup(now)), back: .group(now), page: $page)
@@ -128,7 +128,10 @@ struct PanelView: View {
     }
 
     private func find(_ r: Row) -> Row? {
-        model.panel.machines.flatMap { $0.urgent + $0.warning + $0.info + $0.testData }.first { $0.id == r.id }
+        // The one that is left, when the first package of the row is fixed.
+        let rows = model.panel.machines.flatMap { $0.urgent + $0.warning + $0.info + $0.testData }
+        let ids = Set(r.findings.map(\.id))
+        return rows.first { $0.id == r.id } ?? rows.first { $0.machine == r.machine && !ids.isDisjoint(with: $0.findings.map(\.id)) }
     }
 
     /// Where a detail goes back to.
@@ -482,7 +485,9 @@ struct TwoLines: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(title).font(.callout).lineLimit(1).truncationMode(.middle)
+            // Two lines: a distribution's version leaves no room in one for
+            // the advisory and its severity, at the end.
+            Text(title).font(.callout).lineLimit(2).truncationMode(.middle).fixedSize(horizontal: false, vertical: true)
             if !detail.isEmpty { Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(2) }
         }
     }
@@ -501,7 +506,7 @@ struct FindingRow: View {
     let open: () -> Void
 
     private var t: PanelText { model.text }
-    private var copy: (() -> Void)? { row.commands.first.map { c in { model.copy(c) } } }
+    private var copy: (() -> Void)? { row.copyText.map { c in { model.copy(c) } } }
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {

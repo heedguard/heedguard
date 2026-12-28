@@ -85,10 +85,10 @@ public struct AdvisoryCheck: Decodable, Sendable, Equatable {
         case .muted: states = ["muted", "accepted"]
         default: return []
         }
-        return findings
+        return Row.joined(findings
             .filter { states.contains($0.state) || (answer.result == .affected && $0.decision?.pendingConfirmation == true) }
             .flatMap(Panel.rows)
-            .sorted { $0.level != $1.level ? $0.level < $1.level : $0.id < $1.id }
+            .sorted(by: Row.worstFirst))
     }
 
     /// What to do to get a better answer.

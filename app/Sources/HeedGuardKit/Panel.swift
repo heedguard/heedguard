@@ -109,10 +109,22 @@ public struct Row: Sendable, Identifiable, Equatable {
     /// The advisory to name in the row: one in KEV, else the first CVE or ID.
     public let advisoryID: String?
     /// Distinct fix commands on this machine, the first one shown.
-    public let commands: [String]
+    public internal(set) var commands: [String]
     /// Why there is no command, when the engine said.
     public let commandUnavailable: String?
     let unavailableReasons: [FindingsDocument.Reason]?
+    /// The same advisory in the server's other packages: a distribution
+    /// publishes one per source package, and the engine has a finding for
+    /// each package built from it (vim, vim-common, xxd).
+    public internal(set) var also: [Row] = []
+
+    /// Every finding the row stands for.
+    public var findings: [FindingsDocument.Finding] { [finding] + also.map(\.finding) }
+
+    /// What "Copy command" copies: a line per package.
+    public var copyText: String? {
+        commands.isEmpty ? nil : also.isEmpty ? commands[0] : commands.joined(separator: "\n")
+    }
 
     /// The version on this machine, when it has only one.
     public var version: String? { versions.count == 1 ? versions[0] : nil }
@@ -120,11 +132,65 @@ public struct Row: Sendable, Identifiable, Equatable {
     /// A row without a command offers only "Mute until…".
     public var onlyMute: Bool { commands.isEmpty }
 
+    /// The order of every list: by level, then what is worst inside it, then
+    /// by name, so that two equal scans give the same list. The engine sorts
+    /// the same way (findings.Sort).
+    static func worstFirst(_ a: Row, _ b: Row) -> Bool {
+        if a.level != b.level { return a.level < b.level }
+        let (x, y) = (a.finding.gravity, b.finding.gravity)
+        if x != y { return x < y }
+        let (p, q) = (a.finding.package ?? "", b.finding.package ?? "")
+        return p != q ? p < q : a.id < b.id
+    }
+
+    /// The rows with those of one advisory on one server joined in the first,
+    /// when they say the same: level, versions and fix. `heedguard status`
+    /// counts the same way (status.Rows).
+    static func joined(_ rows: [Row]) -> [Row] {
+        struct Same: Hashable {
+            let machine: String, level: String, background: Bool, testData: Bool
+            let advisories: [String], versions: [String], fixed: FixedVersion
+            let fix: String?, command: Bool
+        }
+        var out: [Row] = []
+        var place: [Same: Int] = [:]
+        for r in rows {
+            let f = r.finding
+            guard r.machine != "local", f.kind == "advisory", f.state == "open", !f.advisories.isEmpty else { out.append(r); continue }
+            let same = Same(machine: r.machine, level: r.level.rawValue, background: r.background, testData: r.testData,
+                            advisories: f.advisories.map(\.id).sorted(), versions: r.versions, fixed: r.fixed,
+                            fix: f.fix?.status, command: !r.commands.isEmpty)
+            if let i = place[same] {
+                out[i].also.append(r)
+                out[i].commands += r.commands.filter { !out[i].commands.contains($0) }
+            } else {
+                place[same] = out.count
+                out.append(r)
+            }
+        }
+        return out
+    }
+
     /// Every location is test data: it never moves the icon.
     public var testData: Bool { finding.levelReasons.contains("test_data") }
 }
 
 extension FindingsDocument.Finding {
+    /// Its place inside a level, worst first: malicious, exploited,
+    /// exposed to the network, then by severity; without one, last.
+    var gravity: Int {
+        if kind == "malicious" { return 0 }
+        if kev != nil { return 1 }
+        if levelReasons.contains("exposed") { return 2 }
+        return switch severity?.bucket {
+        case "CRITICAL": 3
+        case "HIGH": 4
+        case "MODERATE": 5
+        case "LOW": 6
+        default: 7
+        }
+    }
+
     /// The identifier that names it: one in KEV, else the first CVE, else
     /// the first there is.
     var mainID: String? {
@@ -175,7 +241,7 @@ extension FindingsDocument.Finding {
 
 /// The version that fixes some locations of a finding, named only when it
 /// is the same for all: each installed branch has its own.
-public enum FixedVersion: Sendable, Equatable {
+public enum FixedVersion: Sendable, Hashable {
     case none, one(String), varies
 
     init(_ locations: [FindingsDocument.Location], of fix: FindingsDocument.Fix?) {
@@ -275,16 +341,13 @@ extension Panel {
             known.append(FindingsDocument.Machine(id: id, name: id, kind: id == "local" ? "mac" : "server",
                                                   scannedAt: nil, packages: nil, status: "ok", error: nil, errorCode: nil, distro: nil))
         }
-        let order: (Row, Row) -> Bool = { a, b in
-            a.finding.level != b.finding.level ? a.finding.level < b.finding.level : a.id < b.id
-        }
         // A server's own site: one command for all its findings.
         var serverCommand: [String: FindingsDocument.Command] = [:]
         for s in doc.sites where s.kind == "server" {
             if let c = s.command, serverCommand[s.machine] == nil { serverCommand[s.machine] = c }
         }
         var groups = known.map { m -> MachineGroup in
-            let rs = (rows[m.id] ?? []).sorted(by: order)
+            let rs = Row.joined((rows[m.id] ?? []).sorted(by: Row.worstFirst))
             return MachineGroup(
                 id: m.id, name: m.name, isLocal: m.isLocal, status: m.status,
                 distro: m.isLocal ? nil : m.distro, error: m.error, errorCode: m.errorCode, scannedAt: m.scannedAt,

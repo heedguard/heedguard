@@ -309,8 +309,8 @@ func highest(eco string, vs []string) string {
 }
 
 // Sort orders findings as the app shows them: open, muted and accepted
-// first by level, then resolved and withdrawn, newest first; ties by
-// package and ID.
+// first by level and, inside it, worst first (level.Gravity), then resolved
+// and withdrawn, newest first; ties by package and ID.
 func Sort(fs []contract.Finding) {
 	closed := func(f contract.Finding) bool { return f.State == Resolved || f.State == Withdrawn }
 	sort.SliceStable(fs, func(i, j int) bool {
@@ -320,6 +320,9 @@ func Sort(fs []contract.Finding) {
 		}
 		if !closed(a) && a.Level != b.Level {
 			return level.Rank(a.Level) < level.Rank(b.Level)
+		}
+		if !closed(a) && level.Gravity(a) != level.Gravity(b) {
+			return level.Gravity(a) < level.Gravity(b)
 		}
 		if closed(a) && !a.LastSeen.Equal(b.LastSeen) {
 			return a.LastSeen.After(b.LastSeen)

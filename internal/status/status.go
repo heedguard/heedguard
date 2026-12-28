@@ -92,6 +92,7 @@ var messages = map[string]string{
 	"volta_none":       "nothing found that asks Volta for this version",
 	"nv":               "Not verifiable: %d (heedguard status --json lists them)",
 	"more":             "… and %d more",
+	"also":             "also in %s",
 	"pending":          "pending confirmation in the app",
 	"withdrawn":        "release withdrawn: do not use it",
 	"alma":             "AlmaLinux advisory, same RHEL fix",
@@ -103,11 +104,60 @@ var messages = map[string]string{
 // open urgents and warnings that do not (known before the first scan, or in
 // inactive repos) are counted apart, so the two never disagree, and so
 // are those only in test data, of any level.
-type counts struct{ urgent, warning, background, testData, testInfo int }
+type counts struct{ urgent, warning, background, testData, testInfo, joinedInfo int }
+
+// Rows joins the findings that are one advisory in several packages of a
+// server: a distribution publishes one per source package, and there is a
+// finding for each package built from it (vim, vim-common, xxd). They are
+// joined when they say the same: level, versions and fix. Each finding keeps
+// its ID and its decisions. The app counts and shows the same rows
+// (Row.joined).
+func Rows(fs []contract.Finding) [][]contract.Finding {
+	var out [][]contract.Finding
+	place := map[string]int{}
+	for _, f := range fs {
+		server := len(f.Locations) > 0 && !slices.ContainsFunc(f.Locations, func(l contract.Location) bool {
+			return l.Machine == "local" || l.Machine != f.Locations[0].Machine
+		})
+		if f.Kind != "advisory" || f.State != "open" || !server || len(f.Advisories) == 0 {
+			out = append(out, []contract.Finding{f})
+			continue
+		}
+		var ids, versions, fixed []string
+		hasCommand := false
+		for _, a := range f.Advisories {
+			ids = append(ids, a.ID)
+		}
+		slices.Sort(ids)
+		for _, l := range f.Locations {
+			if !slices.Contains(versions, l.Version) {
+				versions = append(versions, l.Version)
+			}
+			if !slices.Contains(fixed, l.Fixed) {
+				fixed = append(fixed, l.Fixed)
+			}
+			hasCommand = hasCommand || l.Command != nil
+		}
+		fixStatus := ""
+		if f.Fix != nil {
+			fixStatus = f.Fix.Status
+		}
+		same := fmt.Sprintf("%q %q %t %t %q %q %q %q %t", f.Locations[0].Machine, f.Level, f.CountsForIcon,
+			slices.Contains(f.LevelReasons, level.ReasonTestData), ids, versions, fixed, fixStatus, hasCommand)
+		if i, ok := place[same]; ok {
+			out[i] = append(out[i], f)
+			continue
+		}
+		place[same] = len(out)
+		out = append(out, []contract.Finding{f})
+	}
+	return out
+}
 
 func headline(f *contract.Findings) counts {
 	var c counts
-	for _, fd := range f.Findings {
+	for _, row := range Rows(f.Findings) {
+		fd := row[0]
 		if fd.State != "open" && !(fd.Decision != nil && fd.Decision.PendingConfirmation) {
 			continue
 		}
@@ -120,6 +170,7 @@ func headline(f *contract.Findings) counts {
 				}
 			}
 		case fd.Level != level.Urgent && fd.Level != level.Warning:
+			c.joinedInfo += len(row) - 1
 		case !fd.CountsForIcon:
 			if fd.State == "open" {
 				c.background++
@@ -156,7 +207,7 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 	for _, p := range []struct {
 		key string
 		n   int
-	}{{"n_urgent", h.urgent}, {"n_warning", h.warning}, {"n_background", h.background}, {"n_info", c.Info - h.testInfo}, {"n_test_data", h.testData},
+	}{{"n_urgent", h.urgent}, {"n_warning", h.warning}, {"n_background", h.background}, {"n_info", c.Info - h.testInfo - h.joinedInfo}, {"n_test_data", h.testData},
 		{"n_not_verifiable", len(f.NotVerifiable)}, {"n_muted", c.Muted}, {"n_accepted", c.Accepted}, {"n_resolved", c.Resolved}} {
 		if p.n > 0 {
 			key := p.key
@@ -205,14 +256,14 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 		sites[s.ID] = s
 	}
 	bySite := map[string][]contract.Finding{}
-	info := 0
+	var quiet []contract.Finding
 	for _, fd := range f.Findings {
 		if fd.State != "open" && !(fd.Decision != nil && fd.Decision.PendingConfirmation) {
 			continue
 		}
 		if !fd.CountsForIcon {
 			if fd.State == "open" {
-				info++
+				quiet = append(quiet, fd)
 			}
 			continue
 		}
@@ -258,9 +309,11 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 		// What repeats in every finding of the site is said once.
 		said := map[string]string{} // reason: the finding that gave it
 		usersSaid := false
-		for i, fd := range fs {
+		rows := Rows(fs)
+		for i, row := range rows {
+			fd := row[0]
 			if i == 20 {
-				say("  ", fmt.Sprintf(m["more"], len(fs)-20), 4)
+				say("  ", fmt.Sprintf(m["more"], len(rows)-20), 4)
 				break
 			}
 			ver := ""
@@ -283,6 +336,13 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 				rest += "  (" + m["pending"] + ")"
 			}
 			say(head, strings.TrimRight(rest, " "), 10)
+			if len(row) > 1 {
+				var others []string
+				for _, o := range row[1:] {
+					others = append(others, o.Package+" ("+ShortID(o.ID)+")")
+				}
+				say("          ", fmt.Sprintf(m["also"], strings.Join(others, ", ")), 12)
+			}
 			if len(fd.Locations) > 0 {
 				if t := Named(fd.Locations[0]); t != "" {
 					say("          ", t, 12)
@@ -311,7 +371,7 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 			}
 		}
 	}
-	if info > 0 {
+	if info := len(Rows(quiet)); info > 0 {
 		fmt.Fprintln(w)
 		say("", fmt.Sprintf(m["info_hint"], info), 2)
 	}

@@ -14,6 +14,8 @@ public struct ClaudeSend: Sendable, Equatable {
 
     public struct Place: Sendable, Equatable, Identifiable {
         public let id: Int
+        /// Of each place when the row joins the packages of an advisory.
+        let package: String?
         public let machine: String
         public let path: String?
         public let version: String?
@@ -38,6 +40,9 @@ public struct ClaudeSend: Sendable, Equatable {
     }
 
     public let finding: FindingsDocument.Finding
+    /// The row it was sent from, when it joins several packages.
+    let row: Row?
+    var findings: [FindingsDocument.Finding] { row?.findings ?? [finding] }
     public let places: [Place]
     /// Test data, told apart: it is not to be fixed.
     public let testPlaces: [Place]
@@ -46,13 +51,21 @@ public struct ClaudeSend: Sendable, Equatable {
     /// its context is only copied.
     public var copyOnly: Bool { finding.kind == "malicious" }
 
-    public init(_ f: FindingsDocument.Finding) { self.init(f, on: nil) }
+    public init(_ f: FindingsDocument.Finding) { self.init(f, row: nil, on: nil) }
+
+    /// Every place of the row's finding or, when it joins several, theirs.
+    public init(_ r: Row) { self.init(r.finding, row: r.also.isEmpty ? nil : r, on: r.also.isEmpty ? nil : r.machine) }
 
     /// Only the places on one machine, for a group.
-    init(_ f: FindingsDocument.Finding, on machine: String?) {
+    init(inGroup r: Row) { self.init(r.finding, row: r.also.isEmpty ? nil : r, on: r.machine) }
+
+    private init(_ f: FindingsDocument.Finding, row: Row?, on machine: String?) {
         finding = f
-        func list(_ ls: [FindingsDocument.Location]) -> [Place] { ls.enumerated().map { i, l in
-            Place(id: i, machine: l.machine, path: l.path.flatMap { ClaudeSend.clean($0) }, version: l.version.flatMap { ClaudeSend.clean($0) },
+        self.row = row
+        func list(_ of: (FindingsDocument.Finding) -> [FindingsDocument.Location]) -> [Place] {
+            (row?.findings ?? [f]).flatMap { f in of(f).map { (row == nil ? nil : f.package, $0) } }.enumerated().map { i, p in
+            let (package, l) = p
+            return Place(id: i, package: package.flatMap { ClaudeSend.clean($0) }, machine: l.machine, path: l.path.flatMap { ClaudeSend.clean($0) }, version: l.version.flatMap { ClaudeSend.clean($0) },
                   fixed: l.fixed.flatMap { ClaudeSend.clean($0) }, fixedMajor: l.fixedMajor == true,
                   command: l.command.flatMap { ClaudeSend.clean($0.text) },
                   unavailableReasons: l.command == nil ? ClaudeSend.clean(l.unavailableReasons) : nil,
@@ -73,8 +86,8 @@ public struct ClaudeSend: Sendable, Equatable {
                       p.name.flatMap { ClaudeSend.clean($0, max: 214) }.map { ClaudeSend.code($0 + (p.version.flatMap { ClaudeSend.clean($0, max: 64) }.map { " " + $0 } ?? "")) }
                   })
         } }
-        places = list(f.places(on: machine) + f.pastPlaces(on: machine))
-        testPlaces = list(f.testPlaces(on: machine))
+        places = list { $0.places(on: machine) + $0.pastPlaces(on: machine) }
+        testPlaces = list { $0.testPlaces(on: machine) }
     }
 
     /// Reasons whose arguments, which hold names and paths, can be sent;
@@ -154,7 +167,7 @@ public struct ClaudeGroup: Sendable, Equatable {
 
     public init(_ g: SiteGroup) {
         group = g
-        sends = (g.fixed + g.left).map { ClaudeSend($0.finding, on: $0.machine) }
+        sends = (g.fixed + g.left).map { ClaudeSend(inGroup: $0) }
     }
 
     /// As for one finding: the repo may be hostile to the agent.
@@ -176,8 +189,8 @@ public enum ClaudeSubject: Sendable, Equatable {
     /// Their IDs, for the log.
     public var findings: [String] {
         switch self {
-        case .finding(let s): [s.finding.id]
-        case .group(let g): g.sends.map(\.finding.id)
+        case .finding(let s): s.findings.map(\.id)
+        case .group(let g): g.sends.flatMap { $0.findings.map(\.id) }
         }
     }
 }
@@ -261,6 +274,14 @@ extension PanelText {
         return ClaudeLink(text: text, cut: cut, withoutCommand: withoutCommand)
     }
 
+    /// Its package, or those the row joins, as inline code.
+    private func names(_ s: ClaudeSend) -> String? {
+        let names = s.findings.compactMap { ($0.package ?? $0.check).flatMap { ClaudeSend.clean($0) }.map(ClaudeSend.code) }
+        return names.isEmpty ? nil : names.joined(separator: ", ")
+    }
+
+    private func ids(_ s: ClaudeSend) -> String { s.findings.map { ClaudeSend.code($0.id) }.joined(separator: ", ") }
+
     /// "CVE-…, GHSA-… and 264 more".
     private func identifiers(_ s: ClaudeSend) -> String {
         let ids = s.identifiers
@@ -272,11 +293,11 @@ extension PanelText {
     /// their versions; its own command only when the group's leaves it.
     private func groupItem(_ s: ClaudeSend, index: Int, covered: Bool) -> String {
         let f = s.finding
-        let name = [f.ecosystem.flatMap { ClaudeSend.clean($0) }, (f.package ?? f.check).flatMap { ClaudeSend.clean($0) }.map(ClaudeSend.code)]
+        let name = [f.ecosystem.flatMap { ClaudeSend.clean($0) }, names(s)]
             .compactMap { $0 }.joined(separator: " ")
         var what = [name, identifiers(s)].filter { !$0.isEmpty }
         if let sv = f.severity?.text, ["CRITICAL", "HIGH", "MODERATE", "LOW"].contains(sv) { what.append(l("severity.\(sv)")) }
-        what.append(ClaudeSend.code(f.id))
+        what.append(ids(s))
         // A heading, not a numbered list: nothing is indented, so the
         // code blocks need no spaces before their fences.
         var lines = ["### \(index). " + what.joined(separator: " · "), ""]
@@ -313,12 +334,12 @@ extension PanelText {
         let malicious = f.kind == "malicious"
         var head: [String] = [malicious ? l("claude.intro_malicious") : l("claude.intro"), ""]
         // Markdown: a list of fields, names and versions as code.
-        var fields = [l("claude.finding", ClaudeSend.code(f.id))]
+        var fields = [l("claude.finding", ids(s))]
         let eco = f.ecosystem.flatMap { ClaudeSend.clean($0) }
-        if let name = (f.package ?? f.check).flatMap { ClaudeSend.clean($0) } {
-            fields.append(l("claude.package", ([eco].compactMap { $0 } + [ClaudeSend.code(name)]).joined(separator: " ")))
+        if let name = names(s) {
+            fields.append(l("claude.package", ([eco].compactMap { $0 } + [name]).joined(separator: " ")))
         }
-        if let what = ClaudeSend.clean(title(f)) { fields.append(l("claude.what", what)) }
+        if let what = ClaudeSend.clean(s.row.map(title) ?? title(f)) { fields.append(l("claude.what", what)) }
         let ids = identifiers(s)
         if !ids.isEmpty { fields.append(l("claude.advisory", ids)) }
         if let p = f.locations.first(where: { $0.namedVersions?.isEmpty == false }),
@@ -391,6 +412,7 @@ extension PanelText {
     /// A place's path, server and versions.
     private func whereIs(_ p: ClaudeSend.Place) -> String {
         var where_ = p.path.map { ClaudeSend.code(tildePath($0)) } ?? l("claude.path_hidden")
+        if let n = p.package { where_ = ClaudeSend.code(n) + " · " + where_ }
         if p.machine != "local" { where_ = l("claude.on_server", where_, ClaudeSend.clean(p.machine).map(ClaudeSend.code) ?? "?") }
         if let v = p.version {
             let fix = p.fixed.map { " → \($0)" + (p.fixedMajor ? ", " + l("location.major") : "") } ?? ""

@@ -39,6 +39,41 @@ private func reason(_ code: String, _ args: [String] = []) -> FindingsDocument.R
     #expect(en.unavailable(loc) == "Turn on the firewall in System Settings › Network › Firewall (the firewall is off)")
 }
 
+private func posture(_ reasons: [FindingsDocument.Reason]) -> FindingDetail.Location {
+    .init(id: 0, path: nil, version: nil, package: nil, latest: nil, command: nil,
+          commandUnavailable: "engine text", unavailableReasons: reasons)
+}
+
+@Test func aPostureFixThatIsACommandIsCopiedAndWhatFailedIsApart() {
+    let s1 = posture([reason("fix_s1_apt"), reason("s1_not_installed")])
+    let run = "sudo apt-get install unattended-upgrades && sudo dpkg-reconfigure -plow unattended-upgrades"
+    for t in [en, es] { #expect(t.command(s1) == run) }
+    #expect(en.unavailable(s1) == "unattended-upgrades is not installed")
+    let s4 = posture([reason("fix_s4_ufw"), reason("s4_none")])
+    #expect(en.command(s4) == "sudo ufw allow OpenSSH && sudo ufw enable")
+    #expect(en.unavailable(s4)?.hasPrefix("No firewall is active") == true)
+    // An instruction is not something to run.
+    #expect(en.command(posture([reason("fix_s5"), reason("s5_open", ["Redis", "6379"])])) == nil)
+}
+
+/// What starts with something to type keeps its first letter.
+@Test func noFixChangesTheCaseOfACommandOrASetting() {
+    for (code, n) in reasonCodes() where code.hasPrefix("fix_") && code != "fix_not_comparable" {
+        let r = reason(code, (0..<n).map { "<\($0)>" })
+        for t in [en, es] {
+            let raw = t.sentence([r], or: nil), loc = posture([r])
+            let shown = t.command(loc) ?? t.unavailable(loc) ?? ""
+            #expect(shown.dropFirst() == raw.dropFirst(), "\(code)")
+            let word = raw.prefix { $0 != " " }
+            if word == "sudo" || word.contains(".") || word.dropFirst().contains(where: \.isUppercase) {
+                #expect(shown == raw, "\(code): \(shown)")
+            }
+            // Every text that is only commands is offered to copy.
+            if raw.hasPrefix("sudo "), !raw.contains(", ") { #expect(t.command(loc) == raw, "\(code)") }
+        }
+    }
+}
+
 /// The codes that say what to do are the engine's, and those that say the
 /// version have it as an argument.
 @Test func everyInstructionIsACodeOfTheEngine() {

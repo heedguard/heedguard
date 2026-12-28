@@ -143,7 +143,7 @@ public struct PanelText: Sendable {
         let rows = (g.urgent + g.warning + g.info).filter { $0.commands.contains(c.text) }
         guard !rows.isEmpty else { return nil }
         var names: [String] = []
-        for r in rows { if let p = r.finding.package, !names.contains(p) { names.append(p) } }
+        for f in rows.flatMap(\.findings) { if let p = f.package, !names.contains(p) { names.append(p) } }
         names.sort()
         let what: String
         if names.count == 1 {
@@ -178,7 +178,9 @@ public struct PanelText: Sendable {
     /// First line of a row: what it is.
     public func title(_ r: Row) -> String {
         let f = r.finding
-        let name = [f.package, r.version].compactMap { $0 }.joined(separator: " ")
+        // "git and 1 more 1:2.43.0": one row for the packages of an advisory.
+        let package = r.also.isEmpty ? f.package : f.package.map { l("row.and_more", $0, r.also.count) }
+        let name = [package, r.version].compactMap { $0 }.joined(separator: " ")
         switch f.kind {
         case "malicious":
             return name + " · " + (f.past ? l("title.malicious_past") : l("title.malicious"))
