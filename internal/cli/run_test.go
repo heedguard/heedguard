@@ -18,6 +18,7 @@ import (
 	"github.com/heedguard/heedguard/internal/findings"
 	"github.com/heedguard/heedguard/internal/schedule"
 	"github.com/heedguard/heedguard/internal/store"
+	"github.com/heedguard/heedguard/internal/version"
 )
 
 type runEnv struct {
@@ -129,6 +130,52 @@ func TestRunSchedule(t *testing.T) {
 	e.run()
 	if s4 := e.state(t); !s4.LastScanAttemptAt.Equal(e.now) {
 		t.Errorf("scan on mains: %+v", s4)
+	}
+}
+
+// After an upgrade, the first run matches the saved inventory again although
+// nothing is due: what the old engine wrote goes, and it does so once.
+func TestRunAfterAnUpgrade(t *testing.T) {
+	e := newRunEnv(t)
+	old := version.Version
+	t.Cleanup(func() { version.Version = old })
+	version.Version = "0.1.0"
+	e.run()
+	before, _ := findings.Read(e.st)
+	if before == nil || before.EngineVersion != "0.1.0" {
+		t.Fatalf("the first scan: %+v", before)
+	}
+
+	version.Version = "0.2.0"
+	e.hits = 0
+	e.now = e.now.Add(time.Minute)
+	// Busy: left for the next run.
+	if err := e.st.Lock(); err != nil {
+		t.Fatal(err)
+	}
+	other, err := store.New(e.st.Paths)
+	if err != nil {
+		t.Fatal(err)
+	}
+	other.LockTimeout = 50 * time.Millisecond
+	mine := openStore
+	openStore = func() (*store.Store, error) { return other, nil }
+	if code, out, errOut := e.run(); code != ExitOK || out != "" || errOut != "" {
+		t.Errorf("busy: exit %d\n%s%s", code, out, errOut)
+	}
+	openStore = mine
+	e.st.Unlock()
+
+	code, out, errOut := e.run()
+	after, _ := findings.Read(e.st)
+	if code != ExitOK || !strings.Contains(out, "Matched again") || errOut != "" || e.hits != 0 {
+		t.Errorf("exit %d, %d requests\n%s%s", code, e.hits, out, errOut)
+	}
+	if after.EngineVersion != "0.2.0" || !after.Scan.FinishedAt.Equal(before.Scan.FinishedAt) || len(after.Findings) != len(before.Findings) {
+		t.Errorf("after: %s, %v, %d findings; before: %v, %d", after.EngineVersion, after.Scan.FinishedAt, len(after.Findings), before.Scan.FinishedAt, len(before.Findings))
+	}
+	if code, out, _ := e.run(); code != ExitOK || out != "" {
+		t.Errorf("again: exit %d\n%s", code, out)
 	}
 }
 

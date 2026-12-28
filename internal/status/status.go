@@ -16,6 +16,7 @@ import (
 	"github.com/heedguard/heedguard/internal/fix"
 	"github.com/heedguard/heedguard/internal/inventory"
 	"github.com/heedguard/heedguard/internal/level"
+	"github.com/heedguard/heedguard/internal/version"
 	"github.com/heedguard/heedguard/internal/wrap"
 )
 
@@ -255,7 +256,8 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 
 	// A newer HeedGuard is no finding of the user's: a line of its own.
 	for _, fd := range f.Findings {
-		if fd.State != "open" || !level.NewRelease(&fd) || len(fd.Locations) == 0 {
+		// Just upgraded, the file is still the old engine's.
+		if fd.State != "open" || !level.NewRelease(&fd) || len(fd.Locations) == 0 || fd.Locations[0].Latest == version.Version {
 			continue
 		}
 		l := fd.Locations[0]

@@ -251,7 +251,7 @@ struct PanelView: View {
                        run: HeaderRun(part: model.part, progress: model.running, enabled: model.scanning == .idle && model.engine != nil),
                        scan: { model.scan() }, update: { model.update() })
                 .padding(.horizontal, 14)
-            if let r = model.panel.newRelease {
+            if let r = model.newRelease {
                 NewReleaseRow(model: model, release: r).padding(.horizontal, 14)
             }
         }

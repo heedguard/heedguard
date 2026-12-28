@@ -429,6 +429,9 @@ func TestUpgradeCask(t *testing.T) {
 			t.Errorf("%s: %q, want %q", token, got, want)
 		}
 	}
+	if c := UpgradeHeedGuard().Command; c == nil || c.Text != "brew upgrade --cask 'heedguard/tap/heedguard'" {
+		t.Errorf("our own: %+v", c)
+	}
 }
 
 // A server's package is upgraded by its package manager, every binary of

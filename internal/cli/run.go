@@ -12,9 +12,11 @@ import (
 	"github.com/heedguard/heedguard/internal/advisories"
 	"github.com/heedguard/heedguard/internal/config"
 	"github.com/heedguard/heedguard/internal/contract"
+	"github.com/heedguard/heedguard/internal/findings"
 	"github.com/heedguard/heedguard/internal/scan"
 	"github.com/heedguard/heedguard/internal/schedule"
 	"github.com/heedguard/heedguard/internal/store"
+	"github.com/heedguard/heedguard/internal/version"
 	"github.com/heedguard/heedguard/internal/wrap"
 )
 
@@ -73,6 +75,9 @@ func runCmd(args []string, stdout, stderr io.Writer) int {
 	code := ExitOK
 	var changed map[string][]string
 	run := advisories.RunID(now)
+	// After an upgrade the findings are still the old engine's: it offers
+	// the release that is now installed. A scan writes them all again.
+	renewed := !plan.Scan && otherEngine(st)
 	if plan.Update {
 		if err := schedule.MarkAttempt(st, "update", now); errors.Is(err, store.ErrBusy) {
 			fmt.Fprintln(stdout, "another HeedGuard run is in progress; leaving the work to it")
@@ -89,9 +94,13 @@ func runCmd(args []string, stdout, stderr io.Writer) int {
 			list = in.Ecosystems()
 		}
 		var c int
-		// A scan right after matches everything, so the update does not.
-		c, changed = doUpdate(st, in, list, run, !plan.Scan, stdout, stderr)
+		// A scan or a full match right after covers everything, so the
+		// update does not match.
+		c, changed = doUpdate(st, in, list, run, !plan.Scan && !renewed, stdout, stderr)
 		code = max(code, c)
+	}
+	if renewed {
+		code = max(code, matchAgain(st, run, changed, stdout, stderr))
 	}
 	if plan.Scan {
 		if err := schedule.MarkAttempt(st, "scan", clock()); errors.Is(err, store.ErrBusy) {
@@ -108,6 +117,36 @@ func runCmd(args []string, stdout, stderr io.Writer) int {
 		syncCVEs(st, run, power.Known && !power.OnBattery && !power.LowPower, stdout, stderr)
 	}
 	return code
+}
+
+// otherEngine says whether another version of the engine wrote findings.json.
+func otherEngine(st *store.Store) bool {
+	f, err := findings.Read(st)
+	return err == nil && f != nil && f.EngineVersion != version.Version
+}
+
+// matchAgain matches all of the saved inventory. Without one, or with one of
+// a format this engine does not read, the next scan does it.
+func matchAgain(st *store.Store, run string, changed map[string][]string, stdout, stderr io.Writer) int {
+	in, err := scan.Load(st.Paths.Cache)
+	if err == nil && in == nil {
+		return ExitOK
+	}
+	if err == nil {
+		progress.Phase("match", "", 0, 0)
+		_, err = scan.Evaluate(st, advisories.Open(st.Paths.Cache), in, scan.Options{
+			EngineVersion: version.Version, Run: run, Now: clock(), Changed: changed})
+	}
+	if errors.Is(err, store.ErrBusy) {
+		// The next run sees the same and tries again.
+		return ExitOK
+	}
+	if err != nil {
+		fmt.Fprintln(stderr, "heedguard run: matching again:", err)
+		return ExitError
+	}
+	fmt.Fprintln(stdout, "Matched again with this version of HeedGuard.")
+	return ExitOK
 }
 
 // scheduleCmd removes or shows the LaunchAgent of the command-line beta. The app runs the

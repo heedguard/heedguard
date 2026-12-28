@@ -370,7 +370,7 @@ private func ownVersion(_ level: String, _ reason: String, state: String = "open
         var at: [String: Any] = ["machine": "local", "path": "/Applications/HeedGuard.app", "version": "0.1.0", "package": "HeedGuard",
                                  "latest": "0.2.0", "fix_kind": "direct"]
         if command {
-            at["command"] = ["template": "brew-upgrade-cask", "text": "brew upgrade --cask 'heedguard'"]
+            at["command"] = ["template": "brew-upgrade-cask", "text": "brew upgrade --cask 'heedguard/tap/heedguard'"]
         } else {
             at["command_unavailable"] = "not installed with Homebrew: install HeedGuard 0.2.0 from heedguard/tap"
             at["command_unavailable_reasons"] = [["code": "own_no_cask", "args": ["0.2.0"]]]
@@ -391,7 +391,7 @@ private func lists(_ p: Panel) -> [String] {
     let before = Panel(try variant { _ in }, now: fixtureNow)
     let p = Panel(try ownVersion("info", "outdated"), now: fixtureNow)
     let r = try #require(p.newRelease)
-    #expect(r.command == "brew upgrade --cask 'heedguard'")
+    #expect(r.command == "brew upgrade --cask 'heedguard/tap/heedguard'")
     #expect(es.newRelease(r).title == "HeedGuard 0.2.0 disponible")
     #expect(en.newRelease(r).title == "HeedGuard 0.2.0 is available")
     #expect(en.newRelease(r).detail == nil)

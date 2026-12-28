@@ -81,7 +81,7 @@ func TestOwnVersion(t *testing.T) {
 		t.Errorf("a newer one is in no count: %+v", doc.Summary)
 	}
 	id := f.ID
-	if l := f.Locations[0]; l.Path != app || l.Version != "0.1.0" || l.Latest != "0.2.0" || l.Command == nil || l.Command.Text != "brew upgrade --cask 'heedguard'" {
+	if l := f.Locations[0]; l.Path != app || l.Version != "0.1.0" || l.Latest != "0.2.0" || l.Command == nil || l.Command.Text != "brew upgrade --cask 'heedguard/tap/heedguard'" {
 		t.Errorf("a newer one: %+v %+v", l, l.Command)
 	}
 
