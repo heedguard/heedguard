@@ -35,6 +35,8 @@ const (
 	ReasonOutdated    = "outdated"
 	ReasonEOL         = "eol"
 	ReasonRecent      = "recent"
+	// ReasonInstallScript: a recent release that brings an install script.
+	ReasonInstallScript = "install_script"
 	// ReasonWithdrawnRelease: the installed HeedGuard was withdrawn.
 	ReasonWithdrawnRelease = "withdrawn_release"
 	// ReasonTestData: every location is test data. It keeps its
@@ -295,8 +297,12 @@ func EOL() Assessment {
 }
 
 // Recent is the level of a release published a few days ago: informational, a
-// hint and not a proof of anything.
-func Recent() Assessment {
+// hint and not a proof of anything. With an install script it is a Warning, as
+// that is how a hijacked release usually arrives, but never Urgent.
+func Recent(script bool) Assessment {
+	if script {
+		return Assessment{Level: Warning, Reasons: []string{ReasonInstallScript, ReasonRecent}}
+	}
 	return Assessment{Level: Info, Reasons: []string{ReasonRecent}}
 }
 
@@ -343,7 +349,8 @@ func Counting(f *contract.Finding) bool {
 // only when it is new and at least one location is in the system or in an
 // active repo with a direct fix or a lockfile to regenerate. Sites without
 // an active flag (global tools, formulas, the system) count as active.
-// Test data never counts.
+// Test data never counts. A recent release with an install script has no fix
+// to apply, but it is worth knowing in time, so an active place is enough.
 func CountsForIcon(f *contract.Finding, sites map[string]contract.Site) bool {
 	if !Counting(f) || slices.Contains(f.LevelReasons, ReasonTestData) {
 		return false
@@ -362,7 +369,7 @@ func CountsForIcon(f *contract.Finding, sites map[string]contract.Site) bool {
 		return true
 	}
 	for _, l := range f.Locations {
-		if l.FixKind != "direct" && l.FixKind != "regenerate" {
+		if f.Kind != "recent" && l.FixKind != "direct" && l.FixKind != "regenerate" {
 			continue
 		}
 		if s, ok := sites[l.Site]; ok && s.Active != nil && !*s.Active {

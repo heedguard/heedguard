@@ -471,6 +471,29 @@ private func lists(_ p: Panel) -> [String] {
     #expect(en.explanation(row.finding)?.contains("not a sign of anything wrong") == true)
 }
 
+// With an install script it is a warning, and says so instead.
+@Test func recentReleaseWithAScript() throws {
+    let p = Panel(try variant { doc in
+        var list = doc["findings"] as! [[String: Any]]
+        var f = list.first { ($0["level"] as? String) == "warning" }!
+        for k in ["advisories", "fix", "severity"] { f.removeValue(forKey: k) }
+        f["id"] = "F-RECENT002"
+        f["kind"] = "recent"
+        f["level_reasons"] = ["install_script", "recent"]
+        f["ecosystem"] = "npm"
+        f["package"] = "hg-example"
+        f["published"] = "2026-12-07T10:00:00Z"
+        f["locations"] = [["machine": "local", "path": "/Users/ana/code/web/package-lock.json", "version": "1.2.3", "fix_kind": "none"]]
+        list.append(f)
+        doc["findings"] = list
+    }, now: fixtureNow)
+    let row = try #require(p.machines[0].warning.first { $0.finding.kind == "recent" })
+    #expect(es.title(row) == "hg-example 1.2.3 · recién publicada")
+    #expect(es.detail(row) == "publicada el 2026-12-07, con script de instalación")
+    let text = try #require(en.explanation(row.finding))
+    #expect(text.contains("a hint, not a proof") && !text.contains("not a sign of anything wrong"))
+}
+
 // Each posture rule has a readable title with its ID; a rule the app does
 // not know keeps the plain text.
 @Test func postureTitlesNameTheRule() throws {

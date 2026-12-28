@@ -113,21 +113,37 @@ func findRecent(in *Input, res *match.Result, testData []string, days int, now t
 	return out
 }
 
-func recentFixItem(p *Package, days int) fix.Item {
-	why := recentText(p, days)
+func recentFixItem(p *Package, days int, script bool) fix.Item {
+	why := recentText(p, days, script)
 	return fix.Item{Repo: p.Repo, ModTime: p.ModTime,
 		Loc: fix.Location{Ecosystem: p.Ecosystem, Name: p.Name, Version: p.Version, Path: p.Path, Source: p.Source,
 			Manager: p.Manager, Tap: p.Tap, Owner: p.Owner, Tool: p.Tool, Format: p.Format, Entry: p.Entry},
 		Plan: fix.Plan{Kind: fix.Unknown, Unavailable: why.Text, Reason: why.Reason}}
 }
 
-func recentText(p *Package, days int) reason.Reason {
+func recentText(p *Package, days int, script bool) reason.Reason {
+	code := "recent"
+	if script {
+		code = "recent_script"
+	}
 	date := func(t time.Time) string { return t.UTC().Format(time.DateOnly) }
-	return reason.New("recent", date(p.Published), date(p.Published.Add(time.Duration(days)*day)))
+	return reason.New(code, date(p.Published), date(p.Published.Add(time.Duration(days)*day)))
 }
 
-// recentFindings is one Info per release, with each place as a location.
-func recentFindings(res *match.Result, in *Input, items []*Package, siteIDs []string, days int, now time.Time, baseline *time.Time) []contract.Finding {
+// withScript are the releases among some packages that bring an install script,
+// wherever it was seen: a release is the same everywhere.
+func withScript(items []*Package) map[release]bool {
+	out, builds := map[release]bool{}, map[string]map[string]bool{}
+	for _, p := range items {
+		if r := (release{p.Ecosystem, p.Name, p.Version}); !out[r] && hasScript(p, builds) {
+			out[r] = true
+		}
+	}
+	return out
+}
+
+// recentFindings is one finding per release, with each place as a location.
+func recentFindings(res *match.Result, in *Input, items []*Package, scripts map[release]bool, siteIDs []string, days int, now time.Time, baseline *time.Time) []contract.Finding {
 	by := map[identity.Subject][]int{}
 	var obs []identity.Observation
 	for i, p := range items {
@@ -147,15 +163,16 @@ func recentFindings(res *match.Result, in *Input, items []*Package, siteIDs []st
 	for _, id := range ids.Identities {
 		minted[id.ID] = id.MintedAt
 	}
-	a := level.Recent()
 	var out []contract.Finding
 	for _, as := range ids.Findings {
-		at := items[by[as.Subject][0]].Published
+		first := items[by[as.Subject][0]]
+		at, script := first.Published, scripts[release{first.Ecosystem, first.Name, first.Version}]
+		a := level.Recent(script)
 		f := contract.Finding{ID: as.ID, Kind: "recent", Ecosystem: as.Subject.Ecosystem, Package: as.Subject.Package,
 			Aliases: []string{}, State: findings.Open, Level: a.Level, LevelReasons: slices.Clone(a.Reasons), Published: &at}
 		for _, i := range by[as.Subject] {
 			p := items[i]
-			why := recentText(p, days)
+			why := recentText(p, days, script)
 			f.Locations = append(f.Locations, contract.Location{Machine: in.Machine, Site: siteIDs[i], Path: p.Path, Version: p.Version,
 				Relation: p.Entry.Relation, Scope: p.Entry.Scope,
 				FixKind: "none", CommandUnavailable: why.Text, UnavailableReasons: contract.Reasons(why.Reason)})

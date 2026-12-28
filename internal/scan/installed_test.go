@@ -75,3 +75,45 @@ func TestInstallOf(t *testing.T) {
 		}
 	}
 }
+
+// What the lockfile or the disk says of a script, installed or not.
+func TestHasScript(t *testing.T) {
+	const scripted, plain = `{"name":"@a/pkg","version":"1.0.0","scripts":{"install":"true"}}`, `{"name":"@a/pkg","version":"1.0.0"}`
+	pnpm := func(rest string) string {
+		return "lockfileVersion: '6.0'\npackages:\n  /@a/pkg@1.0.0(react@18.0.0):\n    resolution: {integrity: x}\n" + rest
+	}
+	for what, c := range map[string]struct {
+		eco, source, path string
+		files             map[string]string
+		want              bool
+	}{
+		"npm, only its mark":     {"npm", "npm-lockfile", "package-lock.json", map[string]string{"package-lock.json": `{"packages":{"node_modules/@a/pkg":{"version":"1.0.0","hasInstallScript":true}}}`}, true},
+		"npm v1, not installed":  {"npm", "npm-lockfile", "package-lock.json", map[string]string{"package-lock.json": `{"lockfileVersion":1}`}, false},
+		"pnpm 8, its mark":       {"npm", "npm-lockfile", "pnpm-lock.yaml", map[string]string{"pnpm-lock.yaml": pnpm("    requiresBuild: true\n")}, true},
+		"pnpm 8, another's mark": {"npm", "npm-lockfile", "pnpm-lock.yaml", map[string]string{"pnpm-lock.yaml": pnpm("  /b@1.0.0:\n    requiresBuild: true\n")}, false},
+		"yarn, not installed":    {"npm", "npm-lockfile", "yarn.lock", map[string]string{"yarn.lock": ""}, false},
+		"yarn, another version":  {"npm", "npm-lockfile", "yarn.lock", map[string]string{"node_modules/@a/pkg/package.json": `{"version":"0.9.0","scripts":{"install":"true"}}`}, false},
+		"yarn, node-gyp's":       {"npm", "npm-lockfile", "yarn.lock", map[string]string{"node_modules/@a/pkg/package.json": plain, "node_modules/@a/pkg/binding.gyp": "{}"}, true},
+		"yarn, no node-gyp":      {"npm", "npm-lockfile", "yarn.lock", map[string]string{"node_modules/@a/pkg/package.json": `{"version":"1.0.0","gypfile":false}`, "node_modules/@a/pkg/binding.gyp": "{}"}, false},
+		"global":                 {"npm", "npm-global", "node_modules/@a/pkg/package.json", map[string]string{"node_modules/@a/pkg/package.json": scripted}, true},
+		"global, without one":    {"npm", "npm-global", "node_modules/@a/pkg/package.json", map[string]string{"node_modules/@a/pkg/package.json": plain}, false},
+		"global, blocked":        {"npm", "npm-global", "node_modules/@a/pkg/package.json", map[string]string{"node_modules/@a/pkg/package.json": scripted, "node_modules/.modules.yaml": `{"ignoredBuilds":["@a/pkg@1.0.0"]}`}, false},
+		"an MCP server's":        {"npm", "mcp", ".claude.json", map[string]string{".claude.json": "{}"}, false},
+		"not npm's":              {"crates.io", "cargo-lockfile", "Cargo.lock", map[string]string{"node_modules/@a/pkg/package.json": scripted}, false},
+	} {
+		dir := t.TempDir()
+		for rel, body := range c.files {
+			f := filepath.Join(dir, filepath.FromSlash(rel))
+			if err := os.MkdirAll(filepath.Dir(f), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(f, []byte(body), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		p := Package{Ecosystem: c.eco, Name: "@a/pkg", Version: "1.0.0", Path: filepath.Join(dir, filepath.FromSlash(c.path)), Source: c.source}
+		if got := hasScript(&p, map[string]map[string]bool{}); got != c.want {
+			t.Errorf("%s: %v", what, got)
+		}
+	}
+}

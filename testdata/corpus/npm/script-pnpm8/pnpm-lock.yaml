@@ -1,0 +1,13 @@
+lockfileVersion: '6.0'
+
+dependencies:
+  hg-script-pnpm8:
+    specifier: 1.0.0
+    version: 1.0.0
+
+packages:
+
+  /hg-script-pnpm8@1.0.0:
+    resolution: {integrity: sha512-x}
+    requiresBuild: true
+    dev: false

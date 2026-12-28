@@ -1,0 +1,18 @@
+lockfileVersion: '9.0'
+
+importers:
+
+  .:
+    dependencies:
+      hg-script-blocked:
+        specifier: 1.0.0
+        version: 1.0.0
+
+packages:
+
+  hg-script-blocked@1.0.0:
+    resolution: {integrity: sha512-x}
+
+snapshots:
+
+  hg-script-blocked@1.0.0: {}

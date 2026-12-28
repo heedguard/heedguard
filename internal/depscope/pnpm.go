@@ -1,6 +1,7 @@
 package depscope
 
 import (
+	"bytes"
 	"strings"
 
 	"gopkg.in/yaml.v3"
@@ -135,6 +136,31 @@ func pnpmGraph(read func() ([]byte, error), l *Lockfile) (*graph, error) {
 		}
 	}
 	return g, nil
+}
+
+// PNPMBuilds returns the packages, as name@version, that a pnpm-lock.yaml
+// before version 9 marks as having something to run when they are installed.
+// Version 9 no longer says.
+func PNPMBuilds(file string) map[string]bool {
+	b, err := readLimited(file)
+	if err != nil || !bytes.Contains(b, []byte("requiresBuild: true")) {
+		return nil
+	}
+	var lock struct {
+		Packages map[string]struct {
+			RequiresBuild bool `yaml:"requiresBuild"`
+		} `yaml:"packages"`
+	}
+	if yaml.Unmarshal(b, &lock) != nil {
+		return nil
+	}
+	out := map[string]bool{}
+	for k, p := range lock.Packages {
+		if name, version := pnpmSplit(strings.TrimPrefix(k, "/")); p.RequiresBuild {
+			out[name+"@"+version] = true
+		}
+	}
+	return out
 }
 
 // pnpmSplit turns "@scope/name@1.2.3(peer@4.0.0)" into its name and version.
