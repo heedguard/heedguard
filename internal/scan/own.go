@@ -21,7 +21,7 @@ import (
 // ownCheck is the check of HeedGuard's own version: a newer release is
 // informational, and a withdrawn one that is installed, Urgent.
 const (
-	ownCheck  = "outdated:heedguard"
+	ownCheck  = level.CheckOwnVersion
 	ownName   = "HeedGuard"
 	ownBundle = "dev.heedguard.app"
 	ownCask   = "heedguard"

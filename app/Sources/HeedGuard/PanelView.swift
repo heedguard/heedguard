@@ -119,6 +119,7 @@ struct PanelView: View {
             if hidden == nil { hidden = Date() }
             return
         }
+        model.setup.checkAgent(register: false)
         defer { hidden = nil }
         guard PanelFocus.resets(hidden: hidden, now: Date()), model.checking == nil, !drafting else { return }
         returnTo = nil
@@ -205,6 +206,7 @@ struct PanelView: View {
                 Text(p).font(.callout).foregroundStyle(.secondary).padding(.horizontal, 14).padding(.bottom, 8)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            AgentNote(setup: model.setup)
             Divider()
             FittedScroll(maxHeight: 520, viewport: $viewport) {
                 ScrollViewReader { proxy in
@@ -249,6 +251,9 @@ struct PanelView: View {
                        run: HeaderRun(part: model.part, progress: model.running, enabled: model.scanning == .idle && model.engine != nil),
                        scan: { model.scan() }, update: { model.update() })
                 .padding(.horizontal, 14)
+            if let r = model.panel.newRelease {
+                NewReleaseRow(model: model, release: r).padding(.horizontal, 14)
+            }
         }
         .padding(.top, 10).padding(.bottom, 8)
     }

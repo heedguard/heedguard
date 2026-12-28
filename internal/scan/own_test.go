@@ -77,6 +77,9 @@ func TestOwnVersion(t *testing.T) {
 	if f == nil || f.Level != "info" || f.State != findings.Open || f.CountsForIcon {
 		t.Fatalf("a newer one: %+v", f)
 	}
+	if c := doc.Summary.Counts; c.Info != 0 || doc.Summary.Verdict != "clear" {
+		t.Errorf("a newer one is in no count: %+v", doc.Summary)
+	}
 	id := f.ID
 	if l := f.Locations[0]; l.Path != app || l.Version != "0.1.0" || l.Latest != "0.2.0" || l.Command == nil || l.Command.Text != "brew upgrade --cask 'heedguard'" {
 		t.Errorf("a newer one: %+v %+v", l, l.Command)
@@ -113,10 +116,21 @@ func TestOwnVersion(t *testing.T) {
 		t.Errorf("upgraded: %+v", f)
 	}
 
+	if doc.Summary.Counts.Resolved != 1 {
+		t.Errorf("leaving a withdrawn release is a problem solved: %+v", doc.Summary.Counts)
+	}
+
 	// Off: forgotten, not resolved.
 	writeReleases(t, st.Paths.Cache, "0.3.0")
 	if f = own("0.2.0"); f == nil || f.State != findings.Open {
 		t.Fatalf("newer again: %+v", f)
+	}
+	if f = own("0.3.0"); f == nil || f.State != findings.Resolved || doc.Summary.Counts.Resolved != 0 {
+		t.Errorf("upgrading a good release is no problem solved: %+v %+v", f, doc.Summary.Counts)
+	}
+	writeReleases(t, st.Paths.Cache, "0.4.0")
+	if f = own("0.2.0"); f == nil || f.State != findings.Open {
+		t.Fatalf("newer once more: %+v", f)
 	}
 	cfg := config.Default()
 	if err := config.Set(&cfg, "checks.own_version", "false"); err != nil {

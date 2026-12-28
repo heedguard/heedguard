@@ -7722,6 +7722,23 @@
         }
       }
     },
+    "release.available": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard %@ is available"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard %@ disponible"
+          }
+        }
+      }
+    },
     "resolved.config_fixed": {
       "extractionState": "manual",
       "localizations": {
@@ -10088,6 +10105,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "paquete malicioso, ya no está instalado"
+          }
+        }
+      }
+    },
+    "title.new_release": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "new version available"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hay una versión nueva"
           }
         }
       }

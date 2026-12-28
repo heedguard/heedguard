@@ -95,6 +95,12 @@ public struct PanelText: Sendable {
         return parts.joined(separator: " · ")
     }
 
+    /// The row of a newer HeedGuard, and why it has no command.
+    public func newRelease(_ r: NewRelease) -> (title: String, detail: String?) {
+        let why = r.command == nil ? sentence(r.unavailableReasons, or: r.commandUnavailable) : ""
+        return (l("release.available", r.version), why.isEmpty ? nil : l("detail.no_command", why))
+    }
+
     public func machineName(_ g: MachineGroup) -> String {
         g.isLocal ? l("machine.this_mac") : g.name
     }
@@ -200,6 +206,7 @@ public struct PanelText: Sendable {
             case "outdated:cask": return l("title.outdated_casks", n)
             case "outdated:app": return l("title.outdated_apps", n)
             case "outdated:heedguard" where f.levelReasons.contains("withdrawn_release"): return name + " · " + l("title.withdrawn_release")
+            case "outdated:heedguard": return name + " · " + l("title.new_release")
             default: return name + " · " + l("title.outdated")
             }
         default:

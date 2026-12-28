@@ -24,6 +24,9 @@ final class Setup: ObservableObject {
     /// The steps again, from Settings, on a Mac already set up.
     @Published private(set) var again = false
 
+    /// Why nothing scans on its own, for the panel; nil when the agent is on.
+    @Published private(set) var agentOff: String?
+
     let model: AppModel
     private var window: NSWindow?
 
@@ -109,6 +112,30 @@ final class Setup: ObservableObject {
         guard say, r.ok, !r.stdout.isEmpty else { return }
         let line = L("firstrun.old_agent_retired")
         agentNote = agentNote.map { $0 + "\n\n" + line } ?? line
+    }
+
+    /// When the app opens, and the panel after it: `register` only at the
+    /// first, so that an uninstall under way does not get its agent back.
+    func checkAgent(register: Bool) {
+        let svc = SMAppService.agent(plistName: BundledAgent.plistName)
+        func status() -> BundledAgent.Status {
+            switch svc.status {
+            case .enabled: .enabled
+            case .requiresApproval: .waitsForApproval
+            default: .missing
+            }
+        }
+        var next = BundledAgent.atLaunch(welcomeDone: Self.isDone, status())
+        var failure: String?
+        if next == .register, register {
+            do { try svc.register() } catch { failure = L("firstrun.agent_failed", (error as NSError).localizedDescription) }
+            next = BundledAgent.atLaunch(welcomeDone: Self.isDone, status())
+        }
+        switch next {
+        case .nothing: agentOff = nil
+        case .register: if register { agentOff = failure }
+        case .askForApproval: agentOff = L("firstrun.agent_approval")
+        }
     }
 
     func openLoginItems() { SMAppService.openSystemSettingsLoginItems() }
