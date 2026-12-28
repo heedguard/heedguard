@@ -217,3 +217,28 @@ func Read(s *store.Store) (*contract.Findings, error) {
 func Write(s *store.Store, f *contract.Findings) error {
 	return s.WriteJSON(store.FindingsFile, f)
 }
+
+// KeepMachines drops everything about the machines not in ids, and says
+// whether there was any. A server the user removed is never read again:
+// carried over like one that does not answer, its findings would stay for
+// good. They are forgotten, not resolved, since nothing was fixed.
+func KeepMachines(f *contract.Findings, ids map[string]bool, now time.Time) bool {
+	gone := func(id string) bool { return id != "" && !ids[id] }
+	before := len(f.Findings) + len(f.Sites) + len(f.NotVerifiable) + len(f.Scan.Machines)
+	f.Findings = slices.DeleteFunc(f.Findings, func(x contract.Finding) bool { return gone(x.Machine) })
+	f.Sites = slices.DeleteFunc(f.Sites, func(x contract.Site) bool { return gone(x.Machine) })
+	f.NotVerifiable = slices.DeleteFunc(f.NotVerifiable, func(x contract.NotVerifiable) bool { return gone(x.Machine) })
+	packages := f.Summary.Packages
+	f.Scan.Machines = slices.DeleteFunc(f.Scan.Machines, func(x contract.MachineScanned) bool {
+		if gone(x.ID) {
+			packages -= x.Packages
+			return true
+		}
+		return false
+	})
+	if len(f.Findings)+len(f.Sites)+len(f.NotVerifiable)+len(f.Scan.Machines) == before {
+		return false
+	}
+	f.Summary = level.Summarize(f.Findings, max(packages, 0), len(f.NotVerifiable), now)
+	return true
+}

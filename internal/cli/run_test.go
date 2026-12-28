@@ -2,6 +2,8 @@ package cli
 
 import (
 	"bytes"
+	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -16,6 +18,7 @@ import (
 	"github.com/heedguard/heedguard/internal/config"
 	"github.com/heedguard/heedguard/internal/contract"
 	"github.com/heedguard/heedguard/internal/findings"
+	"github.com/heedguard/heedguard/internal/scan"
 	"github.com/heedguard/heedguard/internal/schedule"
 	"github.com/heedguard/heedguard/internal/store"
 	"github.com/heedguard/heedguard/internal/version"
@@ -176,6 +179,123 @@ func TestRunAfterAnUpgrade(t *testing.T) {
 	}
 	if code, out, _ := e.run(); code != ExitOK || out != "" {
 		t.Errorf("again: exit %d\n%s", code, out)
+	}
+}
+
+// A server that does not answer keeps its findings; one that was removed
+// does not, whether HeedGuard removes it now or an older engine did.
+func TestRemovedServer(t *testing.T) {
+	e := newRunEnv(t)
+	e.run()
+	mac, _ := findings.Read(e.st)
+	if mac == nil {
+		t.Fatal("no findings")
+	}
+	locked := func(write func() error) {
+		t.Helper()
+		if err := e.st.Lock(); err != nil {
+			t.Fatal(err)
+		}
+		defer e.st.Unlock()
+		if err := write(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	servers := func(aliases ...string) {
+		c, err := config.Load(e.st)
+		if err != nil {
+			t.Fatal(err)
+		}
+		c.Servers = nil
+		for _, a := range aliases {
+			c.Servers = append(c.Servers, contract.Server{Alias: a, Mode: "agentless", DeployPaths: []string{}})
+		}
+		locked(func() error { return config.Save(e.st, c) })
+	}
+	// Both servers were read before; now neither answers.
+	servers("db", "web")
+	doc := *mac
+	doc.Findings, doc.Sites, doc.NotVerifiable, doc.Scan.Machines = slices.Clone(mac.Findings), slices.Clone(mac.Sites), slices.Clone(mac.NotVerifiable), slices.Clone(mac.Scan.Machines)
+	in, err := scan.Load(e.st.Paths.Cache)
+	if err != nil || in == nil {
+		t.Fatal(err)
+	}
+	macTotal := in.Total()
+	for i, a := range []string{"db", "web"} {
+		doc.Findings = append(doc.Findings, contract.Finding{ID: fmt.Sprintf("F-000000000%d", i), Kind: "vulnerability", State: "open", Level: "warning",
+			Machine: a, Ecosystem: "Debian:13", Package: "openssl", FirstSeen: e.now, LastSeen: e.now,
+			Locations: []contract.Location{{Machine: a, Path: "/var/lib/dpkg/status", Version: "3.0"}}})
+		doc.Sites = append(doc.Sites, contract.Site{ID: "s-" + a, Machine: a, Kind: "server", Name: a})
+		doc.NotVerifiable = append(doc.NotVerifiable, contract.NotVerifiable{Machine: a, Check: "exposure", Reason: "unreadable"})
+		doc.Scan.Machines = append(doc.Scan.Machines, contract.MachineScanned{ID: a, Name: a, Kind: "server", ScannedAt: e.now, Packages: 7, Status: "ok"})
+		in.Servers = append(in.Servers, scan.ServerScan{ID: a, ScannedAt: e.now, Status: "unreachable", Ecosystem: "Debian:13", Entries: 1, Packages: 7})
+		in.Packages = append(in.Packages, scan.Package{Machine: a, Ecosystem: "Debian:13", Name: "openssl", Version: "3.0", Path: "/var/lib/dpkg/status"})
+		in.Counts["Debian:13"]++
+	}
+	doc.Summary.Packages += 14
+	locked(func() error {
+		return errors.Join(findings.Write(e.st, &doc), scan.Save(e.st.Paths.Cache, *in))
+	})
+	about := func(alias string) (n int) {
+		f, _ := findings.Read(e.st)
+		for _, x := range f.Findings {
+			if x.Machine == alias {
+				n++
+			}
+		}
+		for _, x := range f.NotVerifiable {
+			if x.Machine == alias && x.Check == "exposure" {
+				n++
+			}
+		}
+		for _, x := range f.Scan.Machines {
+			if x.ID == alias {
+				n++
+			}
+		}
+		return n
+	}
+	match := func() {
+		in, err := scan.Load(e.st.Paths.Cache)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := scan.Evaluate(e.st, advisories.Open(e.st.Paths.Cache), in, scan.Options{Run: "r", Now: e.now}); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	// Removed by the user: gone at once.
+	oldInter, oldInput := interactive, confirmInput
+	t.Cleanup(func() { interactive, confirmInput = oldInter, oldInput })
+	interactive, confirmInput = func() bool { return true }, strings.NewReader("db\n")
+	oldNotify := notify
+	t.Cleanup(func() { notify = oldNotify })
+	notify = func(string, string) error { return nil }
+	var out, errOut bytes.Buffer
+	if code := Run([]string{"config", "remove-server", "db"}, &out, &errOut); code != ExitOK || !strings.Contains(out.String(), "Its findings are gone") {
+		t.Fatalf("remove-server: exit %d\n%s%s", code, &out, &errOut)
+	}
+	after, _ := findings.Read(e.st)
+	if about("db") != 0 || about("web") == 0 || after.Summary.Packages != doc.Summary.Packages-7 || after.Summary.Counts.Warning != mac.Summary.Counts.Warning+1 {
+		t.Errorf("after removing db: %d of it, %d of web, %+v", about("db"), about("web"), after.Summary)
+	}
+
+	// The saved inventory still has it, and web does not answer.
+	match()
+	if about("db") != 0 {
+		t.Error("the next match brought db back")
+	}
+	if f, _ := findings.Read(e.st); !slices.ContainsFunc(f.Findings, func(x contract.Finding) bool { return x.Machine == "web" && x.State == "open" }) {
+		t.Error("web does not answer and lost its findings")
+	}
+
+	// As an older engine left it: out of the configuration, findings kept.
+	servers()
+	match()
+	f, _ := findings.Read(e.st)
+	if about("web") != 0 || f.Summary.Packages != macTotal || f.Summary.Counts.Resolved != mac.Summary.Counts.Resolved {
+		t.Errorf("web, removed before: %d left, %+v", about("web"), f.Summary)
 	}
 }
 

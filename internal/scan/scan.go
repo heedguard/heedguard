@@ -936,6 +936,20 @@ func evaluate(st *store.Store, db *advisories.DB, in *Input, o Options) (*Report
 	if err != nil {
 		return nil, err
 	}
+	cfg, err := config.Load(st)
+	if err != nil {
+		return nil, err
+	}
+	// A server removed since the inventory was read, or by an engine that
+	// left its findings behind.
+	watched := map[string]bool{in.Machine: true}
+	for _, s := range cfg.Servers {
+		watched[s.Alias] = true
+	}
+	in = in.only(watched)
+	if prev != nil {
+		findings.KeepMachines(prev, watched, now)
+	}
 	switch {
 	case o.Full:
 		err = in.remember(st, prev, now)
@@ -953,10 +967,6 @@ func evaluate(st *store.Store, db *advisories.DB, in *Input, o Options) (*Report
 
 	// Outdated casks and apps only while the check is on; turning it off
 	// forgets their findings instead of resolving them.
-	cfg, err := config.Load(st)
-	if err != nil {
-		return nil, err
-	}
 	appVersions := cfg.Checks.AppVersions
 	if !appVersions && prev != nil {
 		prev.Findings = slices.DeleteFunc(prev.Findings, func(f contract.Finding) bool { return f.Kind == "outdated" && f.Check != ownCheck })

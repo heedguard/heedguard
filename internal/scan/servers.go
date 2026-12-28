@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"github.com/heedguard/heedguard/internal/contract"
 	"github.com/heedguard/heedguard/internal/progress"
+	"maps"
 	"slices"
 	"sort"
 	"strings"
@@ -166,6 +167,32 @@ func (in *Input) machineOf(p *Package) string {
 		return p.Machine
 	}
 	return in.Machine
+}
+
+// only is the input without the servers not in ids: itself when it has none.
+func (in *Input) only(ids map[string]bool) *Input {
+	if !slices.ContainsFunc(in.Servers, func(s ServerScan) bool { return !ids[s.ID] }) {
+		return in
+	}
+	c := *in
+	c.Servers, c.Counts = nil, maps.Clone(in.Counts)
+	for _, s := range in.Servers {
+		if ids[s.ID] {
+			c.Servers = append(c.Servers, s)
+		} else if s.Entries > 0 {
+			// By its total: the input may have been loaded in part.
+			if c.Counts[s.Ecosystem] -= s.Entries; c.Counts[s.Ecosystem] <= 0 {
+				delete(c.Counts, s.Ecosystem)
+			}
+		}
+	}
+	c.Packages = make([]Package, 0, len(in.Packages))
+	for _, p := range in.Packages {
+		if p.Machine == "" || ids[p.Machine] {
+			c.Packages = append(c.Packages, p)
+		}
+	}
+	return &c
 }
 
 // PackagesRead is how many packages the input holds as the machines list
