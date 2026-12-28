@@ -168,6 +168,11 @@ func TestScanFinding(t *testing.T) {
 	}
 	a, b := picked[0], picked[1]
 
+	held, err := os.ReadFile(a.Locations[0].Path)
+	if err != nil {
+		t.Fatal(err)
+	}
+
 	// Nothing changed: still open, and only its dates move.
 	l.now = l.now.Add(time.Minute)
 	if out := l.run("scan", "--finding", a.ID); !strings.Contains(out, a.ID+": open") {
@@ -217,6 +222,23 @@ func TestScanFinding(t *testing.T) {
 	}
 	if code, out := l.try("scan", "--finding", "F-0000000000"); code != ExitError || !strings.Contains(out, "no finding") {
 		t.Errorf("unknown: %d %s", code, out)
+	}
+	// Nor does a lockfile that is half written, whoever reads it.
+	c := findingByID(before, a.ID)
+	os.WriteFile(c.Locations[0].Path, held, 0o644)
+	l.now = l.now.Add(time.Minute)
+	l.run("scan")
+	if s := findingByID(l.read(), a.ID).State; s != "open" {
+		t.Fatalf("installed again: %s", s)
+	}
+	os.WriteFile(c.Locations[0].Path, held[:len(held)/2], 0o644)
+	if out := l.run("scan", "--finding", a.ID); !strings.Contains(out, a.ID+": open") || !strings.Contains(out, "could not read") {
+		t.Errorf("half written:\n%s", out)
+	}
+	l.now = l.now.Add(time.Minute)
+	l.run("scan")
+	if s := findingByID(l.read(), a.ID).State; s != "open" {
+		t.Errorf("half written, after a full scan: %s", s)
 	}
 	// Without the saved inventory it is a full scan.
 	os.Remove(filepath.Join(l.st.Paths.Cache, scan.InputFile))

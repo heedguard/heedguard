@@ -71,6 +71,9 @@ type Result struct {
 	Packages []Package  `json:"packages"`
 	Rejected []Rejected `json:"rejected"`
 	Errors   []string   `json:"errors,omitempty"`
+	// Unread are the lockfiles nothing could be read from: without
+	// permission, broken or still being written.
+	Unread []string `json:"-"`
 	// Unpinned are the requirements files with a package that has no exact
 	// version, which cannot be matched.
 	Unpinned map[string]bool `json:"-"`
