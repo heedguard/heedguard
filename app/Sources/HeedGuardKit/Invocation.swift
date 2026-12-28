@@ -181,6 +181,7 @@ public struct Engine: Sendable {
         case advisoriesOnBattery = "schedule.advisories_on_battery"
         case advisoriesOnPower = "schedule.advisories_on_power"
         case scan = "schedule.scan"
+        case watch = "schedule.watch"
         case sendToClaude = "send_to_claude.target"
         case triageDailyCap = "triage.daily_cap"
         case triageEnabled = "triage.enabled"

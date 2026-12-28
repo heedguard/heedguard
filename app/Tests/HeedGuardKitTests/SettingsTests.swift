@@ -11,13 +11,13 @@ import Testing
     try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
     try contractFixture("config-v1.json").write(to: paths.config)
     let v1 = try paths.readConfig()
-    #expect(v1.watchedFolders == [.init(path: "/Users/ana/code", exclude: ["fixtures"])] && v1.excludedFolders.isEmpty)
+    #expect(v1.watchedFolders == [.init(path: "/Users/ana/code", exclude: ["fixtures"])] && v1.excludedFolders.isEmpty && v1.watch)
     try contractFixture("config-v2.json").write(to: paths.config)
     let c = try paths.readConfig()
     #expect(c.watchedFolders == [.init(path: "/Volumes/Datos/code", exclude: ["fixtures"])])
     #expect(c.excludedFolders == ["/Users/ana/Downloads/datasets"])
     #expect(c.servers.map(\.alias) == ["web-01", "staging-02"])
-    #expect(c.schedule.scan == "24h" && c.sendToClaude.target == "desktop" && !c.triage.enabled && c.appVersions && c.allCVEs && c.ownVersion)
+    #expect(c.schedule.scan == "24h" && c.sendToClaude.target == "desktop" && !c.triage.enabled && c.appVersions && c.allCVEs && c.ownVersion && c.watch)
 }
 
 @Test func refusesAConfigOfAnotherKind() throws {

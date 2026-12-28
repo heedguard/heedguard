@@ -27,7 +27,7 @@ func Default() contract.Config {
 		WatchedFolders:  []contract.WatchedFolder{},
 		ExcludedFolders: []string{},
 		Servers:         []contract.Server{},
-		Schedule:        contract.Schedule{AdvisoriesOnPower: "2h", AdvisoriesOnBattery: "6h", Scan: "24h"},
+		Schedule:        contract.Schedule{AdvisoriesOnPower: "2h", AdvisoriesOnBattery: "6h", Scan: "24h", Watch: true},
 		SendToClaude:    contract.SendToClaude{Target: "desktop"},
 		Checks:          contract.Checks{AppVersions: true, AllCVEs: true, OwnVersion: true},
 	}
@@ -359,6 +359,7 @@ var Keys = map[string]string{
 	"schedule.advisories_on_power":   "a duration from 15m to 24h",
 	"schedule.advisories_on_battery": "a duration from 15m to 24h",
 	"schedule.scan":                  "a duration from 1h to 168h",
+	"schedule.watch":                 "true or false",
 	"triage.enabled":                 "true or false",
 	"triage.model":                   "a Claude model ID",
 	"triage.daily_cap":               "a number from 0 to 1000",
@@ -391,6 +392,12 @@ func Set(c *contract.Config, key, value string) error {
 		return setDur(&c.Schedule.AdvisoriesOnBattery, 15*time.Minute, 24*time.Hour)
 	case "schedule.scan":
 		return setDur(&c.Schedule.Scan, time.Hour, 168*time.Hour)
+	case "schedule.watch":
+		b, perr := strconv.ParseBool(value)
+		if perr != nil {
+			return fmt.Errorf("%s: %s", key, Keys[key])
+		}
+		c.Schedule.Watch = b
 	case "triage.enabled":
 		b, perr := strconv.ParseBool(value)
 		if perr != nil {

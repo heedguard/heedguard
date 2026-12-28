@@ -313,6 +313,8 @@ public struct PanelText: Sendable {
         if nv.check == "lockfile", let path = nv.detail {
             return (l("nv.lockfile", tildePath(path)), detail.joined(separator: " · "))
         }
+        // Looking for what changed between scans; the scan goes on.
+        if nv.check == "changes" { return (l("nv.changes"), l("nv.failed")) }
         let said = sentence(nv.detailReasons, or: nv.detail)
         let title = said.isEmpty ? nv.check : "\(nv.check) · \(said)"
         return (title, detail.joined(separator: " · "))

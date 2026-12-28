@@ -7,6 +7,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/heedguard/heedguard/internal/findings"
 	"github.com/heedguard/heedguard/internal/scan"
 	"github.com/heedguard/heedguard/internal/schedule"
 )
@@ -97,6 +98,61 @@ func TestRunReadsChanges(t *testing.T) {
 	power.OnBattery = false
 	after(0)
 
+	// Turned off, nothing is read until it is on again.
+	os.Remove(fresh)
+	l.run("config", "set", "schedule.watch", "false")
+	if out := after(20 * time.Minute); out != "" {
+		t.Errorf("turned off: %q", out)
+	}
+	l.run("config", "set", "schedule.watch", "true")
+	if out := after(4 * time.Minute); !strings.Contains(out, read) {
+		t.Errorf("turned on: %q", out)
+	}
+
+	// A failure shows in the findings until it works again, or is off.
+	list := filepath.Join(l.st.Paths.Cache, scan.WatchFile)
+	problems := func() int {
+		n := 0
+		for _, nv := range l.read().NotVerifiable {
+			if nv.Check == findings.CheckChanges {
+				n++
+			}
+		}
+		return n
+	}
+	fails := func() {
+		t.Helper()
+		l.now = l.now.Add(4 * time.Minute)
+		if code, out := l.try("run"); code != ExitError || !strings.Contains(out, "looking for changes") {
+			t.Errorf("no permission: %d %q", code, out)
+		}
+	}
+	if os.Getuid() != 0 {
+		before := l.read().Summary.Counts.NotVerifiable
+		os.Chmod(list, 0)
+		fails()
+		fails()
+		if n := problems(); n != 1 || l.read().Summary.Counts.NotVerifiable != before+1 {
+			t.Errorf("failed twice: said %d times", n)
+		}
+		os.Chmod(list, 0o600)
+		after(4 * time.Minute)
+		if problems() != 0 || l.read().Summary.Counts.NotVerifiable != before {
+			t.Error("it works again and still says that it failed")
+		}
+		os.Chmod(list, 0)
+		fails()
+		l.run("config", "set", "schedule.watch", "false")
+		after(4 * time.Minute)
+		if problems() != 0 {
+			t.Error("turned off and still says that it failed")
+		}
+		l.run("config", "set", "schedule.watch", "true")
+		os.Chmod(list, 0o600)
+	}
+	os.WriteFile(fresh, content, 0o644)
+	after(4 * time.Minute)
+
 	// Another run at work: the changes wait for the next one.
 	os.Remove(fresh)
 	other := l.storeAt("one")
@@ -114,7 +170,7 @@ func TestRunReadsChanges(t *testing.T) {
 
 	// Damaged, missing or of another configuration: a whole scan, but not
 	// on every run.
-	list := filepath.Join(l.st.Paths.Cache, scan.WatchFile)
+	l.run("scan")
 	os.WriteFile(list, []byte("x"), 0o600)
 	if out := after(time.Minute); out != "" {
 		t.Errorf("damaged, soon after a scan: %q", out)

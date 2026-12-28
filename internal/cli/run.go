@@ -77,7 +77,8 @@ func runCmd(args []string, stdout, stderr io.Writer) int {
 	run := advisories.RunID(now)
 	// After an upgrade the findings are still the old engine's: it offers
 	// the release that is now installed. A scan writes them all again.
-	renewed := !plan.Scan && otherEngine(st)
+	doc, _ := findings.Read(st)
+	renewed := !plan.Scan && doc != nil && doc.EngineVersion != version.Version
 	if plan.Update {
 		if err := schedule.MarkAttempt(st, "update", now); errors.Is(err, store.ErrBusy) {
 			fmt.Fprintln(stdout, "another HeedGuard run is in progress; leaving the work to it")
@@ -110,8 +111,16 @@ func runCmd(args []string, stdout, stderr io.Writer) int {
 			return fail(err)
 		}
 		code = max(code, doScan(st, true, true, changed, stdout, stderr))
+	} else if !cfg.Schedule.Watch {
+		noteWatch(st, doc, nil, stderr)
 	} else if schedule.Look(power, scan.LastLook(st.Paths.Cache), now) {
-		code = max(code, readChanges(st, cfg, schedule.Rescan(state, power, now), stdout, stderr))
+		c, err := readChanges(st, cfg, schedule.Rescan(state, power, now), stdout, stderr)
+		if err != nil {
+			fmt.Fprintln(stderr, "heedguard run: looking for changes:", err)
+			c = ExitError
+		}
+		code = max(code, c)
+		noteWatch(st, doc, err, stderr)
 	}
 	if plan.Update {
 		// The first download is large: only on power.
@@ -124,14 +133,10 @@ func runCmd(args []string, stdout, stderr io.Writer) int {
 // readChanges looks for new, changed and deleted lockfiles, manifests and
 // global packages, and reads only those. When it cannot tell what changed it
 // scans everything, if rescan allows it now.
-func readChanges(st *store.Store, cfg contract.Config, rescan bool, stdout, stderr io.Writer) int {
-	fail := func(err error) int {
-		fmt.Fprintln(stderr, "heedguard run: looking for changes:", err)
-		return ExitError
-	}
+func readChanges(st *store.Store, cfg contract.Config, rescan bool, stdout, stderr io.Writer) (int, error) {
 	env, err := inventoryEnv()
 	if err != nil {
-		return fail(err)
+		return ExitError, err
 	}
 	c, err := scan.LookForChanges(st.Paths.Cache, env, cfg, clock())
 	if err == nil && len(c.Paths) > 0 {
@@ -152,31 +157,37 @@ func readChanges(st *store.Store, cfg contract.Config, rescan bool, stdout, stde
 	}
 	switch {
 	case errors.Is(err, store.ErrBusy):
-		return ExitOK // the next run finds the same changes
+		return ExitOK, nil // the next run finds the same changes
 	case errors.Is(err, scan.ErrNoWatch), errors.Is(err, scan.ErrNoInput):
 		if !rescan {
-			return ExitOK
+			return ExitOK, nil
 		}
 		fmt.Fprintln(stdout, "Nothing to compare this Mac with: scanning it all.")
 		if err := schedule.MarkAttempt(st, "scan", clock()); errors.Is(err, store.ErrBusy) {
-			return ExitOK
+			return ExitOK, nil
 		} else if err != nil {
-			return fail(err)
+			return ExitError, err
 		}
-		return doScan(st, true, true, nil, stdout, stderr)
+		return doScan(st, true, true, nil, stdout, stderr), nil
 	case err != nil:
-		return fail(err)
+		return ExitError, err
 	}
 	if err := c.Done(st.Paths.Cache, clock()); err != nil {
-		return fail(err)
+		return ExitError, err
 	}
-	return ExitOK
+	return ExitOK, nil
 }
 
-// otherEngine says whether another version of the engine wrote findings.json.
-func otherEngine(st *store.Store) bool {
-	f, err := findings.Read(st)
-	return err == nil && f != nil && f.EngineVersion != version.Version
+// noteWatch leaves in findings.json whether looking for changes failed, so
+// that the app and status say it, and not only launchd's log. doc is what this
+// run found there: when it agrees, nothing is written.
+func noteWatch(st *store.Store, doc *contract.Findings, failure error, stderr io.Writer) {
+	if failure == nil && !findings.WatchFailed(doc) {
+		return
+	}
+	if err := findings.NoteWatch(st, failure, clock()); err != nil && !errors.Is(err, store.ErrBusy) {
+		fmt.Fprintln(stderr, "heedguard run:", err)
+	}
 }
 
 // matchAgain matches all of the saved inventory. Without one, or with one of

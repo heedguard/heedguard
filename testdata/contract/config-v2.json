@@ -32,7 +32,8 @@
   "schedule": {
     "advisories_on_power": "2h",
     "advisories_on_battery": "6h",
-    "scan": "24h"
+    "scan": "24h",
+    "watch": true
   },
   "triage": {
     "enabled": false,
