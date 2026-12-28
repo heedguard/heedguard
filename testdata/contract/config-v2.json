@@ -46,6 +46,7 @@
   "checks": {
     "app_versions": true,
     "all_cves": true,
-    "own_version": true
+    "own_version": true,
+    "recent_days": 7
   }
 }

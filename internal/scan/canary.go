@@ -92,7 +92,7 @@ func canary(cache string, now time.Time) error {
 	// A baseline an hour old makes the canary a new finding, so it also
 	// checks the rule that moves the icon.
 	baseline := now.Add(-time.Hour)
-	a, err := assess(db, &in, nil, nil, now, false, "", nil, &baseline)
+	a, err := assess(db, &in, nil, nil, now, false, "", 0, nil, &baseline)
 	if err != nil {
 		return err
 	}

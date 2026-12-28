@@ -208,7 +208,7 @@ type Site struct {
 
 type Finding struct {
 	ID              string        `json:"id"`
-	Kind            string        `json:"kind"` // advisory, malicious, posture, outdated, eol
+	Kind            string        `json:"kind"` // advisory, malicious, posture, outdated, eol, recent
 	Ecosystem       string        `json:"ecosystem,omitempty"`
 	Package         string        `json:"package,omitempty"`
 	Check           string        `json:"check,omitempty"`
@@ -230,7 +230,9 @@ type Finding struct {
 	Resolution      *Resolution   `json:"resolution,omitempty"`
 	WithdrawnReason string        `json:"withdrawn_reason,omitempty"`
 	// Support is set in an eol finding: the runtime line without support.
-	Support   *Support   `json:"support,omitempty"`
+	Support *Support `json:"support,omitempty"`
+	// Published is set in a recent finding: when the version was.
+	Published *time.Time `json:"published,omitempty"`
 	Locations []Location `json:"locations"`
 }
 
@@ -455,6 +457,9 @@ type Checks struct {
 	// OwnVersion downloads HeedGuard's list of releases, to say when there
 	// is a newer one and when the installed one was withdrawn.
 	OwnVersion bool `json:"own_version"`
+	// RecentDays is for how long a release is reported as just published; 0
+	// turns it off.
+	RecentDays int `json:"recent_days"`
 }
 
 type WatchedFolder struct {

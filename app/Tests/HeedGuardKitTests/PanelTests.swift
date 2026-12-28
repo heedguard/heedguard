@@ -447,6 +447,30 @@ private func lists(_ p: Panel) -> [String] {
     #expect(es.detail(row) == "sin parches de seguridad desde 2025-04-30 · pasa a Node.js 24")
 }
 
+// A release published a few days ago says when, and why that matters.
+@Test func recentReleaseSaysWhen() throws {
+    let p = Panel(try variant { doc in
+        var list = doc["findings"] as! [[String: Any]]
+        var f = list.first { ($0["level"] as? String) == "warning" }!
+        for k in ["advisories", "fix", "severity"] { f.removeValue(forKey: k) }
+        f["id"] = "F-RECENT001"
+        f["kind"] = "recent"
+        f["level"] = "info"
+        f["level_reasons"] = ["recent"]
+        f["ecosystem"] = "npm"
+        f["package"] = "hg-example"
+        f["published"] = "2026-12-07T10:00:00Z"
+        f["locations"] = [["machine": "local", "path": "/Users/ana/code/web/package-lock.json", "version": "1.2.3", "fix_kind": "none"]]
+        list.append(f)
+        doc["findings"] = list
+    }, now: fixtureNow)
+    let row = try #require(p.machines[0].info.first { $0.finding.kind == "recent" })
+    #expect(es.title(row) == "hg-example 1.2.3 · recién publicada")
+    #expect(en.title(row) == "hg-example 1.2.3 · just published")
+    #expect(es.detail(row) == "publicada el 2026-12-07")
+    #expect(en.explanation(row.finding)?.contains("not a sign of anything wrong") == true)
+}
+
 // Each posture rule has a readable title with its ID; a rule the app does
 // not know keeps the plain text.
 @Test func postureTitlesNameTheRule() throws {

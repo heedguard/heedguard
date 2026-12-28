@@ -4396,6 +4396,23 @@
         }
       }
     },
+    "detail.recent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "published on %1$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "publicada el %1$@"
+          }
+        }
+      }
+    },
     "detail.remove_from_project": {
       "extractionState": "manual",
       "localizations": {
@@ -4834,6 +4851,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Es cómo está configurada la máquina o una herramienta, no un paquete vulnerable. Por sí solo no es un ataque, pero lo facilita. Cámbialo como se indica abajo o, si es a propósito, acepta el riesgo."
+          }
+        }
+      }
+    },
+    "explain.recent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This version was published only a few days ago. It is not a sign of anything wrong: most hijacked releases are found and withdrawn within days, so a new one has had little time to be looked at. If you do not need it yet, you can stay on the previous version. This goes away on its own."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta versión se publicó hace solo unos días. No indica que tenga nada malo: la mayoría de las versiones secuestradas se descubren y se retiran en pocos días, y una nueva ha tenido poco tiempo para que alguien la revise. Si aún no la necesitas, puedes seguir con la anterior. Esto desaparece solo."
           }
         }
       }
@@ -10378,6 +10412,23 @@
         }
       }
     },
+    "title.recent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "just published"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "recién publicada"
+          }
+        }
+      }
+    },
     "title.withdrawn_release": {
       "extractionState": "manual",
       "localizations": {
@@ -12765,6 +12816,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ %2$@ no cabe en el rango que declara %3$@: hay que actualizar antes ese paquete"
+          }
+        }
+      }
+    },
+    "why.recent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "published on %1$@, so a problem with it may not be known yet; this goes away on %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "publicada el %1$@, así que un problema suyo puede no conocerse aún; esto desaparece el %2$@"
           }
         }
       }

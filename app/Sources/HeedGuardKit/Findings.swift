@@ -128,13 +128,15 @@ public struct FindingsDocument: Decodable, Sendable {
         public let resolution: Resolution?
         /// Of an eol finding: the runtime line without support.
         public let support: Support?
+        /// Of a recent finding: when the version was published.
+        public let published: Date?
         public let locations: [Location]
 
         enum CodingKeys: String, CodingKey {
             case id, kind, ecosystem, package, check, machine, aliases, advisories, level
             case levelReasons = "level_reasons", severity, kev, fix, state, decision, new
             case countsForIcon = "counts_for_icon", firstSeen = "first_seen", resolvedAt = "resolved_at"
-            case resolution, support, locations
+            case resolution, support, published, locations
         }
 
         public init(from decoder: Decoder) throws {
@@ -160,6 +162,7 @@ public struct FindingsDocument: Decodable, Sendable {
             resolvedAt = try c.decodeIfPresent(Date.self, forKey: .resolvedAt)
             resolution = try c.decodeIfPresent(Resolution.self, forKey: .resolution)
             support = try c.decodeIfPresent(Support.self, forKey: .support)
+            published = try c.decodeIfPresent(Date.self, forKey: .published)
             locations = try c.decodeIfPresent([Location].self, forKey: .locations) ?? []
         }
     }

@@ -54,6 +54,7 @@ func Paths(st *store.Store, db *advisories.DB, env inventory.Env, cfg contract.C
 		return nil, ErrNoInput
 	}
 	c := in.rereadPaths(env, cfg, paths, now())
+	in.datePublished(env, cfg.Checks.RecentDays, now())
 	rep := &PathsReport{Unread: c.unread, Ignored: c.ignored}
 	if len(c.files) == 0 && !c.globals && !c.pins {
 		return rep, nil

@@ -88,6 +88,7 @@ var Texts = map[string]string{
 	"eol_move":               "%s %s no longer gets security fixes: move to %s",
 	"eol_since":              "%s %s no longer gets security fixes (since %s)",
 	"eol_since_move":         "%s %s no longer gets security fixes (since %s): move to %s",
+	"recent":                 "published on %s, so a problem with it may not be known yet; this goes away on %s",
 	"fix_a1":                 `permissions.defaultMode is "bypassPermissions": set it to "default", "acceptEdits", "plan", "dontAsk" or "auto"`,
 	"fix_a2":                 "skipDangerousModePermissionPrompt is true: remove it or set it to false",
 	"fix_a3":                 "permissions.allow has %s: remove it or narrow it to a fixed subcommand, such as Bash(npm run test *)",

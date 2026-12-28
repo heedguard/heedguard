@@ -8,7 +8,7 @@ extension PanelText {
     /// first: the order of the sentences. Each has its "explain." key.
     static let explainedReasons = [
         "malicious", "withdrawn_release", "kev", "exposed", "critical", "high", "unscored",
-        "eol", "posture", "outdated", "lowered_development", "test_data",
+        "eol", "posture", "outdated", "recent", "lowered_development", "test_data",
     ]
 
     /// One sentence or two per reason, then what to do while there is no

@@ -149,7 +149,9 @@ type Package struct {
 	// version here, in the ecosystems the history covers. Until, only of
 	// what is gone, that of the last one.
 	Since string `json:"since,omitempty"`
-	Until string `json:"until,omitempty"`
+	// Published is when this version was, only if that is recent and known.
+	Published time.Time `json:"published,omitzero"`
+	Until     string    `json:"until,omitempty"`
 }
 
 // Roots are the folders walked: home, unless empty, and the watched folders
@@ -276,6 +278,7 @@ func Collect(env inventory.Env, cfg contract.Config, host string, now time.Time)
 	in.defaultPins(env)
 	in.pythonPins(env, pyEnvs)
 	in.packagePins()
+	in.datePublished(env, cfg.Checks.RecentDays, now)
 	in.missingRoots(roots)
 	in.ReadAt = time.Now()
 	if in.ReadAt.Before(now) {
@@ -701,7 +704,7 @@ type assessed struct {
 // assess matches an input and builds its findings: match, fix plans,
 // sites and the assembled findings with their levels. own is the version of
 // HeedGuard to check, empty for none.
-func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed map[string][]string, now time.Time, appVersions bool, own string, testData []string, baseline *time.Time) (*assessed, error) {
+func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed map[string][]string, now time.Time, appVersions bool, own string, recentDays int, testData []string, baseline *time.Time) (*assessed, error) {
 	// Match.
 	mp := make([]match.Package, 0, len(in.Packages)+len(in.past))
 	for i := range in.Packages {
@@ -908,6 +911,12 @@ func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed ma
 			items = append(items, self.fixItem())
 		}
 	}
+	// Releases too new to trust.
+	recentAt := len(items)
+	recent := findRecent(in, &res, testData, recentDays, now)
+	for _, p := range recent {
+		items = append(items, recentFixItem(p, recentDays))
+	}
 	sites, siteIDs := fix.Sites(items, in.Repos, in.Machine, now)
 	located := make([][]findings.Located, len(res.Matches))
 	for i, r := range refs {
@@ -934,6 +943,7 @@ func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed ma
 	if self != nil {
 		cur = append(cur, ownFinding(&res, in, self, siteIDs[ownAt], now, baseline)...)
 	}
+	cur = append(cur, recentFindings(&res, in, recent, siteIDs[recentAt:], recentDays, now, baseline)...)
 	return &assessed{mac: mac, res: res, kev: kev, notVerif: notVerif, sites: sites, cur: cur, ownUnknown: ownUnknown}, nil
 }
 
@@ -1021,7 +1031,7 @@ func evaluate(st *store.Store, db *advisories.DB, in *Input, o Options) (*Report
 	} else if prev != nil {
 		prev.Findings = slices.DeleteFunc(prev.Findings, func(f contract.Finding) bool { return f.Check == ownCheck })
 	}
-	a, err := assess(db, in, state.Identities, o.Changed, now, appVersions, own, cfg.TestData, func(full bool) *time.Time {
+	a, err := assess(db, in, state.Identities, o.Changed, now, appVersions, own, cfg.Checks.RecentDays, cfg.TestData, func(full bool) *time.Time {
 		if state.BaselineAt == nil && full {
 			b := now
 			state.BaselineAt = &b
@@ -1055,6 +1065,7 @@ func evaluate(st *store.Store, db *advisories.DB, in *Input, o Options) (*Report
 			}
 		}
 	}
+	forgetRecent(prev, cur)
 	out := findings.Advance(findings.Lifecycle{Previous: prev, Current: cur, Installed: inst, Past: in.pastInstalled(),
 		Scanned: scanned, Unverified: unverified, Unread: in.unread, Events: res.Events, Withdrawn: res.Withdrawn, Now: now})
 
@@ -1106,7 +1117,7 @@ func evaluate(st *store.Store, db *advisories.DB, in *Input, o Options) (*Report
 	rep.Findings = doc
 
 	// state.json.
-	state.Identities, state.DecisionsSHA256 = res.Identities, sum
+	state.Identities, state.DecisionsSHA256 = pruneRecent(res.Identities, out.Findings), sum
 	if o.Full {
 		state.LastScanAt = &now
 	}
