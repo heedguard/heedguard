@@ -18,4 +18,5 @@
 
 # What goes to Claude, and how.
 /app/Sources/HeedGuardKit/SendToClaude.swift @sgmonda
+/app/Sources/HeedGuardKit/ClaudeFields.swift @sgmonda
 /app/Sources/HeedGuard/ClaudeView.swift @sgmonda
