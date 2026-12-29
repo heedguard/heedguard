@@ -2786,6 +2786,23 @@
         }
       }
     },
+    "claude.name_hidden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(name not shown: unusual characters)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(nombre no mostrado: caracteres anómalos)"
+          }
+        }
+      }
+    },
     "claude.not_covered": {
       "extractionState": "manual",
       "localizations": {
