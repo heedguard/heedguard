@@ -206,7 +206,8 @@ struct NewReleaseCard: View {
 }
 
 /// What macOS keeps HeedGuard from doing, with the way to its settings. In
-/// purple: amber and red are the levels', and the accent the new release's.
+/// the system's orange, as something is missing: brighter than a warning's
+/// amber and away from an urgent's crimson.
 struct PermissionCard: View {
     @ObservedObject var model: AppModel
     @ObservedObject var setup: Setup
@@ -214,7 +215,7 @@ struct PermissionCard: View {
     var body: some View {
         if let note = setup.note(model.document) {
             let line = model.text.permission(note)
-            HeaderCard(symbol: note.symbol, tint: .purple) {
+            HeaderCard(symbol: note.symbol, tint: .orange) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(line.title).font(.callout.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
                     Text(line.detail).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
