@@ -77,4 +77,4 @@ And this lists the worktrees of a repo, in case an agent left some behind:
 git worktree list
 ```
 
-HeedGuard is [open source](https://github.com/heedguard/heedguard) and only reads: the commands are always yours to run. It has no public release yet, but you can [build it from source](https://github.com/heedguard/heedguard#build-from-source). What it cannot see is in [its limits](https://github.com/heedguard/heedguard/blob/main/docs/limits.md).
+HeedGuard is [open source](https://github.com/heedguard/heedguard) and only reads: the commands are always yours to run. You can [install it with Homebrew](https://github.com/heedguard/heedguard#install). What it cannot see is in [its limits](https://github.com/heedguard/heedguard/blob/main/docs/limits.md).

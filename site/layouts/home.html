@@ -3,8 +3,8 @@
   <h1>Few alerts.<br>All worth heeding.</h1>
   <div class="lede">
     <p>HeedGuard knows what is installed on your Mac and your Linux servers. It tells you only about the vulnerabilities that affect you, with the command to fix them.</p>
-    <p class="actions"><a class="button" href="#install">Build it from source</a> <a href="{{ site.Params.repo }}">Read the code</a></p>
-    <p class="small">Free and open source, for macOS 13 or later. There is no public release yet.</p>
+    <p class="actions"><a class="button" href="#install">Install with Homebrew</a> <a href="{{ site.Params.repo }}">Read the code</a></p>
+    <p class="small">Free and open source, for macOS 13 or later. In beta.</p>
   </div>
 </section>
 
@@ -85,11 +85,10 @@
 
 <section class="wrap" id="install">
   <h2>Install</h2>
-  <p>There is no public release yet. Until there is, you can build it, with Go and Xcode:</p>
-  <pre tabindex="0"><code>git clone https://github.com/heedguard/heedguard &amp;&amp; cd heedguard
-go build -trimpath -o heedguard ./cmd/heedguard
-swift build --package-path app -c release</code></pre>
-  <p>Releases will come from the Homebrew tap <a href="https://github.com/heedguard/homebrew-tap"><code>heedguard/tap</code></a>. HeedGuard will not be offered as a download anywhere else, so any other copy is not ours.</p>
+  <p>With <a href="https://brew.sh">Homebrew</a>:</p>
+  <pre tabindex="0"><code>brew install --cask heedguard/tap/heedguard</code></pre>
+  <p>It installs the app and the <code>heedguard</code> command. Install it only from our Homebrew tap, <a href="https://github.com/heedguard/homebrew-tap"><code>heedguard/tap</code></a>: any copy offered elsewhere is not ours. You can also <a href="{{ site.Params.repo }}#build-from-source">build it from source</a>.</p>
+  <p>HeedGuard is in beta: it works, and it still changes often. If it is noisy or misses something, <a href="{{ site.Params.repo }}/issues">tell us in an issue</a>.</p>
   <h3>Allow the folders macOS asks about</h3>
   <p>On first launch, macOS asks about Desktop, Documents and Downloads. Allow all three: HeedGuard can only warn you about what it can read.</p>
   <h3>Check who signed your copy</h3>

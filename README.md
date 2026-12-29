@@ -42,7 +42,7 @@ The pieces to answer that exist (scanners, advisory databases, auditors), but th
 ## Install
 
 > [!NOTE]
-> HeedGuard.app has no public release yet, so the command below does not install it today. Until the first release, you can [build it from source](#build-from-source).
+> HeedGuard is in beta: it works, and it still changes often. If it is noisy or misses something, please [open an issue](https://github.com/heedguard/heedguard/issues).
 
 ```bash
 brew install --cask heedguard/tap/heedguard
