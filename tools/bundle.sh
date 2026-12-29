@@ -143,13 +143,17 @@ download() {
     --source-ref "refs/tags/v$version" --source-digest "$commit" --deny-self-hosted-runners
   ditto -x -k "$zip" "$out/ci"
 
-  # The same tag, built here from a clean clone, gives the same app.
-  git clone -q --no-checkout . "$out/src"
-  git -C "$out/src" checkout -q --detach "$commit"
-  "$out/src/tools/bundle.sh" --version "$version" --unsigned
-  python3 -I tools/sigdiff.py "$out/ci/HeedGuard.app" "$out/src/out/bundle/HeedGuard.app" ||
-    { echo "CI's build is not the one this Mac makes from v$version: not signed. Is it the same Xcode? $(xcodebuild -version | paste -sd ' ' -)" >&2; exit 1; }
-  rm -rf "$out/src"
+  # The same tag, built here from a clean clone, gives the same app. The clone
+  # is outside this folder: HeedGuard would find the detection corpus in it, if
+  # it watches this one.
+  local src
+  src="$(mktemp -d)"
+  git clone -q --no-checkout . "$src"
+  git -C "$src" checkout -q --detach "$commit"
+  "$src/tools/bundle.sh" --version "$version" --unsigned
+  python3 -I tools/sigdiff.py "$out/ci/HeedGuard.app" "$src/out/bundle/HeedGuard.app" ||
+    { echo "CI's build is not the one this Mac makes from v$version: not signed. Is it the same Xcode? $(xcodebuild -version | paste -sd ' ' -). Its build is in $src/out/bundle" >&2; exit 1; }
+  rm -rf "$src"
   ditto "$out/ci/HeedGuard.app" "$app"
 }
 
