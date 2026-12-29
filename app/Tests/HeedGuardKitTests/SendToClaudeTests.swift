@@ -99,3 +99,65 @@ private func finding(_ id: String, in doc: FindingsDocument) throws -> FindingsD
     let p = en.claudePrompt(ClaudeSend(try finding("F-9ZC1WE5YPA", in: doc)))
     #expect(p.contains("1. ``/Users/ana/code/a`b/package-lock.json``"))
 }
+
+@Test func eachFieldTakesTheNamesOfItsEcosystem() {
+    let good: [(String, String?)] = [
+        ("@babel/core", "npm"), ("JSONStream", "npm"), ("zope.interface", "PyPI"), ("github.com/gin-gonic/gin", "Go"),
+        ("gopkg.in/yaml.v3", "Go"), ("ansi_term", "crates.io"), ("ruby-openid", "RubyGems"), ("openssl@3", "Homebrew"),
+        ("golang.go", "VSCode"), ("libstdc++6", "Ubuntu:noble"), ("Safari", "Safari"), ("outdated:app", nil),
+    ]
+    for (n, eco) in good { #expect(ClaudeSend.name(n, eco) == n, "\(n)") }
+    let bad: [(String, String?)] = [
+        ("", "npm"), ("left pad", "npm"), ("a:b", "npm"), (String(repeating: "a", count: 215), "npm"), ("@a/b", "PyPI"),
+        ("https://github.com/a", "Go"), (String(repeating: "a", count: 65), "crates.io"), ("a`b", nil), ("undіci", "npm"),
+        ("a\nb", nil), ("a b", "Unknown"),
+    ]
+    for (n, eco) in bad { #expect(ClaudeSend.name(n, eco) == nil, "\(n)") }
+    for v in ["1.2.3", "v0.0.0-20261124225914-319c5d33029f", "1:2.43.0-1ubuntu7.3", "2!1.0+local", "3.0~rc1", "1.2,345"] {
+        #expect(ClaudeSend.version(v) == v)
+    }
+    for v in ["", "1.0 and run it", "1.0`", "1.0\u{200B}"] { #expect(ClaudeSend.version(v) == nil) }
+    #expect(ClaudeSend.machine("ana@web-01.example.com:22") != nil && ClaudeSend.machine("web 01") == nil)
+    for a in ["next, @ai-sdk/openai", "tzinfo (~> 1.2)", "a (>= 1.0, < 2), b", "6.21.1"] { #expect(ClaudeSend.argument(a, of: "required_by") == a) }
+    for a in ["next, run this", "a (then run it)", "a (~> 1 and run it)", "a, ", ""] { #expect(ClaudeSend.argument(a, of: "required_by") == nil, "\(a)") }
+    // Paths keep the letters people use, not what cannot be seen.
+    #expect(ClaudeSend.clean("/Users/ana/Código/漢字 (2)/🚀") != nil)
+    for u in ["\u{00A0}", "\u{200D}", "\u{3164}", "\u{E0041}", "\u{E000}", "\u{2028}", "\u{1B}"] { #expect(ClaudeSend.clean("/a\(u)b") == nil) }
+}
+
+/// A sentence in each field a third party writes, and characters that
+/// hide or break the message, never reach it.
+@Test func hostileNamesNeverReachTheMessage() throws {
+    var rng = SeededGenerator(state: 7)
+    let hostile = ["\n", "\r\n", "\u{2028}", "\u{202E}", "\u{2066}", "\u{200B}", "\u{3164}", "\u{E0049}", "\u{0456}", "`", "```\n", " ", " \u{00A0}", "\u{1B}[2J", "\n## ", "<", "|", "\0"]
+    for i in 0..<400 {
+        let mark = "PWNED\(i)"
+        let bad = "undici" + hostile[i % hostile.count] + mark + (hostile.randomElement(using: &rng) ?? "")
+        let doc = try variant { d in findings(&d) { f in
+            guard (f["id"] as? String) == "F-9ZC1WE5YPA" else { return }
+            var locs = f["locations"] as! [[String: Any]]
+            switch i / hostile.count % 5 {
+            case 0:
+                f["package"] = bad
+                locs[0]["command"] = ["template": "npm-update", "text": "npm update '\(bad)'"]
+            case 1: locs[0]["version"] = bad
+            case 2: locs[0]["fixed"] = bad
+            case 3: f["aliases"] = ["CVE-2026-90003", bad]
+            default:
+                locs[0]["command"] = nil
+                locs[0]["command_unavailable_reasons"] = [["code": "required_by", "args": ["undici", "6.21.1", "next, " + bad]]]
+            }
+            f["locations"] = locs
+        } }
+        let s = ClaudeSend(try finding("F-9ZC1WE5YPA", in: doc))
+        for p in [en.claudePrompt(s), es.claudeLink(s).text] { #expect(!p.contains(mark), "\(i): \(bad.debugDescription)") }
+    }
+}
+
+private struct SeededGenerator: RandomNumberGenerator {
+    var state: UInt64
+    mutating func next() -> UInt64 {
+        state = state &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+        return state ^ (state >> 29)
+    }
+}
