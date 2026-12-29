@@ -120,6 +120,8 @@ private struct StatusRow: View {
 struct HeaderCard<Content: View>: View {
     let symbol: String
     let tint: Color
+    /// How high the first line is, to level the symbol with it.
+    var line: CGFloat = 16
     @ViewBuilder let content: Content
     @Environment(\.colorSchemeContrast) private var contrast
     /// From the panel's edge to the card, and from there to its content,
@@ -129,11 +131,11 @@ struct HeaderCard<Content: View>: View {
     var body: some View {
         // The symbol is level with the title, however high the card is.
         HStack(alignment: .top, spacing: 8) {
-            Image(systemName: symbol).font(.title3).frame(width: 18, height: 16).foregroundStyle(tint).accessibilityHidden(true)
+            Image(systemName: symbol).font(.title3).frame(width: 18, height: line).foregroundStyle(tint).accessibilityHidden(true)
             HStack(spacing: 8) { content }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, inset).padding(.vertical, 6)
+        .padding(.horizontal, inset).padding(.vertical, line > 16 ? 4 : 6)
         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(tint.opacity(0.12)))
         .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
             .strokeBorder(tint.opacity(contrast == .increased ? 1 : 0.3), lineWidth: contrast == .increased ? 1 : 0.5))
@@ -142,7 +144,8 @@ struct HeaderCard<Content: View>: View {
 }
 
 /// A newer HeedGuard: in the system's accent colour and with an arrow, since
-/// nothing is wrong with the installed one.
+/// nothing is wrong with the installed one. One line with an icon button, like
+/// the rows above it; only what went wrong adds lines under it.
 struct NewReleaseCard: View {
     @ObservedObject var model: AppModel
     let release: NewRelease
@@ -151,42 +154,54 @@ struct NewReleaseCard: View {
 
     var body: some View {
         let line = model.text.upgrade(release, model.upgrade)
-        let can = model.canUpgrade(release)
-        HeaderCard(symbol: "arrow.up.circle.fill", tint: .accentColor) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(line.title).font(.callout.weight(.semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.8)
-                if can || model.upgrade == .running {
-                    if let why = line.detail {
-                        Text(verbatim: why).font(.caption).foregroundStyle(.secondary).lineLimit(5)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    if SelfUpgrade.offered(model.upgrade, release) { buttons(failed: line.detail != nil) }
-                } else if let c = release.command {
-                    Text(verbatim: c).font(.caption.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
-                        .lineLimit(1).minimumScaleFactor(0.8).help(c)
-                } else if let why = line.detail {
-                    Text(why).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        let running = model.upgrade == .running
+        HeaderCard(symbol: "arrow.up.circle.fill", tint: .accentColor, line: 20) {
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(spacing: 4) {
+                    Text(line.title).font(.callout.weight(.semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.8)
+                        .help(running ? line.detail ?? "" : release.command ?? "")
+                    Spacer(minLength: 4)
+                    if running { progress } else { buttons(failed: line.detail != nil) }
+                }
+                .frame(height: 20)
+                if !running, let why = line.detail {
+                    Text(verbatim: why).font(.caption).foregroundStyle(.secondary).lineLimit(5)
+                        .fixedSize(horizontal: false, vertical: true).padding(.bottom, 2)
                 }
             }
-            Spacer(minLength: 4)
-            if model.upgrade == .running {
-                if !reduceMotion { ProgressView().controlSize(.small).accessibilityHidden(true) }
-            } else if !can, let c = release.command {
-                CopyButton(model: model, text: c)
-            }
+        }
+        .contextMenu {
+            if let c = release.command { Button(L("action.copy_command")) { model.copy(c) } }
         }
     }
 
-    /// Updating waits for a scan to end: Homebrew would stop it halfway.
-    private func buttons(failed: Bool) -> some View {
-        HStack(spacing: 8) {
-            Button(failed ? L("release.upgrade_again") : L("release.upgrade")) { model.upgradeSelf(release) }
+    @ViewBuilder private var progress: some View {
+        if reduceMotion {
+            Image(systemName: "ellipsis").frame(width: 24, height: 20).foregroundStyle(.secondary).accessibilityHidden(true)
+        } else {
+            ProgressView().controlSize(.small).scaleEffect(0.8).frame(width: 24, height: 20).accessibilityHidden(true)
+        }
+    }
+
+    /// "Update"; the command to copy beside it only when that failed or when
+    /// the app cannot do it. Updating waits for a scan to end: Homebrew
+    /// would stop it halfway.
+    @ViewBuilder private func buttons(failed: Bool) -> some View {
+        let can = model.canUpgrade(release)
+        if SelfUpgrade.offered(model.upgrade, release) {
+            if failed || !can, let c = release.command { CopyButton(model: model, text: c) }
+            if can {
+                let name = failed ? L("release.upgrade_again") : L("release.upgrade")
+                Button { model.upgradeSelf(release) } label: {
+                    Image(systemName: failed ? "arrow.clockwise" : "square.and.arrow.down")
+                        .frame(width: 24, height: 20).contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .modifier(Hover(shape: .icon, pointer: model.scanning == .idle))
                 .disabled(model.scanning != .idle)
-            if let c = release.command {
-                Button(L("action.copy_command")) { model.copy(c) }.help(c)
+                .accessibilityLabel(name).help(name)
             }
         }
-        .controlSize(.small).padding(.top, 4)
     }
 }
 
