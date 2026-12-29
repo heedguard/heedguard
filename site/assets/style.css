@@ -40,7 +40,8 @@ h3 { font-size: 1.1875rem; margin: 2.25rem 0 .4rem; }
 /* One click selects the whole command: the page has no scripts to copy it. */
 .cmd { white-space: pre-wrap; overflow-wrap: anywhere; }
 .cmd code { -webkit-user-select: all; user-select: all; }
-.lede .cmd { margin-top: 1.5rem; font-size: 1.0625rem; }
+.need { margin-top: 1.5rem; }
+.lede .cmd { margin-top: .5rem; font-size: 1.0625rem; }
 .phone { display: none; margin-top: .75rem; }
 @media (hover: none) and (pointer: coarse) { .phone { display: block; } }
 .button { background: var(--brand); color: var(--on-brand); font-weight: 600; text-decoration: none; padding: .65rem 1.1rem; }
