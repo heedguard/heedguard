@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import HeedGuardKit
 
@@ -8,6 +9,13 @@ import Testing
         #expect(AdvisoryLink.url(for: "MAL-2025-20690")?.absoluteString == "https://osv.dev/vulnerability/MAL-2025-20690")
         #expect(AdvisoryLink.url(for: "ALSA-2023:7344")?.absoluteString == "https://osv.dev/vulnerability/ALSA-2023:7344")
         #expect(AdvisoryLink.url(for: "USN-6587-1") != nil)
+    }
+
+    /// The page the app links to is in this repository.
+    @Test func limitsPage() {
+        let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let path = AdvisoryLink.limits.path.replacingOccurrences(of: "/heedguard/heedguard/blob/main/", with: "")
+        #expect(FileManager.default.fileExists(atPath: repo.appendingPathComponent(path).path), "\(path)")
     }
 
     /// Untrusted data never becomes a URL that is not the template's.

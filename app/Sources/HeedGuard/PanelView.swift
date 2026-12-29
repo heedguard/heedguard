@@ -279,6 +279,7 @@ struct PanelView: View {
                 Button(L("activity.menu")) { model.windows.showActivity() }
                 Button(L("settings.menu")) { model.windows.showSettings() }
                 Divider()
+                Button(L("limits.menu")) { NSWorkspace.shared.open(AdvisoryLink.limits) }
                 Button(L("about.menu")) { model.windows.showAbout() }
                 Button(L("uninstall.menu")) { Setup.confirmUninstall(model: model) }
             } label: {
