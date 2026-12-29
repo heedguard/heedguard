@@ -6,6 +6,9 @@ import Foundation
 /// URL never carries anything else. Kinds without an official page, or
 /// identifiers HeedGuard makes up (MAL-VSM-…), get none.
 public enum AdvisoryLink {
+    /// What HeedGuard does not detect, from the "…" menu.
+    public static let limits = URL(string: "https://github.com/heedguard/heedguard/blob/main/docs/limits.md")!
+
     private static let rules: [(pattern: String, url: @Sendable (String) -> String)] = [
         (#"^CVE-[0-9]{4}-[0-9]{4,7}$"#, { "https://www.cve.org/CVERecord?id=\($0)" }),
         (#"^GHSA(-[23456789cfghjmpqrvwx]{4}){3}$"#, { "https://github.com/advisories/\($0)" }),

@@ -6263,6 +6263,23 @@
         }
       }
     },
+    "limits.menu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What HeedGuard does not detect"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que HeedGuard no detecta"
+          }
+        }
+      }
+    },
     "location.major": {
       "extractionState": "manual",
       "localizations": {
