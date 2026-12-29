@@ -356,7 +356,7 @@ struct SettingsView: View {
     }
 
     private var appVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
+        AppVersion.full(Bundle.main.infoDictionary) ?? "—"
     }
 
     private func readGeneral() async {

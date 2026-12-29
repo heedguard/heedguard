@@ -10,6 +10,8 @@
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>@VERSION@</string>
   <key>CFBundleVersion</key><string>@VERSION@</string>
+  <!-- With the pre-release suffix, which the two above do not take. -->
+  <key>HeedGuardVersion</key><string>@FULL_VERSION@</string>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleLocalizations</key><array><string>en</string><string>es</string></array>
   <key>LSApplicationCategoryType</key><string>public.app-category.developer-tools</string>

@@ -116,7 +116,7 @@ build() {
   # The build number only grows: the count of commits on main, after the ones
   # of the betas, which were built from another repo.
   build="$((1000 + $(git rev-list --count HEAD)))"
-  sed -e "s/@VERSION@/$short/" app/bundle/Info.plist.in > "$app/Contents/Info.plist"
+  sed -e "s/@VERSION@/$short/" -e "s/@FULL_VERSION@/$version/" app/bundle/Info.plist.in > "$app/Contents/Info.plist"
   plutil -replace CFBundleVersion -string "$build" "$app/Contents/Info.plist"
   cp app/bundle/dev.heedguard.agent.plist "$app/Contents/Library/LaunchAgents/"
   cp app/icon/AppIcon.icns "$app/Contents/Resources/"   # rendered by tools/icon.sh
@@ -181,6 +181,7 @@ for bin in "$app" "$app/Contents/MacOS/heedguard"; do
   [[ "$info" == *"TeamIdentifier=$team"* ]] || { echo "$bin signed by another team" >&2; exit 1; }
 done
 [[ "$("$app/Contents/MacOS/heedguard" version)" == "heedguard $version" ]] || { echo "the engine reports another version" >&2; exit 1; }
+[[ "$(plutil -extract HeedGuardVersion raw "$app/Contents/Info.plist")" == "$version" ]] || { echo "the app reports another version" >&2; exit 1; }
 # Signing changed nothing else.
 python3 -I tools/sigdiff.py "$app" "$out/ci/HeedGuard.app"
 

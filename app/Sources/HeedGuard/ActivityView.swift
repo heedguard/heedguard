@@ -26,11 +26,12 @@ final class Windows {
         show(settings)
     }
 
-    /// macOS's own About panel: icon, name, version, build and copyright come
-    /// from Info.plist. The link opens the licenses of what the engine
+    /// macOS's own About panel: icon, name, build and copyright come from
+    /// Info.plist, and so does the version, with its beta suffix. The link opens the licenses of what the engine
     /// includes, which tools/bundle.sh writes; outside a bundle there is none.
     func showAbout() {
         var options: [NSApplication.AboutPanelOptionKey: Any] = [:]
+        if let v = AppVersion.full(Bundle.main.infoDictionary) { options[.applicationVersion] = v }
         if let licenses = Bundle.main.url(forResource: "ThirdPartyLicenses", withExtension: "txt") {
             let centred = NSMutableParagraphStyle()
             centred.alignment = .center
