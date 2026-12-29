@@ -44,11 +44,13 @@ The pieces to answer that exist (scanners, advisory databases, auditors), but th
 > [!NOTE]
 > HeedGuard is in beta: it works, and it still changes often. If it is noisy or misses something, please [open an issue](https://github.com/heedguard/heedguard/issues).
 
+You need [Homebrew](https://brew.sh) and macOS 13 Ventura or later, on Apple silicon or Intel. If you do not have Homebrew, install it first. Then, in Terminal:
+
 ```bash
 brew install --cask heedguard/tap/heedguard
 ```
 
-This installs **HeedGuard.app** and links the `heedguard` command-line tool into your `PATH`. Requires macOS 13 Ventura or later, on Apple silicon or Intel.
+This installs **HeedGuard.app** and links the `heedguard` command-line tool into your `PATH`.
 
 On first launch, HeedGuard shows what it will read and asks before it starts.
 
