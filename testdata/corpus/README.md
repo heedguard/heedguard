@@ -7,8 +7,7 @@ Known vulnerable packages in every lockfile format the engine reads. `internal/c
 | `npm/lock` | package-lock v3: a direct dependency, a transitive one, a development prerelease |
 | `npm/boundary` | versions equal to a `fixed` event, the prerelease that fixes a prerelease range, a withdrawn record |
 | `npm/pnpm`, `npm/yarn`, `npm/bun` | the other npm lockfiles; two versions of one package in one `yarn.lock`; in `bun`, a hijacked release that is malicious by GitHub's mark, without a `MAL-` record |
-| `npm/malicious` | a `MAL-` record, transitive, and the hijacked release that brings it in |
-| `npm/malicious-script`, `npm/malicious-plain` | the same malicious package installed, with and without an install script: `node_modules` holds only its `package.json`, whose script is `true`. In `npm/malicious` it is not installed, so the engine says that only the lockfile names it |
+| `npm/malicious` | a `MAL-` record, transitive, and the hijacked release that brings it in. It is not installed, so the engine says that only the lockfile names it; the tests install it in a temporary folder, because a copy in a `node_modules` of this repo would count as real for whoever scans the clone |
 | `npm/script-*` | a made-up package per npm lockfile format that brings an install script: marked by the lockfile (`npm`, `pnpm8`), or in the installed copy (`pnpm`, `yarn`, `bun`). In `none` it has no script, and in `blocked` pnpm noted that it did not run it. Published a day ago, the first ones are a Warning |
 | `pypi/*` | `requirements.txt`, poetry, uv, Pipfile.lock and an installed `site-packages`; PEP 503 names and PEP 440 prereleases |
 | `go/go.mod` | pseudo-versions, `+incompatible`, `last_affected`, a range with no fix |

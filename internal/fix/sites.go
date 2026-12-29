@@ -19,6 +19,9 @@ type Item struct {
 	Finding string // finding ID
 	Loc     Location
 	Plan    Plan
+	// TestData: a test input for its finding. The site's command leaves
+	// it out: updating it would break the project's tests.
+	TestData bool
 	// Repo is the root of the innermost repo holding the lockfile, from
 	// the walk; "" outside a repo.
 	Repo string
@@ -35,7 +38,8 @@ type Item struct {
 // the same template in the same folder becomes one command with every
 // package (the highest fixed version when two findings ask for different
 // ones), and different ones are chained with " && ". Text to paste in a
-// file (a requirements line, a resolutions block) stays per location.
+// file (a requirements line, a resolutions block) stays per location, and
+// so does the command of test data.
 func Sites(items []Item, repos []walk.Repo, machine string, now time.Time) ([]contract.Site, []string) {
 	byRoot := map[string]walk.Repo{}
 	for _, r := range repos {
@@ -69,7 +73,7 @@ func Sites(items []Item, repos []walk.Repo, machine string, now time.Time) ([]co
 		}
 		ids[i] = s.ID
 		sh := it.Plan.sh
-		if sh == nil {
+		if sh == nil || it.TestData {
 			continue
 		}
 		a.fixes[it.Finding] = true

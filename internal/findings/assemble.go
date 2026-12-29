@@ -59,11 +59,12 @@ func testData(locs []Located, strict bool) bool {
 	for _, l := range locs {
 		least = min(least, l.TestData)
 	}
-	return least.counts(strict)
+	return least.Counts(strict)
 }
 
-// counts reports whether a location is test data for its finding.
-func (t TestData) counts(strict bool) bool {
+// Counts reports whether a location is test data for its finding; strict is
+// for a malicious package or a KEV advisory.
+func (t TestData) Counts(strict bool) bool {
 	return t == MarkedTestData || t == AutoTestData && !strict
 }
 
@@ -139,7 +140,7 @@ func Assemble(m match.Match, locs []Located, kev map[string]advisories.KEVEntry,
 	// The real locations go first, then what is still installed: they are
 	// the ones to fix.
 	for i, l := range locs {
-		f.Locations[i].TestData = l.TestData.counts(strict)
+		f.Locations[i].TestData = l.TestData.Counts(strict)
 	}
 	slices.SortStableFunc(f.Locations, func(a, b contract.Location) int {
 		switch {

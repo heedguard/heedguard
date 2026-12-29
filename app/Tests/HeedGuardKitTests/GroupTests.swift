@@ -267,3 +267,22 @@ private func serverRows(_ doc: FindingsDocument) -> [Row] {
     #expect(first.notified.count == 2)
     #expect(UrgentNotes.plan(doc, notified: first.notified, text: en).notes.isEmpty)
 }
+
+/// A site's command leaves out its test data, so those rows are no group.
+@Test func testDataIsNoGroup() throws {
+    let doc = try variant { d in
+        var list = d["findings"] as! [[String: Any]]
+        let i = list.firstIndex { $0["id"] as? String == "F-9ZC1WE5YPA" }!
+        var loc = (list[i]["locations"] as! [[String: Any]]).first { $0["site"] as? String == "s1" }!
+        loc["test_data"] = true
+        list[i]["locations"] = [loc]
+        list[i]["level_reasons"] = ["high", "test_data"]
+        var other = list[i]
+        other["id"] = "F-9ZC1WE5YPB"
+        list.append(other)
+        d["findings"] = list
+    }
+    let rows = Panel(doc, now: fixtureNow).machines[0].testData
+    #expect(rows.count == 2)
+    #expect(SiteGroup.items(rows, sites: doc.sites, list: "test_data").count == 2)
+}

@@ -834,6 +834,7 @@ func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed ma
 	// By file: it looks at the disk, and a lockfile has many findings.
 	testFiles := map[[2]string]findings.TestData{}
 	for mi, m := range res.Matches {
+		strict := m.Malicious || level.KEV(m.Records, kev) != nil
 		for li, l := range m.Locations {
 			loc := fix.Location{Ecosystem: m.Ecosystem, Name: m.Package, Version: l.Version, Path: l.Path, Machine: l.Machine,
 				Entry: depscope.Entry{Name: m.Package, Version: l.Version, Relation: l.Relation, Scope: l.Scope}}
@@ -849,6 +850,7 @@ func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed ma
 					testFiles[file] = testDataOf(p, testData)
 				}
 				tests[ref{mi, li}] = testFiles[file]
+				it.TestData = testFiles[file].Counts(strict)
 				it.Repo, it.ModTime = p.Repo, p.ModTime
 				if m.Malicious {
 					install[ref{mi, li}] = installOf(p)

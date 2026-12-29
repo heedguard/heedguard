@@ -25,7 +25,10 @@ public struct SiteGroup: Sendable, Identifiable, Equatable {
 
     static func covered(_ r: Row) -> Bool { r.findings.flatMap { $0.places(on: r.machine) }.allSatisfy(hasShell) }
 
-    private static func hasShell(_ l: FindingsDocument.Location) -> Bool { l.command != nil && l.command?.paste != true }
+    /// The engine leaves test data out of a site's command.
+    private static func hasShell(_ l: FindingsDocument.Location) -> Bool {
+        l.command != nil && l.command?.paste != true && l.testData != true
+    }
 
     public var machine: String { site.machine }
     public var level: FindingsDocument.Level { rows.map(\.level).min() ?? .info }
