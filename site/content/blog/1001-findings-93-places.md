@@ -53,7 +53,7 @@ With the worktrees out, 80% of the places where a vulnerable package appeared in
 - **A worktree counts as part of its repo.**
 - **Quiet repos stay folded.** They are still checked, but they do not change the icon.
 - **The first scan is the starting point.** What was already there is in the list, and only what comes later changes the icon. Urgent findings are the exception: they always count.
-- **Only urgent findings send a notification**, once each: a vulnerability known to be exploited, or a malicious package.
+- **Only urgent findings send a notification**, once each: a vulnerability known to be exploited, a critical one in something exposed to the network, or a malicious package.
 
 Nothing is hidden to make the number look better. The whole list is there when you want it.
 
@@ -77,4 +77,4 @@ And this lists the worktrees of a repo, in case an agent left some behind:
 git worktree list
 ```
 
-HeedGuard is [open source](https://github.com/heedguard/heedguard) and only reads: the commands are always yours to run. It has no public release yet, but you can [build it from source](https://github.com/heedguard/heedguard#build-from-source). What it cannot see is in [its limits](https://github.com/heedguard/heedguard/blob/main/docs/limits.md).
+HeedGuard is [open source](https://github.com/heedguard/heedguard) and only reads: the commands are always yours to run. You can [install it with Homebrew](https://github.com/heedguard/heedguard#install). What it cannot see is in [its limits](https://github.com/heedguard/heedguard/blob/main/docs/limits.md).

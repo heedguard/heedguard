@@ -16,6 +16,7 @@ from urllib.parse import unquote, urlsplit
 
 POLICY = ("default-src 'none'; style-src 'self'; img-src 'self'; "
           "base-uri 'none'; form-action 'none'")
+SITE = "https://heedguard.com/"
 # Links that load something, unlike rel="canonical".
 LOADS = {"stylesheet", "icon", "preload", "prefetch", "preconnect", "dns-prefetch", "modulepreload", "manifest"}
 FORBIDDEN = {"script", "iframe", "object", "embed", "form", "base", "style"}
@@ -26,6 +27,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.ids, self.links, self.files, self.found = set(), [], [], []
+        self.cards = []
         self.policy = False
 
     def handle_starttag(self, tag, attrs):
@@ -39,6 +41,8 @@ class Page(HTMLParser):
             self.policy = a.get("content") == POLICY
         elif tag == "meta" and "http-equiv" in a:
             self.found.append(f"<meta http-equiv={a['http-equiv']}> is not allowed")
+        if tag == "meta" and a.get("property") == "og:image":
+            self.cards.append(a.get("content", ""))
         loads = [a["src"]] if "src" in a else []
         loads += [s.split()[0] for s in a.get("srcset", "").split(",") if s.strip()]
         if tag == "link" and LOADS & set(a.get("rel", "").lower().split()):
@@ -85,6 +89,9 @@ def check(root):
             u = urlsplit(url)
             if u.scheme or u.netloc or not local(root, name, url):
                 bad.append(f"{url}: loaded, but it is not a file of the site")
+        for url in page.cards:
+            if not url.startswith(SITE) or not local(root, name, url):
+                bad.append(f"{url}: the link preview's image is not a file of the site")
         for url in page.links:
             u = urlsplit(url)
             if u.scheme or u.netloc:
