@@ -269,6 +269,6 @@ HeedGuard stands on the work of [OSV](https://osv.dev) and [OSV-SCALIBR](https:/
 
 ## License
 
-[Apache-2.0](LICENSE) © Sergio García Mondaray
+[Apache-2.0](LICENSE) © The HeedGuard Authors
 
 The license covers the code, not the name or the icon: a fork needs its own. [TRADEMARKS.md](TRADEMARKS.md) says what you can do without asking.

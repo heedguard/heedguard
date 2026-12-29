@@ -24,6 +24,6 @@
   <key>NSDownloadsFolderUsageDescription</key><string>The lockfiles of your repos in this folder are read.</string>
   <key>NSRemovableVolumesUsageDescription</key><string>The lockfiles of your repos in this folder are read.</string>
   <key>NSNetworkVolumesUsageDescription</key><string>The lockfiles of your repos in this folder are read.</string>
-  <key>NSHumanReadableCopyright</key><string>Copyright 2026 Sergio García Mondaray. Apache-2.0.</string>
+  <key>NSHumanReadableCopyright</key><string>Copyright 2026 The HeedGuard Authors. Apache-2.0.</string>
 </dict>
 </plist>
