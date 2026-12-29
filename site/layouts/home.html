@@ -1,7 +1,7 @@
 {{ define "main" }}
 <section class="hero wrap">
-  <h1>Few alerts.<br>All worth heeding.</h1>
   <div class="lede">
+    <h1>Few alerts.<br>All worth heeding.</h1>
     <p>You and your AI agents install more than you remember. HeedGuard is a menu bar app for developers that keeps track of it, on your Mac and on the Linux servers you add. It tells you only about the published vulnerabilities that affect you, with the command to fix them when there is one.</p>
     <p class="small need">With <a href="https://brew.sh">Homebrew</a> installed, run this in Terminal:</p>
     <pre class="cmd"><code>brew install --cask heedguard/tap/heedguard</code></pre>
@@ -9,9 +9,15 @@
     <p class="small">Free and open source, in beta, for macOS 13 or later. No account, no telemetry, no root. What you have installed stays on your Mac.</p>
     <p class="small phone">On your phone? HeedGuard runs on a Mac: send yourself this page, or <a href="{{ site.Params.repo }}">star it on GitHub</a> to find it later.</p>
   </div>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/img/panel-dark.webp">
+    <img src="/img/panel-light.webp" width="406" height="723" alt="The HeedGuard panel: two urgent findings and one warning, grouped by this Mac and each server, with the command that fixes them.">
+  </picture>
 </section>
 
-<figure class="ledger wrap" aria-labelledby="ledger-caption">
+<section class="wrap">
+  <h2>Five advisories, one alert</h2>
+  <p class="intro">The other four stay in the activity log, so you can check why you were not told. The identifiers and versions are examples.</p>
   <ul class="ruled" role="list" aria-label="Ruled out">
     <li><code>openssl 3.0.15</code><span><code>CVE-2026-90002</code> affects versions before 3.0.15</span><b>Not affected</b></li>
     <li><code>git 2.52.0</code><span><code>CVE-2026-90044</code> affects versions before 2.50.1</span><b>Not affected</b></li>
@@ -25,30 +31,23 @@
     <li><code>golang.org/x/net 0.49.0</code><span><code>CVE-2026-90058</code> affects versions before 0.45.0</span><b>Not affected</b></li>
     <li><code>node 24.12.0</code><span><code>CVE-2026-90063</code> affects versions before 24.11.1</span><b>Not affected</b></li>
   </ul>
-  <figcaption id="ledger-caption">Five advisories, one alert. The other four stay in the activity log, so you can check why you were not told. The identifiers and versions are examples.</figcaption>
-</figure>
+</section>
 
-<section class="panel wrap">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="/img/panel-dark.webp">
-    <img src="/img/panel-light.webp" width="406" height="723" loading="lazy" decoding="async" alt="The HeedGuard panel: two urgent findings and one warning, grouped by this Mac and each server, with the command that fixes them.">
-  </picture>
-  <div>
-    <h2>It lives in the menu bar and stays quiet</h2>
-    <p>Your Mac is scanned once a day, what you install in between is checked within minutes, and new advisories arrive every few hours. No project to register. The icon changes shape when something needs you:</p>
-    <dl class="states">
-      <div><dt><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v2H4v10h3v2H2zM16 2h-5v2h3v10h-3v2h5z"/></svg>Nothing pending</dt><dd>The panel says when it last looked, and at how much.</dd></div>
-      <div><dt><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v2H4v10h3v2H2zM16 2h-5v2h3v10h-3v2h5z"/><circle cx="9" cy="9" r="2.5"/></svg>Warnings</dt><dd>To look at when you have time.</dd></div>
-      <div><dt><svg viewBox="0 0 18 18" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h14v14H2zM8 4.5h2v6H8zM8 12h2v2H8z"/></svg>Urgent</dt><dd>A vulnerability being exploited, a critical one in something exposed to the network, or a malicious package. The only level that sends a notification, once.</dd></div>
-    </dl>
-    <p>A finding counts as fixed only when a later scan sees the new version.</p>
-  </div>
+<section class="wrap">
+  <h2>It lives in the menu bar and stays quiet</h2>
+  <p class="intro">Your Mac is scanned once a day, what you install in between is checked within minutes, and new advisories arrive every few hours. No project to register. The icon changes shape when something needs you:</p>
+  <dl class="states three">
+    <div><dt><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v2H4v10h3v2H2zM16 2h-5v2h3v10h-3v2h5z"/></svg>Nothing pending</dt><dd>The panel says when it last looked, and at how much.</dd></div>
+    <div><dt><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v2H4v10h3v2H2zM16 2h-5v2h3v10h-3v2h5z"/><circle cx="9" cy="9" r="2.5"/></svg>Warnings</dt><dd>To look at when you have time.</dd></div>
+    <div><dt><svg viewBox="0 0 18 18" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h14v14H2zM8 4.5h2v6H8zM8 12h2v2H8z"/></svg>Urgent</dt><dd>A vulnerability being exploited, a critical one in something exposed to the network, or a malicious package. The only level that sends a notification, once.</dd></div>
+  </dl>
+  <p>A finding counts as fixed only when a later scan sees the new version.</p>
 </section>
 
 <section class="wrap" id="why">
   <h2>If you already use osv-scanner, Trivy or npm audit</h2>
-  <p>Keep them. They are excellent when you run them on a project or an image, and HeedGuard relies on much of the same public data. What it adds is the part you would have to remember:</p>
-  <ul role="list">
+  <p class="intro">Keep them. They are excellent when you run them on a project or an image, and HeedGuard relies on much of the same public data. What it adds is the part you would have to remember:</p>
+  <ul class="three" role="list">
     <li><b>It keeps looking.</b> Your whole Mac and your servers, without being asked.</li>
     <li><b>It keeps the list short.</b> One line per place to fix, not one per advisory, and what you ship apart from what you only test with.</li>
     <li><b>It shows its work.</b> What it ruled out, and why, stays in Activity.</li>
