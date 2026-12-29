@@ -342,7 +342,7 @@ struct SettingsView: View {
             LabeledContent(L("settings.app_version"), value: appVersion)
             LabeledContent(L("settings.engine_version"), value: engineVersion ?? "—")
             Text(L("settings.notifications")).font(.headline)
-            // One neutral line, no button and no reminder.
+            // One neutral line: the panel has the note with the button.
             Text(notificationsDenied ? L("settings.notifications_denied") : L("settings.notifications_on"))
                 .fixedSize(horizontal: false, vertical: true)
             Text(L("settings.welcome")).font(.headline)

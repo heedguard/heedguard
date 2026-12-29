@@ -118,6 +118,7 @@ final class AppModel: ObservableObject {
             problem = L("panel.unreadable", String(describing: error))
         }
         panel = Panel(document, now: now)
+        if document != nil { setup.checkFolders(document) }
     }
 
     private var unreadablePrefix: String { L("panel.unreadable", "") }

@@ -70,7 +70,7 @@ Packages installed with the system's package manager, read over SSH without root
 |---|---|---|
 | `no_source` | There are no advisories to match it with | Nothing: it is a limit of HeedGuard |
 | `not_downloaded` | Its advisories are not on this Mac yet | `heedguard update` |
-| `not_permitted` | macOS did not let HeedGuard read the folder | Allow it in System Settings › Privacy & Security › Files and Folders |
+| `not_permitted` | macOS did not let HeedGuard read the folder | Allow it in System Settings › Privacy & Security › Files and Folders, and scan again |
 | `missing` | A folder you added is not there, such as one on a disconnected disk | Connect the disk, or remove the folder |
 | `cloud_only` | The file is only in iCloud. Reading it would download it | Download it in Finder |
 | `unreadable` | The system gave another error | Check the disk or the server |
