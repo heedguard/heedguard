@@ -97,13 +97,15 @@ public struct ActivityRun: Sendable, Identifiable, Equatable {
     public let at: Date
     public let lines: [ActivityLine]
 
-    public enum Kind: Sendable { case scan, advisories, decision, settings, other }
+    public enum Kind: Sendable { case scan, changes, advisories, decision, settings, other }
 
     /// What ran: a scan wins over an update (a scheduled run that did both
-    /// is a scan with the new advisories in it).
+    /// is a scan with the new advisories in it), and so does reading only
+    /// what changed.
     public var kind: Kind {
         let types = Set(lines.map(\.type))
-        if types.contains("scan") || types.contains("reread") { return .scan }
+        if types.contains("scan") { return .scan }
+        if types.contains("reread") { return .changes }
         if types.contains("update") || types.contains("match") { return .advisories }
         if types.contains("decision") { return .decision }
         if types.contains("config") { return .settings }

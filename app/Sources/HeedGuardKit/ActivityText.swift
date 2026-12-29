@@ -43,6 +43,7 @@ extension PanelText {
         let k: String
         switch r.kind {
         case .scan: k = l("activity.kind.scan")
+        case .changes: k = l("activity.kind.changes")
         case .advisories: k = l("activity.kind.advisories")
         case .decision: k = l("activity.kind.decision")
         case .settings: k = l("activity.kind.settings")
@@ -89,6 +90,7 @@ extension PanelText {
                 return m.status == "ok" ? "\(name) · " + l("count.packages", m.packages)
                     : "\(name) · " + l("activity.machine_not_read", word("activity.status", m.status))
             }
+            if r.kind == .changes { lines.append(l("activity.only_changes")) }
             if let c = r.changes {
                 for (key, ch) in [("activity.installed", c.installed), ("activity.updated_packages", c.updated),
                                   ("activity.removed", c.removed)] where ch.count > 0 {

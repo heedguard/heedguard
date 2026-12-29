@@ -285,6 +285,12 @@ struct SettingsView: View {
             }))
             .disabled(busy || model.engine == nil)
             Text(L("settings.watch_note")).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            Picker(L("settings.recent"), selection: Binding(get: { config.recentDays }, set: { v in set(.recentDays, String(v)) })) {
+                ForEach(Frequency.recentOptions(current: config.recentDays), id: \.self) { n in Text(t.recentDays(n)).tag(n) }
+            }
+            .fixedSize()
+            .disabled(busy || model.engine == nil)
+            Text(L("settings.recent_note")).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             Toggle(L("settings.app_versions"), isOn: Binding(get: { config.appVersions }, set: { v in
                 set(.appVersions, v ? "true" : "false")
             }))

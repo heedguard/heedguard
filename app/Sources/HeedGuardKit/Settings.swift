@@ -40,7 +40,10 @@ public struct EngineConfig: Decodable, Sendable, Equatable {
         public let appVersions: Bool?
         public let allCVEs: Bool?
         public let ownVersion: Bool?
-        enum CodingKeys: String, CodingKey { case appVersions = "app_versions", allCVEs = "all_cves", ownVersion = "own_version" }
+        public let recentDays: Int?
+        enum CodingKeys: String, CodingKey {
+            case appVersions = "app_versions", allCVEs = "all_cves", ownVersion = "own_version", recentDays = "recent_days"
+        }
     }
 
     /// Folders outside home walked too; home is walked by default.
@@ -96,6 +99,9 @@ public struct EngineConfig: Decodable, Sendable, Equatable {
 
     /// HeedGuard's own version is checked unless the key says otherwise.
     public var ownVersion: Bool { checks?.ownVersion ?? true }
+
+    /// For how many days a version counts as just published; 0 is off.
+    public var recentDays: Int { checks?.recentDays ?? 7 }
 }
 
 extension EnginePaths {
@@ -142,6 +148,12 @@ public enum Frequency {
     public static let advisoriesOnPower: [TimeInterval] = [3600, 2 * 3600, 6 * 3600]
     public static let advisoriesOnBattery: [TimeInterval] = [2 * 3600, 6 * 3600, 12 * 3600]
     public static let scan: [TimeInterval] = [12 * 3600, 24 * 3600, 72 * 3600]
+    /// Days a version is pointed out as just published; 0 is off.
+    public static let recentDays = [0, 3, 7, 14]
+
+    public static func recentOptions(current: Int) -> [Int] {
+        recentDays.contains(current) ? recentDays : (recentDays + [current]).sorted()
+    }
 
     public static func options(_ fixed: [TimeInterval], current: String) -> [TimeInterval] {
         guard let c = goDuration(current), !fixed.contains(c) else { return fixed }
@@ -158,6 +170,9 @@ public enum Frequency {
 }
 
 extension PanelText {
+    /// "point out for 7 days", or that it is off.
+    public func recentDays(_ n: Int) -> String { n == 0 ? l("settings.recent_off") : l("settings.recent_days", n) }
+
     /// "every 2 h", "cada 2 h".
     public func every(_ t: TimeInterval) -> String {
         let f = DateComponentsFormatter()
