@@ -771,6 +771,23 @@
         }
       }
     },
+    "activity.kind.changes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambios"
+          }
+        }
+      }
+    },
     "activity.kind.decision": {
       "extractionState": "manual",
       "localizations": {
@@ -954,6 +971,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nada registrado"
+          }
+        }
+      }
+    },
+    "activity.only_changes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only what had changed was read"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se leyó lo que había cambiado"
           }
         }
       }
@@ -8885,6 +8919,23 @@
         }
       }
     },
+    "setting.checks.recent_days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Just-published versions"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versiones recién publicadas"
+          }
+        }
+      }
+    },
     "setting.schedule.advisories_on_battery": {
       "extractionState": "manual",
       "localizations": {
@@ -9646,6 +9697,98 @@
           "stringUnit": {
             "state": "translated",
             "value": "También avisa si se retira la versión que tienes. Descarga la lista de versiones, sin decir cuál tienes."
+          }
+        }
+      }
+    },
+    "settings.recent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Just-published versions"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versiones recién publicadas"
+          }
+        }
+      }
+    },
+    "settings.recent_days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "point out for %lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "point out for %lld days"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "señalar durante %lld día"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "señalar durante %lld días"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "settings.recent_note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most hijacked versions are found within days, so a new one is worth a second look. With an install script it is a warning; otherwise it is only informational. The dates come from this Mac and from public lists: no one is asked about your packages."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mayoría de las versiones secuestradas se descubren en pocos días, así que conviene mirar dos veces una nueva. Si trae un script de instalación es un aviso; si no, solo informa. Las fechas salen de este Mac y de listas públicas: no se pregunta a nadie por tus paquetes."
+          }
+        }
+      }
+    },
+    "settings.recent_off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "do not point out"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no señalar"
           }
         }
       }

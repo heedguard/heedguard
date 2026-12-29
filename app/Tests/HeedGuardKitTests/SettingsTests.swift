@@ -17,7 +17,8 @@ import Testing
     #expect(c.watchedFolders == [.init(path: "/Volumes/Datos/code", exclude: ["fixtures"])])
     #expect(c.excludedFolders == ["/Users/ana/Downloads/datasets"])
     #expect(c.servers.map(\.alias) == ["web-01", "staging-02"])
-    #expect(c.schedule.scan == "24h" && c.sendToClaude.target == "desktop" && !c.triage.enabled && c.appVersions && c.allCVEs && c.ownVersion && c.watch)
+    #expect(c.schedule.scan == "24h" && c.sendToClaude.target == "desktop" && !c.triage.enabled && c.appVersions && c.allCVEs && c.ownVersion && c.watch && c.recentDays == 7)
+    #expect(EngineConfig.defaults.recentDays == 7)
 }
 
 @Test func refusesAConfigOfAnotherKind() throws {
@@ -43,6 +44,14 @@ import Testing
     #expect(Frequency.value(7200) == "2h" && Frequency.value(5400) == "90m")
     #expect(es.every(7200) == "cada 2 h")
     #expect(en.every(86400).hasPrefix("every 1"))
+}
+
+@Test func recentDaysKeepAValueSetFromTheTerminal() throws {
+    #expect(Frequency.recentOptions(current: 7) == [0, 3, 7, 14])
+    #expect(Frequency.recentOptions(current: 5) == [0, 3, 5, 7, 14])
+    #expect(es.recentDays(0) == "no señalar" && es.recentDays(1) == "señalar durante 1 día" && en.recentDays(7) == "point out for 7 days")
+    let engine = Engine(executable: URL(fileURLWithPath: "/Applications/HeedGuard.app/Contents/MacOS/heedguard"))
+    #expect(try engine.setConfig(.recentDays, "0").arguments == ["config", "set", "checks.recent_days", "0"])
 }
 
 @Test func excludeInvocations() throws {

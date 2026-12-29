@@ -14,7 +14,7 @@ private func runs() throws -> [ActivityRun] {
 @Test func runsAreGroupedNewestFirst() throws {
     let r = try runs()
     #expect(r.map(\.id) == ["R-20261209T100500Z", "R-20261209T100230Z", "R-20261209T093041Z", "R-20261209T091400Z", "R-20261209T082000Z"])
-    #expect(r.map(\.kind) == [.settings, .decision, .scan, .advisories, .scan])
+    #expect(r.map(\.kind) == [.settings, .decision, .scan, .advisories, .changes])
     // The identity line written a second later belongs to its scan.
     #expect(r[2].lines.contains { $0.type == "identity" })
 }
@@ -28,7 +28,6 @@ private func runs() throws -> [ActivityRun] {
     #expect(es.summary(r[1]) == "1 decisión")
     // Some paths read again: no machines, only what changed.
     #expect(es.summary(r[4]) == "1 instalado, 0 actualizados, 0 eliminados")
-    #expect(es.kind(r[4]) == "Escaneo")
     #expect(es.summary(r[0]) == "1 ajuste cambiado")
 }
 
@@ -43,7 +42,10 @@ private func runs() throws -> [ActivityRun] {
     #expect(scan[0].lines == ["Este Mac · 2203 paquetes", "web-01 · no se leyó entera (lectura parcial)", "1 instalado: npm colrs-term 2.1.4"])
     // The machine's own error says why; it is not counted twice.
     #expect(scan.last?.lines == ["web-01 · sshd_effective_config: requires root"])
-    #expect(es.sections(r[4])[0].lines == ["1 instalado: npm left-pad 1.3.0"])
+    // Reading what changed is not a scan, and says so.
+    #expect(r[2].kind == .scan && r[4].kind == .changes)
+    #expect(es.kind(r[4]) == "Cambios" && en.kind(r[4]) == "Changes")
+    #expect(es.sections(r[4])[0].lines == ["Solo se leyó lo que había cambiado", "1 instalado: npm left-pad 1.3.0"])
     #expect(es.sections(r[1])[0].lines == ["D-6CV3RM0XKP · silenciado · creada · F-9ZC1WE5YPA"])
     #expect(es.sections(r[0])[0].lines == ["Carpetas vigiladas"])
 }
