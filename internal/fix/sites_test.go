@@ -201,3 +201,26 @@ func TestCargoSiteMergesVersions(t *testing.T) {
 		t.Errorf("%+v", sites)
 	}
 }
+
+// A repo's command leaves out its test data; a repo with nothing else has
+// none.
+func TestSitesLeaveOutTestData(t *testing.T) {
+	item := func(repo, dir string, test bool) Item {
+		loc := Location{Ecosystem: "crates.io", Name: "openssl", Version: "0.10.54", Source: "cargo-lockfile", Format: "cargo",
+			Path: dir + "/Cargo.lock", Entry: depscope.Entry{Relation: depscope.Direct}}
+		return Item{Finding: "F-" + dir, Loc: loc, Repo: repo, TestData: test,
+			Plan: For([]*advisories.Record{record("R", "crates.io", "openssl", intro("0"), fixed("0.10.55"))}, loc)}
+	}
+	items := []Item{item("/code/x", "/code/x/testdata/a", true), item("/code/x", "/code/x", false), item("/code/y", "/code/y/testdata", true)}
+	sites, ids := Sites(items, []walk.Repo{{Root: "/code/x"}, {Root: "/code/y"}}, "local", time.Now())
+	if len(sites) != 2 || ids[0] != ids[1] || ids[0] == ids[2] {
+		t.Fatalf("%+v %v", sites, ids)
+	}
+	want := `cd -- '/code/x' && cargo update -p 'openssl@0.10.54' --precise '0.10.55'`
+	if c := sites[0].Command; c == nil || c.Text != want || c.Fixes != 1 {
+		t.Errorf("x: %+v", c)
+	}
+	if sites[1].Command != nil {
+		t.Errorf("y: %+v", sites[1].Command)
+	}
+}

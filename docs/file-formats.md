@@ -96,7 +96,7 @@ Engine text the app shows without a code, and why:
 | Errors in Activity, with their source | A technical record, to search for and paste in an issue |
 | The last line of a failed command (a scan, a mute, a setting) | The app checks what it sends; what is left is unexpected, and says the same as the terminal |
 
-**Site.** `id` (stable within the file), `machine`, `kind` (`repo`, `global`, `formula`, `cask`, `app`, `system`, `server`: one per server, with `name` its alias and `path` its package database), `path`, `name`, `active` (repos only: activity in the last 90 days), `worktrees` (linked worktrees grouped into this repo), `muted_until` (when the whole repo is muted) and `command`, when one command fixes several findings at once (`template`, `text`, `fixes`: how many).
+**Site.** `id` (stable within the file), `machine`, `kind` (`repo`, `global`, `formula`, `cask`, `app`, `system`, `server`: one per server, with `name` its alias and `path` its package database), `path`, `name`, `active` (repos only: activity in the last 90 days), `worktrees` (linked worktrees grouped into this repo), `muted_until` (when the whole repo is muted) and `command`, when one command fixes several findings at once (`template`, `text`, `fixes`: how many); it leaves out the locations with `test_data`.
 
 **Finding.**
 

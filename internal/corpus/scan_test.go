@@ -3,6 +3,7 @@ package corpus
 import (
 	"encoding/json"
 	"maps"
+	"os"
 	"path/filepath"
 	"slices"
 	"sort"
@@ -18,6 +19,82 @@ import (
 	"github.com/heedguard/heedguard/internal/status"
 	"github.com/heedguard/heedguard/internal/store"
 )
+
+// The malicious package installed, with and without an install script, next
+// to the corpus's lockfile. The copies are made here: in the repo they would
+// be real findings for whoever scans the clone, test data or not.
+func TestInstalledMalicious(t *testing.T) {
+	cache, dir := corpusCache(t), t.TempDir()
+	st, err := store.New(store.Paths{Data: filepath.Join(dir, "data"), Config: filepath.Join(dir, "data"), Cache: cache})
+	if err != nil {
+		t.Fatal(err)
+	}
+	lock, err := os.ReadFile(filepath.Join(corpusDir, "npm", "malicious", "package-lock.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	projects := filepath.Join(dir, "projects")
+	for name, scripts := range map[string]string{"plain": "", "script": `, "scripts": {"postinstall": "true"}`} {
+		pkg := filepath.Join(projects, name, "node_modules", "flatmap-stream")
+		if err := os.MkdirAll(pkg, 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(projects, name, "package-lock.json"), lock, 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(pkg, "package.json"), []byte(`{"name": "flatmap-stream", "version": "0.1.1"`+scripts+`}`), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	root, _ := filepath.Abs(corpusDir)
+	cfg := config.Default()
+	npm := filepath.Join(root, "npm")
+	cfg.WatchedFolders = []contract.WatchedFolder{{Path: projects}, {Path: npm}}
+	// Marked by the user, and still real where it is installed.
+	cfg.TestData = []string{projects, npm}
+	if err := st.Lock(); err != nil {
+		t.Fatal(err)
+	}
+	err = config.Save(st, cfg)
+	st.Unlock()
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Now().UTC().Truncate(time.Second)
+	in := engine.Collect(corpusEnv(t, root), cfg, "test", now)
+	rep, err := engine.Evaluate(st, openDB(t, cache), &in, engine.Options{EngineVersion: "test", Run: "r", Now: now, Full: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	install := map[string]string{}
+	for _, f := range rep.Findings.Findings {
+		if f.Package != "flatmap-stream" || f.Kind != "malicious" {
+			continue
+		}
+		if f.Level != "urgent" || !f.CountsForIcon {
+			t.Errorf("%s: %s, counts for the icon: %t", f.ID, f.Level, f.CountsForIcon)
+		}
+		for _, l := range f.Locations {
+			install[filepath.Base(filepath.Dir(l.Path))] = l.Install
+		}
+	}
+	if want := map[string]string{"plain": "", "script": "script", "malicious": "absent"}; !maps.Equal(install, want) {
+		t.Errorf("installed: %v, want %v", install, want)
+	}
+	commands := 0
+	for _, s := range rep.Findings.Sites {
+		if s.Command == nil {
+			continue
+		}
+		commands++
+		if strings.Contains(s.Command.Text, npm) {
+			t.Errorf("the command of %s touches test data: %s", s.Path, s.Command.Text)
+		}
+	}
+	if commands == 0 {
+		t.Error("no site has a command")
+	}
+}
 
 // The whole pipeline of `heedguard scan` over the corpus finds what the
 // matcher finds, keeps its finding IDs across runs, and an `update` run
@@ -110,7 +187,7 @@ func TestScanPipeline(t *testing.T) {
 			}
 		}
 	}
-	if want := map[string]string{"malicious": "absent", "malicious-script": "script", "malicious-plain": ""}; !maps.Equal(install, want) {
+	if want := map[string]string{"malicious": "absent"}; !maps.Equal(install, want) {
 		t.Errorf("installed: %v, want %v", install, want)
 	}
 	var miss []string
