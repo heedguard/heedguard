@@ -14,7 +14,7 @@ It knows what is installed on your Mac and your servers, and tells you only abou
 
 [Install](#install) · [Quick start](#quick-start) · [What it checks](#what-it-checks) · [How it works](#how-it-works) · [Privacy](#privacy) · [Verify a release](#verify-a-release) · [FAQ](#faq)
 
-<img alt="The HeedGuard panel in the macOS menu bar: a one-line verdict, then each finding grouped by where it is installed, with the command that fixes it and a Copy button." src="docs/images/panel-light.png" width="416">
+<img alt="The HeedGuard panel in the macOS menu bar: a one-line verdict, then each finding grouped by where it is installed, with the command that fixes it and a Copy button." src="docs/images/panel-light.png" width="406">
 
 </div>
 
@@ -199,7 +199,7 @@ Being honest about the limits is part of the deal:
 - [x] AI agent and macOS posture checks
 - [x] Linux servers over SSH: packages and posture
 - [x] Menu bar app in English and Spanish, with activity log, mute and verified fixes
-- [ ] Supply chain watch: catch a malicious or just-published package minutes after it is installed
+- [x] Supply chain watch: catch a known malicious or just-published package minutes after it is installed
 - [ ] Optional triage with Claude: better ordering and plain-language explanations
 - [ ] Deeper servers: Docker images and containers, deployed lockfiles, the engine as a Linux CLI
 
