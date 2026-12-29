@@ -28,4 +28,9 @@ public enum HeedGuardData {
         ["Library/Application Support/HeedGuard", "Library/Caches/HeedGuard", "Library/Logs/HeedGuard"]
             .map { home.appendingPathComponent($0, isDirectory: true) }
     }
+
+    /// What Homebrew said the last time the app updated itself.
+    public static var upgradeLog: URL {
+        FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/HeedGuard/upgrade.log")
+    }
 }

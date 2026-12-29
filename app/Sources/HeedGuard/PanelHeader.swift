@@ -146,13 +146,22 @@ struct HeaderCard<Content: View>: View {
 struct NewReleaseCard: View {
     @ObservedObject var model: AppModel
     let release: NewRelease
+    /// With Reduce motion the text alone says it is working.
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        let line = model.text.newRelease(release)
+        let line = model.text.upgrade(release, model.upgrade)
+        let can = model.canUpgrade(release)
         HeaderCard(symbol: "arrow.up.circle.fill", tint: .accentColor) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(line.title).font(.callout.weight(.semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.8)
-                if let c = release.command {
+                if can || model.upgrade == .running {
+                    if let why = line.detail {
+                        Text(verbatim: why).font(.caption).foregroundStyle(.secondary).lineLimit(5)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if SelfUpgrade.offered(model.upgrade, release) { buttons(failed: line.detail != nil) }
+                } else if let c = release.command {
                     Text(verbatim: c).font(.caption.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
                         .lineLimit(1).minimumScaleFactor(0.8).help(c)
                 } else if let why = line.detail {
@@ -160,8 +169,24 @@ struct NewReleaseCard: View {
                 }
             }
             Spacer(minLength: 4)
-            if let c = release.command { CopyButton(model: model, text: c) }
+            if model.upgrade == .running {
+                if !reduceMotion { ProgressView().controlSize(.small).accessibilityHidden(true) }
+            } else if !can, let c = release.command {
+                CopyButton(model: model, text: c)
+            }
         }
+    }
+
+    /// Updating waits for a scan to end: Homebrew would stop it halfway.
+    private func buttons(failed: Bool) -> some View {
+        HStack(spacing: 8) {
+            Button(failed ? L("release.upgrade_again") : L("release.upgrade")) { model.upgradeSelf(release) }
+                .disabled(model.scanning != .idle)
+            if let c = release.command {
+                Button(L("action.copy_command")) { model.copy(c) }.help(c)
+            }
+        }
+        .controlSize(.small).padding(.top, 4)
     }
 }
 
