@@ -41,6 +41,13 @@ class SiteCheck(unittest.TestCase):
         self.assertTrue(self.check("", head=POLICY.replace("'none'; style", "*; style")))
         self.assertTrue(self.check("", head='<link rel="stylesheet" href="/a.css">' + POLICY))
 
+    def test_the_image_of_a_link_preview(self):
+        card = '<meta property="og:image" content="%s">'
+        self.assertEqual(self.check("", head=POLICY + card % (sitecheck.SITE + "a.png")), [])
+        for url in (sitecheck.SITE + "gone.png", "https://example.com/a.png", "/a.png"):
+            with self.subTest(url):
+                self.assertTrue(self.check("", head=POLICY + card % url))
+
     def test_a_style_sheet_that_loads_something(self):
         for css in ('@import "b.css";', "p { background: url(https://example.com/a.png) }"):
             with self.subTest(css):

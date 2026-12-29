@@ -35,7 +35,7 @@ The pieces to answer that exist (scanners, advisory databases, auditors), but th
 - **Deterministic.** Code and data decide what is installed and which advisory applies. No LLM is ever involved in detection.
 - **Commands from templates, not guesses.** A command is offered only where one run of your package manager fixes the finding, or fails visibly without changing anything. Otherwise HeedGuard says what has to happen and why, such as *"depends on X, which pins the vulnerable version"*.
 - **Fixes are verified.** A finding is marked resolved only after a later scan sees the fixed version.
-- **Quiet by design.** A system notification only for urgent findings (actively exploited, or a malicious package), once each. No badge counts, no scores, no streaks.
+- **Quiet by design.** A system notification only for urgent findings (actively exploited, critical in something exposed to the network, or a malicious package), once each. No badge counts, no scores, no streaks.
 - **Small and local.** No root, no Full Disk Access, no daemon of its own, no telemetry. Advisories are downloaded and matched on your Mac.
 - **Verifiable builds.** Signed and notarized, and reproducible: rebuild a release and compare it byte for byte.
 
@@ -65,7 +65,7 @@ The app lives in the menu bar. Its icon changes shape, not only color, with what
 |---|---|
 | Empty brackets `[ ]` | Nothing pending. The panel says when it last checked, and how much |
 | A dot inside `[•]` | Warnings, to look at when you have time |
-| A solid block with `!` | Urgent: an actively exploited vulnerability, or a malicious package |
+| A solid block with `!` | Urgent: an actively exploited vulnerability, a critical one in something exposed to the network, or a malicious package |
 | A slash `[/]` | The data is out of date or the engine is not running, and nothing urgent is known |
 
 Everything in the app is also in the terminal:
@@ -104,7 +104,7 @@ heedguard status --json                # the same, for scripts
 
 | Where | What |
 |---|---|
-| macOS | macOS and Safari versions, apps, Homebrew formulae and casks, including outdated casks |
+| macOS | macOS and Safari versions, and Homebrew formulae. Apps and casks only when they are outdated: no source of their vulnerabilities can be matched reliably |
 | Your repos | Lockfiles anywhere in your home folder: npm, pnpm, Yarn v1 and Bun; Poetry, uv, PDM, Pipenv and `requirements.txt`; Go modules; Cargo; Bundler |
 | Global tools | npm globals, pip, pipx and `uv tool`, `cargo install`, gems, Go binaries |
 | Runtimes | Node.js, Python and Go versions installed with Volta, nvm, fnm, pyenv, asdf, mise or uv, including the ones past end of life |
@@ -238,7 +238,7 @@ It asks for confirmation in the terminal. `remove-test-data` undoes it. What is 
 <details>
 <summary><b>Do I need Claude or an account anywhere?</b></summary>
 
-No. Everything works offline from public advisory data. Claude is an optional button.
+No. It works on your Mac, with public advisory data it has already downloaded. Claude is an optional button.
 </details>
 
 <details>

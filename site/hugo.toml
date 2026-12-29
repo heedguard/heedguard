@@ -3,14 +3,19 @@
 baseURL = "https://heedguard.com/"
 locale = "en"
 title = "HeedGuard"
-disableKinds = ["taxonomy", "term", "rss"]
+disableKinds = ["taxonomy", "term"]
 disableHugoGeneratorInject = true
 publishDir = "../out/site"
 resourceDir = "../out/site-resources"
 
 [params]
-description = "An open source, read-only security watcher for developers on macOS. It tells you only about the vulnerabilities that affect you, with the command to fix them."
+description = "A free, open source menu bar app for developers. It checks your repos, packages, runtimes and Linux servers, and tells you only about the vulnerabilities that affect you. Read-only, no account, no telemetry."
 repo = "https://github.com/heedguard/heedguard"
+
+# The blog has a feed; the home page does not.
+[outputs]
+home = ["html"]
+section = ["html", "rss"]
 
 [markup.highlight]
 codeFences = false # it writes style attributes, which the policy of the page forbids
