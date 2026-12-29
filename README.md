@@ -167,7 +167,7 @@ The findings and the activity log stay in your user folder, and Time Machine cop
 
 A security tool that asks for trust should need as little of it as possible.
 
-- **Read-only:** it never changes your system or your servers.
+- **Read-only:** it never changes your system or your servers. The one thing it can change is itself: **Update**, on the card of a new version, runs `brew upgrade` for HeedGuard and nothing else, and only when you press it.
 - **Least privilege:** no root, no Full Disk Access, no entitlements; hardened runtime.
 - **Few dependencies:** the engine vendors its Go modules and uses no CGO. The app uses no third-party Swift packages.
 - **Signed and notarized** with a Developer ID. Muting an urgent finding from the terminal waits for confirmation in the signed app, so a script or an agent cannot silence it on its own.
@@ -269,6 +269,6 @@ HeedGuard stands on the work of [OSV](https://osv.dev) and [OSV-SCALIBR](https:/
 
 ## License
 
-[Apache-2.0](LICENSE) © Sergio García Mondaray
+[Apache-2.0](LICENSE) © The HeedGuard Authors
 
 The license covers the code, not the name or the icon: a fork needs its own. [TRADEMARKS.md](TRADEMARKS.md) says what you can do without asking.

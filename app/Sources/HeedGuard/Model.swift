@@ -37,6 +37,9 @@ final class AppModel: ObservableObject {
     /// the old engine's and offers the installed one.
     var newRelease: NewRelease? { panel.newRelease.flatMap { $0.version == engineVersion ? nil : $0 } }
 
+    /// How "Update" on that row goes.
+    @Published private(set) var upgrade = SelfUpgrade.State.idle
+
     let text = PanelText(L10n.system)
     let paths = EnginePaths.user
     let engine = Engine.locate()
@@ -90,7 +93,7 @@ final class AppModel: ObservableObject {
         let long = runs.contains { $0.isLongScan(now: Date()) }
         if long != longScan { longScan = long }
         guard scanning != .ours else { return }
-        let next: Scanning = running != nil ? .other : EngineLock.isHeld(at: paths.lock) ? .writing : .idle
+        let next: Scanning = running != nil ? .other : upgrade == .running || EngineLock.isHeld(at: paths.lock) ? .writing : .idle
         if next == .other, scanning != .other {
             beforeOther = panel
         } else if scanning == .other, next != .other, let before = beforeOther {
@@ -196,7 +199,8 @@ final class AppModel: ObservableObject {
 
     private func runEngine(_ run: (Engine) -> Invocation, part: RunPart = .scan, starting: String = L("action.scanning"),
                            failed: (String) -> String) async -> Bool {
-        guard scanning == .idle || scanning == .writing else { return false }
+        // While Homebrew replaces the app, its engine may not be there.
+        guard scanning == .idle || scanning == .writing, upgrade != .running else { return false }
         guard let engine else { problem = L("panel.no_engine"); return false }
         // Another scan or update going on: the buttons show that one.
         if !paths.running().isEmpty { refreshRunning(); return false }
@@ -225,6 +229,44 @@ final class AppModel: ObservableObject {
         }
         problem = nil
         return true
+    }
+
+    // MARK: - Update HeedGuard
+
+    /// Whether "Update" can do it; if not, the command is there to copy.
+    func canUpgrade(_ r: NewRelease) -> Bool { SelfUpgrade.invocation(r, app: Bundle.main.bundleURL) != nil }
+
+    /// "Update" on the card of a newer release: runs Homebrew and opens the
+    /// new version. Homebrew does not quit the app it runs in, so this one
+    /// waits for it. Its output goes to a file, not a pipe: if the user quits
+    /// meanwhile, Homebrew goes on and finishes.
+    func upgradeSelf(_ r: NewRelease) {
+        let app = Bundle.main.bundleURL
+        guard upgrade != .running, let inv = SelfUpgrade.invocation(r, app: app) else { return }
+        upgrade = .running
+        announce(text.upgrade(r, .running).title)
+        let before = SelfUpgrade.installed(app)
+        Task {
+            let (status, output) = await Runner.run(inv, environment: SelfUpgrade.environment(ProcessInfo.processInfo.environment),
+                                                    log: HeedGuardData.upgradeLog)
+            var why = SelfUpgrade.failure(status: status, output: output, before: before, after: SelfUpgrade.installed(app))
+            if why == nil {
+                let c = NSWorkspace.OpenConfiguration()
+                c.createsNewApplicationInstance = true
+                c.activates = false
+                do {
+                    _ = try await NSWorkspace.shared.openApplication(at: app, configuration: c)
+                    NSApplication.shared.terminate(nil)
+                    return
+                } catch { why = .notReopened }
+            }
+            upgrade = .failed(version: r.version, why ?? .notReopened)
+            // Homebrew takes the agent out before it replaces the app, and may
+            // have put the old one back without it.
+            setup.checkAgent(register: true)
+            let line = text.upgrade(r, upgrade)
+            announce([line.title, line.detail].compactMap { $0 }.joined(separator: ". "))
+        }
     }
 
     /// Asks the engine whether an advisory affects the user. Its

@@ -109,7 +109,7 @@ Nothing is uploaded. But these files are a map of the vulnerable software on you
 |---|---|---|
 | `~/Library/Application Support/HeedGuard` | Your settings with the names of your servers, the findings with their paths, what you muted and why, the packages uninstalled in the last 90 days and the activity log | **Yes** |
 | `~/Library/Caches/HeedGuard` | The advisories, and the inventory of the last scan | No |
-| `~/Library/Logs/HeedGuard` | Errors of the engine. Early versions wrote it | No |
+| `~/Library/Logs/HeedGuard` | Errors of the engine, which early versions wrote, and what Homebrew said the last time you pressed **Update** | No |
 | `~/Library/Preferences/dev.heedguard.app.plist` | Window positions, and the IDs of the urgent findings already notified | **Yes** |
 
 macOS leaves caches and logs out of Time Machine by itself. Other backup programs have their own rules: check that yours does not copy the first folder to a place you do not trust.

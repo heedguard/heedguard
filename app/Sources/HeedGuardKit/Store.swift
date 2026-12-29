@@ -111,6 +111,38 @@ public enum Runner {
     }
 }
 
+extension Runner {
+    /// Runs an invocation with this environment and both outputs in `log`,
+    /// which it replaces. Unlike a pipe, the file lets the run go on if
+    /// the app quits.
+    public static func run(_ inv: Invocation, environment: [String: String], log: URL) async -> (status: Int32, output: String) {
+        await withCheckedContinuation { cont in
+            let fm = FileManager.default
+            let p = Process()
+            p.executableURL = inv.executable
+            p.arguments = inv.arguments
+            p.environment = environment
+            p.currentDirectoryURL = URL(fileURLWithPath: "/")
+            p.standardInput = FileHandle.nullDevice
+            do {
+                try fm.createDirectory(at: log.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try Data().write(to: log, options: .atomic)
+                let h = try FileHandle(forWritingTo: log)
+                p.standardOutput = h
+                p.standardError = h
+                p.terminationHandler = { proc in
+                    try? h.close()
+                    let data = (try? Data(contentsOf: log)) ?? Data()
+                    cont.resume(returning: (proc.terminationStatus, String(decoding: data.suffix(outputMax), as: UTF8.self)))
+                }
+                try p.run()
+            } catch {
+                cont.resume(returning: (-1, error.localizedDescription))
+            }
+        }
+    }
+}
+
 /// One pipe's output: written by its reader, read after the group is done.
 private final class Box: @unchecked Sendable {
     var data = Data()
