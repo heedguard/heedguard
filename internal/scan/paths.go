@@ -268,7 +268,7 @@ func (in *Input) rereadPaths(env inventory.Env, cfg contract.Config, paths []str
 		for _, m := range in.Manifests {
 			manifests[m] = walk.Candidate{Path: m}
 		}
-		in.voltaPins(env.VoltaHome, manifests)
+		in.voltaPins(env.VoltaHome, manifests, in.Manifests != nil && in.Status == "ok" && !unreadFolder(in.Unread))
 	}
 	return c
 }

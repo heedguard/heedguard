@@ -80,6 +80,8 @@ type Plan struct {
 	Reason contract.Reason
 	// PinnedBy goes to the location as it is.
 	PinnedBy []contract.Pin
+	// Unneeded goes to the location too: it is not part of the fix.
+	Unneeded *contract.Unneeded
 	sh       *shell // for merging into the site's command
 	// install is the version a Volta runtime's command installs: Fixed, or
 	// a later one that Volta already has.

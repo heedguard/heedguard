@@ -147,6 +147,12 @@ type Package struct {
 	Default   string   `json:"default,omitempty"`
 	Installed []string `json:"installed,omitempty"`
 	Kept      bool     `json:"kept,omitempty"`
+	// Unneeded is the folder that could be removed with this in it: a
+	// formula nothing needs, or the Volta runtime nothing asks for that it
+	// is or is inside. Newer is a later release of that runtime's line
+	// that is installed too.
+	Unneeded string `json:"unneeded,omitempty"`
+	Newer    string `json:"newer,omitempty"`
 	// Since is the day (local, YYYY-MM-DD) of the first scan that saw this
 	// version here, in the ecosystems the history covers. Until, only of
 	// what is gone, that of the last one.
@@ -276,7 +282,7 @@ func Collect(env inventory.Env, cfg contract.Config, host string, now time.Time)
 		}
 	}
 	in.PythonEnvs = append(in.PythonEnvs, pyEnvs...)
-	in.voltaPins(env.VoltaHome, cands)
+	in.voltaPins(env.VoltaHome, cands, len(roots) > 0 && in.Status == "ok" && !unreadFolder(in.Unread))
 	in.defaultPins(env)
 	in.pythonPins(env, pyEnvs)
 	in.packagePins()
@@ -352,6 +358,9 @@ func (in *Input) add(r *inventory.Result, cands map[string]walk.Candidate) {
 		pk := Package{Ecosystem: p.Ecosystem, Name: p.Name, Version: p.Version, Path: p.Location, Source: p.Source,
 			Manager: p.Manager, Tap: p.Tap, Owner: p.Owner, Tool: p.Tool, Title: p.Title, Kind: p.Kind, BuildOnly: p.BuildOnly,
 			Installed: p.Installed, Kept: p.Kept}
+		if p.Unneeded {
+			pk.Unneeded = filepath.Dir(p.Location)
+		}
 		if c, ok := cands[p.Location]; ok {
 			pk.Repo, pk.ModTime, pk.PathIssue = c.Repo, c.ModTime, c.PathIssue
 		}
@@ -836,6 +845,7 @@ func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed ma
 	tests := map[ref]findings.TestData{}
 	// By file: it looks at the disk, and a lockfile has many findings.
 	testFiles := map[[2]string]findings.TestData{}
+	idle := idleRepos(in.Repos, now)
 	for mi, m := range res.Matches {
 		strict := m.Malicious || level.KEV(m.Records, kev) != nil
 		for li, l := range m.Locations {
@@ -867,6 +877,9 @@ func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed ma
 				it.Plan = fix.Past(s[0], s[1])
 			} else {
 				it.Plan = fix.ForKnown(m.Records, known(m.Ecosystem, m.Package), loc)
+				if p := byLoc[keyOf(l.Machine, l.Path, m.Ecosystem, m.Package, l.Version)]; p != nil && !m.Malicious && !it.TestData {
+					it.Plan.Unneeded = unneeded(p, idle, it.Plan.Command)
+				}
 			}
 			items = append(items, it)
 			refs = append(refs, ref{mi, li})

@@ -2,7 +2,10 @@ package scan
 
 import (
 	"path/filepath"
+	"slices"
+	"strings"
 
+	"github.com/heedguard/heedguard/internal/fix"
 	"github.com/heedguard/heedguard/internal/inventory"
 	"github.com/heedguard/heedguard/internal/walk"
 )
@@ -11,20 +14,34 @@ import (
 // again: the tools pinned to it and the projects whose package.json
 // names it. It also keeps the default release and the installed ones, so
 // that a fix does not lower the default.
-func (in *Input) voltaPins(voltaHome string, cands map[string]walk.Candidate) {
+//
+// A release nothing asks for could be removed, with the packages inside it.
+// all says that every project's package.json is among cands: without that,
+// or with one that cannot be read, no release is said to be so.
+func (in *Input) voltaPins(voltaHome string, cands map[string]walk.Candidate, all bool) {
 	var manifests []string
 	for p := range cands {
 		if filepath.Base(p) == "package.json" {
 			manifests = append(manifests, p)
 		}
 	}
-	pins := inventory.VoltaPins(voltaHome, manifests)
+	pins, known := inventory.VoltaPins(voltaHome, manifests)
 	def, installed := inventory.VoltaNodes(voltaHome)
+	image := filepath.Join(voltaHome, "tools/image/node") + string(filepath.Separator)
 	for i := range in.Packages {
 		p := &in.Packages[i]
 		if p.Source == "runtime" && p.Manager == "volta" && p.Machine == "" {
 			p.PinnedBy = pins[p.Version]
 			p.Default, p.Installed = def, installed
+		}
+		rest, inside := strings.CutPrefix(p.Path, image)
+		if voltaHome == "" || !inside || p.Machine != "" {
+			continue
+		}
+		v, _, _ := strings.Cut(rest, string(filepath.Separator))
+		p.Unneeded, p.Newer = "", ""
+		if all && known && def != "" && v != def && len(pins[v]) == 0 && slices.Contains(installed, v) {
+			p.Unneeded, p.Newer = image+v, fix.NewerRelease("Node", v, installed)
 		}
 	}
 }

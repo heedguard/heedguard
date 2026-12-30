@@ -7,6 +7,14 @@ extension PanelText {
         s.count > 11 ? Array(s.prefix(10)) + ["+\(s.count - 10)"] : s
     }
 
+    /// What says that what is here could go instead of being updated: a
+    /// fact, and its command is the location's `removal`.
+    public func unneeded(_ loc: FindingDetail.Location) -> String? {
+        guard let u = loc.unneeded else { return nil }
+        let s = sentence(u.reasons, or: u.text)
+        return s.isEmpty ? nil : s.prefix(1).uppercased() + s.dropFirst() + "."
+    }
+
     /// What installs a runtime's version again once it is removed:
     /// the Volta tools pinned to it, which its command installs again, and
     /// the projects whose package.json names it, which only the user can

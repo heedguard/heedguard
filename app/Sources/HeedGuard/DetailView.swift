@@ -146,6 +146,12 @@ struct DetailView: View {
                 Text(pins).font(.caption).textSelection(.enabled)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            // The other way out: removing it.
+            if let why = t.unneeded(loc) {
+                Text(why).font(.caption).textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let c = loc.removal { CommandBlock(model: model, command: c, lines: 6) }
+            }
         }
     }
 

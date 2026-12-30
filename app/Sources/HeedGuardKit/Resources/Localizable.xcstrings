@@ -12912,6 +12912,23 @@
         }
       }
     },
+    "why.idle_repo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no activity in this repo since %1$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "este repo no tiene actividad desde el %1$@"
+          }
+        }
+      }
+    },
     "why.installed_version": {
       "extractionState": "manual",
       "localizations": {
@@ -14132,6 +14149,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "instalado con un gestor de versiones desconocido: instala %1$@"
+          }
+        }
+      }
+    },
+    "why.unneeded_formula": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no other formula or app installed with Homebrew needs %1$@: if you do not use it, you can remove it"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ninguna otra fórmula o app instalada con Homebrew necesita %1$@: si no la usas, puedes quitarla"
+          }
+        }
+      }
+    },
+    "why.unneeded_node": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node.js %1$@ is not the default of Volta, and no project or tool found asks for it: you can remove it"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node.js %1$@ no es la predeterminada de Volta y no se ha encontrado ningún proyecto ni herramienta que la pida: puedes quitarla"
+          }
+        }
+      }
+    },
+    "why.unneeded_node_newer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node.js %1$@ is not the default of Volta, no project or tool found asks for it, and %2$@ is installed too: you can remove it"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node.js %1$@ no es la predeterminada de Volta, no se ha encontrado ningún proyecto ni herramienta que la pida y también está instalada la %2$@: puedes quitarla"
           }
         }
       }

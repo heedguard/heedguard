@@ -82,6 +82,7 @@ var messages = map[string]string{
 	"stale":            "Data is out of date: what follows is the last known state. Run: heedguard update && heedguard scan",
 	"server_error":     "Not read %s since %s: %s",
 	"fix":              "fix",
+	"remove":           "remove it",
 	"fix_new":          "upgrade",
 	"run_on":           "run it on %s",
 	"no_command":       "no command: %s",
@@ -330,6 +331,7 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 		// What repeats in every finding of the site is said once.
 		said := map[string]string{} // reason: the finding that gave it
 		usersSaid := false
+		unneededSaid := ""
 		rows := Rows(fs)
 		for i, row := range rows {
 			fd := row[0]
@@ -390,6 +392,17 @@ func Print(w io.Writer, f *contract.Findings, now time.Time, home string) {
 							usersSaid = true
 						}
 					}
+				}
+			}
+			// The other way out, once per site: every finding of a formula
+			// or a runtime has the same one.
+			if len(fd.Locations) > 0 {
+				if u := fd.Locations[0].Unneeded; u != nil && u.Text != unneededSaid {
+					say("          ", u.Text, 12)
+					if u.Command != nil {
+						fmt.Fprint(w, command("          "+m["remove"]+": ", u.Command, 12))
+					}
+					unneededSaid = u.Text
 				}
 			}
 		}

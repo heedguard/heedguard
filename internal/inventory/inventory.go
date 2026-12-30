@@ -54,6 +54,8 @@ type Package struct {
 	// for the fix: they are not part of the inventory's document.
 	Installed []string `json:"-"`
 	Kept      bool     `json:"-"`
+	// Unneeded: a formula that nothing else installed with Homebrew needs.
+	Unneeded bool `json:"-"`
 }
 
 // Rejected is something a collector found but refused to report as a package.

@@ -298,6 +298,26 @@ func TestPrintSaysOnceWhatUsesAVoltaNode(t *testing.T) {
 	}
 }
 
+// What could be removed instead of updated is said once per site, with its
+// command apart from the fix.
+func TestPrintSaysWhatCouldGo(t *testing.T) {
+	f := example(t)
+	f.Sites = []contract.Site{{ID: "s", Kind: "global", Path: "/opt/homebrew/Cellar/virtualenv"}}
+	f.Findings = nil
+	for _, id := range []string{"F-AAAAAAAAAA", "F-BBBBBBBBBB"} {
+		f.Findings = append(f.Findings, contract.Finding{ID: id, Kind: "advisory", Level: "warning", State: "open", CountsForIcon: true, Package: "virtualenv",
+			Locations: []contract.Location{{Site: "s", Version: "20.35.4", Command: &contract.Command{Template: "brew-upgrade", Text: "brew upgrade 'virtualenv'"},
+				Unneeded: &contract.Unneeded{Text: "nothing needs it", Command: &contract.Command{Template: "brew-uninstall", Text: "brew uninstall 'virtualenv'"}}}}})
+	}
+	var b bytes.Buffer
+	Print(&b, f, fresh, "/Users/ana")
+	for want, n := range map[string]int{"nothing needs it": 1, "remove it: ": 1, "brew uninstall 'virtualenv'": 1} {
+		if got := strings.Count(b.String(), want); got != n {
+			t.Errorf("%q %d times, want %d:\n%s", want, got, n, b.String())
+		}
+	}
+}
+
 // onePerPackage is the example's server finding (libssl3) as packages, with
 // the same advisory.
 func onePerPackage(t *testing.T, packages ...string) *contract.Findings {

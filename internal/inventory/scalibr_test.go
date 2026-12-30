@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"sort"
 	"strings"
 	"testing"
@@ -177,5 +178,63 @@ func TestFormulaVersions(t *testing.T) {
 	}
 	if !maps.Equal(got, want) {
 		t.Errorf("got %v\nwant %v", got, want)
+	}
+}
+
+// A formula nothing else needs, by the dependencies of every receipt; none
+// when one of them cannot be read.
+func TestUnneededFormulas(t *testing.T) {
+	setup := func(t *testing.T) (root, home string) {
+		root, home = t.TempDir(), t.TempDir()
+		for rel, deps := range map[string]string{
+			"virtualenv/20.35.4_1": `[{"full_name":"dep"},{"full_name":"some/tap/tapped"},{"full_name":"was"}]`, "renamed/1.0": `[]`, "dep/1.0": `[]`, "tapped/1.0": `[]`,
+			"self/1.0": `[{"full_name":"self"}]`, "forcask/1.0": `[]`, "pinned/1.0": `[]`, "served/1.0": `[]`,
+			"two/1.0": `[]`, "two/2.0": `[]`, "python@3.13/3.13.1": `[]`, "node/24.1.0": `[]`,
+		} {
+			writeFile(t, filepath.Join(root, "Cellar", rel, "INSTALL_RECEIPT.json"), `{"source":{"tap":"homebrew/core"},"runtime_dependencies":`+deps+`}`)
+		}
+		writeFile(t, filepath.Join(root, "Caskroom/app/.metadata/INSTALL_RECEIPT.json"), `{"runtime_dependencies":{"formula":[{"full_name":"forcask"}]}}`)
+		writeFile(t, filepath.Join(root, "Caskroom/plain/.metadata/INSTALL_RECEIPT.json"), `{"runtime_dependencies":{}}`)
+		writeFile(t, filepath.Join(root, "var/homebrew/pinned/pinned"), "")
+		if err := os.Symlink("renamed", filepath.Join(root, "Cellar/was")); err != nil {
+			t.Fatal(err)
+		}
+		writeFile(t, filepath.Join(home, "Library/LaunchAgents/homebrew.mxcl.served.plist"), "")
+		return root, home
+	}
+	marked := func(root, home string) string {
+		var out []string
+		for _, p := range Collect(Env{Home: home, BrewPrefixes: []string{root}}, []Collector{Installed{}}).Packages {
+			if p.Unneeded {
+				out = append(out, p.Name)
+			}
+		}
+		slices.Sort(out)
+		return strings.Join(out, " ")
+	}
+	root, home := setup(t)
+	if got := marked(root, home); got != "self virtualenv" {
+		t.Errorf("unneeded: %q", got)
+	}
+	for name, f := range map[string][2]string{
+		"a receipt that does not say": {"Cellar/dep/1.0/INSTALL_RECEIPT.json", `{"source":{"tap":"homebrew/core"}}`},
+		"a broken receipt":            {"Cellar/other/1.0/INSTALL_RECEIPT.json", `{"runtime_dep`},
+		"a cask without one":          {"Caskroom/old/1.0/file", ""},
+	} {
+		root, home := setup(t)
+		writeFile(t, filepath.Join(root, f[0]), f[1])
+		if got := marked(root, home); got != "" {
+			t.Errorf("%s: %q", name, got)
+		}
+	}
+}
+
+func writeFile(t *testing.T, path, body string) {
+	t.Helper()
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
+		t.Fatal(err)
 	}
 }

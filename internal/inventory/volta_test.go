@@ -51,7 +51,10 @@ func TestVoltaPins(t *testing.T) {
 	d := write("d/package.json", `{"name":"no volta"}`)
 	loop := write("e/package.json", `{"volta":{"extends":"package.json"}}`)
 
-	pins := VoltaPins(volta, []string{a, b, c, d, loop})
+	pins, known := VoltaPins(volta, []string{a, b, c, d, loop})
+	if known {
+		t.Error("known, with a tool and projects whose version cannot be told")
+	}
 	var got []string
 	for _, p := range pins["22.22.2"] {
 		rel, _ := filepath.Rel(dir, p.Path)
@@ -79,14 +82,42 @@ func TestVoltaPins(t *testing.T) {
 	// again would change the default pnpm, but pnpx still runs it.
 	write(".volta/tools/user/packages/pnpm.json", `{"name":"pnpm","version":"10.13.1","platform":{"node":"20.1.0"}}`)
 	write(".volta/tools/user/packages/yarn.json", `{"name":"yarn","version":"1.22.0","platform":{"node":"20.1.0"}}`)
-	if n := len(VoltaPins(volta, nil)["20.1.0"]); n != 2 {
-		t.Errorf("without a default pnpm: %d pins, want old and pnpm", n)
+	if pins, _ := VoltaPins(volta, nil); len(pins["20.1.0"]) != 2 {
+		t.Errorf("without a default pnpm: %d pins, want old and pnpm", len(pins["20.1.0"]))
 	}
 	write(".volta/tools/user/platform.json", `{"node":{"runtime":"22.22.2"},"pnpm":"10.32.1"}`)
-	if p := VoltaPins(volta, nil)["20.1.0"]; len(p) != 2 || p[0].Name != "old" || p[1].Kind != PinVoltaLeftover || p[1].Name != "pnpm" {
+	all, _ := VoltaPins(volta, nil)
+	if p := all["20.1.0"]; len(p) != 2 || p[0].Name != "old" || p[1].Kind != PinVoltaLeftover || p[1].Name != "pnpm" {
 		t.Errorf("with a default pnpm: %+v", p)
 	}
-	if len(VoltaPins("", []string{a})) != 0 {
+	if pins, known := VoltaPins("", []string{a}); len(pins) != 0 || known {
 		t.Error("without Volta, nothing")
+	}
+}
+
+// What asks for each release is known only when every tool and project can
+// be read: without that, none is said to be asked for by nothing.
+func TestVoltaPinsKnown(t *testing.T) {
+	for name, c := range map[string]struct {
+		tool, project string
+		want          bool
+	}{
+		"nothing odd":        {`{"name":"vercel","version":"58.5.1","platform":{"node":"22.22.2"}}`, `{"volta":{"node":"22.22.2"}}`, true},
+		"no volta key":       {`{"name":"vercel","version":"58.5.1","platform":{"node":"22.22.2"}}`, `{"name":"x"}`, true},
+		"only npm pinned":    {`{"name":"vercel","version":"58.5.1","platform":{"node":"22.22.2"}}`, `{"volta":{"npm":"11.0.0"}}`, true},
+		"a tool half read":   {`{"name":"ver`, `{}`, false},
+		"a tool with a tag":  {`{"name":"vercel","version":"58.5.1","platform":{"node":"lts"}}`, `{}`, false},
+		"a broken project":   {`{"name":"vercel","version":"58.5.1","platform":{"node":"22.22.2"}}`, `{"volta":{"node":`, false},
+		"a project with tag": {`{"name":"vercel","version":"58.5.1","platform":{"node":"22.22.2"}}`, `{"volta":{"node":"lts"}}`, false},
+		"extends nowhere":    {`{"name":"vercel","version":"58.5.1","platform":{"node":"22.22.2"}}`, `{"volta":{"extends":"../gone.json"}}`, false},
+	} {
+		dir := t.TempDir()
+		tools, project := filepath.Join(dir, "tools/user/packages"), filepath.Join(dir, "package.json")
+		os.MkdirAll(tools, 0o755)
+		os.WriteFile(filepath.Join(tools, "t.json"), []byte(c.tool), 0o644)
+		os.WriteFile(project, []byte(c.project), 0o644)
+		if _, known := VoltaPins(dir, []string{project, filepath.Join(dir, "deleted/package.json")}); known != c.want {
+			t.Errorf("%s: known %v", name, known)
+		}
 	}
 }
