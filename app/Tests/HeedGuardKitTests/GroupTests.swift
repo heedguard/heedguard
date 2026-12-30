@@ -24,12 +24,12 @@ private func twoOnOneSite() throws -> FindingsDocument {
     let p = Panel(doc, now: fixtureNow)
     let warnings = p.machines[0].warning
     #expect(warnings.count == 2)
-    let items = FindingGroup.items(warnings, sites: doc.sites, list: "warning")
+    let items = FindingGroup.items(warnings, sites: doc.sites, list: "warning", text: en)
     #expect(items.count == 1)
     guard case .group(let g) = items[0] else { Issue.record("not a group"); return }
     #expect(g.rows.count == 2 && g.site?.id == "s1" && g.level == .warning)
     #expect(g.command == doc.sites.first { $0.id == "s1" }?.command?.text)
-    #expect(es.title(g) == "undici 6.19.2 · 2 vulnerabilidades")
+    #expect(es.title(g) == "undici 6.19.2 · 2 vulnerabilidades (alta)")
     #expect(en.detail(g) == "one command fixes them all")
 }
 
@@ -38,18 +38,18 @@ private func twoOnOneSite() throws -> FindingsDocument {
     let doc = try twoOnOneSite()
     let p = Panel(doc, now: fixtureNow)
     let mac = p.machines[0]
-    let mixed = FindingGroup.items(mac.urgent + mac.warning, sites: doc.sites, list: "all")
+    let mixed = FindingGroup.items(mac.urgent + mac.warning, sites: doc.sites, list: "all", text: en)
     guard case .group(let g) = mixed.first else { Issue.record("not a group"); return }
     #expect(g.level == .urgent)
-    #expect(en.title(g) == "tienda-web · 3 findings")
+    #expect(en.title(g) == "tienda-web · 3 findings (high)")
 
-    let one = FindingGroup.items(mac.urgent, sites: doc.sites, list: "urgent")
+    let one = FindingGroup.items(mac.urgent, sites: doc.sites, list: "urgent", text: en)
     #expect(one.count == 1 && { if case .row = one[0] { true } else { false } }())
 
     // undici in two sites, one without a command: never grouped.
     let orig = try fixture()
     let rows = Panel(orig, now: fixtureNow).machines[0].warning
-    #expect(FindingGroup.items(rows, sites: orig.sites, list: "warning").allSatisfy { if case .row = $0 { true } else { false } })
+    #expect(FindingGroup.items(rows, sites: orig.sites, list: "warning", text: en).allSatisfy { if case .row = $0 { true } else { false } })
 }
 
 /// The same site with a third finding its command does not fix, and a
@@ -78,7 +78,7 @@ private func partlyFixed(fixes: Int, command: String? = nil) throws -> (Findings
         sites[s]["command"] = c
         d["sites"] = sites
     }
-    let items = FindingGroup.items(Panel(doc, now: fixtureNow).machines[0].warning, sites: doc.sites, list: "warning")
+    let items = FindingGroup.items(Panel(doc, now: fixtureNow).machines[0].warning, sites: doc.sites, list: "warning", text: en)
     guard items.count == 1, case .group(let g) = items[0] else { throw CocoaError(.featureUnsupported) }
     return (doc, g)
 }
@@ -94,7 +94,7 @@ private func partlyFixed(fixes: Int, command: String? = nil) throws -> (Findings
     #expect(es.fixes(more) == "Arregla 2 de estos 3, y 8 más de tienda-web")
 
     let doc = try twoOnOneSite()
-    guard case .group(let g) = FindingGroup.items(Panel(doc, now: fixtureNow).machines[0].warning, sites: doc.sites, list: "warning")[0] else { Issue.record("not a group"); return }
+    guard case .group(let g) = FindingGroup.items(Panel(doc, now: fixtureNow).machines[0].warning, sites: doc.sites, list: "warning", text: en)[0] else { Issue.record("not a group"); return }
     #expect(g.left.isEmpty)
     #expect(en.fixes(FindingGroup(id: g.id, site: g.site, rows: g.rows)) == (g.more == 0 ? "The command for all of them" : "Fixes these 2 and \(g.more) more in tienda-web"))
 }
@@ -113,7 +113,7 @@ private func partlyFixed(fixes: Int, command: String? = nil) throws -> (Findings
         list.append(other)
         d["findings"] = list
     }
-    let items = FindingGroup.items(Panel(doc, now: fixtureNow).machines[0].warning, sites: doc.sites, list: "warning")
+    let items = FindingGroup.items(Panel(doc, now: fixtureNow).machines[0].warning, sites: doc.sites, list: "warning", text: en)
     guard items.count == 1, case .group(let g) = items[0] else { Issue.record("not a group"); return }
     #expect(g.site == nil && g.command == nil && g.fixed.isEmpty && g.left.count == 2)
 }
@@ -285,7 +285,7 @@ private func serverRows(_ doc: FindingsDocument) -> [Row] {
     }
     let rows = Panel(doc, now: fixtureNow).machines[0].testData
     #expect(rows.count == 2)
-    guard case .group(let g) = FindingGroup.items(rows, sites: doc.sites, list: "test_data").first else { Issue.record("not a group"); return }
+    guard case .group(let g) = FindingGroup.items(rows, sites: doc.sites, list: "test_data", text: en).first else { Issue.record("not a group"); return }
     #expect(g.site == nil && g.command == nil && g.rows.count == 2)
 }
 
@@ -334,7 +334,7 @@ private func edit(_ f: inout [String: Any], _ change: (inout [String: Any]) -> V
 
 private func warnings(_ doc: FindingsDocument) -> [ListItem] {
     let p = Panel(doc, now: fixtureNow)
-    return FindingGroup.items(p.machines.flatMap(\.warning), sites: doc.sites, list: "warning")
+    return FindingGroup.items(p.machines.flatMap(\.warning), sites: doc.sites, list: "warning", text: en)
 }
 
 private func onlyGroup(_ items: [ListItem]) throws -> FindingGroup {
@@ -478,4 +478,44 @@ private func threePythons() throws -> FindingsDocument {
     #expect(en.claudeCut(subject, link)?.contains("\(link.cutPlaces)") == true)
     let whole = en.claudePrompt(subject)
     #expect(whole.contains("number-59") && whole.contains("### 60. CPython"))
+}
+
+/// Lists go by name, except the urgent ones, which go worst first.
+@Test func listsGoByName() throws {
+    func order(_ level: String) throws -> [String] {
+        let names = ["zlib", "Axios", "node-10", "node-9", "brace"]
+        let severity = ["CRITICAL", "LOW", "HIGH", "HIGH", nil]
+        let doc = try variant { d in
+            let base = (d["findings"] as! [[String: Any]]).first { $0["id"] as? String == "F-9ZC1WE5YPA" }!
+            d["findings"] = names.indices.map { i in
+                var f = base
+                f["id"] = "F-\(i)"
+                f["package"] = names[i]
+                f["level"] = level
+                f["severity"] = severity[i].map { ["text": $0, "bucket": $0] }
+                return f
+            }
+        }
+        let p = Panel(doc, now: fixtureNow).machines[0]
+        return FindingGroup.items(p.urgent + p.warning + p.info, sites: [], list: level, text: en).compactMap {
+            if case .row(let r) = $0 { r.finding.package } else { nil }
+        }
+    }
+    #expect(try order("warning") == ["Axios", "brace", "node-9", "node-10", "zlib"])
+    #expect(try order("info") == ["Axios", "brace", "node-9", "node-10", "zlib"])
+    #expect(try order("urgent") == ["zlib", "node-10", "node-9", "Axios", "brace"])
+}
+
+/// A group has its place by its own name, and says its worst severity; its
+/// rows of one name go worst first.
+@Test func aGroupIsPlacedByItsNameAndSaysItsSeverity() throws {
+    let doc = try python { f, i in
+        f["severity"] = [["text": "LOW", "bucket": "LOW"], nil, ["text": "CRITICAL", "bucket": "CRITICAL"]][i]
+    }
+    let g = try onlyGroup(warnings(doc))
+    #expect(es.title(g) == "python 3.12.16 · 3 vulnerabilidades (crítica)")
+    #expect(g.rows.map(\.finding.id) == ["F-9ZC1WE5YP2", "F-9ZC1WE5YP0", "F-9ZC1WE5YP1"])
+    // A site's group, by the site's name when its packages differ.
+    let (_, some) = try partlyFixed(fixes: 2)
+    #expect(en.sortName(some) == "tienda-web" && en.sortName(g) == "python")
 }

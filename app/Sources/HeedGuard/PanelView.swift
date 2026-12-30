@@ -158,7 +158,7 @@ struct PanelView: View {
     // MARK: - Keyboard
 
     private var order: [FocusTarget] {
-        PanelFocus.order(model.panel, sites: model.document?.sites ?? [], open: openFolds, shown: shown)
+        PanelFocus.order(model.panel, sites: model.document?.sites ?? [], open: openFolds, shown: shown, text: t)
     }
 
     /// ↑ and ↓: the previous or next line of the list.
@@ -182,7 +182,7 @@ struct PanelView: View {
     }
 
     private func items(_ rows: [Row], _ list: String) -> [ListItem] {
-        FindingGroup.items(rows, sites: model.document?.sites ?? [], list: list)
+        FindingGroup.items(rows, sites: model.document?.sites ?? [], list: list, text: t)
     }
 
     /// The group as the last read of findings.json has it; nil when it is

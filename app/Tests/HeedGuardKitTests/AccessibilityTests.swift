@@ -59,14 +59,14 @@ import Testing
     let doc = try fixture()
     let p = Panel(doc, now: fixtureNow)
     #expect(p.warningsFolded)
-    let order = PanelFocus.order(p, sites: doc.sites, open: [])
+    let order = PanelFocus.order(p, sites: doc.sites, open: [], text: en)
     let mac = p.machines[0]
     #expect(order.first == .verdict)
     #expect(order[1] == .item(mac.urgent[0].id))
     // With an urgent, the Mac's warnings are one folded row until opened.
     #expect(order[2] == .fold(PanelFocus.fold(mac.id, "warning")))
     #expect(!order.contains(.item(mac.warning[0].id)))
-    let opened = PanelFocus.order(p, sites: doc.sites, open: [PanelFocus.fold(mac.id, "warning")])
+    let opened = PanelFocus.order(p, sites: doc.sites, open: [PanelFocus.fold(mac.id, "warning")], text: en)
     #expect(opened[3] == .item(mac.warning[0].id))
     #expect(Set(order).count == order.count)
 }
@@ -85,8 +85,8 @@ import Testing
     let p = Panel(doc, now: fixtureNow)
     let staging = try #require(p.machines.first { $0.id == "staging-02" })
     let id = PanelFocus.fold(staging.id, "info")
-    #expect(PanelFocus.order(p, sites: doc.sites, open: [id]).contains(.item(staging.info[0].id)))
-    #expect(!PanelFocus.order(p, sites: doc.sites, open: [id], shown: [id: 0]).contains(.item(staging.info[0].id)))
+    #expect(PanelFocus.order(p, sites: doc.sites, open: [id], text: en).contains(.item(staging.info[0].id)))
+    #expect(!PanelFocus.order(p, sites: doc.sites, open: [id], shown: [id: 0], text: en).contains(.item(staging.info[0].id)))
 }
 
 @Test func showMoreIsInTheOrderWhenRowsAreLeft() throws {
@@ -94,8 +94,8 @@ import Testing
     let p = Panel(doc, now: fixtureNow)
     let staging = try #require(p.machines.first { $0.id == "staging-02" })
     let id = PanelFocus.fold(staging.id, "info")
-    #expect(PanelFocus.order(p, sites: doc.sites, open: [id], shown: [id: 0]).contains(.more(id)))
-    #expect(!PanelFocus.order(p, sites: doc.sites, open: [id]).contains(.more(id)))
+    #expect(PanelFocus.order(p, sites: doc.sites, open: [id], shown: [id: 0], text: en).contains(.more(id)))
+    #expect(!PanelFocus.order(p, sites: doc.sites, open: [id], text: en).contains(.more(id)))
 }
 
 @Test func thePanelResetsAfterFiveMinutesHidden() {

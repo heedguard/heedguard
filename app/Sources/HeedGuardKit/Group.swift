@@ -51,6 +51,10 @@ public struct FindingGroup: Sendable, Identifiable, Equatable {
     var versions: [String] {
         Set(rows.flatMap(\.versions)).sorted { $0.compare($1, options: .numeric) == .orderedAscending }
     }
+    /// The severity of its worst advisory, when one has it.
+    var severity: String? {
+        rows.flatMap(\.findings).compactMap { f in PanelText.severities.firstIndex(of: f.severity?.text ?? "") }.min().map { PanelText.severities[$0] }
+    }
     /// Whether it goes by its package: always without a site, and with one
     /// when every row is of the same package and version (a runtime, a
     /// formula).
@@ -89,9 +93,32 @@ extension FindingGroup {
     /// their machine is in one site with a command, when that site has two or
     /// more and its command fixes some. Then, of the rest, the advisories of
     /// one package that share a place, directly or through others, with a
-    /// command or not: updating it there is one task. A group takes the place
-    /// of its first row.
-    public static func items(_ rows: [Row], sites: [FindingsDocument.Site], list: String) -> [ListItem] {
+    /// command or not: updating it there is one task.
+    ///
+    /// They go by level and, except the urgent ones, by name, to find one in
+    /// a long list. Urgent ones keep the order they come in, worst first, and
+    /// so do those of the same name.
+    public static func items(_ rows: [Row], sites: [FindingsDocument.Site], list: String, text: PanelText) -> [ListItem] {
+        byName(gathered(byName(rows) { ($0.level, text.sortName($0)) }, sites: sites, list: list)) {
+            switch $0 {
+            case .row(let r): (r.level, text.sortName(r))
+            case .group(let g): (g.level, text.sortName(g))
+            }
+        }
+    }
+
+    private static func byName<T>(_ all: [T], _ key: (T) -> (level: FindingsDocument.Level, name: String)) -> [T] {
+        all.enumerated().map { (i: $0.offset, key: key($0.element), item: $0.element) }.sorted { a, b in
+            if a.key.level != b.key.level { return a.key.level < b.key.level }
+            if a.key.level != .urgent {
+                let o = a.key.name.compare(b.key.name, options: [.caseInsensitive, .diacriticInsensitive, .numeric])
+                if o != .orderedSame { return o == .orderedAscending }
+            }
+            return a.i < b.i
+        }.map(\.item)
+    }
+
+    private static func gathered(_ rows: [Row], sites: [FindingsDocument.Site], list: String) -> [ListItem] {
         var byID: [String: FindingsDocument.Site] = [:]
         for s in sites where s.command != nil { byID[s.id] = s }
         var keys: [Key?] = rows.map { siteOf($0, in: byID).map(Key.site) }
@@ -180,9 +207,21 @@ extension FindingGroup {
 }
 
 extension PanelText {
-    /// "python 3.12.11 · 45 vulnerabilities", or the site's name when its
-    /// rows are of different packages.
+    /// What a row is found by in a list by name: its package, or its title
+    /// when that starts with another thing.
+    func sortName(_ r: Row) -> String {
+        ["posture", "eol", "outdated"].contains(r.finding.kind) ? title(r) : r.finding.package ?? title(r)
+    }
+
+    func sortName(_ g: FindingGroup) -> String { g.byPackage ? g.packages.first ?? "" : g.site?.name ?? "" }
+
+    /// "python 3.12.11 · 45 vulnerabilities (high)", or the site's name when
+    /// its rows are of different packages. The severity is the worst one.
     public func title(_ g: FindingGroup) -> String {
+        what(g) + (g.severity.map { " (" + l("severity.\($0)") + ")" } ?? "")
+    }
+
+    private func what(_ g: FindingGroup) -> String {
         if g.byPackage {
             let all = g.packages
             let name = all.count > 1 ? l("row.and_more", all[0], all.count - 1) : all.first

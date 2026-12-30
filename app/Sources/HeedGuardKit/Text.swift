@@ -181,6 +181,9 @@ public struct PanelText: Sendable {
     public func foldedBackground(_ n: Int) -> String { l("count.background", n) }
     public func foldedTestData(_ n: Int) -> String { l("count.test_data", n) }
 
+    /// Those it names, worst first.
+    static let severities = ["CRITICAL", "HIGH", "MODERATE", "LOW"]
+
     /// "git and 1 more 1:2.43.0": one row for the packages of an advisory.
     func name(_ r: Row) -> String {
         let package = r.also.isEmpty ? r.finding.package : r.finding.package.map { l("row.and_more", $0, r.also.count) }
@@ -218,7 +221,7 @@ public struct PanelText: Sendable {
         default:
             var t = name
             if let id = r.advisoryID { t += " · " + id }
-            if let sev = f.severity?.text, ["CRITICAL", "HIGH", "MODERATE", "LOW"].contains(sev) {
+            if let sev = f.severity?.text, Self.severities.contains(sev) {
                 t += " (" + l("severity.\(sev)") + ")"
             }
             return t
