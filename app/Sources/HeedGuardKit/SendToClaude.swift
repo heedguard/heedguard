@@ -187,6 +187,8 @@ public struct ClaudeLink: Sendable, Equatable {
     public let text: String
     /// Locations, or findings of a group, left out.
     public let cut: Int
+    /// Locations of a package's group left out.
+    public var cutPlaces = 0
     /// The group's command did not fit either.
     public let withoutCommand: Bool
 }
@@ -212,23 +214,72 @@ extension PanelText {
     public func claudeCut(_ s: ClaudeSubject, _ link: ClaudeLink) -> String? {
         var parts: [String] = []
         if link.withoutCommand { parts.append(l("claude.cut_command")) }
+        if link.cutPlaces > 0 { parts.append(l("claude.cut", link.cutPlaces)) }
         if link.cut > 0 {
             if case .group = s { parts.append(l("claude.cut_findings", link.cut)) } else { parts.append(l("claude.cut", link.cut)) }
         }
         return parts.isEmpty ? nil : parts.joined(separator: " ")
     }
 
+    /// The message of a package's group: each place once, whole, as in the
+    /// message of one finding, and each finding with the numbers of its
+    /// places. The same place is told apart when it is not the same for two
+    /// findings (another fix, another reason).
+    private func packageMessage(_ c: ClaudeGroup, max: Int?) -> ClaudeLink {
+        var blocks: [String] = [], number: [String: Int] = [:]
+        let items = c.sends.enumerated().map { i, s in
+            let ns = s.places.map { p in
+                let key = place(p, index: 0)
+                if let n = number[key] { return n }
+                blocks.append(place(p, index: blocks.count + 1) + "\n")
+                number[key] = blocks.count
+                return blocks.count
+            }
+            return groupHeading(s, index: i + 1) + "\n\n" + l("claude.at_places", ns.sorted().map(String.init).joined(separator: ", ")) + "\n"
+        }
+        let head = [l("claude.intro_package"), "", l("claude.locations", blocks.count), ""]
+        let count = ["", l("claude.findings", items.count), ""]
+        let tail = testData(c) + ["", l("claude.ask_heading"), "", l("claude.ask_package")]
+        /// Those that fit in `room`.
+        func fit(_ all: [String], _ room: Int) -> [String] {
+            var used = 0
+            return Array(all.prefix { used += $0.count + 1; return used <= room })
+        }
+        var shownPlaces = blocks, shownItems = items
+        // 240: the two lines that say what was left out.
+        if let max, (head + blocks + count + items + tail).joined(separator: "\n").count > max {
+            let room = max - 240 - (head + count + tail).joined(separator: "\n").count
+            // The findings are short: half is theirs, and what one does not
+            // use, the other's.
+            let places = blocks.reduce(0) { $0 + $1.count + 1 }
+            shownItems = fit(items, Swift.max(room / 2, room - places))
+            shownPlaces = fit(blocks, room - shownItems.reduce(0) { $0 + $1.count + 1 })
+        }
+        let cut = items.count - shownItems.count, cutPlaces = blocks.count - shownPlaces.count
+        if cutPlaces > 0 { shownPlaces.append(l("claude.more_locations", cutPlaces)) }
+        if cut > 0 { shownItems.append(l("claude.more_findings", cut)) }
+        var text = (head + shownPlaces + count + shownItems + tail).joined(separator: "\n")
+        while text.contains("\n\n\n") { text = text.replacingOccurrences(of: "\n\n\n", with: "\n\n") }
+        return ClaudeLink(text: text, cut: cut, cutPlaces: cutPlaces, withoutCommand: false)
+    }
+
+    /// The test data of a group, each place once, as for one finding.
+    private func testData(_ c: ClaudeGroup) -> [String] {
+        var seen = Set<String>()
+        let all = c.sends.flatMap(\.testPlaces).map(whereIs).filter { seen.insert($0).inserted }
+        guard !all.isEmpty else { return [] }
+        return ["", l("claude.test_data", all.count), ""] + all.prefix(5).map { "- " + $0 } + (all.count > 5 ? ["- …"] : [])
+    }
+
     func groupMessage(_ c: ClaudeGroup, max: Int?) -> ClaudeLink {
         let g = c.group
-        var head = [c.copyOnly ? l("claude.intro_malicious") : g.site == nil ? l("claude.intro_package") : l("claude.intro_group"), ""]
-        // Without a site, each finding says its places.
-        if let s = g.site {
-            var site = ClaudeSend.clean(s.path).map { ClaudeSend.code(tildePath($0)) } ?? l("claude.path_hidden")
-            if g.machine != "local" { site = l("claude.on_server", site, ClaudeSend.machine(g.machine).map(ClaudeSend.code) ?? "?") }
-            head += ["- " + l("claude.site", site), ""]
-        }
+        guard let s = g.site else { return packageMessage(c, max: max) }
+        var head = [c.copyOnly ? l("claude.intro_malicious") : l("claude.intro_group"), ""]
+        var site = ClaudeSend.clean(s.path).map { ClaudeSend.code(tildePath($0)) } ?? l("claude.path_hidden")
+        if g.machine != "local" { site = l("claude.on_server", site, ClaudeSend.machine(g.machine).map(ClaudeSend.code) ?? "?") }
+        head += ["- " + l("claude.site", site), ""]
         // What it covers is said with the command, before the findings.
-        let name = g.site.flatMap { ClaudeSend.clean($0.name) }.map(ClaudeSend.code) ?? "?"
+        let name = ClaudeSend.clean(s.name).map(ClaudeSend.code) ?? "?"
         var command: [String] = []
         let named = c.sends.flatMap(\.findings).allSatisfy { f in f.package.map { ClaudeSend.name($0, f.ecosystem) != nil } ?? true }
         if named, let text = g.command.flatMap({ ClaudeSend.clean($0, max: ClaudeGroup.commandMax) }) {
@@ -237,7 +288,7 @@ extension PanelText {
         }
         // A heading of its own: after the last place it would read as
         // part of it.
-        let tail = ["", l("claude.ask_heading"), "", c.copyOnly ? l("claude.ask_malicious") : g.site == nil ? l("claude.ask_package") : l("claude.ask_group")]
+        let tail = testData(c) + ["", l("claude.ask_heading"), "", c.copyOnly ? l("claude.ask_malicious") : l("claude.ask_group")]
         let count = [l("claude.findings", c.sends.count), ""]
         var withoutCommand = false
         func size(_ ls: [String]) -> Int { ls.joined(separator: "\n").count + 1 }
@@ -249,8 +300,9 @@ extension PanelText {
         var used = size(head + command + count + tail)
         var body: [String] = []
         var cut = 0
+        var said = Set<String>()
         for (i, s) in c.sends.enumerated() {
-            let item = groupItem(s, index: i + 1, covered: i < g.fixed.count, command: g.site != nil)
+            let item = groupItem(s, index: i + 1, covered: i < g.fixed.count, said: &said)
             if let max, used + item.count + 1 > max - 120 {
                 cut = c.sends.count - i
                 break
@@ -282,9 +334,8 @@ extension PanelText {
         return ids.more == 0 ? shown : l("claude.more_ids", shown, ids.more)
     }
 
-    /// A finding of a group: what, its advisories, and its places with
-    /// their versions; its own command only when the group's leaves it.
-    private func groupItem(_ s: ClaudeSend, index: Int, covered: Bool, command: Bool) -> String {
+    /// A finding of a group: what and its advisories.
+    private func groupHeading(_ s: ClaudeSend, index: Int) -> String {
         let f = s.finding
         let name = [f.ecosystem.flatMap(ClaudeSend.ecosystem), names(s)]
             .compactMap { $0 }.joined(separator: " ")
@@ -293,10 +344,18 @@ extension PanelText {
         what.append(ids(s))
         // A heading, not a numbered list: nothing is indented, so the
         // code blocks need no spaces before their fences.
-        var lines = ["### \(index). " + what.joined(separator: " · "), ""]
+        return "### \(index). " + what.joined(separator: " · ")
+    }
+
+    /// The same with its places and their versions, and what each place has
+    /// to know, `said` once in the message; its own command only when the
+    /// group's leaves it.
+    private func groupItem(_ s: ClaudeSend, index: Int, covered: Bool, said: inout Set<String>) -> String {
+        var lines = [groupHeading(s, index: index), ""]
         for p in s.places {
             lines.append("- " + whereIs(p))
             if let note = note(p.noteReasons, or: nil) { lines += ["", note, ""] }
+            for pin in (before(p) + after(p)) where said.insert(whereIs(p) + pin).inserted { lines += ["", pin, ""] }
             guard !covered else { continue }
             if let cmd = p.command {
                 lines += ["", ClaudeSend.block(cmd, indent: ""), ""]
@@ -304,7 +363,7 @@ extension PanelText {
                 lines += ["", why, ""]
             }
         }
-        if command, !covered { lines += ["", l("claude.not_covered")] }
+        if !covered { lines += ["", l("claude.not_covered")] }
         lines.append("")
         return lines.joined(separator: "\n")
     }
@@ -398,19 +457,28 @@ extension PanelText {
         // code block needs no spaces before its fences, which some
         // renderers do not take.
         var s = "### \(index). \(whereIs(p))"
-        // A project that pins the version brings it back: said first.
-        if p.command != nil, !p.pinProjects.isEmpty { s += "\n\n" + l("pins.projects_first", list(p.pinProjects)) }
+        for t in before(p) { s += "\n\n" + t }
         if let c = p.command { s += "\n\n" + ClaudeSend.block(c, indent: "") }
         if p.command == nil, let why = why(p.unavailableReasons) { s += "\n\n" + why }
         if let note = note(p.noteReasons, or: nil) { s += "\n\n" + note }
-        // Without a folder, these say where to look.
-        if !p.pinTools.isEmpty { s += "\n\n" + l(p.command == nil ? "pins.tools_manual" : "pins.tools", list(p.pinTools)) }
-        if p.command == nil, !p.pinProjects.isEmpty { s += "\n\n" + l("pins.projects", list(p.pinProjects)) }
-        if !p.pinLeftovers.isEmpty { s += "\n\n" + l(p.command == nil ? "pins.leftover_manual" : "pins.leftover", list(p.pinLeftovers)) }
-        if !p.pinEnvs.isEmpty { s += "\n\n" + l("pins.envs", list(p.pinEnvs)) }
-        if !p.pinPackages.isEmpty { s += "\n\n" + l("pins.packages", list(PanelText.few(p.pinPackages))) }
-        for d in p.pinDefaults { s += "\n\n" + l("pins.default", d[0], d[1]) }
+        for t in after(p) { s += "\n\n" + t }
         return s
+    }
+
+    /// Before its command: a project that pins the version brings it back.
+    private func before(_ p: ClaudeSend.Place) -> [String] {
+        p.command != nil && !p.pinProjects.isEmpty ? [l("pins.projects_first", list(p.pinProjects))] : []
+    }
+
+    /// After it. Without a folder, these say where to look.
+    private func after(_ p: ClaudeSend.Place) -> [String] {
+        var out: [String] = []
+        if !p.pinTools.isEmpty { out.append(p.command == nil ? l("pins.tools_manual", list(p.pinTools)) : l("pins.tools", list(p.pinTools))) }
+        if p.command == nil, !p.pinProjects.isEmpty { out.append(l("pins.projects", list(p.pinProjects))) }
+        if !p.pinLeftovers.isEmpty { out.append(p.command == nil ? l("pins.leftover_manual", list(p.pinLeftovers)) : l("pins.leftover", list(p.pinLeftovers))) }
+        if !p.pinEnvs.isEmpty { out.append(l("pins.envs", list(p.pinEnvs))) }
+        if !p.pinPackages.isEmpty { out.append(l("pins.packages", list(PanelText.few(p.pinPackages)))) }
+        return out + p.pinDefaults.map { l("pins.default", $0[0], $0[1]) }
     }
 
     /// A place's path, server and versions.

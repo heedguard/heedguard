@@ -371,8 +371,8 @@ private func onlyGroup(_ items: [ListItem]) throws -> FindingGroup {
     #expect(en.detail(none) == "each has its own fix" && en.summary(none) == nil)
 }
 
-/// Another version, place, package or kind is another thing to do.
-@Test func aPackagesGroupNeedsTheSamePlaces() throws {
+/// No place in common, or another package or kind, is another thing to do.
+@Test func aPackagesGroupNeedsAPlaceInCommon() throws {
     func count(_ change: @escaping (inout [String: Any]) -> Void) throws -> Int { warnings(try python { f, i in if i == 2 { change(&f) } }).count }
     #expect(try count { _ in } == 1)
     #expect(try count { edit(&$0) { $0["version"] = "3.12.15" } } == 2)
@@ -383,7 +383,7 @@ private func onlyGroup(_ items: [ListItem]) throws -> FindingGroup {
     #expect(try count { f in
         let l = (f["locations"] as! [[String: Any]])[0]
         f["locations"] = [l, l.merging(["path": "/opt/python/other"]) { $1 }]
-    } == 2)
+    } == 1)
 }
 
 /// A package in several projects: one row, and its first places inside.
@@ -416,4 +416,66 @@ private func onlyGroup(_ items: [ListItem]) throws -> FindingGroup {
     #expect(p.hasPrefix("HeedGuard ha encontrado estos problemas de seguridad en un mismo paquete."))
     #expect(!p.contains("comando de arriba") && !p.contains("```") && !p.contains("**Dónde:**"))
     #expect(p.contains("## Hallazgos (3)") && p.contains("`/opt/python/3.12.16` (3.12.16 → 3.14.11"))
+}
+
+/// Three Pythons: the first two advisories are in A and B, or in B and C,
+/// and the last only in C. All are linked, through others.
+private func threePythons() throws -> FindingsDocument {
+    let versions = ["3.12.9", "3.12.16", "3.13.2"]
+    return try python { f, i in
+        let l = (f["locations"] as! [[String: Any]])[0]
+        f["locations"] = [[0, 1], [1, 2], [2]][i].map { v in
+            l.merging(["path": "/py/\(versions[v])", "version": versions[v],
+                       "command_unavailable_reasons": [["code": "other_line", "args": [versions[v], "3.14.11"]]],
+                       "pinned_by": [["kind": "python-env", "path": "/env/\(versions[v])"]]]) { $1 }
+        }
+    }
+}
+
+@Test func advisoriesThatShareSomePlacesAreOneRow() throws {
+    let g = try onlyGroup(warnings(try threePythons()))
+    #expect(es.title(g) == "python · 3 vulnerabilidades")
+    // Why there is no command is not the same in all: not said as if it were.
+    #expect(es.detail(g) == "3 versiones: 3.12.9, 3.12.16 y 3.13.2 · actualiza a 3.14.11")
+    #expect(es.summary(g) == "3 versiones: 3.12.9, 3.12.16 y 3.13.2. Actualiza a 3.14.11")
+    let rows = g.rows.map { es.title($0) + " | " + es.detail($0, in: g) }
+    #expect(rows[0] == "python · CVE-2026-90000 | 3.12.9 y 3.12.16")
+    #expect(rows[2].hasPrefix("python 3.13.2 · CVE-2026-90002 | Sin comando: "))
+}
+
+/// The prompt of a group has all that those of its findings have: each
+/// place once, with what depends on it, and which findings are there.
+@Test func aPackagesPromptLosesNothing() throws {
+    let g = try onlyGroup(warnings(try threePythons()))
+    let subject = ClaudeSubject.group(ClaudeGroup(g))
+    let p = en.claudePrompt(subject)
+    for r in g.rows {
+        #expect(p.contains("`\(r.finding.id)`") && p.contains(r.advisoryID!))
+        let one = en.claudePrompt(ClaudeSend(r))
+        let places = one.components(separatedBy: "\n## ").first { $0.hasPrefix("Location") }!
+        for line in places.split(separator: "\n").dropFirst() {
+            // Its number is another.
+            let text = line.hasPrefix("### ") ? String(line.drop { $0 != "`" }) : String(line)
+            #expect(p.contains(text), "\(text)")
+        }
+    }
+    #expect(p.components(separatedBy: "`/env/3.12.16`").count == 2)
+    #expect(p.contains("## Locations (3)") && p.contains("Locations: 1, 2\n") && p.contains("Locations: 2, 3\n") && p.contains("Locations: 3\n"))
+    #expect(en.claudeLink(subject).text == p)
+}
+
+/// A link has room for both, and says what it leaves out of each.
+@Test func aLongPackagesPromptIsCutInBoth() throws {
+    let doc = try python { f, _ in
+        let l = (f["locations"] as! [[String: Any]])[0]
+        f["locations"] = (0..<60).map { i in l.merging(["path": "/projects/number-\(i)/lock"]) { $1 } }
+    }
+    let g = try onlyGroup(warnings(doc))
+    let subject = ClaudeSubject.group(ClaudeGroup(FindingGroup(id: "x", site: nil, rows: Array(repeating: g.rows[0], count: 60))))
+    let link = en.claudeLink(subject)
+    #expect(link.cut > 0 && link.cutPlaces > 0 && link.text.count <= ClaudeSend.linkMax)
+    #expect(link.text.contains("### 1. CPython") && link.text.contains("number-0"))
+    #expect(en.claudeCut(subject, link)?.contains("\(link.cutPlaces)") == true)
+    let whole = en.claudePrompt(subject)
+    #expect(whole.contains("number-59") && whole.contains("### 60. CPython"))
 }

@@ -2319,6 +2319,23 @@
         }
       }
     },
+    "claude.at_places": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locations: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicaciones: %@"
+          }
+        }
+      }
+    },
     "claude.command_left_out": {
       "extractionState": "manual",
       "localizations": {
@@ -6242,6 +6259,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "cada una tiene su corrección"
+          }
+        }
+      }
+    },
+    "group.versions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld versions: %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld versiones: %2$@"
           }
         }
       }

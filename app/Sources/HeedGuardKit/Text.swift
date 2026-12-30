@@ -240,11 +240,13 @@ public struct PanelText: Sendable {
         r.machine == "local" ? nil : l("machine.on", r.machine)
     }
 
-    /// What a row says to do, in parts.
-    func todo(_ r: Row) -> [String] {
+    /// What a row says to do, in parts; `reason`, why it has no command,
+    /// which is that of its first place.
+    func todo(_ r: Row, reason: Bool = true) -> [String] {
         let f = r.finding
         var parts: [String] = []
-        let instruction = saysReason(r) ? instruction(r.unavailableReasons) : nil
+        let saysReason = reason && saysReason(r)
+        let instruction = saysReason ? instruction(r.unavailableReasons) : nil
         if f.kind == "malicious" {
             // A hijacked release with a clean one above it is updated.
             let update: String? = switch r.fixed {
@@ -297,7 +299,7 @@ public struct PanelText: Sendable {
                 break
             }
         }
-        if saysReason(r) {
+        if saysReason {
             parts.append(instruction?.text ?? l("detail.no_command", sentence(r.unavailableReasons, or: r.commandUnavailable)))
         }
         return parts
