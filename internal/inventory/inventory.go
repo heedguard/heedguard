@@ -49,6 +49,11 @@ type Package struct {
 	// package was built from: Debian's and Ubuntu's advisories name it.
 	Origin        string `json:"origin,omitempty"`
 	OriginVersion string `json:"origin_version,omitempty"`
+	// Installed are all the versions of a formula in the Cellar, and Kept
+	// says that Homebrew does not clean this one up when it is old. Only
+	// for the fix: they are not part of the inventory's document.
+	Installed []string `json:"-"`
+	Kept      bool     `json:"-"`
 }
 
 // Rejected is something a collector found but refused to report as a package.

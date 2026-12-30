@@ -3,6 +3,7 @@ package inventory
 import (
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -130,5 +131,51 @@ func TestRejectedReasons(t *testing.T) {
 	r := Collect(Env{SitePackages: []string{filepath.Join(root, "sp")}}, []Collector{Installed{}})
 	if len(r.Rejected) != 1 || !strings.Contains(r.Rejected[0].Reason, `"evil$(id)"`) {
 		t.Fatalf("%+v", r.Rejected)
+	}
+}
+
+// An old version of a formula beside the new one: the fix needs to know,
+// and whether Homebrew would clean it up.
+func TestFormulaVersions(t *testing.T) {
+	root := t.TempDir()
+	keg := func(rel string) string {
+		p := filepath.Join(root, "Cellar", rel)
+		os.MkdirAll(p, 0o755)
+		if err := os.WriteFile(filepath.Join(p, "INSTALL_RECEIPT.json"), []byte(`{"source":{"tap":"homebrew/core"}}`), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return p
+	}
+	link := func(kind, name, to string) {
+		dir := filepath.Join(root, "var/homebrew", kind)
+		os.MkdirAll(dir, 0o755)
+		if err := os.Symlink(to, filepath.Join(dir, name)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	keg("free/1.0")
+	link("linked", "free", keg("free/2.0_1"))
+	link("linked", "linked", keg("linked/1.0"))
+	keg("linked/2.0")
+	link("pinned", "pinned", keg("pinned/1.0"))
+	keg("pinned/2.0")
+	os.WriteFile(filepath.Join(keg("keepme/1.0"), ".keepme"), nil, 0o644)
+	keg("keepme/2.0")
+	link("linked", "alone", keg("alone/1.0"))
+	os.MkdirAll(filepath.Join(root, "Cellar/alone/2.0"), 0o755) // without a receipt
+
+	got := map[string]string{}
+	for _, p := range Collect(Env{BrewPrefixes: []string{root}}, []Collector{Installed{}}).Packages {
+		got[p.Name+" "+p.Version] = fmt.Sprint(p.Installed, p.Kept)
+	}
+	want := map[string]string{
+		"free 1.0": "[1.0 2.0_1] false", "free 2.0_1": "[1.0 2.0_1] true",
+		"linked 1.0": "[1.0 2.0] true", "linked 2.0": "[1.0 2.0] false",
+		"pinned 1.0": "[1.0 2.0] true", "pinned 2.0": "[1.0 2.0] false",
+		"keepme 1.0": "[1.0 2.0] true", "keepme 2.0": "[1.0 2.0] false",
+		"alone 1.0": "[1.0] false",
+	}
+	if !maps.Equal(got, want) {
+		t.Errorf("got %v\nwant %v", got, want)
 	}
 }

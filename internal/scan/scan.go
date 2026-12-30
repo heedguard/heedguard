@@ -142,9 +142,11 @@ type Package struct {
 	// PinnedBy: of a runtime, what asks for its version.
 	PinnedBy []contract.Pin `json:"pinned_by,omitempty"`
 	// Default and Installed: of a Volta runtime, its manager's default
-	// version and those it has.
+	// version and those it has. Installed is also of a formula, and Kept
+	// says that Homebrew does not clean this version of it up.
 	Default   string   `json:"default,omitempty"`
 	Installed []string `json:"installed,omitempty"`
+	Kept      bool     `json:"kept,omitempty"`
 	// Since is the day (local, YYYY-MM-DD) of the first scan that saw this
 	// version here, in the ecosystems the history covers. Until, only of
 	// what is gone, that of the last one.
@@ -348,7 +350,8 @@ func (in *Input) add(r *inventory.Result, cands map[string]walk.Candidate) {
 	for _, i := range order {
 		p := r.Packages[i]
 		pk := Package{Ecosystem: p.Ecosystem, Name: p.Name, Version: p.Version, Path: p.Location, Source: p.Source,
-			Manager: p.Manager, Tap: p.Tap, Owner: p.Owner, Tool: p.Tool, Title: p.Title, Kind: p.Kind, BuildOnly: p.BuildOnly}
+			Manager: p.Manager, Tap: p.Tap, Owner: p.Owner, Tool: p.Tool, Title: p.Title, Kind: p.Kind, BuildOnly: p.BuildOnly,
+			Installed: p.Installed, Kept: p.Kept}
 		if c, ok := cands[p.Location]; ok {
 			pk.Repo, pk.ModTime, pk.PathIssue = c.Repo, c.ModTime, c.PathIssue
 		}
@@ -844,7 +847,7 @@ func assess(db *advisories.DB, in *Input, stored []contract.Identity, changed ma
 				loc.Binaries, exposed[ref{mi, li}] = p.Binaries, p.Exposed || p.Ecosystem == "macOS" && len(in.MacSharing) > 0
 				loc.Name, loc.Source, loc.Manager, loc.Tap, loc.Format, loc.Entry, loc.PathIssue = p.Name, p.Source, p.Manager, p.Tap, p.Format, p.Entry, p.PathIssue
 				loc.Owner, loc.Tool, loc.PinnedBy = p.Owner, p.Tool, p.PinnedBy
-				loc.Default, loc.Installed = p.Default, p.Installed
+				loc.Default, loc.Installed, loc.Kept = p.Default, p.Installed, p.Kept
 				file := [2]string{p.Machine, p.Path}
 				if _, ok := testFiles[file]; !ok {
 					testFiles[file] = testDataOf(p, testData)

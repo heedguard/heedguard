@@ -69,6 +69,7 @@
   "fix_s6": 0,
   "fix_s7": 1,
   "folder_moved": 1,
+  "formula_kept": 3,
   "gem_ruby_unknown": 2,
   "gemfile_limits": 3,
   "gemfile_may_block": 1,

@@ -60,9 +60,12 @@ type Location struct {
 	// PinnedBy: of a runtime, what asks for its version.
 	PinnedBy []contract.Pin
 	// Default is the Volta runtime's default version, "" when unknown, and
-	// Installed the versions Volta has.
+	// Installed the versions Volta has. Of a formula, Installed are its
+	// versions in the Cellar, and Kept says that Homebrew does not clean
+	// this one up.
 	Default   string
 	Installed []string
+	Kept      bool
 }
 
 // Plan is the fix of one location.
