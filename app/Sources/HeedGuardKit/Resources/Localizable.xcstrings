@@ -2302,6 +2302,23 @@
         }
       }
     },
+    "claude.ask_package": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look up the advisories by their IDs if you need them. Tell me what they imply in each place and propose the fix, but do not run anything without asking me."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulta los avisos por su identificador si lo necesitas. Dime qué implican en cada ubicación y propón el arreglo, pero no ejecutes nada sin preguntarme."
+          }
+        }
+      }
+    },
     "claude.command_left_out": {
       "extractionState": "manual",
       "localizations": {
@@ -2625,6 +2642,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "HeedGuard ha encontrado un paquete malicioso. No abras ni ejecutes nada en las carpetas afectadas: pueden traer hooks o instrucciones de un atacante."
+          }
+        }
+      }
+    },
+    "claude.intro_package": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard found these security issues in one package. I want to understand how they affect me before fixing them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard ha encontrado estos problemas de seguridad en un mismo paquete. Quiero entender cómo me afectan antes de arreglarlos."
           }
         }
       }
@@ -6191,6 +6225,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "un comando arregla %1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "group.varies": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "each has its own fix"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cada una tiene su corrección"
           }
         }
       }

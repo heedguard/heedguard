@@ -10,8 +10,8 @@ extension PanelText {
         sentences(level(r.level), [spoken(title(r)), on(r.machine)], todo(r))
     }
 
-    /// A site's group, the same way.
-    public func accessibilityLabel(_ g: SiteGroup) -> String {
+    /// A group, the same way.
+    public func accessibilityLabel(_ g: FindingGroup) -> String {
         sentences(level(g.level), [spoken(title(g)), on(g.machine)],
                   [does(g)])
     }

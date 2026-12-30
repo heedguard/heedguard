@@ -1,11 +1,11 @@
 import HeedGuardKit
 import SwiftUI
 
-/// A site's group in a list: what and how many, with the worst level. It
-/// opens the group, where its one command is.
+/// A group in a list: what and how many, with the worst level. It opens the
+/// group, where its one command is, if it has one.
 struct GroupRow: View {
     @ObservedObject var model: AppModel
-    let group: SiteGroup
+    let group: FindingGroup
     var focus: FocusState<FocusTarget?>.Binding
     let move: (Int) -> Void
     let open: () -> Void
@@ -34,11 +34,11 @@ struct GroupRow: View {
     }
 }
 
-/// A group, in place of the list: the command that fixes all its findings,
-/// then each one, which opens its own detail.
+/// A group, in place of the list: the command that fixes all its findings, or
+/// what they share, then each one, which opens its own detail.
 struct GroupView: View {
     @ObservedObject var model: AppModel
-    let group: SiteGroup
+    let group: FindingGroup
     @Binding var page: PanelView.Page
     /// The row a detail was opened from, to give it the focus back.
     let initialFocus: String?
@@ -51,7 +51,7 @@ struct GroupView: View {
 
     private func rows(_ rs: [Row]) -> some View {
         ForEach(rs) { r in
-            FindingRow(model: model, row: r, focus: $focus,
+            FindingRow(model: model, row: r, group: group, focus: $focus,
                        move: { focus = PanelFocus.step(order, from: focus, by: $0) }) { open(r) }
         }
     }
@@ -70,13 +70,16 @@ struct GroupView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(t.title(group)).font(.headline).fixedSize(horizontal: false, vertical: true)
-                        Text(group.site.path).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                        Text(t.paths(group)).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
                             .fixedSize(horizontal: false, vertical: true)
                         if let c = group.command {
                             Text(t.fixes(group)).font(.caption.weight(.semibold))
                             if let label = t.commandLabel(machine: group.machine) { Text(label).font(.caption.weight(.medium)) }
                             CommandBlock(model: model, command: c, lines: 6)
                             ForEach(t.notes(group), id: \.self) { CommandNote(text: $0) }
+                        }
+                        if let s = t.summary(group) {
+                            Text(s).font(.callout).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
                         }
                         Text(L("group.list")).font(.caption.weight(.semibold))
                     }
@@ -86,8 +89,10 @@ struct GroupView: View {
                     VStack(alignment: .leading, spacing: 0) {
                         rows(group.fixed)
                         if !group.left.isEmpty {
-                            Text(L("group.left")).font(.caption.weight(.semibold))
-                                .padding(.horizontal, 14).padding(.top, 8).padding(.bottom, 4)
+                            if group.command != nil {
+                                Text(L("group.left")).font(.caption.weight(.semibold))
+                                    .padding(.horizontal, 14).padding(.top, 8).padding(.bottom, 4)
+                            }
                             rows(group.left)
                         }
                     }

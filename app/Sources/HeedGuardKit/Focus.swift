@@ -56,7 +56,7 @@ public enum PanelFocus {
         for g in p.machines {
             out += g.urgent.map { .item($0.id) }
             for (name, rows) in lists(g) where !rows.isEmpty {
-                let items = SiteGroup.items(rows, sites: sites, list: name)
+                let items = FindingGroup.items(rows, sites: sites, list: name)
                 // Warnings are open unless an urgent folds them.
                 if name == "warning" && !p.warningsFolded {
                     out += items.map { .item($0.id) }

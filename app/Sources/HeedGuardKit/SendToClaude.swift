@@ -143,16 +143,16 @@ public struct ClaudeSend: Sendable, Equatable {
     }
 }
 
-/// "Send to Claude" for a site's group: the command of the site and
+/// "Send to Claude" for a group: the command of its site, if any, and
 /// every finding of the group, with the same rules as one finding.
 public struct ClaudeGroup: Sendable, Equatable {
     /// A site's command joins many: longer than any other field.
     static let commandMax = 20_000
 
-    public let group: SiteGroup
+    public let group: FindingGroup
     let sends: [ClaudeSend]
 
-    public init(_ g: SiteGroup) {
+    public init(_ g: FindingGroup) {
         group = g
         sends = (g.fixed + g.left).map { ClaudeSend(inGroup: $0) }
     }
@@ -220,13 +220,15 @@ extension PanelText {
 
     func groupMessage(_ c: ClaudeGroup, max: Int?) -> ClaudeLink {
         let g = c.group
-        var head = [c.copyOnly ? l("claude.intro_malicious") : l("claude.intro_group"), ""]
-        var site = ClaudeSend.clean(g.site.path).map { ClaudeSend.code(tildePath($0)) } ?? l("claude.path_hidden")
-        if g.machine != "local" { site = l("claude.on_server", site, ClaudeSend.machine(g.machine).map(ClaudeSend.code) ?? "?") }
-        head += ["- " + l("claude.site", site), ""]
+        var head = [c.copyOnly ? l("claude.intro_malicious") : g.site == nil ? l("claude.intro_package") : l("claude.intro_group"), ""]
+        // Without a site, each finding says its places.
+        if let s = g.site {
+            var site = ClaudeSend.clean(s.path).map { ClaudeSend.code(tildePath($0)) } ?? l("claude.path_hidden")
+            if g.machine != "local" { site = l("claude.on_server", site, ClaudeSend.machine(g.machine).map(ClaudeSend.code) ?? "?") }
+            head += ["- " + l("claude.site", site), ""]
+        }
         // What it covers is said with the command, before the findings.
-        var name = g.site.name
-        name = ClaudeSend.clean(name).map(ClaudeSend.code) ?? "?"
+        let name = g.site.flatMap { ClaudeSend.clean($0.name) }.map(ClaudeSend.code) ?? "?"
         var command: [String] = []
         let named = c.sends.flatMap(\.findings).allSatisfy { f in f.package.map { ClaudeSend.name($0, f.ecosystem) != nil } ?? true }
         if named, let text = g.command.flatMap({ ClaudeSend.clean($0, max: ClaudeGroup.commandMax) }) {
@@ -235,7 +237,7 @@ extension PanelText {
         }
         // A heading of its own: after the last place it would read as
         // part of it.
-        let tail = ["", l("claude.ask_heading"), "", c.copyOnly ? l("claude.ask_malicious") : l("claude.ask_group")]
+        let tail = ["", l("claude.ask_heading"), "", c.copyOnly ? l("claude.ask_malicious") : g.site == nil ? l("claude.ask_package") : l("claude.ask_group")]
         let count = [l("claude.findings", c.sends.count), ""]
         var withoutCommand = false
         func size(_ ls: [String]) -> Int { ls.joined(separator: "\n").count + 1 }
@@ -248,7 +250,7 @@ extension PanelText {
         var body: [String] = []
         var cut = 0
         for (i, s) in c.sends.enumerated() {
-            let item = groupItem(s, index: i + 1, covered: i < g.fixed.count)
+            let item = groupItem(s, index: i + 1, covered: i < g.fixed.count, command: g.site != nil)
             if let max, used + item.count + 1 > max - 120 {
                 cut = c.sends.count - i
                 break
@@ -282,7 +284,7 @@ extension PanelText {
 
     /// A finding of a group: what, its advisories, and its places with
     /// their versions; its own command only when the group's leaves it.
-    private func groupItem(_ s: ClaudeSend, index: Int, covered: Bool) -> String {
+    private func groupItem(_ s: ClaudeSend, index: Int, covered: Bool, command: Bool) -> String {
         let f = s.finding
         let name = [f.ecosystem.flatMap(ClaudeSend.ecosystem), names(s)]
             .compactMap { $0 }.joined(separator: " ")
@@ -302,7 +304,7 @@ extension PanelText {
                 lines += ["", why, ""]
             }
         }
-        if !covered { lines += ["", l("claude.not_covered")] }
+        if command, !covered { lines += ["", l("claude.not_covered")] }
         lines.append("")
         return lines.joined(separator: "\n")
     }
