@@ -152,9 +152,10 @@ public struct Row: Sendable, Identifiable, Equatable {
     /// A row without a command offers only "Mute until…".
     public var onlyMute: Bool { commands.isEmpty }
 
-    /// The order of every list: by level, then what is worst inside it, then
-    /// by name, so that two equal scans give the same list. The engine sorts
-    /// the same way (findings.Sort).
+    /// By level, then what is worst inside it, then by name, so that two equal
+    /// scans give the same order. The engine sorts the same way
+    /// (findings.Sort). The panel's lists that are not urgent go by name
+    /// first (FindingGroup.items).
     static func worstFirst(_ a: Row, _ b: Row) -> Bool {
         if a.level != b.level { return a.level < b.level }
         let (x, y) = (a.finding.gravity, b.finding.gravity)

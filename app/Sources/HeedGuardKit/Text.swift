@@ -181,12 +181,19 @@ public struct PanelText: Sendable {
     public func foldedBackground(_ n: Int) -> String { l("count.background", n) }
     public func foldedTestData(_ n: Int) -> String { l("count.test_data", n) }
 
+    /// Those it names, worst first.
+    static let severities = ["CRITICAL", "HIGH", "MODERATE", "LOW"]
+
+    /// "git and 1 more 1:2.43.0": one row for the packages of an advisory.
+    func name(_ r: Row) -> String {
+        let package = r.also.isEmpty ? r.finding.package : r.finding.package.map { l("row.and_more", $0, r.also.count) }
+        return [package, r.version].compactMap { $0 }.joined(separator: " ")
+    }
+
     /// First line of a row: what it is.
     public func title(_ r: Row) -> String {
         let f = r.finding
-        // "git and 1 more 1:2.43.0": one row for the packages of an advisory.
-        let package = r.also.isEmpty ? f.package : f.package.map { l("row.and_more", $0, r.also.count) }
-        let name = [package, r.version].compactMap { $0 }.joined(separator: " ")
+        let name = name(r)
         switch f.kind {
         case "malicious":
             return name + " · " + (f.past ? l("title.malicious_past") : l("title.malicious"))
@@ -214,7 +221,7 @@ public struct PanelText: Sendable {
         default:
             var t = name
             if let id = r.advisoryID { t += " · " + id }
-            if let sev = f.severity?.text, ["CRITICAL", "HIGH", "MODERATE", "LOW"].contains(sev) {
+            if let sev = f.severity?.text, Self.severities.contains(sev) {
                 t += " (" + l("severity.\(sev)") + ")"
             }
             return t
@@ -236,11 +243,13 @@ public struct PanelText: Sendable {
         r.machine == "local" ? nil : l("machine.on", r.machine)
     }
 
-    /// What a row says to do, in parts.
-    func todo(_ r: Row) -> [String] {
+    /// What a row says to do, in parts; `reason`, why it has no command,
+    /// which is that of its first place.
+    func todo(_ r: Row, reason: Bool = true) -> [String] {
         let f = r.finding
         var parts: [String] = []
-        let instruction = saysReason(r) ? instruction(r.unavailableReasons) : nil
+        let saysReason = reason && saysReason(r)
+        let instruction = saysReason ? instruction(r.unavailableReasons) : nil
         if f.kind == "malicious" {
             // A hijacked release with a clean one above it is updated.
             let update: String? = switch r.fixed {
@@ -293,7 +302,7 @@ public struct PanelText: Sendable {
                 break
             }
         }
-        if saysReason(r) {
+        if saysReason {
             parts.append(instruction?.text ?? l("detail.no_command", sentence(r.unavailableReasons, or: r.commandUnavailable)))
         }
         return parts

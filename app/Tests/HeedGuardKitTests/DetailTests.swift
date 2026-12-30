@@ -361,8 +361,8 @@ private let utc: Calendar = {
     #expect(d.id == m.finding.decision?.id && !FindingDetail(m).canDecide)
     #expect(es.undoQuestion(d, m).text.contains("vuelve a la lista"))
     // The keyboard reaches it once "Muted" is open.
-    #expect(!PanelFocus.order(p, sites: doc.sites, open: []).contains(.item(m.id)))
-    #expect(PanelFocus.order(p, sites: doc.sites, open: [PanelFocus.muted]).last == .item(m.id))
+    #expect(!PanelFocus.order(p, sites: doc.sites, open: [], text: en).contains(.item(m.id)))
+    #expect(PanelFocus.order(p, sites: doc.sites, open: [PanelFocus.muted], text: en).last == .item(m.id))
     // An open finding has nothing to undo.
     #expect(FindingDetail(try row("F-7KQ2M9X4BD")).undoable == nil)
 }

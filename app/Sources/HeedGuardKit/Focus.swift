@@ -46,7 +46,7 @@ public enum PanelFocus {
     /// Every focusable line, top to bottom. `open` holds the folds that are
     /// open, and `shown` how many rows each shows when it is not the page.
     public static func order(_ p: Panel, sites: [FindingsDocument.Site], open: Set<String>,
-                             shown: [String: Int] = [:]) -> [FocusTarget] {
+                             shown: [String: Int] = [:], text: PanelText) -> [FocusTarget] {
         var out: [FocusTarget] = [.verdict]
         func page(_ id: String, _ items: [ListItem]) {
             let n = shown[id] ?? pageSize
@@ -56,15 +56,16 @@ public enum PanelFocus {
         for g in p.machines {
             out += g.urgent.map { .item($0.id) }
             for (name, rows) in lists(g) where !rows.isEmpty {
-                let items = SiteGroup.items(rows, sites: sites, list: name)
+                // Gathered only when it shows.
+                func items() -> [ListItem] { FindingGroup.items(rows, sites: sites, list: name, text: text) }
                 // Warnings are open unless an urgent folds them.
                 if name == "warning" && !p.warningsFolded {
-                    out += items.map { .item($0.id) }
+                    out += items().map { .item($0.id) }
                     continue
                 }
                 let id = fold(g.id, name)
                 out.append(.fold(id))
-                if open.contains(id) { page(id, items) }
+                if open.contains(id) { page(id, items()) }
             }
             if !g.notVerifiable.isEmpty { out.append(.fold(fold(g.id, "not_verifiable"))) }
         }

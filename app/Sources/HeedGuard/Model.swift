@@ -162,7 +162,7 @@ final class AppModel: ObservableObject {
     }
 
     /// "Check again" in a group: all its findings at once.
-    func check(_ g: SiteGroup) {
+    func check(_ g: FindingGroup) {
         let before = panel
         Task {
             if await recheck(g.rows.flatMap(\.findings).map(\.id)) { announce(text.scanFinished(before: before, after: panel, now: now)) }

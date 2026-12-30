@@ -24,11 +24,11 @@ struct PanelView: View {
 
     enum Page: Equatable {
         case list
-        case group(SiteGroup)
+        case group(FindingGroup)
         case detail(Row)
         case mute(Row)
         case claude(Row)
-        case claudeGroup(SiteGroup)
+        case claudeGroup(FindingGroup)
         case check
     }
 
@@ -38,7 +38,7 @@ struct PanelView: View {
     @State private var fromCheck = false
 
     /// The group a finding's detail was opened from: "Back" returns to it.
-    @State private var parent: SiteGroup?
+    @State private var parent: FindingGroup?
 
     /// When the panel was hidden, and whether a reason is half written.
     @State private var hidden: Date?
@@ -158,7 +158,7 @@ struct PanelView: View {
     // MARK: - Keyboard
 
     private var order: [FocusTarget] {
-        PanelFocus.order(model.panel, sites: model.document?.sites ?? [], open: openFolds, shown: shown)
+        PanelFocus.order(model.panel, sites: model.document?.sites ?? [], open: openFolds, shown: shown, text: t)
     }
 
     /// ↑ and ↓: the previous or next line of the list.
@@ -175,22 +175,22 @@ struct PanelView: View {
         page = .detail(r)
     }
 
-    private func open(_ g: SiteGroup) {
+    private func open(_ g: FindingGroup) {
         returnTo = .item(g.id)
         groupReturn = nil
         page = .group(g)
     }
 
     private func items(_ rows: [Row], _ list: String) -> [ListItem] {
-        SiteGroup.items(rows, sites: model.document?.sites ?? [], list: list)
+        FindingGroup.items(rows, sites: model.document?.sites ?? [], list: list, text: t)
     }
 
     /// The group as the last read of findings.json has it; nil when it is
     /// gone (fixed, or down to one row).
-    private func currentGroup(_ g: SiteGroup) -> SiteGroup? {
+    private func currentGroup(_ g: FindingGroup) -> FindingGroup? {
         for m in model.panel.machines {
             for (name, rows) in lists(m) {
-                for case .group(let x) in items(rows, name) where x.id == g.id { return x }
+                for case .group(let x) in items(rows, name) where x.continues(g) { return x }
             }
         }
         return nil
@@ -508,6 +508,8 @@ struct FindingRow: View {
     let row: Row
     /// Under "Muted": until when, in place of what to do.
     var muted = false
+    /// The opened group it is in, which has said what its rows share.
+    var group: FindingGroup?
     var focus: FocusState<FocusTarget?>.Binding
     let move: (Int) -> Void
     let open: () -> Void
@@ -518,7 +520,7 @@ struct FindingRow: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             LevelGlyph(level: row.level)
-            TwoLines(title: t.title(row), detail: muted ? t.decision(row) : t.detail(row))
+            TwoLines(title: t.title(row), detail: muted ? t.decision(row) : group.map { t.detail(row, in: $0) } ?? t.detail(row))
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 14).padding(.vertical, 6)
