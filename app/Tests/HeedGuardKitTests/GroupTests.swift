@@ -519,3 +519,34 @@ private func threePythons() throws -> FindingsDocument {
     let (_, some) = try partlyFixed(fixes: 2)
     #expect(en.sortName(some) == "tienda-web" && en.sortName(g) == "python")
 }
+
+/// A group offers to remove what it is about, apart from its fix, only when
+/// every place of it could go.
+@Test func aGroupSaysWhatCouldBeRemoved() throws {
+    func group(marked: (Int) -> Bool) throws -> FindingGroup {
+        let doc = try variant { d in
+            var list = d["findings"] as! [[String: Any]]
+            let i = list.firstIndex { $0["id"] as? String == "F-9ZC1WE5YPA" }!
+            list[i]["locations"] = (list[i]["locations"] as! [[String: Any]]).filter { $0["site"] as? String == "s1" }
+            var other = list[i]
+            other["id"] = "F-9ZC1WE5YPB"
+            list.append(other)
+            for (n, j) in [i, list.count - 1].enumerated() where marked(n) {
+                list[j]["locations"] = (list[j]["locations"] as! [[String: Any]]).map {
+                    $0.merging(["unneeded": ["text": "nothing needs it", "reasons": [["code": "unneeded_formula", "args": ["virtualenv"]]],
+                                             "command": ["template": "brew-uninstall", "text": "brew uninstall 'virtualenv'"]]]) { $1 }
+                }
+            }
+            d["findings"] = list
+        }
+        let items = FindingGroup.items(Panel(doc, now: fixtureNow).machines[0].warning, sites: doc.sites, list: "warning", text: en)
+        guard items.count == 1, case .group(let g) = items[0] else { throw CocoaError(.featureUnsupported) }
+        return g
+    }
+    let all = try group { _ in true }
+    #expect(all.removal.map(es.unneeded) == "Ninguna otra fórmula o app instalada con Homebrew necesita virtualenv: si no la usas, puedes quitarla.")
+    #expect(all.removal?.command == "brew uninstall 'virtualenv'" && all.command != nil && all.command != all.removal?.command)
+    for g in [try group { $0 == 0 }, try group { $0 == 1 }, try group { _ in false }] {
+        #expect(g.removal == nil)
+    }
+}

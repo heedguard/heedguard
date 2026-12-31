@@ -32,29 +32,45 @@ public struct FindingDetail: Sendable, Equatable {
         var commandNote: String? = nil
         var noteReasons: [FindingsDocument.Reason]? = nil
         var pinnedBy: [FindingsDocument.Pin]? = nil
-        /// Only on the first location of those that say the same: a row can
-        /// join many findings of one formula or runtime.
-        var unneeded: FindingsDocument.Unneeded? = nil
-        public var removal: String? { unneeded?.command?.text }
+    }
+
+    /// What could go instead of being updated, each once: a row can join
+    /// many findings of one formula or runtime.
+    public let removals: [Removal]
+
+    /// A way out apart from the fix, so it is not told as part of a place.
+    public struct Removal: Sendable, Equatable {
+        let unneeded: FindingsDocument.Unneeded
+        /// The places it is about, when it is not all of them.
+        public let paths: [String]
+        public var command: String? { unneeded.command?.text }
     }
 
     public init(_ row: Row) {
         self.row = row
         let f = row.finding
-        var said: [FindingsDocument.Unneeded] = []
         func list(_ of: (FindingsDocument.Finding) -> [FindingsDocument.Location]) -> [Location] {
             row.findings.flatMap { f in of(f).map { (row.also.isEmpty ? $0.package : f.package, $0) } }.enumerated().map { i, p in
             let (package, l) = p
-            let unneeded = l.unneeded.flatMap { said.contains($0) ? nil : $0 }
-            if let unneeded { said.append(unneeded) }
             return Location(id: i, path: l.path, version: l.version, package: package, latest: l.latest,
                      fixed: l.fixed, fixedMajor: l.fixedMajor == true, command: l.command?.text, commandUnavailable: l.commandUnavailable,
                      unavailableReasons: l.unavailableReasons,
-                     commandNote: l.commandNote, noteReasons: l.noteReasons, pinnedBy: l.pinnedBy, unneeded: unneeded)
+                     commandNote: l.commandNote, noteReasons: l.noteReasons, pinnedBy: l.pinnedBy)
         } }
         locations = list { $0.places(on: row.machine) + $0.pastPlaces(on: row.machine) }
         testLocations = list { $0.testPlaces(on: row.machine) }
         identifiers = f.identifiers
+        removals = Self.removals(row.findings.flatMap { $0.places(on: row.machine) })
+    }
+
+    private static func removals(_ places: [FindingsDocument.Location]) -> [Removal] {
+        var said: [FindingsDocument.Unneeded] = []
+        for u in places.compactMap(\.unneeded) where !said.contains(u) { said.append(u) }
+        return said.map { u in
+            let its = places.filter { $0.unneeded == u }
+            var seen = Set<String>()
+            return Removal(unneeded: u, paths: its.count == places.count ? [] : its.compactMap(\.path).filter { seen.insert($0).inserted })
+        }
     }
 
     /// Every command of the machine, one per line, for "Copy all".

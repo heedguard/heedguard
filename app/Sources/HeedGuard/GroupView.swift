@@ -81,6 +81,10 @@ struct GroupView: View {
                         if let s = t.summary(group) {
                             Text(s).font(.callout).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
                         }
+                        if let r = group.removal {
+                            RemovalSection(model: model, removals: [r])
+                            Divider().padding(.vertical, 4)
+                        }
                         Text(L("group.list")).font(.caption.weight(.semibold))
                     }
                     .padding([.horizontal, .top], 14)

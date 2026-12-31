@@ -45,6 +45,7 @@ struct DetailView: View {
                     if let e = t.explanation(row.finding), !fixedHere { explanation(e) }
                     if !detail.identifiers.isEmpty { identifiers }
                     locations
+                    if !fixedHere { RemovalSection(model: model, removals: detail.removals) }
                 }
                 .padding(14)
             }
@@ -146,12 +147,6 @@ struct DetailView: View {
                 Text(pins).font(.caption).textSelection(.enabled)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            // The other way out: removing it.
-            if let why = t.unneeded(loc) {
-                Text(why).font(.caption).textSelection(.enabled)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let c = loc.removal { CommandBlock(model: model, command: c, lines: 6) }
-            }
         }
     }
 
@@ -239,6 +234,33 @@ struct DetailView: View {
     private var fixedHere: Bool {
         guard let c = model.lastCheck, c.id == row.finding.id else { return false }
         return !c.outcome.isStillOpen
+    }
+}
+
+/// The other way out: removing it instead of updating it. A section of its
+/// own, after the fix, so that nobody takes its command for part of it.
+struct RemovalSection: View {
+    @ObservedObject var model: AppModel
+    let removals: [FindingDetail.Removal]
+
+    private var t: PanelText { model.text }
+
+    var body: some View {
+        if !removals.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                Divider().padding(.vertical, 4)
+                Text(L("detail.unneeded")).font(.caption.weight(.semibold))
+                ForEach(Array(removals.enumerated()), id: \.offset) { _, r in
+                    if let p = t.paths(r) {
+                        Text(p).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Text(t.unneeded(r)).font(.caption).textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let c = r.command { CommandBlock(model: model, command: c, lines: 6) }
+                }
+            }
+        }
     }
 }
 

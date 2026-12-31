@@ -7,12 +7,15 @@ extension PanelText {
         s.count > 11 ? Array(s.prefix(10)) + ["+\(s.count - 10)"] : s
     }
 
-    /// What says that what is here could go instead of being updated: a
-    /// fact, and its command is the location's `removal`.
-    public func unneeded(_ loc: FindingDetail.Location) -> String? {
-        guard let u = loc.unneeded else { return nil }
-        let s = sentence(u.reasons, or: u.text)
-        return s.isEmpty ? nil : s.prefix(1).uppercased() + s.dropFirst() + "."
+    /// What says that it could go instead of being updated: a fact.
+    public func unneeded(_ r: FindingDetail.Removal) -> String {
+        let s = sentence(r.unneeded.reasons, or: r.unneeded.text)
+        return s.isEmpty ? "" : s.prefix(1).uppercased() + s.dropFirst() + "."
+    }
+
+    /// The places it is about, one per line; nil when it is all of them.
+    public func paths(_ r: FindingDetail.Removal) -> String? {
+        r.paths.isEmpty ? nil : Self.few(r.paths).joined(separator: "\n")
     }
 
     /// What installs a runtime's version again once it is removed:
