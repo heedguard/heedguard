@@ -437,7 +437,46 @@ func (r *Result) addFormula(cellar, loc string, p *extractor.Package) {
 			pkg.Tap = rcpt.Source.Tap
 		}
 	}
+	pkg.Installed = formulaVersions(filepath.Join(cellar, p.Name))
+	if len(pkg.Installed) > 1 {
+		pkg.Kept = keptKeg(cellar, p.Name, p.Version)
+	}
 	r.Packages = append(r.Packages, pkg)
+}
+
+// formulaVersions are the versions of a formula in its Cellar folder: an
+// upgrade can leave the old one beside the new. A folder without a receipt
+// is an install that did not finish, and does not count.
+func formulaVersions(dir string) []string {
+	receipts, _ := filepath.Glob(filepath.Join(dir, "*", "INSTALL_RECEIPT.json"))
+	var out []string
+	for _, f := range receipts {
+		if v := filepath.Base(filepath.Dir(f)); brewVerRe.MatchString(v) {
+			out = append(out, v)
+		}
+	}
+	return out
+}
+
+// keptKeg says whether `brew cleanup` skips an old version, which it does
+// with a warning and no error: it is the linked one, the pinned one, or
+// something left a .keepme file in it.
+func keptKeg(cellar, name, version string) bool {
+	keg := filepath.Join(cellar, name, version)
+	if _, err := os.Lstat(filepath.Join(keg, ".keepme")); err == nil {
+		return true
+	}
+	real, err := filepath.EvalSymlinks(keg)
+	if err != nil {
+		return true // not known: no command that may do nothing
+	}
+	for _, d := range []string{"linked", "pinned"} {
+		to, err := filepath.EvalSymlinks(filepath.Join(filepath.Dir(cellar), "var/homebrew", d, name))
+		if err == nil && to == real {
+			return true
+		}
+	}
+	return false
 }
 
 // registries remembers, per lockfile, which entries come from the public

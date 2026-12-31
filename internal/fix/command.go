@@ -156,6 +156,14 @@ func build(loc Location, p Plan) (*shell, *contract.Command, reason.Reason) {
 		if err := checkName("Homebrew", f); err != nil {
 			return nil, nil, reason.From(err)
 		}
+		// With the fixed version already beside it, upgrading does nothing:
+		// what is left is removing the old one.
+		if newer := newerFormula(loc, p.Fixed); newer != "" {
+			if loc.Kept {
+				return nil, nil, reason.New("formula_kept", loc.Name, newer, loc.Version)
+			}
+			return &shell{template: "brew-cleanup", base: []string{"brew", "cleanup"}, args: []arg{{"Homebrew", f, "", ""}}}, nil, reason.Reason{}
+		}
 		return &shell{template: "brew-upgrade", base: []string{"brew", "upgrade"}, args: []arg{{"Homebrew", f, "", ""}}}, nil, reason.Reason{}
 	case "npm-global":
 		at := []arg{{eco, loc.Name, "@", p.Fixed}}
@@ -551,6 +559,26 @@ func runtimeCommand(loc Location, p Plan) (*shell, *contract.Command, reason.Rea
 		return nil, nil, reason.New("go_installer", p.Fixed)
 	}
 	return nil, nil, reason.New("unknown_manager", p.Fixed)
+}
+
+// newerFormula is the newest installed version of a formula that is later
+// than the vulnerable one and has the fix, "" when there is none. A HEAD
+// build has no version to compare.
+func newerFormula(loc Location, fixed string) string {
+	newest := ""
+	for _, v := range loc.Installed {
+		if strings.HasPrefix(v, "HEAD") {
+			continue
+		}
+		over := func(o string, min int) bool {
+			c, err := match.Compare("Homebrew", v, o)
+			return err == nil && c >= min
+		}
+		if over(loc.Version, 1) && over(fixed, 0) && (newest == "" || over(newest, 1)) {
+			newest = v
+		}
+	}
+	return newest
 }
 
 var runtimeNames = map[string]string{"Node": "Node.js", "CPython": "Python", "Go": "Go"}

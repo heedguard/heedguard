@@ -12742,6 +12742,23 @@
         }
       }
     },
+    "why.formula_kept": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ is already installed and only %3$@ is left to remove, but Homebrew keeps it while it is linked, pinned or marked to be kept"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ ya está instalada y solo falta quitar la %3$@, pero Homebrew la conserva mientras esté enlazada, fijada o marcada para conservarse"
+          }
+        }
+      }
+    },
     "why.gem_ruby_unknown": {
       "extractionState": "manual",
       "localizations": {

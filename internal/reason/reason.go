@@ -118,6 +118,7 @@ var Texts = map[string]string{
 	"fix_s5":                 "bind it to 127.0.0.1 in its configuration, or block the port in the firewall",
 	"fix_s6":                 "restart the server when convenient: sudo reboot",
 	"fix_s7":                 "upgrade to a supported release of %s",
+	"formula_kept":           "%s %s is already installed and only %s is left to remove, but Homebrew keeps it while it is linked, pinned or marked to be kept",
 	"folder_moved":           "the version's folder is not where it should be: remove %s by hand",
 	"gem_ruby_unknown":       "the Ruby these gems belong to is not known: install %s %s with it",
 	"go_binary":              "a built Go binary: rebuild it with the fixed version",
