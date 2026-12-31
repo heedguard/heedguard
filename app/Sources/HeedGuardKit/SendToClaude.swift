@@ -46,6 +46,27 @@ public struct ClaudeSend: Sendable, Equatable {
     public let places: [Place]
     /// Test data, told apart: it is not to be fixed.
     public let testPlaces: [Place]
+    /// What could go instead of being updated.
+    let removals: [Removal]
+
+    /// `FindingDetail.Removal` with what can be sent of it.
+    struct Removal: Sendable, Equatable {
+        let reasons: [FindingsDocument.Reason]
+        /// As inline code; nil for one that is not shown.
+        let paths: [String?]
+        let command: String?
+
+        /// nil when its fact or its command cannot be sent: half of it
+        /// would say something else.
+        init?(_ r: FindingDetail.Removal) {
+            guard let reasons = ClaudeSend.clean(r.unneeded.reasons), !reasons.isEmpty else { return nil }
+            let command = r.command.flatMap { ClaudeSend.clean($0) }
+            guard command != nil || r.command == nil else { return nil }
+            self.reasons = reasons
+            self.command = command
+            paths = r.paths.map { ClaudeSend.clean($0).map { ClaudeSend.code(tildePath($0)) } }
+        }
+    }
 
     /// A malicious package's repo may bring config hostile to the agent:
     /// its context is only copied.
@@ -91,6 +112,10 @@ public struct ClaudeSend: Sendable, Equatable {
         } }
         places = list { $0.places(on: machine) + $0.pastPlaces(on: machine) }
         testPlaces = list { $0.testPlaces(on: machine) }
+        let all = row?.findings ?? [f]
+        let named = all.allSatisfy { f in f.package.map { ClaudeSend.name($0, f.ecosystem) != nil } ?? true }
+        // Malware is removed, whether it is used or not.
+        removals = named && f.kind != "malicious" ? FindingDetail.removals(all.flatMap { $0.places(on: machine) }).compactMap(Removal.init) : []
     }
 
     /// Reasons whose arguments, which hold names and paths, can be sent;
@@ -151,10 +176,15 @@ public struct ClaudeGroup: Sendable, Equatable {
 
     public let group: FindingGroup
     let sends: [ClaudeSend]
+    /// Of the whole group, as its view says it.
+    let removals: [ClaudeSend.Removal]
 
     public init(_ g: FindingGroup) {
         group = g
-        sends = (g.fixed + g.left).map { ClaudeSend(inGroup: $0) }
+        let sends = (g.fixed + g.left).map { ClaudeSend(inGroup: $0) }
+        self.sends = sends
+        // None when one of its names cannot be sent, or is malware.
+        removals = sends.allSatisfy { !$0.removals.isEmpty } ? [g.removal.flatMap(ClaudeSend.Removal.init)].compactMap { $0 } : []
     }
 
     /// As for one finding: the repo may be hostile to the agent.
@@ -239,7 +269,7 @@ extension PanelText {
         }
         let head = [l("claude.intro_package"), "", l("claude.locations", blocks.count), ""]
         let count = ["", l("claude.findings", items.count), ""]
-        let tail = testData(c) + ["", l("claude.ask_heading"), "", l("claude.ask_package")]
+        let tail = testData(c) + removal(c.removals, max: max) + ["", l("claude.ask_heading"), "", l("claude.ask_package")]
         /// Those that fit in `room`.
         func fit(_ all: [String], _ room: Int) -> [String] {
             var used = 0
@@ -288,7 +318,7 @@ extension PanelText {
         }
         // A heading of its own: after the last place it would read as
         // part of it.
-        let tail = testData(c) + ["", l("claude.ask_heading"), "", c.copyOnly ? l("claude.ask_malicious") : l("claude.ask_group")]
+        let tail = testData(c) + removal(c.removals, max: max) + ["", l("claude.ask_heading"), "", c.copyOnly ? l("claude.ask_malicious") : l("claude.ask_group")]
         let count = [l("claude.findings", c.sends.count), ""]
         var withoutCommand = false
         func size(_ ls: [String]) -> Int { ls.joined(separator: "\n").count + 1 }
@@ -419,6 +449,7 @@ extension PanelText {
             tail += s.testPlaces.prefix(5).map { "- " + whereIs($0) }
             if s.testPlaces.count > 5 { tail.append("- …") }
         }
+        tail += removal(s.removals, max: max)
         tail += ["", l("claude.ask_heading"), "", f.past ? l("claude.ask_malicious_past") : malicious ? l("claude.ask_malicious") : l("claude.ask")]
         var body: [String] = []
         var used = 0
@@ -440,6 +471,27 @@ extension PanelText {
         while text.contains("\n\n\n") { text = text.replacingOccurrences(of: "\n\n\n", with: "\n\n") }
         if let m = max, text.count > m { text = String(text.prefix(m - 1)) + "…" }
         return (text, cut)
+    }
+
+    /// What could go instead of being updated, apart from the fix, and that
+    /// it is the user who knows whether they use it. In a link, those that
+    /// fit in a quarter of it.
+    private func removal(_ all: [ClaudeSend.Removal], max: Int?) -> [String] {
+        var used = 0
+        var shown: [String] = []
+        for r in all {
+            guard let fact = note(r.reasons, or: nil) else { continue }
+            let where_ = PanelText.few(r.paths.map { $0 ?? l("claude.path_hidden") }).map { "- " + $0 }
+            let item = (where_.isEmpty ? [] : where_ + [""]) + [fact, ""] + (r.command.map { [ClaudeSend.block($0, indent: ""), ""] } ?? [])
+            let text = item.joined(separator: "\n")
+            used += text.count + 1
+            if let max, used > max / 4 {
+                if !shown.isEmpty { shown += ["…", ""] }
+                break
+            }
+            shown.append(text)
+        }
+        return shown.isEmpty ? [] : ["", l("claude.unneeded"), ""] + shown + [l("claude.ask_unneeded")]
     }
 
     private func titled(_ s: ClaudeSend) -> Bool {

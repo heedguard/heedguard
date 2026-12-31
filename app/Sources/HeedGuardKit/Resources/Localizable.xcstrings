@@ -2319,6 +2319,23 @@
         }
       }
     },
+    "claude.ask_unneeded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask me before you propose the fix: if I no longer use it, I may prefer to remove it than to update it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pregúntamelo antes de proponer el arreglo: si ya no lo uso, quizá prefiera quitarlo a actualizarlo."
+          }
+        }
+      }
+    },
     "claude.at_places": {
       "extractionState": "manual",
       "localizations": {
@@ -3095,6 +3112,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "**Versiones que nombra el aviso:** %1$@, no %2$@. También dice que afecta a todas."
+          }
+        }
+      }
+    },
+    "claude.unneeded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "## Do I still use it?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "## ¿Lo sigo usando?"
           }
         }
       }

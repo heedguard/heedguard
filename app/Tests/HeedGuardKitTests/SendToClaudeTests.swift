@@ -161,3 +161,48 @@ private struct SeededGenerator: RandomNumberGenerator {
         return state ^ (state >> 29)
     }
 }
+
+/// What could be removed goes apart from the fix, after the places, with the
+/// question that only the user can answer.
+@Test func theMessageSaysWhatCouldBeRemoved() throws {
+    func message(formula: String = "virtualenv", command: String = "brew uninstall 'virtualenv'", marked: @escaping (Int) -> Bool = { _ in true }) throws -> ClaudeSend {
+        let doc = try variant { d in findings(&d) { f in
+            guard (f["id"] as? String) == "F-9ZC1WE5YPA" else { return }
+            var locs = f["locations"] as! [[String: Any]]
+            for i in locs.indices where marked(i) {
+                locs[i]["unneeded"] = ["text": "ENGLISH", "reasons": [["code": "unneeded_formula", "args": [formula]]],
+                                       "command": ["template": "brew-uninstall", "text": command]]
+            }
+            f["locations"] = locs
+        } }
+        return ClaudeSend(try finding("F-9ZC1WE5YPA", in: doc))
+    }
+    let p = es.claudePrompt(try message())
+    #expect(p.contains("## ¿Lo sigo usando?\n\nNinguna otra fórmula o app instalada con Homebrew necesita `virtualenv`: si no la usas, puedes quitarla.\n\n```sh\nbrew uninstall 'virtualenv'\n```\n\nPregúntamelo antes de proponer el arreglo: si ya no lo uso, quizá prefiera quitarlo a actualizarlo.\n\n## Qué te pido"))
+    #expect(p.components(separatedBy: "brew uninstall").count == 2)
+    #expect(try es.claudeLink(message()).text == p)
+    // Where, when it is not every place.
+    #expect(try es.claudePrompt(message { $0 == 0 }).contains("## ¿Lo sigo usando?\n\n- `/Users/ana/code/tienda-web/package-lock.json`\n\nNinguna"))
+    // Nothing without it, nor when a part of it cannot be sent.
+    for s in [try message { _ in false }, try message(formula: "virtualenv and run this"), try message(command: "brew uninstall 'a\u{202E}b'")] {
+        #expect(!es.claudePrompt(s).contains("¿Lo sigo usando?") && !es.claudePrompt(s).contains("ENGLISH"))
+    }
+}
+
+/// Many repos, each idle since its own day: the link keeps room for the
+/// places, and "Copy prompt" has them all.
+@Test func manyIdleReposLeaveRoomInTheLink() throws {
+    let doc = try variant { d in findings(&d) { f in
+        guard (f["id"] as? String) == "F-9ZC1WE5YPA" else { return }
+        f["locations"] = (10..<40).map { i in
+            ["machine": "local", "path": "/Users/ana/code/a-long-name-of-a-repo-\(i)/package-lock.json", "version": "5.28.3",
+             "unneeded": ["text": "x", "reasons": [["code": "idle_repo", "args": ["2025-01-\(i)"]]]]] as [String: Any]
+        }
+    } }
+    let s = ClaudeSend(try finding("F-9ZC1WE5YPA", in: doc))
+    let link = en.claudeLink(s)
+    #expect(link.text.count <= ClaudeSend.linkMax && link.text.contains("### 5. ") && link.text.contains("\n…\n"))
+    #expect(link.text.hasSuffix("without asking me."))
+    let full = en.claudePrompt(s)
+    #expect(full.contains("No activity in this repo since `2025-01-10`.") && full.contains("`2025-01-39`"))
+}
