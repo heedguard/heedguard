@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeedGuardKit
 
-// "Send to Claude".
+// "Copy prompt for Claude".
 
 private func finding(_ id: String, in doc: FindingsDocument) throws -> FindingsDocument.Finding {
     try #require(doc.findings.first { $0.id == id })
@@ -10,7 +10,6 @@ private func finding(_ id: String, in doc: FindingsDocument) throws -> FindingsD
 
 @Test func thePromptCarriesEveryLocationWithItsCommand() throws {
     let s = ClaudeSend(try finding("F-9ZC1WE5YPA", in: fixture()))
-    #expect(!s.copyOnly)
     let p = es.claudePrompt(s)
     #expect(p.contains("- **Hallazgo:** `F-9ZC1WE5YPA`"))
     #expect(p.contains("- **Paquete:** npm `undici`"))
@@ -20,14 +19,10 @@ private func finding(_ id: String, in doc: FindingsDocument) throws -> FindingsD
     #expect(p.hasSuffix("## Qué te pido\n\nConsulta el aviso por su identificador si lo necesitas. Dime qué implica el cambio en cada ubicación y propón los arreglos, pero no ejecutes nada sin preguntarme."))
     #expect(p.contains("### 1. `/Users/ana/code/tienda-web/package-lock.json` (6.19.2 → 6.21.1)\n\n```sh\ncd -- '/Users/ana/code/tienda-web' && npm update undici\n```\n"))
     #expect(p.contains("old-landing/pnpm-lock.yaml"))
-    // The link carries the same places, in their order.
-    let link = es.claudeLink(s)
-    #expect(link.cut == 0 && link.text == p)
 }
 
-@Test func aMaliciousPackageIsOnlyCopied() throws {
+@Test func aMaliciousPackageHasItsOwnPrompt() throws {
     let s = ClaudeSend(try finding("F-7KQ2M9X4BD", in: fixture()))
-    #expect(s.copyOnly)
     #expect(en.claudePrompt(s).hasPrefix("HeedGuard found a malicious package."))
 }
 
@@ -55,7 +50,7 @@ private func finding(_ id: String, in doc: FindingsDocument) throws -> FindingsD
     #expect(!p.unicodeScalars.contains { (0x202A...0x202E).contains($0.value) || (0x2066...0x2069).contains($0.value) })
 }
 
-@Test func aLongMessageIsCutForTheLinkButNotForCopy() throws {
+@Test func aLongMessageIsNeverCut() throws {
     let doc = try variant { d in findings(&d) { f in
         guard (f["id"] as? String) == "F-9ZC1WE5YPA" else { return }
         var locs: [[String: Any]] = []
@@ -67,23 +62,9 @@ private func finding(_ id: String, in doc: FindingsDocument) throws -> FindingsD
         f["locations"] = locs
     } }
     let s = ClaudeSend(try finding("F-9ZC1WE5YPA", in: doc))
-    let link = en.claudeLink(s)
-    #expect(link.text.count <= ClaudeSend.linkMax)
-    #expect(link.cut > 0)
-    #expect(link.text.contains("more locations, left out of this link"))
-    #expect(link.text.hasSuffix("without asking me."))
     let full = en.claudePrompt(s)
-    #expect(full.count > ClaudeSend.linkMax)
-    #expect(full.contains("40. "))
-}
-
-@Test func theLinkEncodesEverythingAndCarriesNoFolder() throws {
-    let msg = "a&b=c+d #e\nf\tñ 漢 %20"
-    let d = try #require(ClaudeSend.url(message: msg))
-    #expect(d.scheme == "claude" && d.host == "code" && d.path == "/new")
-    let dq = try #require(URLComponents(url: d, resolvingAgainstBaseURL: false)?.queryItems)
-    #expect(dq.map(\.name) == ["q"] && dq[0].value == msg)
-    #expect(!d.absoluteString.contains("+"))
+    #expect(full.contains("### 40. ") && full.components(separatedBy: "npm update undici").count == 41)
+    #expect(full.hasSuffix("without asking me."))
 }
 
 @Test func aBacktickCannotCloseTheCode() throws {
@@ -150,7 +131,7 @@ private func finding(_ id: String, in doc: FindingsDocument) throws -> FindingsD
             f["locations"] = locs
         } }
         let s = ClaudeSend(try finding("F-9ZC1WE5YPA", in: doc))
-        for p in [en.claudePrompt(s), es.claudeLink(s).text] { #expect(!p.contains(mark), "\(i): \(bad.debugDescription)") }
+        for p in [en.claudePrompt(s), es.claudePrompt(s)] { #expect(!p.contains(mark), "\(i): \(bad.debugDescription)") }
     }
 }
 
@@ -180,7 +161,6 @@ private struct SeededGenerator: RandomNumberGenerator {
     let p = es.claudePrompt(try message())
     #expect(p.contains("## ¿Lo seguimos usando?\n\nHeedGuard cree que quizá ya no usamos `virtualenv`: ninguna otra fórmula o app instalada con Homebrew la necesita.\n\nPara quitarlo:\n\n```sh\nbrew uninstall 'virtualenv'\n```\n\nCompruébalo antes de proponer el arreglo. Si no se usa, propón quitarlo en lugar de actualizarlo; si no puedes saberlo, pregúntame.\n\n## Qué te pido"))
     #expect(p.components(separatedBy: "brew uninstall").count == 2)
-    #expect(try es.claudeLink(message()).text == p)
     // Where, when it is not every place.
     #expect(try es.claudePrompt(message { $0 == 0 }).contains("## ¿Lo seguimos usando?\n\n- `/Users/ana/code/tienda-web/package-lock.json`\n\nHeedGuard cree"))
     // Nothing without it, nor when a part of it cannot be sent.
@@ -189,9 +169,8 @@ private struct SeededGenerator: RandomNumberGenerator {
     }
 }
 
-/// Many repos, each idle since its own day: the link keeps room for the
-/// places, and "Copy prompt" has them all.
-@Test func manyIdleReposLeaveRoomInTheLink() throws {
+/// Many repos, each idle since its own day: all are said.
+@Test func manyIdleReposAreAllInThePrompt() throws {
     let doc = try variant { d in findings(&d) { f in
         guard (f["id"] as? String) == "F-9ZC1WE5YPA" else { return }
         f["locations"] = (10..<40).map { i in
@@ -200,9 +179,6 @@ private struct SeededGenerator: RandomNumberGenerator {
         }
     } }
     let s = ClaudeSend(try finding("F-9ZC1WE5YPA", in: doc))
-    let link = en.claudeLink(s)
-    #expect(link.text.count <= ClaudeSend.linkMax && link.text.contains("### 5. ") && link.text.contains("\n…\n"))
-    #expect(link.text.hasSuffix("without asking me."))
     let full = en.claudePrompt(s)
     #expect(full.contains("it has had no activity since `2025-01-10`.") && !full.contains("To remove it") && full.contains("it may not be worth updating") && full.contains("`2025-01-39`"))
 }

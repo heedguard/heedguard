@@ -541,6 +541,8 @@ type Triage struct {
 	DailyCap int    `json:"daily_cap,omitempty"` // findings per day
 }
 
+// SendToClaude is no longer used: the app only copies the prompt. It stays
+// in the file because removing a field needs a new version of the format.
 type SendToClaude struct {
 	Target string `json:"target"` // desktop, cli, off
 }

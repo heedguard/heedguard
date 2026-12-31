@@ -1,17 +1,10 @@
 import Foundation
 
-/// "Send to Claude": one message with the finding and all
-/// its locations, each with its path and its template command, built only
-/// from the engine's structured fields, never from third-party free text.
-/// Only the desktop app is sent to, and the link carries no folder:
-/// the user picks it in Claude, so no folder is trusted for them.
+/// The prompt for Claude: one message with the finding and all its
+/// locations, each with its path and its template command, built only from
+/// the engine's structured fields, never from third-party free text. It is
+/// only copied: the user pastes it where they want.
 public struct ClaudeSend: Sendable, Equatable {
-    /// The message a link carries at most (the desktop app cuts it
-    /// past 14,336; a shorter one can be read before sending).
-    public static let linkMax = 4000
-    /// Anthropic's team, which must sign the app that opens each link.
-    public static let teamID = "Q6L2SF6YDW"
-
     public struct Place: Sendable, Equatable, Identifiable {
         public let id: Int
         /// Of each place when the row joins the packages of an advisory.
@@ -74,9 +67,7 @@ public struct ClaudeSend: Sendable, Equatable {
         }
     }
 
-    /// A malicious package's repo may bring config hostile to the agent:
-    /// its context is only copied.
-    public var copyOnly: Bool { finding.kind == "malicious" }
+    var malicious: Bool { finding.kind == "malicious" }
 
     public init(_ f: FindingsDocument.Finding) { self.init(f, row: nil, on: nil) }
 
@@ -165,16 +156,9 @@ public struct ClaudeSend: Sendable, Equatable {
         return (Array(ids.prefix(5)), Swift.max(0, ids.count - 5))
     }
 
-    /// The link that opens a new session in the desktop app with the
-    /// message written, not sent, and no folder.
-    public static func url(message: String) -> URL? {
-        let allowed = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
-        guard let q = message.addingPercentEncoding(withAllowedCharacters: allowed) else { return nil }
-        return URL(string: "claude://code/new?q=\(q)")
-    }
 }
 
-/// "Send to Claude" for a group: the command of its site, if any, and
+/// The prompt for a group: the command of its site, if any, and
 /// every finding of the group, with the same rules as one finding.
 public struct ClaudeGroup: Sendable, Equatable {
     /// A site's command joins many: longer than any other field.
@@ -193,21 +177,13 @@ public struct ClaudeGroup: Sendable, Equatable {
         removals = sends.allSatisfy { !$0.removals.isEmpty } ? [g.removal.flatMap(ClaudeSend.Removal.init)].compactMap { $0 } : []
     }
 
-    /// As for one finding: the repo may be hostile to the agent.
-    public var copyOnly: Bool { sends.contains { $0.copyOnly } }
+    var malicious: Bool { sends.contains { $0.malicious } }
 }
 
 /// What a message is about.
 public enum ClaudeSubject: Sendable, Equatable {
     case finding(ClaudeSend)
     case group(ClaudeGroup)
-
-    public var copyOnly: Bool {
-        switch self {
-        case .finding(let s): s.copyOnly
-        case .group(let g): g.copyOnly
-        }
-    }
 
     /// Their IDs, for the log.
     public var findings: [String] {
@@ -218,50 +194,19 @@ public enum ClaudeSubject: Sendable, Equatable {
     }
 }
 
-/// The message a link carries and what did not fit in it.
-public struct ClaudeLink: Sendable, Equatable {
-    public let text: String
-    /// Locations, or findings of a group, left out.
-    public let cut: Int
-    /// Locations of a package's group left out.
-    public var cutPlaces = 0
-    /// The group's command did not fit either.
-    public let withoutCommand: Bool
-}
-
 extension PanelText {
     public func claudePrompt(_ s: ClaudeSubject) -> String {
         switch s {
         case .finding(let f): claudePrompt(f)
-        case .group(let g): groupMessage(g, max: nil).text
+        case .group(let g): groupMessage(g)
         }
-    }
-
-    public func claudeLink(_ s: ClaudeSubject) -> ClaudeLink {
-        switch s {
-        case .finding(let f):
-            let m = claudeLink(f)
-            return ClaudeLink(text: m.text, cut: m.cut, withoutCommand: false)
-        case .group(let g): return groupMessage(g, max: ClaudeSend.linkMax)
-        }
-    }
-
-    /// What the link leaves out, for the preview.
-    public func claudeCut(_ s: ClaudeSubject, _ link: ClaudeLink) -> String? {
-        var parts: [String] = []
-        if link.withoutCommand { parts.append(l("claude.cut_command")) }
-        if link.cutPlaces > 0 { parts.append(l("claude.cut", link.cutPlaces)) }
-        if link.cut > 0 {
-            if case .group = s { parts.append(l("claude.cut_findings", link.cut)) } else { parts.append(l("claude.cut", link.cut)) }
-        }
-        return parts.isEmpty ? nil : parts.joined(separator: " ")
     }
 
     /// The message of a package's group: each place once, whole, as in the
     /// message of one finding, and each finding with the numbers of its
     /// places. The same place is told apart when it is not the same for two
     /// findings (another fix, another reason).
-    private func packageMessage(_ c: ClaudeGroup, max: Int?) -> ClaudeLink {
+    private func packageMessage(_ c: ClaudeGroup) -> String {
         var blocks: [String] = [], number: [String: Int] = [:]
         let items = c.sends.enumerated().map { i, s in
             let ns = s.places.map { p in
@@ -275,28 +220,8 @@ extension PanelText {
         }
         let head = [l("claude.intro_package"), "", l("claude.locations", blocks.count), ""]
         let count = ["", l("claude.findings", items.count), ""]
-        let tail = testData(c) + removal(c.removals, max: max) + ["", l("claude.ask_heading"), "", l("claude.ask_package")]
-        /// Those that fit in `room`.
-        func fit(_ all: [String], _ room: Int) -> [String] {
-            var used = 0
-            return Array(all.prefix { used += $0.count + 1; return used <= room })
-        }
-        var shownPlaces = blocks, shownItems = items
-        // 240: the two lines that say what was left out.
-        if let max, (head + blocks + count + items + tail).joined(separator: "\n").count > max {
-            let room = max - 240 - (head + count + tail).joined(separator: "\n").count
-            // The findings are short: half is theirs, and what one does not
-            // use, the other's.
-            let places = blocks.reduce(0) { $0 + $1.count + 1 }
-            shownItems = fit(items, Swift.max(room / 2, room - places))
-            shownPlaces = fit(blocks, room - shownItems.reduce(0) { $0 + $1.count + 1 })
-        }
-        let cut = items.count - shownItems.count, cutPlaces = blocks.count - shownPlaces.count
-        if cutPlaces > 0 { shownPlaces.append(l("claude.more_locations", cutPlaces)) }
-        if cut > 0 { shownItems.append(l("claude.more_findings", cut)) }
-        var text = (head + shownPlaces + count + shownItems + tail).joined(separator: "\n")
-        while text.contains("\n\n\n") { text = text.replacingOccurrences(of: "\n\n\n", with: "\n\n") }
-        return ClaudeLink(text: text, cut: cut, cutPlaces: cutPlaces, withoutCommand: false)
+        let tail = testData(c) + removal(c.removals) + ["", l("claude.ask_heading"), "", l("claude.ask_package")]
+        return PanelText.joined(head + blocks + count + items + tail)
     }
 
     /// The test data of a group, each place once, as for one finding.
@@ -307,10 +232,10 @@ extension PanelText {
         return ["", l("claude.test_data", all.count), ""] + all.prefix(5).map { "- " + $0 } + (all.count > 5 ? ["- …"] : [])
     }
 
-    func groupMessage(_ c: ClaudeGroup, max: Int?) -> ClaudeLink {
+    private func groupMessage(_ c: ClaudeGroup) -> String {
         let g = c.group
-        guard let s = g.site else { return packageMessage(c, max: max) }
-        var head = [c.copyOnly ? l("claude.intro_malicious") : l("claude.intro_group"), ""]
+        guard let s = g.site else { return packageMessage(c) }
+        var head = [c.malicious ? l("claude.intro_malicious") : l("claude.intro_group"), ""]
         var site = ClaudeSend.clean(s.path).map { ClaudeSend.code(tildePath($0)) } ?? l("claude.path_hidden")
         if g.machine != "local" { site = l("claude.on_server", site, ClaudeSend.machine(g.machine).map(ClaudeSend.code) ?? "?") }
         head += ["- " + l("claude.site", site), ""]
@@ -324,32 +249,11 @@ extension PanelText {
         }
         // A heading of its own: after the last place it would read as
         // part of it.
-        let tail = testData(c) + removal(c.removals, max: max) + ["", l("claude.ask_heading"), "", c.copyOnly ? l("claude.ask_malicious") : l("claude.ask_group")]
+        let tail = testData(c) + removal(c.removals) + ["", l("claude.ask_heading"), "", c.malicious ? l("claude.ask_malicious") : l("claude.ask_group")]
         let count = [l("claude.findings", c.sends.count), ""]
-        var withoutCommand = false
-        func size(_ ls: [String]) -> Int { ls.joined(separator: "\n").count + 1 }
-        // Half of a link at most is command: the findings matter too.
-        if let max, size(command) > max / 2 {
-            command = [l("claude.command_left_out"), ""]
-            withoutCommand = true
-        }
-        var used = size(head + command + count + tail)
-        var body: [String] = []
-        var cut = 0
         var said = Set<String>()
-        for (i, s) in c.sends.enumerated() {
-            let item = groupItem(s, index: i + 1, covered: i < g.fixed.count, said: &said)
-            if let max, used + item.count + 1 > max - 120 {
-                cut = c.sends.count - i
-                break
-            }
-            body.append(item)
-            used += item.count + 1
-        }
-        if cut > 0 { body.append(l("claude.more_findings", cut)) }
-        var text = (head + command + count + body + tail).joined(separator: "\n")
-        while text.contains("\n\n\n") { text = text.replacingOccurrences(of: "\n\n\n", with: "\n\n") }
-        return ClaudeLink(text: text, cut: cut, withoutCommand: withoutCommand)
+        let body = c.sends.enumerated().map { i, s in groupItem(s, index: i + 1, covered: i < g.fixed.count, said: &said) }
+        return PanelText.joined(head + command + count + body + tail)
     }
 
     /// Its package, or those the row joins, as inline code, or that one
@@ -406,20 +310,17 @@ extension PanelText {
 }
 
 extension PanelText {
-    /// The whole message, every place with its command: "Copy prompt".
+    /// Never two blank lines together.
+    private static func joined(_ lines: [String]) -> String {
+        var text = lines.joined(separator: "\n")
+        while text.contains("\n\n\n") { text = text.replacingOccurrences(of: "\n\n\n", with: "\n\n") }
+        return text
+    }
+
+    /// The whole message, every place with its command.
     public func claudePrompt(_ s: ClaudeSend) -> String {
-        claudeMessage(s, max: nil).text
-    }
-
-    /// The message a link carries: the places while they fit in
-    /// `ClaudeSend.linkMax`. `cut` says how many were left out.
-    public func claudeLink(_ s: ClaudeSend) -> (text: String, cut: Int) {
-        claudeMessage(s, max: ClaudeSend.linkMax)
-    }
-
-    func claudeMessage(_ s: ClaudeSend, max: Int?) -> (text: String, cut: Int) {
         let f = s.finding
-        let malicious = f.kind == "malicious"
+        let malicious = s.malicious
         var head: [String] = [malicious ? l("claude.intro_malicious") : l("claude.intro"), ""]
         // Markdown: a list of fields, names and versions as code.
         var fields = [l("claude.finding", ids(s))]
@@ -447,55 +348,28 @@ extension PanelText {
             }
         }
         head += fields.map { "- " + $0 } + [""]
-        let order = s.places
         var tail: [String] = []
         if !s.testPlaces.isEmpty {
-            // Few: they are context, and a link has little room.
+            // Few: they are context.
             tail += ["", l("claude.test_data", s.testPlaces.count), ""]
             tail += s.testPlaces.prefix(5).map { "- " + whereIs($0) }
             if s.testPlaces.count > 5 { tail.append("- …") }
         }
-        tail += removal(s.removals, max: max)
+        tail += removal(s.removals)
         tail += ["", l("claude.ask_heading"), "", f.past ? l("claude.ask_malicious_past") : malicious ? l("claude.ask_malicious") : l("claude.ask")]
-        var body: [String] = []
-        var used = 0
-        var cut = 0
-        let fixed = (head + [l("claude.locations", s.places.count), ""] + tail).joined(separator: "\n").count
-        for (i, p) in order.enumerated() {
-            let block = place(p, index: i + 1) + "\n"
-            if let m = max, fixed + used + block.count + 1 > m - 120 {
-                cut = order.count - i
-                break
-            }
-            body.append(block)
-            used += block.count + 1
-        }
-        var lines = head + [l("claude.locations", s.places.count), ""] + body
-        if cut > 0 { lines.append(l("claude.more_locations", cut)) }
-        lines += tail
-        var text = lines.joined(separator: "\n")
-        while text.contains("\n\n\n") { text = text.replacingOccurrences(of: "\n\n\n", with: "\n\n") }
-        if let m = max, text.count > m { text = String(text.prefix(m - 1)) + "…" }
-        return (text, cut)
+        let body = s.places.enumerated().map { i, p in place(p, index: i + 1) + "\n" }
+        return PanelText.joined(head + [l("claude.locations", s.places.count), ""] + body + tail)
     }
 
     /// What HeedGuard thinks is not used, apart from the fix, for Claude to
     /// check. Without a command, a repo, it is not asked to remove anything.
-    /// In a link, those that fit in a quarter of it.
-    private func removal(_ all: [ClaudeSend.Removal], max: Int?) -> [String] {
-        var used = 0
+    private func removal(_ all: [ClaudeSend.Removal]) -> [String] {
         var shown: [String] = []
         for r in all {
             guard let fact = claudeFact(r.reasons) else { continue }
             let where_ = PanelText.few(r.paths.map { $0 ?? l("claude.path_hidden") }).map { "- " + $0 }
             let item = (where_.isEmpty ? [] : where_ + [""]) + [fact, ""] + (r.command.map { [l("claude.unneeded_command"), "", ClaudeSend.block($0, indent: ""), ""] } ?? [])
-            let text = item.joined(separator: "\n")
-            used += text.count + 1
-            if let max, used > max / 4 {
-                if !shown.isEmpty { shown += ["…", ""] }
-                break
-            }
-            shown.append(text)
+            shown.append(item.joined(separator: "\n"))
         }
         return shown.isEmpty ? [] : ["", l("claude.unneeded"), ""] + shown + [all.contains { $0.command != nil } ? l("claude.ask_unneeded") : l("claude.ask_idle")]
     }

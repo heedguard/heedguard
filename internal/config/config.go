@@ -366,7 +366,6 @@ var Keys = map[string]string{
 	"triage.enabled":                 "true or false",
 	"triage.model":                   "a Claude model ID",
 	"triage.daily_cap":               "a number from 0 to 1000",
-	"send_to_claude.target":          "desktop or off",
 	"checks.app_versions":            "true or false",
 	"checks.all_cves":                "true or false",
 	"checks.own_version":             "true or false",
@@ -452,11 +451,6 @@ func Set(c *contract.Config, key, value string) error {
 			return fmt.Errorf("%s: %s", key, Keys[key])
 		}
 		c.Checks.ShellHistory = &b
-	case "send_to_claude.target":
-		if !slices.Contains([]string{"desktop", "off"}, value) {
-			return fmt.Errorf("%s: %s", key, Keys[key])
-		}
-		c.SendToClaude.Target = value
 	default:
 		return fmt.Errorf("unknown setting %q", key)
 	}

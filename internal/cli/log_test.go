@@ -98,7 +98,7 @@ func TestLogSentToClaude(t *testing.T) {
 	}
 	out.Reset()
 	Run([]string{"log"}, &out, &errb)
-	if !strings.Contains(strings.Join(strings.Fields(out.String()), " "), "2 findings sent to Claude (clipboard)") {
+	if !strings.Contains(strings.Join(strings.Fields(out.String()), " "), "2 findings: prompt for Claude copied") {
 		t.Errorf("%q", out.String())
 	}
 }

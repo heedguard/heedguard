@@ -14,10 +14,9 @@ private let day = DateComponents(year: 2027, month: 1, day: 8)
     #expect(engine.scheduleRetire().arguments == ["schedule", "retire"])
     #expect(try engine.confirm(decision: "D-01JF3K9QZX").arguments == ["mute", "--confirm", "D-01JF3K9QZX"])
     #expect(throws: InvocationError.self) { try engine.confirm(decision: "--revoke") }
-    #expect(try engine.logSentToClaude(findings: ["F-7KQ2M9X4BD"], to: "cli").arguments == ["log", "sent-to-claude", "F-7KQ2M9X4BD", "cli"])
-    #expect(try engine.logSentToClaude(findings: ["F-7KQ2M9X4BD", "F-9ZC1WE5YPA"], to: "desktop").arguments == ["log", "sent-to-claude", "F-7KQ2M9X4BD", "F-9ZC1WE5YPA", "desktop"])
-    #expect(throws: InvocationError.self) { try engine.logSentToClaude(findings: ["F-7KQ2M9X4BD"], to: "browser") }
-    #expect(throws: InvocationError.self) { try engine.logSentToClaude(findings: ["F-$(id)"], to: "cli") }
+    #expect(try engine.logPromptCopied(findings: ["F-7KQ2M9X4BD"]).arguments == ["log", "sent-to-claude", "F-7KQ2M9X4BD", "clipboard"])
+    #expect(try engine.logPromptCopied(findings: ["F-7KQ2M9X4BD", "F-9ZC1WE5YPA"]).arguments == ["log", "sent-to-claude", "F-7KQ2M9X4BD", "F-9ZC1WE5YPA", "clipboard"])
+    #expect(throws: InvocationError.self) { try engine.logPromptCopied(findings: ["F-$(id)"]) }
     #expect(engine.version().arguments == ["version"])
     #expect(engine.scan().executable.path == "/Applications/HeedGuard.app/Contents/MacOS/heedguard")
 }

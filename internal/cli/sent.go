@@ -15,11 +15,12 @@ var findingID = regexp.MustCompile(`^F-[0-9A-Z]{4,24}$`)
 // maxSent bounds the findings of one group in the log.
 const maxSent = 1000
 
-// sentTargets: where "Send to Claude" put a finding: a session
-// of the desktop app, one in the terminal, or the clipboard.
+// sentTargets: where the prompt for Claude went. The app only copies it;
+// earlier versions also opened a session of the desktop app or one in the
+// terminal.
 var sentTargets = map[string]bool{"desktop": true, "cli": true, "clipboard": true}
 
-// logSent appends that "Send to Claude" was used: the app does not write
+// logSent appends that the prompt for Claude was copied: the app does not write
 // the engine's files. It logs only the finding's ID, or
 // those of a group, and where it went, never the message.
 func logSent(args []string, stdout, stderr io.Writer) int {

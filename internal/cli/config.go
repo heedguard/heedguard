@@ -516,5 +516,4 @@ func printConfig(w io.Writer, c contract.Config) {
 	fmt.Fprint(w, wrap.Text("", fmt.Sprintf("Schedule: advisories every %s on power, %s on battery; scan every %s",
 		c.Schedule.AdvisoriesOnPower, c.Schedule.AdvisoriesOnBattery, c.Schedule.Scan), 2))
 	fmt.Fprintf(w, "Triage with Claude: %v\n", c.Triage.Enabled)
-	fmt.Fprintf(w, "Send to Claude: %s\n", c.SendToClaude.Target)
 }

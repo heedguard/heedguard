@@ -346,20 +346,11 @@ final class AppModel: ObservableObject {
 
     // MARK: - Copy and announcements
 
-    /// Logs "Send to Claude" through the engine; the app does not write its
-    /// files. A log that fails does not stop the user.
-    func logSent(_ findings: [String], to place: String) {
-        guard let engine, let inv = try? engine.logSentToClaude(findings: findings, to: place) else { return }
+    /// Logs that a prompt was copied, through the engine; the app does not
+    /// write its files. A log that fails does not stop the user.
+    func logPrompt(_ findings: [String]) {
+        guard let engine, let inv = try? engine.logPromptCopied(findings: findings) else { return }
         Task { _ = await Runner.run(inv) }
-    }
-
-    /// Where "Send to Claude" opens, from config.json; nil when it is off
-    /// or no app opens that link.
-    /// "Send to Claude…" is offered: the desktop app is chosen and
-    /// installed. The terminal only gets "Copy prompt".
-    func canSendToClaude() -> Bool {
-        let c = (try? paths.readConfig()) ?? EngineConfig.defaults
-        return c.sendToClaude.target == "desktop" && ClaudeHandler.app != nil
     }
 
     func copy(_ s: String) {

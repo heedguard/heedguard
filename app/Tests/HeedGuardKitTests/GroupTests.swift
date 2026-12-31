@@ -123,7 +123,7 @@ private func partlyFixed(fixes: Int, command: String? = nil) throws -> (Findings
 @Test func theGroupsPromptHasTheCommandAndEveryFinding() throws {
     let (_, g) = try partlyFixed(fixes: 10)
     let subject = ClaudeSubject.group(ClaudeGroup(g))
-    #expect(!subject.copyOnly && subject.findings == ["F-9ZC1WE5YPA", "F-9ZC1WE5YPB", "F-9ZC1WE5YPC"])
+    #expect(subject.findings == ["F-9ZC1WE5YPA", "F-9ZC1WE5YPB", "F-9ZC1WE5YPC"])
     let p = es.claudePrompt(subject)
     #expect(p.contains("## Comando que arregla 2 de estos 3 hallazgos\n\n```sh\n\(g.command!)\n```"))
     #expect(p.contains("por 8 hallazgos más de `tienda-web`"))
@@ -131,35 +131,27 @@ private func partlyFixed(fixes: Int, command: String? = nil) throws -> (Findings
     #expect(p.contains("### 1. npm `undici` · CVE-2026-90003, GHSA-ab12-cd34-ef56 · alta · `F-9ZC1WE5YPA`\n\n- `/Users/ana/code/tienda-web/package-lock.json` (6.19.2 → 6.21.1)\n\n### 2."))
     #expect(!p.contains("\n\n\n") && !p.contains("\n   "))
     #expect(p.contains("### 3. npm `minimist`") && p.contains("El comando de arriba no lo arregla."))
-    let link = es.claudeLink(subject)
-    #expect(link.text == p && link.cut == 0 && !link.withoutCommand && es.claudeCut(subject, link) == nil)
 }
 
-/// A long command stays out of the link, never cut, and is whole in "Copy
-/// prompt"; a malicious package is only copied.
-@Test func aLongGroupFitsTheLink() throws {
+/// A long command is whole in the prompt; a malicious package in the group
+/// has its own words.
+@Test func aLongGroupCommandIsWhole() throws {
     let long = "npm update " + String(repeating: "'package-with-a-name' ", count: 300)
     let (_, g) = try partlyFixed(fixes: 2, command: long + "end")
     let subject = ClaudeSubject.group(ClaudeGroup(g))
-    let link = es.claudeLink(subject)
-    #expect(link.withoutCommand && link.text.count <= ClaudeSend.linkMax && !link.text.contains("package-with-a-name"))
-    #expect(es.claudeCut(subject, link) == "El comando no cabe en el enlace. «Copiar prompt» lo lleva.")
     #expect(es.claudePrompt(subject).contains("'package-with-a-name' end\n```"))
 
     let doc = try variant { d in findings(&d) { f in if f["id"] as? String == "F-9ZC1WE5YPA" { f["kind"] = "malicious" } } }
     let r = try #require(Panel(doc, now: fixtureNow).machines[0].warning.first)
     let bad = ClaudeSubject.group(ClaudeGroup(FindingGroup(id: "x", site: g.site, rows: [r] + g.rows)))
-    #expect(bad.copyOnly && en.claudePrompt(bad).hasPrefix("HeedGuard found a malicious package."))
+    #expect(en.claudePrompt(bad).hasPrefix("HeedGuard found a malicious package."))
 }
 
-/// Many findings: the last ones are left out of the link and counted.
-@Test func aGroupOfManyIsCutByFindings() throws {
+/// Many findings: all are in the prompt.
+@Test func aGroupOfManyIsWhole() throws {
     let (_, g) = try partlyFixed(fixes: 2)
     let many = FindingGroup(id: "x", site: g.site, rows: Array(repeating: g.fixed[0], count: 60))
     let subject = ClaudeSubject.group(ClaudeGroup(many))
-    let link = en.claudeLink(subject)
-    #expect(link.cut > 0 && link.text.count <= ClaudeSend.linkMax)
-    #expect(link.text.contains("…and \(link.cut) more findings, left out of this link."))
     #expect(en.claudePrompt(subject).contains("60. npm `undici`"))
 }
 
@@ -412,7 +404,7 @@ private func onlyGroup(_ items: [ListItem]) throws -> FindingGroup {
     let g = try onlyGroup(warnings(try python()))
     let subject = ClaudeSubject.group(ClaudeGroup(g))
     let p = es.claudePrompt(subject)
-    #expect(subject.findings.count == 3 && !subject.copyOnly)
+    #expect(subject.findings.count == 3)
     #expect(p.hasPrefix("HeedGuard ha encontrado estos problemas de seguridad en un mismo paquete."))
     #expect(!p.contains("comando de arriba") && !p.contains("```") && !p.contains("**Dónde:**"))
     #expect(p.contains("## Hallazgos (3)") && p.contains("`/opt/python/3.12.16` (3.12.16 → 3.14.11"))
@@ -461,21 +453,16 @@ private func threePythons() throws -> FindingsDocument {
     }
     #expect(p.components(separatedBy: "`/env/3.12.16`").count == 2)
     #expect(p.contains("## Locations (3)") && p.contains("Locations: 1, 2\n") && p.contains("Locations: 2, 3\n") && p.contains("Locations: 3\n"))
-    #expect(en.claudeLink(subject).text == p)
 }
 
-/// A link has room for both, and says what it leaves out of each.
-@Test func aLongPackagesPromptIsCutInBoth() throws {
+/// Many places and many findings: all are in the prompt.
+@Test func aLongPackagesPromptIsWhole() throws {
     let doc = try python { f, _ in
         let l = (f["locations"] as! [[String: Any]])[0]
         f["locations"] = (0..<60).map { i in l.merging(["path": "/projects/number-\(i)/lock"]) { $1 } }
     }
     let g = try onlyGroup(warnings(doc))
     let subject = ClaudeSubject.group(ClaudeGroup(FindingGroup(id: "x", site: nil, rows: Array(repeating: g.rows[0], count: 60))))
-    let link = en.claudeLink(subject)
-    #expect(link.cut > 0 && link.cutPlaces > 0 && link.text.count <= ClaudeSend.linkMax)
-    #expect(link.text.contains("### 1. CPython") && link.text.contains("number-0"))
-    #expect(en.claudeCut(subject, link)?.contains("\(link.cutPlaces)") == true)
     let whole = en.claudePrompt(subject)
     #expect(whole.contains("number-59") && whole.contains("### 60. CPython"))
 }

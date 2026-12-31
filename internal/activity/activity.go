@@ -135,7 +135,11 @@ func Summary(r Run) string {
 			if n := len(a.Findings); n > 0 {
 				what = fmt.Sprintf("%d findings", n)
 			}
-			add("%s sent to Claude (%s)", what, a.Detail)
+			if a.Detail == "clipboard" {
+				add("%s: prompt for Claude copied", what)
+			} else {
+				add("%s sent to Claude (%s)", what, a.Detail)
+			}
 		}
 	}
 	if len(decisions) > 0 {
