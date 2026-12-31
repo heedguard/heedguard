@@ -4600,6 +4600,23 @@
         }
       }
     },
+    "detail.unneeded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No longer use it?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Ya no lo usas?"
+          }
+        }
+      }
+    },
     "detail.update_to": {
       "extractionState": "manual",
       "localizations": {

@@ -43,6 +43,14 @@ public struct FindingGroup: Sendable, Identifiable, Equatable {
         var seen = Set<String>()
         return rows.flatMap { r in r.findings.flatMap { $0.places(on: r.machine) } }.compactMap(\.path).filter { seen.insert($0).inserted }
     }
+    /// What says that all of it could go instead of being updated: only when
+    /// every place says the same. A package can be in several, and the
+    /// command of one would pass for all.
+    public var removal: FindingDetail.Removal? {
+        let places = rows.flatMap { r in r.findings.flatMap { $0.places(on: r.machine) } }
+        guard let first = places.first?.unneeded, places.allSatisfy({ $0.unneeded == first }) else { return nil }
+        return FindingDetail.Removal(unneeded: first, paths: [])
+    }
     /// Every package and version in it, each once.
     var packages: [String] {
         var seen = Set<String>()

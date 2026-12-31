@@ -451,27 +451,31 @@ private let utc: Calendar = {
 }
 
 // What could be removed instead of updated: the fact in the app's language,
-// its command apart from the fix, and once when every location says the same.
+// its command apart from the fix, once, and where when it is not everywhere.
 @Test func detailSaysWhatCouldBeRemoved() throws {
-    let doc = try variant { d in
-        findings(&d) { f in
-            guard f["id"] as? String == "F-9ZC1WE5YPA", var locs = f["locations"] as? [[String: Any]] else { return }
-            for i in locs.indices {
-                locs[i]["unneeded"] = ["text": "nothing needs it", "reasons": [["code": "unneeded_formula", "args": ["virtualenv"]]],
-                                       "command": ["template": "brew-uninstall", "text": "brew uninstall 'virtualenv'"]]
+    func detail(marked: @escaping (Int) -> Bool) throws -> FindingDetail {
+        let doc = try variant { d in
+            findings(&d) { f in
+                guard f["id"] as? String == "F-9ZC1WE5YPA", var locs = f["locations"] as? [[String: Any]] else { return }
+                for i in locs.indices where marked(i) {
+                    locs[i]["unneeded"] = ["text": "nothing needs it", "reasons": [["code": "unneeded_formula", "args": ["virtualenv"]]],
+                                           "command": ["template": "brew-uninstall", "text": "brew uninstall 'virtualenv'"]]
+                }
+                f["locations"] = locs
             }
-            f["locations"] = locs
         }
+        return FindingDetail(try #require(Panel(doc, now: fixtureNow).machines.flatMap { $0.urgent + $0.warning + $0.info }.first { $0.finding.id == "F-9ZC1WE5YPA" }))
     }
-    let row = try #require(Panel(doc, now: fixtureNow).machines.flatMap { $0.urgent + $0.warning + $0.info }.first { $0.finding.id == "F-9ZC1WE5YPA" })
-    let d = FindingDetail(row)
-    #expect(d.locations.count > 1)
-    #expect(es.unneeded(d.locations[0]) == "Ninguna otra fórmula o app instalada con Homebrew necesita virtualenv: si no la usas, puedes quitarla.")
-    #expect(en.unneeded(d.locations[0]) == "No other formula or app installed with Homebrew needs virtualenv: if you do not use it, you can remove it.")
-    #expect(d.locations[0].removal == "brew uninstall 'virtualenv'")
-    #expect(d.locations.dropFirst().allSatisfy { es.unneeded($0) == nil && $0.removal == nil })
-    #expect(d.locations[0].command != d.locations[0].removal)
-    #expect(es.unneeded(FindingDetail(try row_("F-3HV8RT0QNM")).locations[0]) == nil)
+    let all = try detail { _ in true }
+    #expect(all.locations.count > 1 && all.removals.count == 1)
+    let r = try #require(all.removals.first)
+    #expect(es.unneeded(r) == "Ninguna otra fórmula o app instalada con Homebrew necesita virtualenv: si no la usas, puedes quitarla.")
+    #expect(en.unneeded(r) == "No other formula or app installed with Homebrew needs virtualenv: if you do not use it, you can remove it.")
+    #expect(r.command == "brew uninstall 'virtualenv'" && es.paths(r) == nil)
+
+    let one = try detail { $0 == 0 }
+    #expect(one.removals.count == 1 && es.paths(one.removals[0]) == one.locations[0].path)
+    #expect(try detail { _ in false }.removals.isEmpty)
 }
 
 private func row_(_ id: String) throws -> Row { try row(id) }
