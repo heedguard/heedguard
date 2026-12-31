@@ -563,7 +563,8 @@ struct CommandBlock: View {
                 .lineLimit(lines)
                 .truncationMode(.tail)
                 .textSelection(.enabled)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                // As tall as the button: a single line is centred with it.
+                .frame(maxWidth: .infinity, minHeight: CopyButton.height, alignment: .leading)
             CopyButton(model: model, text: command)
         }
         .padding(6)
@@ -622,6 +623,8 @@ struct BackButton: View {
 /// The copy icon: copies `text` and shows a check for a moment. Its name,
 /// for VoiceOver and the tooltip, says "Copy".
 struct CopyButton: View {
+    static let height: CGFloat = 20
+
     @ObservedObject var model: AppModel
     let text: String
     @State private var copied = false
@@ -634,7 +637,7 @@ struct CopyButton: View {
         } label: {
             Image(systemName: copied ? "checkmark" : "doc.on.doc")
                 .font(.system(size: 12))
-                .frame(width: 22, height: 20)
+                .frame(width: 22, height: Self.height)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
