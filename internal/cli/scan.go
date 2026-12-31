@@ -67,7 +67,11 @@ func scanCmd(args []string, stdout, stderr io.Writer) int {
 			return code
 		}
 	}
-	return doScan(st, *quiet, false, nil, stdout, stderr)
+	code := doScan(st, *quiet, false, nil, stdout, stderr)
+	if code == ExitOK && !*quiet {
+		tellShellHistory(st, stderr)
+	}
+	return code
 }
 
 // recheck reads again only what the findings are about. It returns

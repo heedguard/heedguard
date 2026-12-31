@@ -147,6 +147,8 @@ var Texts = map[string]string{
 	"own_no_cask":            "not installed with Homebrew: install HeedGuard %s from heedguard/tap",
 	"own_no_release":         "no release is safe to install yet: quit HeedGuard and uninstall it, then see github.com/heedguard/heedguard",
 	"unneeded_formula":       "no other formula or app installed with Homebrew needs %s: if you do not use it, you can remove it",
+	"unneeded_formula_unrun": "no other formula or app installed with Homebrew needs %s, and your shell history, which goes back to %s, does not have it: if you do not use it, you can remove it",
+	"unneeded_formula_used":  "no other formula or app installed with Homebrew needs %s, and your shell history last has it on %s: if you do not use it, you can remove it",
 	"unneeded_node":          "Node.js %s is not the default of Volta, and no project or tool found asks for it: you can remove it",
 	"unneeded_node_newer":    "Node.js %s is not the default of Volta, no project or tool found asks for it, and %s is installed too: you can remove it",
 	"volta_steps":            "install Node.js %s with Volta and remove %s, after moving what uses it to the new release: Volta makes every release it installs the default and pins its tools to it, so the steps depend on this Mac",

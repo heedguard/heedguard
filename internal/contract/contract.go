@@ -472,6 +472,11 @@ type Checks struct {
 	// RecentDays is for how long a release is reported as just published; 0
 	// turns it off.
 	RecentDays int `json:"recent_days"`
+	// ShellHistory looks in the shell's history for when what could be
+	// removed was last used. nil is on, but nothing is read until the user
+	// has been told (the app's first run or its note, or a scan at a
+	// terminal), which sets it.
+	ShellHistory *bool `json:"shell_history,omitempty"`
 }
 
 type WatchedFolder struct {

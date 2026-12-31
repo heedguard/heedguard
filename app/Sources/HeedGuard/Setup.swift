@@ -32,6 +32,12 @@ final class Setup: ObservableObject {
     @Published private var silenced = Set(UserDefaults.standard.stringArray(forKey: silencedKey) ?? [])
     private static let silencedKey = "silencedNotes"
 
+    /// The switch of the first run: look in the shell's history.
+    @Published var useHistory = true
+    /// The note that it is read, for a Mac already set up, until answered.
+    @Published private(set) var historyNote = UserDefaults.standard.bool(forKey: historyNoteKey)
+    private static let historyNoteKey = "shellHistoryNote"
+
     let model: AppModel
     private var window: NSWindow?
 
@@ -72,6 +78,8 @@ final class Setup: ObservableObject {
         if Self.isDone, scanState != .running {
             again = true
             step = .welcome
+            model.readShellHistory()
+            useHistory = model.shellHistory ?? true
             scanState = .waiting
             agentNote = nil
             agentNeedsApproval = false
@@ -186,6 +194,11 @@ final class Setup: ObservableObject {
     /// too. Denied is fine: that folder is not verifiable.
     func allowFolders() {
         busy = true
+        // If the engine cannot save it now, nothing is read and the panel
+        // tells later.
+        let use = useHistory
+        noteShellHistory(false)
+        Task { await model.useShellHistory(use) }
         let home = FileManager.default.homeDirectoryForCurrentUser
         Task.detached {
             for name in PermissionNote.protectedFolders {
@@ -255,6 +268,31 @@ final class Setup: ObservableObject {
         while !model.paths.running().isEmpty || EngineLock.isHeld(at: model.paths.lock) {
             try? await Task.sleep(for: .seconds(1))
         }
+    }
+
+    // MARK: - The shell's history
+
+    /// When the panel opens. Nothing is read until this note is on screen,
+    /// and then it stays until answered.
+    func tellShellHistory() {
+        model.readShellHistory()
+        guard Self.isDone, model.shellHistory == nil, model.engine != nil,
+              (try? model.paths.readConfig()) != nil else { return }
+        noteShellHistory(true)
+        Task { await model.useShellHistory(true) }
+    }
+
+    func answerShellHistory(keep: Bool) {
+        guard !keep else { return noteShellHistory(false) }
+        Task {
+            // Refused, the note stays, to try again.
+            if let why = await model.useShellHistory(false) { model.problem = why } else { noteShellHistory(false) }
+        }
+    }
+
+    private func noteShellHistory(_ on: Bool) {
+        historyNote = on
+        UserDefaults.standard.set(on, forKey: Self.historyNoteKey)
     }
 
     // MARK: - Uninstall

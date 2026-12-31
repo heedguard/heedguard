@@ -240,15 +240,13 @@ func configCmd(args []string, stdout, stderr io.Writer) int {
 			done = "Saved."
 		}
 	}
-	line := contract.Activity{
-		Header: contract.Header{Kind: contract.KindActivity, SchemaVersion: contract.Versions[contract.KindActivity]},
-		At:     now.UTC(), Run: advisories.RunID(now), Type: "config", Key: key,
-		Origin: &contract.Origin{Via: "cli", Interactive: interactive()},
+	if key == shellHistoryKey {
+		done = "Saved."
+		if err := applyShellHistory(st, c, now); err != nil {
+			fmt.Fprintln(stderr, "heedguard config: the findings stay as they are until the next match:", err)
+		}
 	}
-	if fromApp() {
-		line.Origin = &contract.Origin{Via: "app"}
-	}
-	if err := st.AppendActivity(now.Local().Format("2006-01-02"), line); err != nil {
+	if err := logConfig(st, key, now); err != nil {
 		return fail(err)
 	}
 	// Whoever is at the screen hears of a removal, even if it was not them.
@@ -271,6 +269,69 @@ func configCmd(args []string, stdout, stderr io.Writer) int {
 	fmt.Fprint(stdout, saved)
 	fmt.Fprintln(stdout, done)
 	return ExitOK
+}
+
+const shellHistoryKey = "checks.shell_history"
+
+// logConfig logs a change of a setting.
+func logConfig(st *store.Store, key string, now time.Time) error {
+	line := contract.Activity{
+		Header: contract.Header{Kind: contract.KindActivity, SchemaVersion: contract.Versions[contract.KindActivity]},
+		At:     now.UTC(), Run: advisories.RunID(now), Type: "config", Key: key,
+		Origin: &contract.Origin{Via: "cli", Interactive: interactive()},
+	}
+	if fromApp() {
+		line.Origin = &contract.Origin{Via: "app"}
+	}
+	return st.AppendActivity(now.Local().Format("2006-01-02"), line)
+}
+
+// applyShellHistory brings the findings in line with the setting without
+// waiting for a match: turned off, the days taken from the history go at
+// once. What it had hidden comes back with the next match. The caller holds
+// the lock.
+func applyShellHistory(st *store.Store, c contract.Config, now time.Time) error {
+	f, err := findings.Read(st)
+	if err != nil || f == nil {
+		return err
+	}
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return err
+	}
+	if !scan.UseShellHistory(f.Findings, c.Checks.ShellHistory, home, now) {
+		return nil
+	}
+	f.GeneratedAt = now.UTC()
+	return findings.Write(st, f)
+}
+
+// tellShellHistory says, once and to someone at a terminal, that the shell's
+// history is going to be read, and from then on it is. It goes after a scan,
+// so that there is time to turn it off before anything is read. The app tells
+// in its own way.
+func tellShellHistory(st *store.Store, stderr io.Writer) {
+	if c, err := config.Load(st); err != nil || c.Checks.ShellHistory != nil || !interactive() || fromApp() {
+		return
+	}
+	if st.Lock() != nil {
+		return // the next scan says it
+	}
+	defer st.Unlock()
+	c, err := config.Load(st)
+	if err != nil || c.Checks.ShellHistory != nil {
+		return
+	}
+	on := true
+	c.Checks.ShellHistory = &on
+	if err := config.Save(st, c); err != nil {
+		return
+	}
+	fmt.Fprint(stderr, "\n", wrap.Text("", "From the next scan, HeedGuard looks in your shell history for when you last used a tool, so as not to suggest removing what you use. "+
+		"It keeps only the tool's name and the day, never the commands, and nothing leaves this computer. To turn it off: heedguard config set "+shellHistoryKey+" false", 0))
+	if err := logConfig(st, shellHistoryKey, clock()); err != nil {
+		fmt.Fprintln(stderr, "heedguard scan:", err)
+	}
 }
 
 // forgetRemoved drops from findings.json what is about servers that are not

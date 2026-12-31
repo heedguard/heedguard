@@ -41,8 +41,10 @@ public struct EngineConfig: Decodable, Sendable, Equatable {
         public let allCVEs: Bool?
         public let ownVersion: Bool?
         public let recentDays: Int?
+        public let shellHistory: Bool?
         enum CodingKeys: String, CodingKey {
             case appVersions = "app_versions", allCVEs = "all_cves", ownVersion = "own_version", recentDays = "recent_days"
+            case shellHistory = "shell_history"
         }
     }
 
@@ -102,6 +104,10 @@ public struct EngineConfig: Decodable, Sendable, Equatable {
 
     /// For how many days a version counts as just published; 0 is off.
     public var recentDays: Int { checks?.recentDays ?? 7 }
+
+    /// The shell's history says when a tool was last used. nil is on too, but
+    /// the user has not been told yet, and until then nothing is read.
+    public var shellHistory: Bool? { checks?.shellHistory }
 }
 
 extension EnginePaths {

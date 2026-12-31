@@ -44,6 +44,9 @@ public struct FindingDetail: Sendable, Equatable {
         /// The places it is about, when it is not all of them.
         public let paths: [String]
         public var command: String? { unneeded.command?.text }
+        /// The shell's history can say whether it is used: of a formula, not
+        /// of a repo, nor of a Node.js release among several.
+        public var historyHelps: Bool { unneeded.reasons?.contains { $0.code.hasPrefix("unneeded_formula") } ?? false }
     }
 
     public init(_ row: Row) {

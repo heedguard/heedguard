@@ -19,7 +19,8 @@ final class Windows {
         show(activity)
     }
 
-    func showSettings() {
+    func showSettings(_ section: SettingsView.Section? = nil) {
+        if let section { model.settingsSection = section }
         if settings == nil {
             settings = make(L("settings.title"), size: NSSize(width: 640, height: 440), SettingsView(model: model))
         }

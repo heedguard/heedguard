@@ -3,6 +3,7 @@ package cli
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -11,6 +12,8 @@ import (
 
 	"github.com/heedguard/heedguard/internal/config"
 	"github.com/heedguard/heedguard/internal/contract"
+	"github.com/heedguard/heedguard/internal/findings"
+	"github.com/heedguard/heedguard/internal/fix"
 	"github.com/heedguard/heedguard/internal/sshconf"
 	"github.com/heedguard/heedguard/internal/store"
 )
@@ -468,5 +471,73 @@ func TestConfigSSHHosts(t *testing.T) {
 	}
 	if raw, err := e.st.ReadActivity("2026-12-11"); err == nil {
 		t.Errorf("ssh-hosts logged %s", raw)
+	}
+}
+
+// Someone at a terminal is told before the shell's history is read, once.
+// Turned off, what the findings took from it goes at once.
+func TestConfigShellHistory(t *testing.T) {
+	e := newConfigEnv(t)
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	setting := func() *bool {
+		c, err := config.Load(e.st)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return c.Checks.ShellHistory
+	}
+	tell := func() string {
+		var errOut bytes.Buffer
+		tellShellHistory(e.st, &errOut)
+		return errOut.String()
+	}
+	if tell() != "" || setting() != nil {
+		t.Error("told without a terminal")
+	}
+	e.inter, e.app = true, true
+	if tell() != "" || setting() != nil {
+		t.Error("told to the app")
+	}
+	e.app = false
+	if s := tell(); !strings.Contains(strings.Join(strings.Fields(s), " "), "heedguard config set checks.shell_history false") || setting() == nil || !*setting() {
+		t.Errorf("told: %q, %v", s, setting())
+	}
+	if s := tell(); s != "" {
+		t.Errorf("told twice: %q", s)
+	}
+
+	keg := filepath.Join(t.TempDir(), "virtualenv/1.0")
+	os.MkdirAll(filepath.Join(keg, "bin"), 0o755)
+	os.WriteFile(filepath.Join(keg, "bin/virtualenv"), nil, 0o755)
+	used := clock().AddDate(0, 0, -200)
+	os.WriteFile(filepath.Join(home, ".zsh_history"), fmt.Appendf(nil, ": %d:0;virtualenv --token hunter2\n", used.Unix()), 0o600)
+	doc := &contract.Findings{Header: contract.Header{Kind: contract.KindFindings, SchemaVersion: contract.Versions[contract.KindFindings]},
+		Findings: []contract.Finding{{ID: "F-1", Locations: []contract.Location{{Machine: "local", Path: filepath.Join(keg, "INSTALL_RECEIPT.json"),
+			Unneeded: fix.RemoveFormula("virtualenv", "", nil)}}}}}
+	if err := e.st.Lock(); err != nil {
+		t.Fatal(err)
+	}
+	if err := findings.Write(e.st, doc); err != nil {
+		t.Fatal(err)
+	}
+	e.st.Unlock()
+	for _, value := range []string{"true", "false"} {
+		want := value == "true"
+		if code, _, errOut := e.run("", "set", "checks.shell_history", value); code != 0 {
+			t.Fatal(errOut)
+		}
+		b, _ := os.ReadFile(filepath.Join(e.st.Paths.Data, store.FindingsFile))
+		if strings.Contains(string(b), used.Format("2006-01-02")) != want || strings.Contains(string(b), "hunter2") {
+			t.Errorf("%s: %s", value, b)
+		}
+	}
+	// No line of the activity log has anything of it.
+	b, _ := json.Marshal(e.lines(t))
+	if strings.Contains(string(b), "virtualenv") || strings.Contains(string(b), "hunter2") {
+		t.Errorf("logged: %s", b)
+	}
+	if code, _, _ := e.run("", "set", "checks.shell_history", "maybe"); code != ExitError {
+		t.Error("a value that is not one was accepted")
 	}
 }

@@ -56,10 +56,16 @@ public struct ClaudeSend: Sendable, Equatable {
         let paths: [String?]
         let command: String?
 
+        /// Nothing of the shell's history is sent, not even a date.
+        private static func withoutHistory(_ r: FindingsDocument.Reason) -> FindingsDocument.Reason {
+            guard r.code == "unneeded_formula_used" || r.code == "unneeded_formula_unrun" else { return r }
+            return FindingsDocument.Reason(code: "unneeded_formula", args: r.args.map { Array($0.prefix(1)) })
+        }
+
         /// nil when its fact or its command cannot be sent: half of it
         /// would say something else.
         init?(_ r: FindingDetail.Removal) {
-            guard let reasons = ClaudeSend.clean(r.unneeded.reasons), !reasons.isEmpty else { return nil }
+            guard let reasons = ClaudeSend.clean(r.unneeded.reasons?.map(Self.withoutHistory)), !reasons.isEmpty else { return nil }
             let command = r.command.flatMap { ClaudeSend.clean($0) }
             guard command != nil || r.command == nil else { return nil }
             self.reasons = reasons

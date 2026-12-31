@@ -17,7 +17,9 @@ import Testing
     #expect(c.watchedFolders == [.init(path: "/Volumes/Datos/code", exclude: ["fixtures"])])
     #expect(c.excludedFolders == ["/Users/ana/Downloads/datasets"])
     #expect(c.servers.map(\.alias) == ["web-01", "staging-02"])
-    #expect(c.schedule.scan == "24h" && c.sendToClaude.target == "desktop" && !c.triage.enabled && c.appVersions && c.allCVEs && c.ownVersion && c.watch && c.recentDays == 7)
+    #expect(c.schedule.scan == "24h" && c.sendToClaude.target == "desktop" && !c.triage.enabled && c.appVersions && c.allCVEs && c.ownVersion && c.watch && c.recentDays == 7 && c.shellHistory == true)
+    // Without the key, the user has not been told of it yet.
+    #expect(EngineConfig.defaults.shellHistory == nil)
     #expect(EngineConfig.defaults.recentDays == 7)
 }
 

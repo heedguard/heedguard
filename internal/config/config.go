@@ -371,6 +371,7 @@ var Keys = map[string]string{
 	"checks.all_cves":                "true or false",
 	"checks.own_version":             "true or false",
 	"checks.recent_days":             "a number of days from 0 (off) to 30",
+	"checks.shell_history":           "true or false",
 }
 
 // Set changes one setting.
@@ -445,6 +446,12 @@ func Set(c *contract.Config, key, value string) error {
 			return fmt.Errorf("%s: %s", key, Keys[key])
 		}
 		c.Checks.RecentDays = n
+	case "checks.shell_history":
+		b, perr := strconv.ParseBool(value)
+		if perr != nil {
+			return fmt.Errorf("%s: %s", key, Keys[key])
+		}
+		c.Checks.ShellHistory = &b
 	case "send_to_claude.target":
 		if !slices.Contains([]string{"desktop", "off"}, value) {
 			return fmt.Errorf("%s: %s", key, Keys[key])

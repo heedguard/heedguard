@@ -8,7 +8,6 @@ import UserNotifications
 /// "Save" button: a change applies at once, as in System Settings.
 struct SettingsView: View {
     @ObservedObject var model: AppModel
-    @State private var section = Section.folders
     @State private var config = EngineConfig.defaults
     /// What the engine said when it refused the last change.
     @State private var problem: String?
@@ -32,10 +31,11 @@ struct SettingsView: View {
     }
 
     private var t: PanelText { model.text }
+    private var section: Section { model.settingsSection }
 
     var body: some View {
         HStack(spacing: 0) {
-            List(Section.allCases, selection: $section) { s in
+            List(Section.allCases, selection: $model.settingsSection) { s in
                 Label(L("settings.section.\(s.rawValue)"), systemImage: s.icon).tag(s)
             }
             .listStyle(.sidebar)
@@ -62,7 +62,7 @@ struct SettingsView: View {
         }
         .frame(minWidth: 560, minHeight: 380)
         .onAppear(perform: reload)
-        .onChange(of: section) { _ in problem = nil }
+        .onChange(of: model.settingsSection) { _ in problem = nil }
     }
 
     // MARK: - Folders
@@ -95,6 +95,13 @@ struct SettingsView: View {
             }
             Button(L("settings.add_folder")) { addFolders() }.disabled(busy || model.engine == nil)
             Text(L("settings.folders_note")).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+
+            Text(L("history.heading")).font(.headline).padding(.top, 6)
+            Toggle(L("history.use"), isOn: Binding(get: { model.shellHistory ?? true }, set: { v in
+                change { await model.useShellHistory(v) }
+            }))
+            .disabled(busy || model.engine == nil)
+            Text(L("history.text")).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -405,6 +412,7 @@ struct SettingsView: View {
     private func reload() {
         do {
             config = try model.paths.readConfig()
+            model.readShellHistory()
         } catch {
             problem = L("settings.unreadable", String(describing: error))
         }

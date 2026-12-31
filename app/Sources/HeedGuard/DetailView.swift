@@ -259,6 +259,10 @@ struct RemovalSection: View {
                         .fixedSize(horizontal: false, vertical: true)
                     if let c = r.command { CommandBlock(model: model, command: c, lines: 6) }
                 }
+                if model.shellHistory == false, removals.contains(where: \.historyHelps) {
+                    CommandNote(text: L("history.off"))
+                    Button(L("history.turn_on")) { model.windows.showSettings(.folders) }.controlSize(.small)
+                }
             }
         }
     }

@@ -231,3 +231,26 @@ struct PermissionCard: View {
         }
     }
 }
+
+/// Says once, on a Mac set up before HeedGuard read it, that it looks in the
+/// shell's history, with the way to turn it off.
+struct ShellHistoryCard: View {
+    @ObservedObject var model: AppModel
+    @ObservedObject var setup: Setup
+
+    var body: some View {
+        if setup.historyNote {
+            HeaderCard(symbol: "clock.arrow.circlepath", tint: .accentColor) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L("history.heading")).font(.callout.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+                    Text(L("history.text")).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    HStack(spacing: 8) {
+                        Button(L("history.keep")) { setup.answerShellHistory(keep: true) }
+                        Button(L("history.turn_off")) { setup.answerShellHistory(keep: false) }
+                    }
+                    .controlSize(.small).padding(.top, 4)
+                }
+            }
+        }
+    }
+}
