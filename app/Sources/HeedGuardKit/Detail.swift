@@ -63,7 +63,7 @@ public struct FindingDetail: Sendable, Equatable {
         removals = Self.removals(row.findings.flatMap { $0.places(on: row.machine) })
     }
 
-    private static func removals(_ places: [FindingsDocument.Location]) -> [Removal] {
+    static func removals(_ places: [FindingsDocument.Location]) -> [Removal] {
         var said: [FindingsDocument.Unneeded] = []
         for u in places.compactMap(\.unneeded) where !said.contains(u) { said.append(u) }
         return said.map { u in

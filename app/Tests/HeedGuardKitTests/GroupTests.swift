@@ -545,8 +545,10 @@ private func threePythons() throws -> FindingsDocument {
     }
     let all = try group { _ in true }
     #expect(all.removal.map(es.unneeded) == "Ninguna otra fórmula o app instalada con Homebrew necesita virtualenv: si no la usas, puedes quitarla.")
+    let p = es.claudePrompt(.group(ClaudeGroup(all)))
+    #expect(p.contains("## ¿Lo seguimos usando?\n\nHeedGuard cree") && p.components(separatedBy: "```sh\nbrew uninstall 'virtualenv'\n```").count == 2)
     #expect(all.removal?.command == "brew uninstall 'virtualenv'" && all.command != nil && all.command != all.removal?.command)
     for g in [try group { $0 == 0 }, try group { $0 == 1 }, try group { _ in false }] {
-        #expect(g.removal == nil)
+        #expect(g.removal == nil && !es.claudePrompt(.group(ClaudeGroup(g))).contains("¿Lo seguimos usando?"))
     }
 }

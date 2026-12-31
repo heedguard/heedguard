@@ -106,7 +106,8 @@ struct ActivityView: View {
                     LazyVStack(alignment: .leading, spacing: 0) {
                         ForEach(runs) { r in
                             RunRow(model: model, run: r, open: binding(r.id))
-                            Divider()
+                            // The footer has its own line under the last one.
+                            if r.id != runs.last?.id { Divider() }
                         }
                     }
                 }

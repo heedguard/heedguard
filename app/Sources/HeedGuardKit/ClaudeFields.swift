@@ -53,8 +53,9 @@ extension ClaudeSend {
     /// Reasons whose arguments are package names, lists of them and
     /// versions, taken from a lockfile.
     static let packageReasons: Set<String> = [
-        "cargo_incompatible", "gem_ruby_unknown", "gemfile_limits", "gemfile_may_block", "malicious_via", "npm6_regenerate",
-        "nvm_install", "nvm_uninstall", "range", "range_parent", "required_by", "s6_pending_for", "ubuntu_pro",
+        "cargo_incompatible", "gem_ruby_unknown", "gemfile_limits", "gemfile_may_block", "idle_repo", "malicious_via",
+        "npm6_regenerate", "nvm_install", "nvm_uninstall", "range", "range_parent", "required_by", "s6_pending_for", "ubuntu_pro",
+        "unneeded_formula", "unneeded_node", "unneeded_node_newer",
     ]
 
     /// An argument of a reason. In a list each one is a name or a version,

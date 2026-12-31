@@ -2223,13 +2223,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Look up the advisory by its ID if you need it. Tell me what the change implies for each project and propose the fixes, but do not run anything without asking me."
+            "value": "Look up the advisory by its ID if you need it. Tell me what the change implies in each place and propose the fixes, but do not run anything without asking me."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consulta el aviso por su identificador si lo necesitas. Dime qué implica el cambio para cada proyecto y propón los arreglos, pero no ejecutes nada sin preguntarme."
+            "value": "Consulta el aviso por su identificador si lo necesitas. Dime qué implica el cambio en cada ubicación y propón los arreglos, pero no ejecutes nada sin preguntarme."
           }
         }
       }
@@ -2240,13 +2240,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Look up the advisories by their IDs if you need them. Tell me what these changes imply for this project and propose the fix, but do not run anything without asking me."
+            "value": "Look up the advisories by their IDs if you need them. Tell me what these changes imply for us and propose the fix, but do not run anything without asking me."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consulta los avisos por su identificador si lo necesitas. Dime qué implican los cambios para este proyecto y propón el arreglo, pero no ejecutes nada sin preguntarme."
+            "value": "Consulta los avisos por su identificador si lo necesitas. Dime qué implican los cambios para nosotros y propón el arreglo, pero no ejecutes nada sin preguntarme."
           }
         }
       }
@@ -2264,6 +2264,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "## Qué te pido"
+          }
+        }
+      }
+    },
+    "claude.ask_idle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check it before you propose the fix. If it is no longer worked on, tell me: it may not be worth updating. If you cannot tell, ask me."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compruébalo antes de proponer el arreglo. Si ya no se trabaja en él, dímelo: quizá no merezca la pena actualizarlo. Si no puedes saberlo, pregúntame."
           }
         }
       }
@@ -2315,6 +2332,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Consulta los avisos por su identificador si lo necesitas. Dime qué implican en cada ubicación y propón el arreglo, pero no ejecutes nada sin preguntarme."
+          }
+        }
+      }
+    },
+    "claude.ask_unneeded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check it before you propose the fix. If it is not used, propose removing it instead of updating it; if you cannot tell, ask me."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compruébalo antes de proponer el arreglo. Si no se usa, propón quitarlo en lugar de actualizarlo; si no puedes saberlo, pregúntame."
           }
         }
       }
@@ -2618,13 +2652,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "HeedGuard found this security issue. I want to understand how it affects each project before fixing it."
+            "value": "HeedGuard found this security issue. I want to understand how it affects us before fixing it."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "HeedGuard ha encontrado este problema de seguridad. Quiero entender cómo afecta a cada proyecto antes de arreglarlo."
+            "value": "HeedGuard ha encontrado este problema de seguridad. Quiero entender cómo nos afecta antes de arreglarlo."
           }
         }
       }
@@ -2635,13 +2669,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "HeedGuard found these security issues in the same place. I want to understand how they affect this project before fixing them."
+            "value": "HeedGuard found these security issues in the same place. I want to understand how they affect us before fixing them."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "HeedGuard ha encontrado estos problemas de seguridad en el mismo sitio. Quiero entender cómo afectan a este proyecto antes de arreglarlos."
+            "value": "HeedGuard ha encontrado estos problemas de seguridad en el mismo sitio. Quiero entender cómo nos afectan antes de arreglarlos."
           }
         }
       }
@@ -2669,13 +2703,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "HeedGuard found these security issues in one package. I want to understand how they affect me before fixing them."
+            "value": "HeedGuard found these security issues in one package. I want to understand how they affect us before fixing them."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "HeedGuard ha encontrado estos problemas de seguridad en un mismo paquete. Quiero entender cómo me afectan antes de arreglarlos."
+            "value": "HeedGuard ha encontrado estos problemas de seguridad en un mismo paquete. Quiero entender cómo nos afectan antes de arreglarlos."
           }
         }
       }
@@ -2888,6 +2922,23 @@
         }
       }
     },
+    "claude.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**HeedGuard's note:** %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Nota de HeedGuard:** %@"
+          }
+        }
+      }
+    },
     "claude.on_server": {
       "extractionState": "manual",
       "localizations": {
@@ -3095,6 +3146,108 @@
           "stringUnit": {
             "state": "translated",
             "value": "**Versiones que nombra el aviso:** %1$@, no %2$@. También dice que afecta a todas."
+          }
+        }
+      }
+    },
+    "claude.unneeded": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "## Do we still use it?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "## ¿Lo seguimos usando?"
+          }
+        }
+      }
+    },
+    "claude.unneeded_command": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To remove it:"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para quitarlo:"
+          }
+        }
+      }
+    },
+    "claude.unused.idle_repo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard thinks we may no longer work on this repo: it has had no activity since %1$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard cree que quizá ya no trabajamos en este repo: no tiene actividad desde el %1$@."
+          }
+        }
+      }
+    },
+    "claude.unused.unneeded_formula": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard thinks we may no longer use %1$@: no other formula or app installed with Homebrew needs it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard cree que quizá ya no usamos %1$@: ninguna otra fórmula o app instalada con Homebrew la necesita."
+          }
+        }
+      }
+    },
+    "claude.unused.unneeded_node": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard thinks we may no longer use Node.js %1$@: it is not the default of Volta, and no project or tool it found asks for it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard cree que quizá ya no usamos Node.js %1$@: no es la versión predeterminada de Volta y no ha encontrado ningún proyecto ni herramienta que la pida."
+          }
+        }
+      }
+    },
+    "claude.unused.unneeded_node_newer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard thinks we may no longer use Node.js %1$@: it is not the default of Volta, no project or tool it found asks for it, and %2$@ is installed too."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard cree que quizá ya no usamos Node.js %1$@: no es la versión predeterminada de Volta, no ha encontrado ningún proyecto ni herramienta que la pida y también está instalada la %2$@."
           }
         }
       }
