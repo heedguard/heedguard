@@ -217,3 +217,28 @@ private struct SeededGenerator: RandomNumberGenerator {
     }
     #expect(en.claudeFact([FindingsDocument.Reason(code: "newer", args: [])]) == nil)
 }
+
+/// What the shell's history says of a formula is for the user only: the
+/// message is the same with it or without.
+@Test func shellHistoryIsNotSentToClaude() throws {
+    func prompt(_ code: String, _ args: [String], programs: Bool = false) throws -> (FindingDetail.Removal, String) {
+        let doc = try variant { d in findings(&d) { f in
+            guard (f["id"] as? String) == "F-9ZC1WE5YPA" else { return }
+            var locs = f["locations"] as! [[String: Any]]
+            for i in locs.indices {
+                locs[i]["unneeded"] = ["text": "ENGLISH", "reasons": [["code": code, "args": args]], "has_programs": programs,
+                                       "command": ["template": "brew-uninstall", "text": "brew uninstall 'virtualenv'"]]
+            }
+            f["locations"] = locs
+        } }
+        let f = try finding("F-9ZC1WE5YPA", in: doc)
+        return (try #require(FindingDetail.removals(f.locations).first), es.claudePrompt(ClaudeSend(f)))
+    }
+    let plain = try prompt("unneeded_formula", ["virtualenv"])
+    let used = try prompt("unneeded_formula_used", ["virtualenv", "2025-12-23"], programs: true)
+    let unrun = try prompt("unneeded_formula_unrun", ["virtualenv", "2025-11-28"])
+    #expect(plain.1.contains("## ¿Lo seguimos usando?") && used.1 == plain.1 && unrun.1 == plain.1)
+    #expect(es.unneeded(used.0) == "Ninguna otra fórmula o app instalada con Homebrew necesita virtualenv y la última vez que aparece en el historial del terminal es el 2025-12-23: si no la usas, puedes quitarla.")
+    let node = try prompt("unneeded_node", ["22.1.0"]), idle = try prompt("idle_repo", ["2025-01-01"])
+    #expect(used.0.historyHelps && !plain.0.historyHelps && !node.0.historyHelps && !idle.0.historyHelps)
+}

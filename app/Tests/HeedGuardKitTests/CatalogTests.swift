@@ -64,8 +64,11 @@ func reasonCodes() -> [String: Int] {
     (try? JSONDecoder().decode([String: Int].self, from: contractFixture("reasons.json"))) ?? [:]
 }
 
-/// Those that say that something could be removed.
-func unneededCodes() -> [String] { reasonCodes().keys.filter { $0.hasPrefix("unneeded_") || $0 == "idle_repo" } }
+/// Those that say that something could be removed, but the ones that tell
+/// what the shell's history says of it, which are not sent to Claude.
+func unneededCodes() -> [String] {
+    reasonCodes().keys.filter { ($0.hasPrefix("unneeded_") || $0 == "idle_repo") && !$0.hasPrefix("unneeded_formula_") }
+}
 
 /// Keys built at run time from engine values the panel knows.
 private let dynamicKeys = ["level.urgent", "level.warning", "level.info", "level.not_verifiable"]
@@ -86,7 +89,7 @@ private let dynamicKeys = ["level.urgent", "level.warning", "level.info", "level
     + ServerError.allCases.filter { $0 != .other }.map { "server.error.\($0.rawValue)" }
     + ["desktop", "off"].map { "settings.target.\($0)" }
     + ["watched_folders", "servers", "test_data", "schedule.advisories_on_power", "schedule.advisories_on_battery",
-       "schedule.scan", "schedule.watch", "send_to_claude.target", "checks.app_versions", "checks.all_cves", "checks.own_version", "checks.recent_days", "schedule.phase1_agent"].map { "setting.\($0)" }
+       "schedule.scan", "schedule.watch", "send_to_claude.target", "checks.app_versions", "checks.all_cves", "checks.own_version", "checks.recent_days", "checks.shell_history", "schedule.phase1_agent"].map { "setting.\($0)" }
 
 /// The posture rules, as the engine names them (agents.Rules).
 let postureRules = ["A1", "A2", "A3", "A4", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "M1", "M2", "H1", "H2", "K1", "K2", "S1", "S2", "S3", "S4", "S5", "S6", "S7"]

@@ -45,6 +45,10 @@ final class AppModel: ObservableObject {
     let engine = Engine.locate()
     /// How a line to copy into the terminal calls the engine.
     var terminalName: String { engine?.terminalName() ?? "heedguard" }
+    /// config.json's; nil while the user has not been told of it.
+    @Published private(set) var shellHistory: Bool?
+    /// The section the window "Settings" shows.
+    @Published var settingsSection = SettingsView.Section.folders
     private var modified: Date?
     private var timer: Timer?
     /// The first run and uninstalling; it lives as long as the app.
@@ -313,6 +317,30 @@ final class AppModel: ObservableObject {
             return r.ok ? nil : L(confirm ? "mute.failed" : "settings.refused", r.message)
         } catch {
             return L(confirm ? "mute.failed" : "settings.refused", String(describing: error))
+        }
+    }
+
+    // MARK: - The shell's history
+
+    func readShellHistory() {
+        guard let c = try? paths.readConfig(), c.shellHistory != shellHistory else { return }
+        shellHistory = c.shellHistory
+    }
+
+    /// The engine brings the findings in line with it at once. Returns its
+    /// message when it refused.
+    @discardableResult
+    func useShellHistory(_ on: Bool) async -> String? {
+        guard let engine else { return L("panel.no_engine") }
+        defer {
+            readShellHistory()
+            reload()
+        }
+        do {
+            let r = await Runner.run(try engine.setConfig(.shellHistory, on ? "true" : "false"))
+            return r.ok ? nil : L("settings.refused", r.message)
+        } catch {
+            return L("settings.refused", String(describing: error))
         }
     }
 

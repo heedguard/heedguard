@@ -153,6 +153,8 @@
   "unknown_editor": 0,
   "unknown_manager": 1,
   "unneeded_formula": 1,
+  "unneeded_formula_unrun": 2,
+  "unneeded_formula_used": 2,
   "unneeded_node": 1,
   "unneeded_node_newer": 2,
   "update_app": 2,

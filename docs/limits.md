@@ -91,6 +91,7 @@ What a scan cannot read keeps what was last read there: its findings stay open, 
 - **What it does not know is there.** Code copied into a repo, a library linked into a program, or a package with a changed name is not recognized.
 - **When a version was published is not always known.** HeedGuard says when something you have was published less than 7 days ago, without asking a registry about it, which would tell it what you have. For PyPI, Go and RubyGems it follows the public list of everything published, from the first update on: what came out before that, or during more than 3 days without an update, has no date. For npm and crates.io it uses the dates that npm, pnpm, Yarn 2 or later and Cargo keep on your Mac, so there is no such notice for what only Yarn 1 or Bun downloaded, nor for editor extensions.
 - **Install scripts are only looked for in npm packages.** A just-published version that brings one is a warning instead of a note. npm's lockfiles say it since version 2, and pnpm's until version 8. With the others, `yarn.lock`, `bun.lock` and pnpm 9 or later, only an installed copy tells, and Yarn's Plug'n'Play leaves none that is read. When pnpm notes that it did not run the script, it stays a note; npm and Bun may block it too, but do not say so. Crates, gems and Python packages can also run code while they are installed or built, but so many do that it would say nothing: they stay a note.
+- **When you last used a tool is known only from your shell history, and only when it has dates.** fish writes them, but macOS's zsh does not unless your `~/.zshrc` has `setopt EXTENDED_HISTORY`. A tool that a script or another app runs is not in it either, so a suggestion to remove something says what is known, and you decide.
 - **A match is not proof that you can be attacked.** HeedGuard does not look at whether your code calls the vulnerable part.
 
 Detection is tested against a [corpus](../testdata/corpus/README.md) of packages with known vulnerabilities, and compared with osv.dev and grype. These differences are known, from 2026-12-12:
@@ -107,7 +108,7 @@ Nothing is uploaded. But these files are a map of the vulnerable software on you
 
 | Where | What | In Time Machine |
 |---|---|---|
-| `~/Library/Application Support/HeedGuard` | Your settings with the names of your servers, the findings with their paths, what you muted and why, the packages uninstalled in the last 90 days and the activity log | **Yes** |
+| `~/Library/Application Support/HeedGuard` | Your settings with the names of your servers, the findings with their paths and, for some tools, the day you last ran them, what you muted and why, the packages uninstalled in the last 90 days and the activity log | **Yes** |
 | `~/Library/Caches/HeedGuard` | The advisories, and the inventory of the last scan | No |
 | `~/Library/Logs/HeedGuard` | Errors of the engine, which early versions wrote, and what Homebrew said the last time you pressed **Update** | No |
 | `~/Library/Preferences/dev.heedguard.app.plist` | Window positions, and the IDs of the urgent findings already notified | **Yes** |

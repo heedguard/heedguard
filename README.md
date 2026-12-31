@@ -159,6 +159,8 @@ Your inventory stays on your Mac. The engine only downloads public data, and nev
 | `security.access.redhat.com` | CVEs with no fix yet, for Rocky Linux and AlmaLinux |
 | `security.alpinelinux.org` | CVEs with no fix yet, for Alpine |
 
+When something with a finding looks like it could be removed, HeedGuard also looks in your shell history for when you last ran it, so that it does not suggest removing what you use. It keeps only the name of the tool and the day, never the commands or their arguments. It tells you before reading it for the first time; turn it off in Settings or with `heedguard config set checks.shell_history false`.
+
 The servers you add are contacted over SSH only, with your keys and your agent.
 
 The findings and the activity log stay in your user folder, and Time Machine copies them. [docs/limits.md](docs/limits.md#what-it-keeps-on-your-mac) says where they are, how to leave them out of your backups and how to delete everything.

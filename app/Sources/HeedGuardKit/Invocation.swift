@@ -179,6 +179,7 @@ public struct Engine: Sendable {
         case allCVEs = "checks.all_cves"
         case ownVersion = "checks.own_version"
         case recentDays = "checks.recent_days"
+        case shellHistory = "checks.shell_history"
         case advisoriesOnBattery = "schedule.advisories_on_battery"
         case advisoriesOnPower = "schedule.advisories_on_power"
         case scan = "schedule.scan"

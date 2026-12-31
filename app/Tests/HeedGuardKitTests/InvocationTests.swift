@@ -83,6 +83,7 @@ private let day = DateComponents(year: 2027, month: 1, day: 8)
     #expect(throws: InvocationError.badPath("srv")) { try engine.addServer("web", deployPaths: ["srv"]) }
     #expect(try engine.setConfig(.scan, "24h").arguments == ["config", "set", "schedule.scan", "24h"])
     #expect(try engine.setConfig(.appVersions, "false").arguments == ["config", "set", "checks.app_versions", "false"])
+    #expect(try engine.setConfig(.shellHistory, "false").arguments == ["config", "set", "checks.shell_history", "false"])
     #expect(try engine.setConfig(.ownVersion, "false").arguments == ["config", "set", "checks.own_version", "false"])
     #expect(try engine.setConfig(.watch, "false").arguments == ["config", "set", "schedule.watch", "false"])
     #expect(try engine.setConfig(.allCVEs, "false").arguments == ["config", "set", "checks.all_cves", "false"])

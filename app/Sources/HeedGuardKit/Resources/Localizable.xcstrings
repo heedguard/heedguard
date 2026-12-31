@@ -6450,6 +6450,125 @@
         }
       }
     },
+    "history.heading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal history"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial del terminal"
+          }
+        }
+      }
+    },
+    "history.keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entendido"
+          }
+        }
+      }
+    },
+    "history.off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without the terminal history, HeedGuard cannot know whether you used it recently."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin el historial del terminal, HeedGuard no puede saber si la has usado hace poco."
+          }
+        }
+      }
+    },
+    "history.text": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard looks at when you last used each tool, so that it does not suggest removing the ones you use. It keeps only the name and the date, never the arguments, and nothing leaves this Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HeedGuard mira cuándo usaste por última vez cada herramienta, para no sugerirte quitar las que usas. Solo guarda el nombre y la fecha, nunca los argumentos, y nada sale de este Mac."
+          }
+        }
+      }
+    },
+    "history.turn_off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivar"
+          }
+        }
+      }
+    },
+    "history.turn_on": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on in Settings…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar en Ajustes…"
+          }
+        }
+      }
+    },
+    "history.use": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the terminal history"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar el historial del terminal"
+          }
+        }
+      }
+    },
     "level.info": {
       "extractionState": "manual",
       "localizations": {
@@ -9221,6 +9340,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Versiones recién publicadas"
+          }
+        }
+      }
+    },
+    "setting.checks.shell_history": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal history"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial del terminal"
           }
         }
       }
@@ -14336,6 +14472,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "ninguna otra fórmula o app instalada con Homebrew necesita %1$@: si no la usas, puedes quitarla"
+          }
+        }
+      }
+    },
+    "why.unneeded_formula_unrun": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no other formula or app installed with Homebrew needs %1$@, and it is not in the terminal history, which goes back to %2$@: if you do not use it, you can remove it"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ninguna otra fórmula o app instalada con Homebrew necesita %1$@ y no aparece en el historial del terminal, que llega hasta el %2$@: si no la usas, puedes quitarla"
+          }
+        }
+      }
+    },
+    "why.unneeded_formula_used": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no other formula or app installed with Homebrew needs %1$@, and the terminal history last has it on %2$@: if you do not use it, you can remove it"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ninguna otra fórmula o app instalada con Homebrew necesita %1$@ y la última vez que aparece en el historial del terminal es el %2$@: si no la usas, puedes quitarla"
           }
         }
       }

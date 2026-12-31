@@ -47,6 +47,7 @@
     "app_versions": true,
     "all_cves": true,
     "own_version": true,
-    "recent_days": 7
+    "recent_days": 7,
+    "shell_history": true
   }
 }

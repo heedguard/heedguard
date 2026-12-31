@@ -2,6 +2,7 @@ package fix
 
 import (
 	"path/filepath"
+	"strings"
 
 	"github.com/heedguard/heedguard/internal/contract"
 	"github.com/heedguard/heedguard/internal/match"
@@ -33,6 +34,27 @@ func RemoveFormula(name, tap string, own *contract.Command) *contract.Unneeded {
 	}
 	return removal(reason.New("unneeded_formula", name),
 		&shell{template: "brew-uninstall", base: []string{"brew", "uninstall"}, args: []arg{{"Homebrew", full, "", ""}}}, own)
+}
+
+// IsUnneededFormula reports whether u is RemoveFormula's, with what the
+// shell's history says of it or without.
+func IsUnneededFormula(u *contract.Unneeded) bool {
+	return len(u.Reasons) == 1 && strings.HasPrefix(u.Reasons[0].Code, "unneeded_formula") && len(u.Reasons[0].Args) > 0
+}
+
+// FormulaLastUsed is u with the day the shell's history last has the formula
+// on, or since when it does not have it; with neither, it says nothing of the
+// history.
+func FormulaLastUsed(u *contract.Unneeded, last, since string) *contract.Unneeded {
+	name := u.Reasons[0].Args[0]
+	why := reason.New("unneeded_formula", name)
+	switch {
+	case last != "":
+		why = reason.New("unneeded_formula_used", name, last)
+	case since != "":
+		why = reason.New("unneeded_formula_unrun", name, since)
+	}
+	return &contract.Unneeded{Text: why.Text, Reasons: contract.Reasons(why.Reason), Command: u.Command}
 }
 
 // RemoveVoltaNode deletes the folder of a Node release Volta installed, for

@@ -44,6 +44,9 @@ public struct FindingDetail: Sendable, Equatable {
         /// The places it is about, when it is not all of them.
         public let paths: [String]
         public var command: String? { unneeded.command?.text }
+        /// The shell's history can say whether it is used: of a formula with
+        /// programs, not of a repo, nor of a Node.js release among several.
+        public var historyHelps: Bool { unneeded.hasPrograms == true }
     }
 
     public init(_ row: Row) {
@@ -180,7 +183,7 @@ extension PanelText {
             }
         }
         if let e = f.ecosystem, f.fix?.status != "available" { parts.append(l("fact.ecosystem", e)) }
-        if let s = f.severity?.text, ["CRITICAL", "HIGH", "MODERATE", "LOW"].contains(s) {
+        if let s = f.severity?.shown {
             parts.append(l("fact.severity", l("severity.\(s)")))
         }
         if let t = f.firstSeen { parts.append(l("fact.detected", day(t))) }

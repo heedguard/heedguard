@@ -344,6 +344,9 @@ type Unneeded struct {
 	Text    string   `json:"text"`
 	Reasons []Reason `json:"reasons"`
 	Command *Command `json:"command,omitempty"`
+	// HasPrograms: a formula with programs of its own, so the shell's history
+	// can say when it was last used.
+	HasPrograms bool `json:"has_programs,omitempty"`
 }
 
 // Values of Location.Install.
@@ -472,6 +475,11 @@ type Checks struct {
 	// RecentDays is for how long a release is reported as just published; 0
 	// turns it off.
 	RecentDays int `json:"recent_days"`
+	// ShellHistory looks in the shell's history for when what could be
+	// removed was last used. nil is on, but nothing is read until the user
+	// has been told (the app's first run or its note, or a scan at a
+	// terminal), which sets it.
+	ShellHistory *bool `json:"shell_history,omitempty"`
 }
 
 type WatchedFolder struct {

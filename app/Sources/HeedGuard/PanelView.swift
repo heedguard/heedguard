@@ -121,6 +121,7 @@ struct PanelView: View {
         }
         model.setup.checkAgent(register: false)
         Task { await model.setup.checkNotifications() }
+        model.setup.tellShellHistory()
         defer { hidden = nil }
         guard PanelFocus.resets(hidden: hidden, now: Date()), model.checking == nil, !drafting else { return }
         returnTo = nil
@@ -252,6 +253,7 @@ struct PanelView: View {
                        scan: { model.scan() }, update: { model.update() })
                 .padding(.horizontal, 14)
             PermissionCard(model: model, setup: model.setup)
+            ShellHistoryCard(model: model, setup: model.setup)
             if let r = model.newRelease {
                 NewReleaseCard(model: model, release: r)
             }

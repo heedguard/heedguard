@@ -1104,6 +1104,8 @@ func evaluate(st *store.Store, db *advisories.DB, in *Input, o Options) (*Report
 			}
 		}
 	}
+	home, _ := os.UserHomeDir()
+	UseShellHistory(cur, cfg.Checks.ShellHistory, home, now)
 	forgetRecent(prev, cur)
 	out := findings.Advance(findings.Lifecycle{Previous: prev, Current: cur, Installed: inst, Past: in.pastInstalled(),
 		Scanned: scanned, Unverified: unverified, Unread: in.unread, Events: res.Events, Withdrawn: res.Withdrawn, Now: now})

@@ -115,18 +115,19 @@ private struct StatusRow: View {
     }
 }
 
-/// A card at the end of the header, for what is not a finding: a tint and a
-/// symbol of its own, never a level's.
+/// A card for what is not a finding, at the end of the header or in a detail:
+/// a tint and a symbol of its own, never a level's.
 struct HeaderCard<Content: View>: View {
     let symbol: String
     let tint: Color
     /// How high the first line is, to level the symbol with it.
     var line: CGFloat = 16
+    /// From the edge around it to the card, and from there to its content: in
+    /// the header, it lines up with the rows above.
+    var outset: CGFloat = 5
     @ViewBuilder let content: Content
     @Environment(\.colorSchemeContrast) private var contrast
-    /// From the panel's edge to the card, and from there to its content,
-    /// which lines up with the rows above.
-    private let outset: CGFloat = 5, inset: CGFloat = 9
+    private let inset: CGFloat = 9
 
     var body: some View {
         // The symbol is level with the title, however high the card is.
@@ -224,6 +225,29 @@ struct PermissionCard: View {
                         if !note.ids.isEmpty {
                             Button(L("permission.silence")) { setup.silence(note) }
                         }
+                    }
+                    .controlSize(.small).padding(.top, 4)
+                }
+            }
+        }
+    }
+}
+
+/// Says once, on a Mac set up before HeedGuard read it, that it looks in the
+/// shell's history, with the way to turn it off.
+struct ShellHistoryCard: View {
+    @ObservedObject var model: AppModel
+    @ObservedObject var setup: Setup
+
+    var body: some View {
+        if setup.historyNote {
+            HeaderCard(symbol: "clock.arrow.circlepath", tint: .accentColor) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L("history.heading")).font(.callout.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+                    Text(L("history.text")).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    HStack(spacing: 8) {
+                        Button(L("history.keep")) { setup.answerShellHistory(keep: true) }
+                        Button(L("history.turn_off")) { setup.answerShellHistory(keep: false) }
                     }
                     .controlSize(.small).padding(.top, 4)
                 }

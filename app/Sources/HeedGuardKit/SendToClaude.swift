@@ -56,10 +56,16 @@ public struct ClaudeSend: Sendable, Equatable {
         let paths: [String?]
         let command: String?
 
+        /// Nothing of the shell's history is sent, not even a date.
+        private static func withoutHistory(_ r: FindingsDocument.Reason) -> FindingsDocument.Reason {
+            guard r.code == "unneeded_formula_used" || r.code == "unneeded_formula_unrun" else { return r }
+            return FindingsDocument.Reason(code: "unneeded_formula", args: r.args.map { Array($0.prefix(1)) })
+        }
+
         /// nil when its fact or its command cannot be sent: half of it
         /// would say something else.
         init?(_ r: FindingDetail.Removal) {
-            guard let reasons = ClaudeSend.clean(r.unneeded.reasons), !reasons.isEmpty else { return nil }
+            guard let reasons = ClaudeSend.clean(r.unneeded.reasons?.map(Self.withoutHistory)), !reasons.isEmpty else { return nil }
             let command = r.command.flatMap { ClaudeSend.clean($0) }
             guard command != nil || r.command == nil else { return nil }
             self.reasons = reasons
@@ -370,7 +376,7 @@ extension PanelText {
         let name = [f.ecosystem.flatMap(ClaudeSend.ecosystem), names(s)]
             .compactMap { $0 }.joined(separator: " ")
         var what = [name, identifiers(s)].filter { !$0.isEmpty }
-        if let sv = f.severity?.text, ["CRITICAL", "HIGH", "MODERATE", "LOW"].contains(sv) { what.append(l("severity.\(sv)")) }
+        if let sv = f.severity?.shown { what.append(l("severity.\(sv)")) }
         what.append(ids(s))
         // A heading, not a numbered list: nothing is indented, so the
         // code blocks need no spaces before their fences.
@@ -429,7 +435,7 @@ extension PanelText {
            (p.namedVersions ?? []).allSatisfy(ClaudeSend.versions.passes), let names = ClaudeSend.clean(namedVersions(p)), let v = p.version.flatMap(ClaudeSend.version) {
             fields.append(l("claude.unnamed", ClaudeSend.code(names), ClaudeSend.code(v)))
         }
-        if let sv = f.severity?.text, ["CRITICAL", "HIGH", "MODERATE", "LOW"].contains(sv) {
+        if let sv = f.severity?.shown {
             fields.append(l("claude.severity", l("severity.\(sv)")))
         }
         if f.fix?.status == "available" {

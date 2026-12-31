@@ -217,9 +217,11 @@ extension FindingsDocument.Finding {
     }
 
     /// The identifier that names it: one in KEV, else the first CVE, else
-    /// the first there is.
+    /// the first there is, Homebrew's own IDs last: they repeat the package
+    /// and the one of the advisory they come from.
     var mainID: String? {
-        kev?.ids?.first ?? aliases.first { $0.hasPrefix("CVE-") } ?? advisories.first?.id ?? aliases.first
+        kev?.ids?.first ?? aliases.first { $0.hasPrefix("CVE-") } 
+            ?? (advisories.map(\.id) + aliases).first { !$0.hasPrefix("BREW-") } ?? advisories.first?.id ?? aliases.first
     }
 
     /// Every identifier once, those that matter first: in KEV, the

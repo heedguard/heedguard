@@ -96,6 +96,19 @@ struct FirstRunView: View {
                 Divider()
                 BoxRow(symbol: "gearshape", text: L("firstrun.home_later"))
             }
+            Box {
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: "clock.arrow.circlepath").foregroundStyle(.secondary).frame(width: 20).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("history.use")).font(.callout.weight(.semibold))
+                        Text(L("history.text")).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .accessibilityElement(children: .combine)
+                    Spacer(minLength: 8)
+                    Toggle(L("history.use"), isOn: $setup.useHistory).labelsHidden().toggleStyle(.switch).controlSize(.small)
+                }
+                .padding(.horizontal, 14).padding(.vertical, 10)
+            }
             notes(L("firstrun.also_title"), [L("firstrun.also_brew"), L("firstrun.also_apps"), L("firstrun.also_agents")])
         }
     }

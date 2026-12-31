@@ -61,7 +61,7 @@ public struct FindingGroup: Sendable, Identifiable, Equatable {
     }
     /// The severity of its worst advisory, when one has it.
     var severity: String? {
-        rows.flatMap(\.findings).compactMap { f in PanelText.severities.firstIndex(of: f.severity?.text ?? "") }.min().map { PanelText.severities[$0] }
+        rows.flatMap(\.findings).compactMap { f in PanelText.severities.firstIndex(of: f.severity?.shown ?? "") }.min().map { PanelText.severities[$0] }
     }
     /// Whether it goes by its package: always without a site, and with one
     /// when every row is of the same package and version (a runtime, a
