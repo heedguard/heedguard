@@ -376,7 +376,7 @@ extension PanelText {
         let name = [f.ecosystem.flatMap(ClaudeSend.ecosystem), names(s)]
             .compactMap { $0 }.joined(separator: " ")
         var what = [name, identifiers(s)].filter { !$0.isEmpty }
-        if let sv = f.severity?.text, ["CRITICAL", "HIGH", "MODERATE", "LOW"].contains(sv) { what.append(l("severity.\(sv)")) }
+        if let sv = f.severity?.shown { what.append(l("severity.\(sv)")) }
         what.append(ids(s))
         // A heading, not a numbered list: nothing is indented, so the
         // code blocks need no spaces before their fences.
@@ -435,7 +435,7 @@ extension PanelText {
            (p.namedVersions ?? []).allSatisfy(ClaudeSend.versions.passes), let names = ClaudeSend.clean(namedVersions(p)), let v = p.version.flatMap(ClaudeSend.version) {
             fields.append(l("claude.unnamed", ClaudeSend.code(names), ClaudeSend.code(v)))
         }
-        if let sv = f.severity?.text, ["CRITICAL", "HIGH", "MODERATE", "LOW"].contains(sv) {
+        if let sv = f.severity?.shown {
             fields.append(l("claude.severity", l("severity.\(sv)")))
         }
         if f.fix?.status == "available" {

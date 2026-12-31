@@ -644,3 +644,27 @@ private func lists(_ p: Panel) -> [String] {
     let order = Panel(doc, now: fixtureNow).machines.flatMap(\.warning).map(\.finding.id)
     #expect(order == ["F-08", "F-07", "F-04", "F-05", "F-06", "F-03", "F-02", "F-01"])
 }
+
+/// Homebrew's advisories have a score and no word for it, and an ID of
+/// their own that repeats the package and the advisory's.
+@Test func aHomebrewAdvisoryIsTitledLikeTheOneItComesFrom() throws {
+    func title(_ aliases: [String], _ severity: [String: Any]) throws -> String {
+        let doc = try variant { d in findings(&d) { f in
+            guard f["id"] as? String == "F-9ZC1WE5YPA" else { return }
+            f["package"] = "python-setuptools"
+            f["advisories"] = [["id": aliases[0], "source": "homebrew"]]
+            f["aliases"] = aliases
+            f["severity"] = severity
+        } }
+        let row = try #require(Panel(doc, now: fixtureNow).machines[0].warning.first { $0.finding.id == "F-9ZC1WE5YPA" })
+        return String(es.title(row).split(separator: "·")[1].dropFirst())
+    }
+    let ghsa = ["BREW-python-setuptools-GHSA-ab12-cd34-ef56", "GHSA-ab12-cd34-ef56"]
+    #expect(try title(ghsa, ["cvss_vector": "CVSS:4.0/", "cvss_score": 1]) == "GHSA-ab12-cd34-ef56 (baja)")
+    #expect(try title(ghsa, ["cvss_vector": "CVSS:4.0/", "cvss_score": 0]) == "GHSA-ab12-cd34-ef56")
+    #expect(try title(["BREW-a-CVE-2026-1", "CVE-2026-1"], ["cvss_vector": "CVSS:4.0/", "cvss_score": 7.7]) == "CVE-2026-1 (alta)")
+    #expect(try title(["BREW-a-1"], ["text": "MEDIUM"]) == "BREW-a-1 (moderada)")
+    // The word of the source wins over the score.
+    #expect(try title(["CVE-2026-1"], ["cvss_vector": "CVSS:4.0/", "cvss_score": 9.4, "text": "MODERATE"]) == "CVE-2026-1 (moderada)")
+    #expect(try title(["BREW-a-1"], ["text": "UNKNOWN"]) == "BREW-a-1")
+}

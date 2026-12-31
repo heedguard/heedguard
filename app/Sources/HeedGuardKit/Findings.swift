@@ -209,8 +209,16 @@ public struct FindingsDocument: Decodable, Sendable {
                 default: return nil
                 }
             }
+            return word
+        }
+
+        /// The one to show: its text, which in a distribution is the priority
+        /// it gives the advisory, else its score's. Homebrew's have no text.
+        var shown: String? { word ?? bucket }
+
+        private var word: String? {
             let t = text?.uppercased()
-            return t == "MEDIUM" ? "MODERATE" : t
+            return t == "MEDIUM" ? "MODERATE" : t.flatMap { PanelText.severities.contains($0) ? $0 : nil }
         }
     }
 

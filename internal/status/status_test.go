@@ -434,3 +434,16 @@ func TestPrintSaysANewReleaseApart(t *testing.T) {
 		t.Errorf("withdrawn:\n%s", out)
 	}
 }
+
+func TestAliasPutsHomebrewIDsLast(t *testing.T) {
+	for want, ids := range map[string][]string{
+		"CVE-2026-1":          {"BREW-a-CVE-2026-1", "CVE-2026-1", "GHSA-ab12-cd34-ef56"},
+		"GHSA-ab12-cd34-ef56": {"BREW-a-GHSA-ab12-cd34-ef56", "GHSA-ab12-cd34-ef56"},
+		"BREW-a-1":            {"BREW-a-1"},
+		"":                    nil,
+	} {
+		if got := Alias(ids); got != want {
+			t.Errorf("%v: %q, want %q", ids, got, want)
+		}
+	}
+}

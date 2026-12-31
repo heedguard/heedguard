@@ -183,7 +183,7 @@ extension PanelText {
             }
         }
         if let e = f.ecosystem, f.fix?.status != "available" { parts.append(l("fact.ecosystem", e)) }
-        if let s = f.severity?.text, ["CRITICAL", "HIGH", "MODERATE", "LOW"].contains(s) {
+        if let s = f.severity?.shown {
             parts.append(l("fact.severity", l("severity.\(s)")))
         }
         if let t = f.firstSeen { parts.append(l("fact.detected", day(t))) }

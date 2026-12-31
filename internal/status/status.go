@@ -476,10 +476,16 @@ func fromAlma(fd contract.Finding) bool {
 	return len(fd.Advisories) > 0
 }
 
-// pickAlias shows a CVE when the group has one, else the first ID.
+// pickAlias shows a CVE when the group has one, else the first ID, with
+// Homebrew's own last: they repeat the package and the advisory's ID.
 func pickAlias(aliases []string) string {
 	for _, a := range aliases {
 		if strings.HasPrefix(a, "CVE-") {
+			return a
+		}
+	}
+	for _, a := range aliases {
+		if !strings.HasPrefix(a, "BREW-") {
 			return a
 		}
 	}

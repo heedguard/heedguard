@@ -221,7 +221,7 @@ public struct PanelText: Sendable {
         default:
             var t = name
             if let id = r.advisoryID { t += " · " + id }
-            if let sev = f.severity?.text, Self.severities.contains(sev) {
+            if let sev = f.severity?.shown {
                 t += " (" + l("severity.\(sev)") + ")"
             }
             return t
