@@ -32,18 +32,25 @@ public struct FindingDetail: Sendable, Equatable {
         var commandNote: String? = nil
         var noteReasons: [FindingsDocument.Reason]? = nil
         var pinnedBy: [FindingsDocument.Pin]? = nil
+        /// Only on the first location of those that say the same: a row can
+        /// join many findings of one formula or runtime.
+        var unneeded: FindingsDocument.Unneeded? = nil
+        public var removal: String? { unneeded?.command?.text }
     }
 
     public init(_ row: Row) {
         self.row = row
         let f = row.finding
+        var said: [FindingsDocument.Unneeded] = []
         func list(_ of: (FindingsDocument.Finding) -> [FindingsDocument.Location]) -> [Location] {
             row.findings.flatMap { f in of(f).map { (row.also.isEmpty ? $0.package : f.package, $0) } }.enumerated().map { i, p in
             let (package, l) = p
+            let unneeded = l.unneeded.flatMap { said.contains($0) ? nil : $0 }
+            if let unneeded { said.append(unneeded) }
             return Location(id: i, path: l.path, version: l.version, package: package, latest: l.latest,
                      fixed: l.fixed, fixedMajor: l.fixedMajor == true, command: l.command?.text, commandUnavailable: l.commandUnavailable,
                      unavailableReasons: l.unavailableReasons,
-                     commandNote: l.commandNote, noteReasons: l.noteReasons, pinnedBy: l.pinnedBy)
+                     commandNote: l.commandNote, noteReasons: l.noteReasons, pinnedBy: l.pinnedBy, unneeded: unneeded)
         } }
         locations = list { $0.places(on: row.machine) + $0.pastPlaces(on: row.machine) }
         testLocations = list { $0.testPlaces(on: row.machine) }

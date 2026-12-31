@@ -112,7 +112,7 @@ func Assemble(m match.Match, locs []Located, kev map[string]advisories.KEVEntry,
 			Machine: l.Machine, Site: l.Site, Path: l.Location.Path, Version: l.Location.Version,
 			Relation: l.Location.Relation, Scope: l.Location.Scope,
 			FixKind: l.Plan.Kind, Command: l.Plan.Command, CommandUnavailable: l.Plan.Unavailable, UnavailableReasons: contract.Reasons(l.Plan.Reason),
-			PinnedBy: l.Plan.PinnedBy, SeenFrom: l.SeenFrom, SeenUntil: l.SeenUntil, Install: l.Install,
+			PinnedBy: l.Plan.PinnedBy, Unneeded: l.Plan.Unneeded, SeenFrom: l.SeenFrom, SeenUntil: l.SeenUntil, Install: l.Install,
 			Fixed: l.Plan.Fixed, FixedMajor: fix.Major(m.Ecosystem, l.Location.Version, l.Plan.Fixed),
 		}
 		cl.NamedVersions = l.Location.Named

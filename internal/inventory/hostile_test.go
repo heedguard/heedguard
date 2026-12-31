@@ -29,8 +29,8 @@ func TestVoltaExtendsDevice(t *testing.T) {
 		t.Fatal(err)
 	}
 	within5s(t, "volta.extends", func() {
-		if v := projectNode(p); v != "" {
-			t.Errorf("version %q", v)
+		if v, ok := projectNode(p); v != "" || ok {
+			t.Errorf("version %q, known %v", v, ok)
 		}
 	})
 }

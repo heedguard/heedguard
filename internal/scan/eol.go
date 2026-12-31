@@ -133,7 +133,8 @@ func eolFindings(res *match.Result, in *Input, items []eolItem, siteIDs []string
 			it := items[i]
 			why := eolText(it)
 			f.Locations = append(f.Locations, contract.Location{Machine: in.Machine, Site: siteIDs[i], Path: it.pkg.Path,
-				Version: it.pkg.Version, Package: it.pkg.Name, FixKind: "none", CommandUnavailable: why.Text, UnavailableReasons: contract.Reasons(why.Reason)})
+				Version: it.pkg.Version, Package: it.pkg.Name, FixKind: "none", CommandUnavailable: why.Text, UnavailableReasons: contract.Reasons(why.Reason),
+				Unneeded: unneeded(&it.pkg, nil, nil)})
 		}
 		f.New = level.New(f.Level, minted[f.ID], baseline)
 		out = append(out, f)

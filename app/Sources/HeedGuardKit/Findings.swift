@@ -276,6 +276,8 @@ public struct FindingsDocument: Decodable, Sendable {
         let noteReasons: [Reason]?
         /// What installs a runtime's version again once removed.
         public let pinnedBy: [Pin]?
+        /// What says it could be removed instead of updated.
+        public let unneeded: Unneeded?
         /// Of a malicious package no longer installed here: the days
         /// (YYYY-MM-DD) of the first and last scans that saw it.
         public let seenFrom: String?
@@ -293,9 +295,17 @@ public struct FindingsDocument: Decodable, Sendable {
             case fixedMajor = "fixed_major", testData = "test_data"
             case commandUnavailable = "command_unavailable", unavailableReasons = "command_unavailable_reasons"
             case commandNote = "command_note", noteReasons = "command_note_reasons"
-            case pinnedBy = "pinned_by", seenFrom = "seen_from", seenUntil = "seen_until"
+            case unneeded, pinnedBy = "pinned_by", seenFrom = "seen_from", seenUntil = "seen_until"
             case namedVersions = "named_versions", moreNamed = "more_named", install
         }
+    }
+
+    /// A fact the engine checked, in English and in codes, and the command
+    /// that removes it, if there is one apart from the fix.
+    public struct Unneeded: Decodable, Sendable, Equatable {
+        public let text: String
+        public let reasons: [Reason]?
+        public let command: Command?
     }
 
     /// A Volta tool (`volta-tool`: name, version) or a project

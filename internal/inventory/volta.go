@@ -2,6 +2,8 @@ package inventory
 
 import (
 	"encoding/json"
+	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -40,10 +42,13 @@ var nodeVersionRe = regexp.MustCompile(`^[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}$`)
 //
 // Every value is untrusted: an exact version or
 // nothing, and names only as text; the fix validates them again.
-func VoltaPins(voltaHome string, manifests []string) map[string][]contract.Pin {
-	pins := map[string][]contract.Pin{}
+//
+// known is false when a tool or a project could not be read: a version
+// without pins may then have some.
+func VoltaPins(voltaHome string, manifests []string) (pins map[string][]contract.Pin, known bool) {
+	pins, known = map[string][]contract.Pin{}, true
 	if voltaHome == "" {
-		return pins
+		return pins, false
 	}
 	// Tools: tools/user/packages/<name>.json and @scope/<name>.json.
 	var platform struct {
@@ -62,7 +67,12 @@ func VoltaPins(voltaHome string, manifests []string) map[string][]contract.Pin {
 				Node string `json:"node"`
 			} `json:"platform"`
 		}
-		if readJSON(f, &t) != nil || !nodeVersionRe.MatchString(t.Platform.Node) || !plain(t.Name, 214) || !plain(t.Version, 128) || t.Name == "yarn" {
+		if readJSON(f, &t) != nil {
+			known = false
+			continue
+		}
+		if !nodeVersionRe.MatchString(t.Platform.Node) || !plain(t.Name, 214) || !plain(t.Version, 128) || t.Name == "yarn" {
+			known = known && t.Name == "yarn"
 			continue
 		}
 		kind := PinVoltaTool
@@ -74,7 +84,9 @@ func VoltaPins(voltaHome string, manifests []string) map[string][]contract.Pin {
 	// Projects: "volta": {"node": "…"} or {"extends": "<path>"}, which
 	// Volta follows to another package.json.
 	for _, m := range manifests {
-		if v := projectNode(m); v != "" {
+		v, ok := projectNode(m)
+		known = known && ok
+		if v != "" {
 			pins[v] = append(pins[v], contract.Pin{Kind: PinVoltaProject, Path: filepath.Dir(m)})
 		}
 	}
@@ -87,7 +99,7 @@ func VoltaPins(voltaHome string, manifests []string) map[string][]contract.Pin {
 			return a.Name+a.Path < b.Name+b.Path
 		})
 	}
-	return pins
+	return pins, known
 }
 
 // VoltaNodes are the Node versions Volta has on this Mac, as far as a fix
@@ -118,12 +130,16 @@ func VoltaNodes(voltaHome string) (def string, installed []string) {
 const maxManifest = 1 << 20
 
 // projectNode is the Node version a package.json pins, following at most
-// four "extends".
-func projectNode(path string) string {
-	for range 5 {
+// four "extends". ok is false when it pins one, or may, and it cannot be
+// told which; a file that is gone pins nothing.
+func projectNode(path string) (version string, ok bool) {
+	for i := range 5 {
 		b, err := safeio.ReadFile(path, maxManifest)
-		if err != nil || !strings.Contains(string(b), `"volta"`) {
-			return ""
+		if err != nil {
+			return "", i == 0 && errors.Is(err, fs.ErrNotExist)
+		}
+		if !strings.Contains(string(b), `"volta"`) {
+			return "", true
 		}
 		var p struct {
 			Volta struct {
@@ -132,16 +148,19 @@ func projectNode(path string) string {
 			} `json:"volta"`
 		}
 		if json.Unmarshal(b, &p) != nil {
-			return ""
+			return "", false
 		}
 		if p.Volta.Node != "" {
 			if nodeVersionRe.MatchString(p.Volta.Node) {
-				return p.Volta.Node
+				return p.Volta.Node, true
 			}
-			return ""
+			return "", false
 		}
-		if p.Volta.Extends == "" || !plain(p.Volta.Extends, 1024) {
-			return ""
+		if p.Volta.Extends == "" {
+			return "", true
+		}
+		if !plain(p.Volta.Extends, 1024) {
+			return "", false
 		}
 		next := p.Volta.Extends
 		if !filepath.IsAbs(next) {
@@ -149,7 +168,7 @@ func projectNode(path string) string {
 		}
 		path = next
 	}
-	return ""
+	return "", false
 }
 
 // plain: short valid UTF-8 without control characters.

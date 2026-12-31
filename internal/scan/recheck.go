@@ -313,7 +313,13 @@ func (in *Input) rereadLocal(env inventory.Env, cfg contract.Config, c *recheck,
 
 	var fresh Input
 	fresh.add(r, cands)
-	fresh.voltaPins(env.VoltaHome, cands)
+	// Every project, not only those that asked for it before: a new one may.
+	for _, m := range in.Manifests {
+		if _, ok := cands[m]; !ok {
+			cands[m] = walk.Candidate{Path: m}
+		}
+	}
+	fresh.voltaPins(env.VoltaHome, cands, in.Manifests != nil && in.Status == "ok" && !unreadFolder(in.Unread))
 	fresh.defaultPins(env)
 	fresh.pythonPins(env, pyEnvs)
 	fresh.packagePins()

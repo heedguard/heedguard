@@ -15,6 +15,7 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -237,6 +238,7 @@ func (Installed) Collect(env Env, r *Result) {
 		if len(receipts) == 0 {
 			continue
 		}
+		first := len(r.Packages)
 		for _, p := range runExtractor(r, prefix, receipts, homebrew.New) {
 			loc := p.Location.PathOrEmpty()
 			if !filepath.IsAbs(loc) {
@@ -246,6 +248,7 @@ func (Installed) Collect(env Env, r *Result) {
 				r.addFormula(cellar, loc, p) // casks have their own collector
 			}
 		}
+		markUnneeded(r.Packages[first:], env.Home, prefix, receipts)
 	}
 	for _, dir := range globDirs(env.SitePackages) {
 		r.Roots = append(r.Roots, Root{Source: "pypi-installed", Path: dir})
@@ -442,6 +445,86 @@ func (r *Result) addFormula(cellar, loc string, p *extractor.Package) {
 		pkg.Kept = keptKeg(cellar, p.Name, p.Version)
 	}
 	r.Packages = append(r.Packages, pkg)
+}
+
+// outsideUsers are the formulas that things installed outside Homebrew run
+// on, such as virtual environments, gems and npm's global packages: that no
+// formula needs them says nothing.
+var outsideUsers = regexp.MustCompile(`^(node|deno|bun|python|python-tk|pypy3?|ruby|go|php|perl|lua|openjdk|rust|rustup|erlang|elixir|volta|nvm|fnm|mise|asdf|pyenv|rbenv|uv|pipx)(@.*)?$`)
+
+// markUnneeded marks the formulas of a prefix that no other formula or cask
+// installed needs, by the dependencies each receipt records. A receipt that
+// cannot be read may need any of them, and then none is marked. Neither is
+// one that brew would not uninstall as it is (pinned, or in several
+// versions), nor one with a service set up.
+func markUnneeded(ps []Package, home, prefix string, receipts []string) {
+	type dep struct {
+		Name string `json:"full_name"`
+	}
+	needed := map[string]bool{}
+	need := func(from string, deps []dep) {
+		for _, d := range deps {
+			if n := path.Base(d.Name); n != from {
+				needed[n] = true
+			}
+		}
+	}
+	for _, f := range receipts {
+		var rcpt struct {
+			Deps *[]dep `json:"runtime_dependencies"`
+		}
+		if readJSON(f, &rcpt) != nil || rcpt.Deps == nil {
+			return
+		}
+		need(filepath.Base(filepath.Dir(filepath.Dir(f))), *rcpt.Deps)
+	}
+	caskroom := filepath.Join(prefix, "Caskroom")
+	casks, err := os.ReadDir(caskroom)
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return
+	}
+	for _, c := range casks {
+		if !c.IsDir() || strings.HasPrefix(c.Name(), ".") {
+			continue
+		}
+		var rcpt struct {
+			Deps *struct {
+				Formula []dep `json:"formula"`
+			} `json:"runtime_dependencies"`
+		}
+		if readJSON(filepath.Join(caskroom, c.Name(), ".metadata/INSTALL_RECEIPT.json"), &rcpt) != nil || rcpt.Deps == nil {
+			return
+		}
+		need("", rcpt.Deps.Formula)
+	}
+	// A renamed formula keeps its old name as a link to the new one.
+	kegs, err := os.ReadDir(filepath.Join(prefix, "Cellar"))
+	if err != nil {
+		return
+	}
+	for _, k := range kegs {
+		if k.Type()&fs.ModeSymlink == 0 {
+			continue
+		}
+		to, err := os.Readlink(filepath.Join(prefix, "Cellar", k.Name()))
+		if err != nil {
+			return
+		}
+		if a, b := k.Name(), filepath.Base(to); needed[a] || needed[b] {
+			needed[a], needed[b] = true, true
+		}
+	}
+	exists := func(p string) bool {
+		_, err := os.Lstat(p)
+		return !errors.Is(err, fs.ErrNotExist)
+	}
+	for i := range ps {
+		p := &ps[i]
+		service := "homebrew.mxcl." + p.Name + ".plist"
+		p.Unneeded = !needed[p.Name] && len(p.Installed) == 1 && !outsideUsers.MatchString(p.Name) &&
+			!exists(filepath.Join(prefix, "var/homebrew/pinned", p.Name)) &&
+			!exists(filepath.Join(home, "Library/LaunchAgents", service)) && !exists(filepath.Join("/Library/LaunchDaemons", service))
+	}
 }
 
 // formulaVersions are the versions of a formula in its Cellar folder: an

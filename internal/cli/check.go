@@ -313,6 +313,7 @@ var checkMessages = map[string]string{
 	"nv":                    "Its advisories could not be checked: %s",
 	"withdrawn":             "withdrawn",
 	"fix":                   "fix",
+	"remove":                "remove it",
 	"no_command":            "no command: %s",
 	"more":                  "… and %d more",
 }
@@ -454,6 +455,12 @@ func printCheck(w io.Writer, c contract.Check, noScan bool, home string) {
 				say("      ", fmt.Sprintf(m["no_command"], l.CommandUnavailable), 8)
 				for _, line := range status.Users(l, home) {
 					say("      ", line, 8)
+				}
+			}
+			if u := l.Unneeded; u != nil {
+				say("      ", u.Text, 8)
+				if u.Command != nil {
+					fmt.Fprint(w, status.Fix("      "+m["remove"]+": ", u.Command, 8))
 				}
 			}
 		}

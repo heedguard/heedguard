@@ -318,6 +318,9 @@ type Location struct {
 	// PinnedBy is what installs a runtime's version again after it is
 	// removed, or is lost or stops working without it.
 	PinnedBy []Pin `json:"pinned_by,omitempty"`
+	// Unneeded is set when what is here looks like it could go instead of
+	// being updated: a second way out, never the fix.
+	Unneeded *Unneeded `json:"unneeded,omitempty"`
 	// SeenFrom and SeenUntil (local dates, YYYY-MM-DD) are set in a
 	// malicious finding's location where the package is no longer
 	// installed: the first and last scans that saw it there.
@@ -332,6 +335,15 @@ type Location struct {
 	// every version is affected. MoreNamed is how many were left out.
 	NamedVersions []string `json:"named_versions,omitempty"`
 	MoreNamed     int      `json:"more_named,omitempty"`
+}
+
+// Unneeded is what was checked that says so, as a fact and never as "you do
+// not use it", and the command that removes it. No command for a repo
+// without activity, or when it is the location's own.
+type Unneeded struct {
+	Text    string   `json:"text"`
+	Reasons []Reason `json:"reasons"`
+	Command *Command `json:"command,omitempty"`
 }
 
 // Values of Location.Install.
