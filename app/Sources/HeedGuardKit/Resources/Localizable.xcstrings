@@ -2370,152 +2370,19 @@
         }
       }
     },
-    "claude.command_left_out": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The command that fixes them together does not fit in this link."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El comando que los arregla juntos no cabe en este enlace."
-          }
-        }
-      }
-    },
-    "claude.copied_instead": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No app signed by Anthropic opens this link: the message was copied instead. Paste it into Claude Code."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ninguna app firmada por Anthropic abre este enlace: se ha copiado el mensaje. Pégalo en Claude Code."
-          }
-        }
-      }
-    },
     "claude.copy_prompt": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy prompt"
+            "value": "Copy prompt for Claude"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiar prompt"
-          }
-        }
-      }
-    },
-    "claude.cut": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld location does not fit in the link. “Copy prompt” has them all."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld locations do not fit in the link. “Copy prompt” has them all."
-                }
-              }
-            }
-          }
-        },
-        "es": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld ubicación no cabe en el enlace. «Copiar prompt» las lleva todas."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld ubicaciones no caben en el enlace. «Copiar prompt» las lleva todas."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "claude.cut_command": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The command does not fit in the link. “Copy prompt” has it."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El comando no cabe en el enlace. «Copiar prompt» lo lleva."
-          }
-        }
-      }
-    },
-    "claude.cut_findings": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld finding does not fit in the link. “Copy prompt” has them all."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld findings do not fit in the link. “Copy prompt” has them all."
-                }
-              }
-            }
-          }
-        },
-        "es": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld hallazgo no cabe en el enlace. «Copiar prompt» los lleva todos."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld hallazgos no caben en el enlace. «Copiar prompt» los lleva todos."
-                }
-              }
-            }
+            "value": "Copiar prompt para Claude"
           }
         }
       }
@@ -2755,64 +2622,6 @@
         }
       }
     },
-    "claude.message": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Message"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mensaje"
-          }
-        }
-      }
-    },
-    "claude.more_findings": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "…and %lld more finding, left out of this link."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "…and %lld more findings, left out of this link."
-                }
-              }
-            }
-          }
-        },
-        "es": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "…y %lld hallazgo más, que no cabe en este enlace."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "…y %lld hallazgos más, que no caben en este enlace."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "claude.more_ids": {
       "extractionState": "manual",
       "localizations": {
@@ -2826,47 +2635,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ y %2$lld más"
-          }
-        }
-      }
-    },
-    "claude.more_locations": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "…and %lld more location, left out of this link."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "…and %lld more locations, left out of this link."
-                }
-              }
-            }
-          }
-        },
-        "es": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "…y %lld ubicación más, que no cabe en este enlace."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "…y %lld ubicaciones más, que no caben en este enlace."
-                }
-              }
-            }
           }
         }
       }
@@ -2905,23 +2673,6 @@
         }
       }
     },
-    "claude.not_sent": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only these fields go: no advisory text. Nothing is sent until you send it in Claude."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo van estos campos, sin texto de los avisos. No se envía nada hasta que lo envíes tú en Claude."
-          }
-        }
-      }
-    },
     "claude.note": {
       "extractionState": "manual",
       "localizations": {
@@ -2956,40 +2707,6 @@
         }
       }
     },
-    "claude.open": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open in Claude"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir en Claude"
-          }
-        }
-      }
-    },
-    "claude.opens_desktop": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opens a new Claude Code session in the desktop app, with this message written but not sent. HeedGuard sets no folder, and Claude suggests the last one you used: pick the project's folder there, or “Start from scratch”. Claude Code applies its own permissions."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abre una sesión nueva de Claude Code en la app de escritorio, con este mensaje escrito pero sin enviar. HeedGuard no pone carpeta, y Claude propone la última que usaste: elige allí la del proyecto o «Empezar desde cero». Claude Code aplica sus propios permisos."
-          }
-        }
-      }
-    },
     "claude.package": {
       "extractionState": "manual",
       "localizations": {
@@ -3020,23 +2737,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "(ruta no mostrada: caracteres anómalos)"
-          }
-        }
-      }
-    },
-    "claude.send": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send to Claude…"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar a Claude…"
           }
         }
       }
@@ -3112,23 +2812,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "claude.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send to Claude"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar a Claude"
           }
         }
       }
@@ -10075,23 +9758,6 @@
         }
       }
     },
-    "settings.open_in": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open in"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir en"
-          }
-        }
-      }
-    },
     "settings.own_version": {
       "extractionState": "manual",
       "localizations": {
@@ -10439,40 +10105,6 @@
         }
       }
     },
-    "settings.send_to_claude": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“Send to Claude” button"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Botón «Enviar a Claude»"
-          }
-        }
-      }
-    },
-    "settings.send_to_claude_note": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Before anything opens, it shows what is sent, and the message is left written, not sent. For Claude Code in the terminal, use “Copy prompt” in the finding."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Antes de abrir nada se muestra qué se envía, y el mensaje queda escrito sin enviar. Para Claude Code en la terminal, usa «Copiar prompt» en el hallazgo."
-          }
-        }
-      }
-    },
     "settings.server_add": {
       "extractionState": "manual",
       "localizations": {
@@ -10758,40 +10390,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opcional. Este Mac se conecta a cada servidor por SSH y solo lee: allí no se instala ni se cambia nada. Se usan tu configuración y tu agente SSH, y HeedGuard no guarda claves."
-          }
-        }
-      }
-    },
-    "settings.target.desktop": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desktop app"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App de escritorio"
-          }
-        }
-      }
-    },
-    "settings.target.off": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Off"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desactivado"
           }
         }
       }

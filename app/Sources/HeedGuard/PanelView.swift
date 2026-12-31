@@ -27,8 +27,6 @@ struct PanelView: View {
         case group(FindingGroup)
         case detail(Row)
         case mute(Row)
-        case claude(Row)
-        case claudeGroup(FindingGroup)
         case check
     }
 
@@ -65,11 +63,6 @@ struct PanelView: View {
                 }
             case .mute(let r):
                 MuteView(model: model, row: current(r), page: $page, drafting: $drafting)
-            case .claude(let r):
-                ClaudeView(model: model, subject: .finding(ClaudeSend(current(r))), back: .detail(r), page: $page)
-            case .claudeGroup(let g):
-                let now = currentGroup(g) ?? g
-                ClaudeView(model: model, subject: .group(ClaudeGroup(now)), back: .group(now), page: $page)
             case .check:
                 CheckView(model: model, lookup: lookup) { r in
                     fromCheck = true
@@ -91,9 +84,7 @@ struct PanelView: View {
                 page = home
             }
             if case .mute(let r) = page, find(r) == nil { page = home }
-            if case .claude(let r) = page, find(r) == nil { page = .list }
             if case .group(let g) = page, currentGroup(g) == nil { page = .list }
-            if case .claudeGroup(let g) = page, currentGroup(g) == nil { page = .list }
         }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
             // The panel opens with the focus on the verdict.

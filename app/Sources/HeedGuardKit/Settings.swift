@@ -32,10 +32,6 @@ public struct EngineConfig: Decodable, Sendable, Equatable {
         public let enabled: Bool
     }
 
-    public struct SendToClaude: Decodable, Sendable, Equatable {
-        public let target: String
-    }
-
     public struct Checks: Decodable, Sendable, Equatable {
         public let appVersions: Bool?
         public let allCVEs: Bool?
@@ -55,12 +51,10 @@ public struct EngineConfig: Decodable, Sendable, Equatable {
     public let servers: [Server]
     public let schedule: Schedule
     public let triage: Triage
-    public let sendToClaude: SendToClaude
     public let checks: Checks?
 
     enum CodingKeys: String, CodingKey {
         case watchedFolders = "watched_folders", excludedFolders = "excluded_folders", servers, schedule, triage, checks
-        case sendToClaude = "send_to_claude"
     }
 
     public init(from d: Decoder) throws {
@@ -71,24 +65,22 @@ public struct EngineConfig: Decodable, Sendable, Equatable {
         servers = try c.decodeIfPresent([Server].self, forKey: .servers) ?? []
         schedule = try c.decodeIfPresent(Schedule.self, forKey: .schedule) ?? def.schedule
         triage = try c.decodeIfPresent(Triage.self, forKey: .triage) ?? def.triage
-        sendToClaude = try c.decodeIfPresent(SendToClaude.self, forKey: .sendToClaude) ?? def.sendToClaude
         checks = try c.decodeIfPresent(Checks.self, forKey: .checks)
     }
 
-    init(schedule: Schedule, triage: Triage, sendToClaude: SendToClaude) {
+    init(schedule: Schedule, triage: Triage) {
         watchedFolders = []
         excludedFolders = []
         servers = []
         self.schedule = schedule
         self.triage = triage
-        self.sendToClaude = sendToClaude
         checks = nil
     }
 
     /// What a missing file means (internal/config.Default).
     public static let defaults = EngineConfig(
         schedule: Schedule(advisoriesOnPower: "2h", advisoriesOnBattery: "6h", scan: "24h", watch: true),
-        triage: Triage(enabled: false), sendToClaude: SendToClaude(target: "desktop"))
+        triage: Triage(enabled: false))
 
     /// What changes between scans is read unless the key says otherwise.
     public var watch: Bool { schedule.watch ?? true }

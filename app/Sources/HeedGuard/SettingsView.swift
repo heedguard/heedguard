@@ -332,15 +332,6 @@ struct SettingsView: View {
     private var claude: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(L("settings.claude_text")).fixedSize(horizontal: false, vertical: true)
-            Text(L("settings.send_to_claude")).font(.headline)
-            Picker(L("settings.open_in"), selection: Binding(get: { config.sendToClaude.target == "desktop" ? "desktop" : "off" }, set: { v in
-                set(.sendToClaude, v)
-            })) {
-                ForEach(["desktop", "off"], id: \.self) { v in Text(L("settings.target.\(v)")).tag(v) }
-            }
-            .fixedSize()
-            .disabled(busy || model.engine == nil)
-            Text(L("settings.send_to_claude_note")).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             Text(L("settings.triage")).font(.headline)
             // Triage is not built yet: off and said so.
             Toggle(L("settings.triage"), isOn: .constant(false)).disabled(true)

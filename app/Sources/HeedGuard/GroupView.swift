@@ -111,9 +111,7 @@ struct GroupView: View {
                     .disabled(model.scanning != .idle || model.engine == nil)
                     .keyboardShortcut("r")
                 Spacer()
-                ClaudeMenu(model: model, subject: { .group(ClaudeGroup(group)) }, copyOnly: ClaudeGroup(group).copyOnly) {
-                    page = .claudeGroup(group)
-                }
+                ClaudeMenu(model: model, subject: { .group(ClaudeGroup(group)) })
             }
             .padding(10)
         }

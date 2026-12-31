@@ -76,11 +76,10 @@ public struct Engine: Sendable {
 
     public func version() -> Invocation { run(["version"]) }
 
-    /// Logs that "Send to Claude" was used, and where.
+    /// Logs that the prompt for Claude was copied.
     /// A group goes in one line of the log.
-    public func logSentToClaude(findings: [String], to place: String) throws -> Invocation {
-        guard ["desktop", "cli", "clipboard"].contains(place) else { throw InvocationError.badID(place) }
-        return run(["log", "sent-to-claude"] + (try findings.prefix(1000).map(findingID)) + [place])
+    public func logPromptCopied(findings: [String]) throws -> Invocation {
+        run(["log", "sent-to-claude"] + (try findings.prefix(1000).map(findingID)) + ["clipboard"])
     }
 
     /// Removes the command-line beta's LaunchAgent, if `heedguard schedule install` left one.
@@ -184,7 +183,6 @@ public struct Engine: Sendable {
         case advisoriesOnPower = "schedule.advisories_on_power"
         case scan = "schedule.scan"
         case watch = "schedule.watch"
-        case sendToClaude = "send_to_claude.target"
         case triageDailyCap = "triage.daily_cap"
         case triageEnabled = "triage.enabled"
         case triageModel = "triage.model"

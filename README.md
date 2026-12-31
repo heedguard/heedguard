@@ -165,7 +165,7 @@ The servers you add are contacted over SSH only, with your keys and your agent.
 
 The findings and the activity log stay in your user folder, and Time Machine copies them. [docs/limits.md](docs/limits.md#what-it-keeps-on-your-mac) says where they are, how to leave them out of your backups and how to delete everything.
 
-**Claude is optional.** Nothing goes to Claude unless you press **Send to Claude** on a finding. That opens Claude Code with the finding and the proposed fix, after showing you exactly which fields go. Without Claude, HeedGuard works the same.
+**Claude is optional.** HeedGuard sends nothing to Claude. **Copy prompt for Claude**, in the menu of a finding, copies a message with the finding and the proposed fix, for you to read and paste in Claude or any other assistant. Without Claude, HeedGuard works the same.
 
 ## Security of HeedGuard itself
 

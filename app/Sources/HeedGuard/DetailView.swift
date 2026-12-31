@@ -160,8 +160,8 @@ struct DetailView: View {
                     .foregroundStyle(c.outcome.isStillOpen ? Color.primary : Color.green)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            // One line: "Check again" on the left; "…" (Claude and the
-            // prompt for any assistant) and the decision on the right.
+            // One line: "Check again" on the left; "…" (the prompt
+            // for Claude) and the decision on the right.
             footer
         }
         .padding(10)
@@ -180,9 +180,7 @@ struct DetailView: View {
             }
             Spacer(minLength: 8)
             if detail.canDecide && !fixedHere && !row.finding.locations.isEmpty {
-                ClaudeMenu(model: model, subject: { .finding(ClaudeSend(row)) }, copyOnly: row.finding.kind == "malicious") {
-                    page = .claude(row)
-                }
+                ClaudeMenu(model: model, subject: { .finding(ClaudeSend(row)) })
             }
             if detail.canDecide && !fixedHere {
                 Button(L("action.mute")) { page = .mute(row) }.fixedSize()

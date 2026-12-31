@@ -87,7 +87,6 @@ private let dynamicKeys = ["level.urgent", "level.warning", "level.info", "level
     + ActivityFilter.allCases.map { "activity.filter.\($0.rawValue)" }
     + ["folders", "servers", "frequency", "claude", "general"].map { "settings.section.\($0)" }
     + ServerError.allCases.filter { $0 != .other }.map { "server.error.\($0.rawValue)" }
-    + ["desktop", "off"].map { "settings.target.\($0)" }
     + ["watched_folders", "servers", "test_data", "schedule.advisories_on_power", "schedule.advisories_on_battery",
        "schedule.scan", "schedule.watch", "send_to_claude.target", "checks.app_versions", "checks.all_cves", "checks.own_version", "checks.recent_days", "checks.shell_history", "schedule.phase1_agent"].map { "setting.\($0)" }
 

@@ -66,7 +66,6 @@ func TestSet(t *testing.T) {
 		{"triage.enabled", "true", "true"},
 		{"triage.model", "claude-haiku-5-5", "claude-haiku-5-5"},
 		{"triage.daily_cap", "50", "50"},
-		{"send_to_claude.target", "off", "off"},
 	}
 	c := Default()
 	for _, g := range good {
@@ -74,7 +73,7 @@ func TestSet(t *testing.T) {
 			t.Errorf("Set(%s, %s): %v", g.key, g.value, err)
 		}
 	}
-	if c.Schedule.AdvisoriesOnPower != "1h30m0s" || c.Schedule.Scan != "168h0m0s" || !c.Triage.Enabled || c.Triage.DailyCap != 50 || c.SendToClaude.Target != "off" {
+	if c.Schedule.AdvisoriesOnPower != "1h30m0s" || c.Schedule.Scan != "168h0m0s" || !c.Triage.Enabled || c.Triage.DailyCap != 50 {
 		t.Errorf("settings not applied: %+v", c)
 	}
 	bad := [][2]string{
@@ -87,9 +86,8 @@ func TestSet(t *testing.T) {
 		{"triage.model", "gpt-5"},
 		{"triage.model", "claude-$(rm -rf ~)"},
 		{"triage.daily_cap", "-1"},
-		{"send_to_claude.target", "email"},
-		// The terminal is no longer a target; an old file may still say it.
-		{"send_to_claude.target", "cli"},
+		// No longer a setting; an old file may still have it.
+		{"send_to_claude.target", "off"},
 		{"servers", "x"},
 	}
 	for _, b := range bad {
