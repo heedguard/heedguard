@@ -17,8 +17,8 @@ const usedWithin = 90 * 24 * time.Hour
 // UseShellHistory looks up in the shell's history the formulas that the
 // findings say could be removed: it takes that back for one used lately, and
 // says of the others when they were last used. With on nil, the user has not
-// been told yet, or false, nothing is read and the findings say nothing of
-// it. It reports whether it changed anything.
+// been told yet, or false, the history is not read and the findings say
+// nothing of it. It reports whether it changed anything.
 //
 // Nothing of the history is kept but the day that the finding says. A Volta
 // release is not looked up: the history does not say which one ran.
@@ -39,9 +39,7 @@ func UseShellHistory(fs []contract.Finding, on *bool, home string, now time.Time
 			keg := filepath.Dir(l.Path)
 			names, seen := folders[keg]
 			if !seen {
-				if on != nil && *on {
-					names = kegPrograms(keg)
-				}
+				names = kegPrograms(keg)
 				folders[keg] = names
 				for _, n := range names {
 					programs[n] = true
@@ -51,7 +49,7 @@ func UseShellHistory(fs []contract.Finding, on *bool, home string, now time.Time
 		}
 	}
 	var h *shellhist.History
-	if len(programs) > 0 {
+	if on != nil && *on && len(programs) > 0 {
 		h = shellhist.Read(home, programs, now)
 	}
 	day := func(t time.Time) string { return t.Local().Format(dayLayout) }
@@ -69,7 +67,9 @@ func UseShellHistory(fs []contract.Finding, on *bool, home string, now time.Time
 				since = day(h.Since)
 			}
 		}
-		if u := fix.FormulaLastUsed(*p.u, last, since); u.Text != (*p.u).Text {
+		u := fix.FormulaLastUsed(*p.u, last, since)
+		u.HasPrograms = len(p.programs) > 0
+		if u.Text != (*p.u).Text || u.HasPrograms != (*p.u).HasPrograms {
 			*p.u, changed = u, true
 		}
 	}

@@ -48,7 +48,11 @@ func TestUseShellHistory(t *testing.T) {
 	on, off := true, false
 
 	fs := all()
-	if UseShellHistory(fs, nil, home, now) || UseShellHistory(fs, &off, home, now) || codes(fs) != "formula formula formula formula idle_repo" {
+	// Off, only which formulas have programs is noted, once.
+	if !UseShellHistory(fs, nil, home, now) || !fs[0].Locations[0].Unneeded.HasPrograms || fs[3].Locations[0].Unneeded.HasPrograms {
+		t.Error("the programs were not noted")
+	}
+	if UseShellHistory(fs, &off, home, now) || codes(fs) != "formula formula formula formula idle_repo" {
 		t.Errorf("not on: %s", codes(fs))
 	}
 	if !UseShellHistory(fs, &on, home, now) || codes(fs) != "- formula_used formula_unrun formula idle_repo" {
@@ -71,11 +75,11 @@ func TestUseShellHistory(t *testing.T) {
 	// A history that does not go back enough says nothing of what it lacks.
 	os.WriteFile(filepath.Join(home, ".zsh_history"), fmt.Appendf(nil, ": %d:0;ls\n", ago(10).Unix()), 0o600)
 	fs = all()
-	if UseShellHistory(fs, &on, home, now) {
+	if UseShellHistory(fs, &on, home, now); codes(fs) != "formula formula formula formula idle_repo" {
 		t.Errorf("short history: %s", codes(fs))
 	}
 	os.Remove(filepath.Join(home, ".zsh_history"))
-	if UseShellHistory(fs, &on, home, now) {
+	if UseShellHistory(fs, &on, home, now); codes(fs) != "formula formula formula formula idle_repo" {
 		t.Errorf("no history: %s", codes(fs))
 	}
 }

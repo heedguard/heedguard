@@ -250,6 +250,8 @@ struct RemovalSection: View {
             VStack(alignment: .leading, spacing: 6) {
                 Divider().padding(.vertical, 4)
                 Text(L("detail.unneeded")).font(.caption.weight(.semibold))
+                // Before the command, to be read before copying it.
+                if model.shellHistory == false, removals.contains(where: \.historyHelps) { historyOff }
                 ForEach(Array(removals.enumerated()), id: \.offset) { _, r in
                     if let p = t.paths(r) {
                         Text(p).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
@@ -259,12 +261,20 @@ struct RemovalSection: View {
                         .fixedSize(horizontal: false, vertical: true)
                     if let c = r.command { CommandBlock(model: model, command: c, lines: 6) }
                 }
-                if model.shellHistory == false, removals.contains(where: \.historyHelps) {
-                    CommandNote(text: L("history.off"))
-                    Button(L("history.turn_on")) { model.windows.showSettings(.folders) }.controlSize(.small)
-                }
             }
         }
+    }
+
+    /// Orange, like the notes of what macOS does not allow: something that
+    /// can be turned on is missing. No title, to weigh less than the finding.
+    private var historyOff: some View {
+        HeaderCard(symbol: "clock.arrow.circlepath", tint: .orange, outset: 0) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(L("history.off")).font(.caption).fixedSize(horizontal: false, vertical: true)
+                Button(L("history.turn_on")) { model.windows.showSettings(.folders) }.controlSize(.small)
+            }
+        }
+        .padding(.bottom, 2)
     }
 }
 

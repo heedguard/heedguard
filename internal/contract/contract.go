@@ -344,6 +344,9 @@ type Unneeded struct {
 	Text    string   `json:"text"`
 	Reasons []Reason `json:"reasons"`
 	Command *Command `json:"command,omitempty"`
+	// HasPrograms: a formula with programs of its own, so the shell's history
+	// can say when it was last used.
+	HasPrograms bool `json:"has_programs,omitempty"`
 }
 
 // Values of Location.Install.

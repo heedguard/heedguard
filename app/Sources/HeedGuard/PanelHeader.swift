@@ -115,18 +115,19 @@ private struct StatusRow: View {
     }
 }
 
-/// A card at the end of the header, for what is not a finding: a tint and a
-/// symbol of its own, never a level's.
+/// A card for what is not a finding, at the end of the header or in a detail:
+/// a tint and a symbol of its own, never a level's.
 struct HeaderCard<Content: View>: View {
     let symbol: String
     let tint: Color
     /// How high the first line is, to level the symbol with it.
     var line: CGFloat = 16
+    /// From the edge around it to the card, and from there to its content: in
+    /// the header, it lines up with the rows above.
+    var outset: CGFloat = 5
     @ViewBuilder let content: Content
     @Environment(\.colorSchemeContrast) private var contrast
-    /// From the panel's edge to the card, and from there to its content,
-    /// which lines up with the rows above.
-    private let outset: CGFloat = 5, inset: CGFloat = 9
+    private let inset: CGFloat = 9
 
     var body: some View {
         // The symbol is level with the title, however high the card is.

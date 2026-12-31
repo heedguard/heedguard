@@ -306,6 +306,9 @@ public struct FindingsDocument: Decodable, Sendable {
         public let text: String
         public let reasons: [Reason]?
         public let command: Command?
+        public let hasPrograms: Bool?
+
+        enum CodingKeys: String, CodingKey { case text, reasons, command, hasPrograms = "has_programs" }
     }
 
     /// A Volta tool (`volta-tool`: name, version) or a project
