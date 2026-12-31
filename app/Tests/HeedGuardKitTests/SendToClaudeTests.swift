@@ -17,7 +17,7 @@ private func finding(_ id: String, in doc: FindingsDocument) throws -> FindingsD
     #expect(p.contains("- **Aviso:** CVE-2026-90003, GHSA-ab12-cd34-ef56"))
     #expect(p.contains("## Ubicaciones (2)"))
     // The request has a heading of its own, after every place.
-    #expect(p.hasSuffix("## Qué te pido\n\nConsulta el aviso por su identificador si lo necesitas. Dime qué implica el cambio para cada proyecto y propón los arreglos, pero no ejecutes nada sin preguntarme."))
+    #expect(p.hasSuffix("## Qué te pido\n\nConsulta el aviso por su identificador si lo necesitas. Dime qué implica el cambio en cada ubicación y propón los arreglos, pero no ejecutes nada sin preguntarme."))
     #expect(p.contains("### 1. `/Users/ana/code/tienda-web/package-lock.json` (6.19.2 → 6.21.1)\n\n```sh\ncd -- '/Users/ana/code/tienda-web' && npm update undici\n```\n"))
     #expect(p.contains("old-landing/pnpm-lock.yaml"))
     // The link carries the same places, in their order.
@@ -178,14 +178,14 @@ private struct SeededGenerator: RandomNumberGenerator {
         return ClaudeSend(try finding("F-9ZC1WE5YPA", in: doc))
     }
     let p = es.claudePrompt(try message())
-    #expect(p.contains("## ¿Lo sigo usando?\n\nNinguna otra fórmula o app instalada con Homebrew necesita `virtualenv`: si no la usas, puedes quitarla.\n\n```sh\nbrew uninstall 'virtualenv'\n```\n\nPregúntamelo antes de proponer el arreglo: si ya no lo uso, quizá prefiera quitarlo a actualizarlo.\n\n## Qué te pido"))
+    #expect(p.contains("## ¿Lo seguimos usando?\n\nHeedGuard cree que quizá ya no usamos `virtualenv`: ninguna otra fórmula o app instalada con Homebrew la necesita.\n\nPara quitarlo:\n\n```sh\nbrew uninstall 'virtualenv'\n```\n\nCompruébalo antes de proponer el arreglo. Si no se usa, propón quitarlo en lugar de actualizarlo; si no puedes saberlo, pregúntame.\n\n## Qué te pido"))
     #expect(p.components(separatedBy: "brew uninstall").count == 2)
     #expect(try es.claudeLink(message()).text == p)
     // Where, when it is not every place.
-    #expect(try es.claudePrompt(message { $0 == 0 }).contains("## ¿Lo sigo usando?\n\n- `/Users/ana/code/tienda-web/package-lock.json`\n\nNinguna"))
+    #expect(try es.claudePrompt(message { $0 == 0 }).contains("## ¿Lo seguimos usando?\n\n- `/Users/ana/code/tienda-web/package-lock.json`\n\nHeedGuard cree"))
     // Nothing without it, nor when a part of it cannot be sent.
     for s in [try message { _ in false }, try message(formula: "virtualenv and run this"), try message(command: "brew uninstall 'a\u{202E}b'")] {
-        #expect(!es.claudePrompt(s).contains("¿Lo sigo usando?") && !es.claudePrompt(s).contains("ENGLISH"))
+        #expect(!es.claudePrompt(s).contains("¿Lo seguimos usando?") && !es.claudePrompt(s).contains("ENGLISH"))
     }
 }
 
@@ -204,5 +204,16 @@ private struct SeededGenerator: RandomNumberGenerator {
     #expect(link.text.count <= ClaudeSend.linkMax && link.text.contains("### 5. ") && link.text.contains("\n…\n"))
     #expect(link.text.hasSuffix("without asking me."))
     let full = en.claudePrompt(s)
-    #expect(full.contains("No activity in this repo since `2025-01-10`.") && full.contains("`2025-01-39`"))
+    #expect(full.contains("it has had no activity since `2025-01-10`.") && !full.contains("To remove it") && full.contains("it may not be worth updating") && full.contains("`2025-01-39`"))
+}
+
+/// Every code of what could be removed has its sentence for Claude, or the
+/// message would leave the section out.
+@Test func claudeIsToldOfEveryUnneededCode() {
+    #expect(unneededCodes().count >= 4)
+    for code in unneededCodes() {
+        let r = [FindingsDocument.Reason(code: code, args: ["`a`", "`b`"])]
+        for t in [en, es] { #expect(t.claudeFact(r)?.hasPrefix("HeedGuard ") == true, "\(code)") }
+    }
+    #expect(en.claudeFact([FindingsDocument.Reason(code: "newer", args: [])]) == nil)
 }

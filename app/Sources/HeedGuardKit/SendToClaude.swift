@@ -384,13 +384,13 @@ extension PanelText {
         var lines = [groupHeading(s, index: index), ""]
         for p in s.places {
             lines.append("- " + whereIs(p))
-            if let note = note(p.noteReasons, or: nil) { lines += ["", note, ""] }
-            for pin in (before(p) + after(p)) where said.insert(whereIs(p) + pin).inserted { lines += ["", pin, ""] }
+            if let note = note(p.noteReasons, or: nil) { lines += ["", fromHeedGuard(note), ""] }
+            for pin in (before(p) + after(p)) where said.insert(whereIs(p) + pin).inserted { lines += ["", fromHeedGuard(pin), ""] }
             guard !covered else { continue }
             if let cmd = p.command {
                 lines += ["", ClaudeSend.block(cmd, indent: ""), ""]
             } else if let why = why(p.unavailableReasons) {
-                lines += ["", why, ""]
+                lines += ["", fromHeedGuard(why), ""]
             }
         }
         if !covered { lines += ["", l("claude.not_covered")] }
@@ -473,16 +473,16 @@ extension PanelText {
         return (text, cut)
     }
 
-    /// What could go instead of being updated, apart from the fix, and that
-    /// it is the user who knows whether they use it. In a link, those that
-    /// fit in a quarter of it.
+    /// What HeedGuard thinks is not used, apart from the fix, for Claude to
+    /// check. Without a command, a repo, it is not asked to remove anything.
+    /// In a link, those that fit in a quarter of it.
     private func removal(_ all: [ClaudeSend.Removal], max: Int?) -> [String] {
         var used = 0
         var shown: [String] = []
         for r in all {
-            guard let fact = note(r.reasons, or: nil) else { continue }
+            guard let fact = claudeFact(r.reasons) else { continue }
             let where_ = PanelText.few(r.paths.map { $0 ?? l("claude.path_hidden") }).map { "- " + $0 }
-            let item = (where_.isEmpty ? [] : where_ + [""]) + [fact, ""] + (r.command.map { [ClaudeSend.block($0, indent: ""), ""] } ?? [])
+            let item = (where_.isEmpty ? [] : where_ + [""]) + [fact, ""] + (r.command.map { [l("claude.unneeded_command"), "", ClaudeSend.block($0, indent: ""), ""] } ?? [])
             let text = item.joined(separator: "\n")
             used += text.count + 1
             if let max, used > max / 4 {
@@ -491,8 +491,12 @@ extension PanelText {
             }
             shown.append(text)
         }
-        return shown.isEmpty ? [] : ["", l("claude.unneeded"), ""] + shown + [l("claude.ask_unneeded")]
+        return shown.isEmpty ? [] : ["", l("claude.unneeded"), ""] + shown + [all.contains { $0.command != nil } ? l("claude.ask_unneeded") : l("claude.ask_idle")]
     }
+
+    /// A sentence of the panel, which speaks to the user: Claude has to know
+    /// that HeedGuard says it.
+    private func fromHeedGuard(_ s: String) -> String { l("claude.note", s) }
 
     private func titled(_ s: ClaudeSend) -> Bool {
         s.findings.allSatisfy { f in
@@ -509,11 +513,11 @@ extension PanelText {
         // code block needs no spaces before its fences, which some
         // renderers do not take.
         var s = "### \(index). \(whereIs(p))"
-        for t in before(p) { s += "\n\n" + t }
+        for t in before(p) { s += "\n\n" + fromHeedGuard(t) }
         if let c = p.command { s += "\n\n" + ClaudeSend.block(c, indent: "") }
-        if p.command == nil, let why = why(p.unavailableReasons) { s += "\n\n" + why }
-        if let note = note(p.noteReasons, or: nil) { s += "\n\n" + note }
-        for t in after(p) { s += "\n\n" + t }
+        if p.command == nil, let why = why(p.unavailableReasons) { s += "\n\n" + fromHeedGuard(why) }
+        if let note = note(p.noteReasons, or: nil) { s += "\n\n" + fromHeedGuard(note) }
+        for t in after(p) { s += "\n\n" + fromHeedGuard(t) }
         return s
     }
 

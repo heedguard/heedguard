@@ -64,6 +64,9 @@ func reasonCodes() -> [String: Int] {
     (try? JSONDecoder().decode([String: Int].self, from: contractFixture("reasons.json"))) ?? [:]
 }
 
+/// Those that say that something could be removed.
+func unneededCodes() -> [String] { reasonCodes().keys.filter { $0.hasPrefix("unneeded_") || $0 == "idle_repo" } }
+
 /// Keys built at run time from engine values the panel knows.
 private let dynamicKeys = ["level.urgent", "level.warning", "level.info", "level.not_verifiable"]
     + ["CRITICAL", "HIGH", "MODERATE", "LOW"].map { "severity.\($0)" }
@@ -71,6 +74,7 @@ private let dynamicKeys = ["level.urgent", "level.warning", "level.info", "level
     + ["upgraded", "removed", "config_fixed", "malicious_uninstalled"].map { "resolved.\($0)" }
     + postureRules.map { "posture.\($0)" }
     + reasonCodes().keys.map { "why.\($0)" }
+    + unneededCodes().map { "claude.unused.\($0)" }
     + PanelText.checkReasons.map { "check.reason.\($0)" }
     + PanelText.explainedReasons.map { "explain.\($0)" }
     // The window "Activity": values the engine writes in the log.

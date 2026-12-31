@@ -97,7 +97,7 @@ private let utc: Calendar = {
 
     let p = en.claudePrompt(ClaudeSend(r.finding))
     #expect(p.contains("- **Fixed in:** depends on the installed version; each location says which"))
-    #expect(p.contains("(3.2.5 → 4.5.11, new major version: the installed one has no fix)\n\nNo command: "))
+    #expect(p.contains("(3.2.5 → 4.5.11, new major version: the installed one has no fix)\n\n**HeedGuard's note:** No command: "))
     #expect(p.contains("`vitest`"))
     #expect(p.contains("(5.0.12 → 5.4.16)\n\n```sh\nnpm install 'vite@5.4.16'"))
 }

@@ -6,7 +6,7 @@ extension PanelText {
     /// newer than the app or when arguments are missing. Arguments
     /// are outside data: they are put in as they are, never as a format.
     func sentence(_ reasons: [FindingsDocument.Reason]?, or english: String?) -> String {
-        let said = (reasons ?? []).map(say)
+        let said = (reasons ?? []).map { say($0) }
         guard !said.isEmpty, !said.contains(nil) else { return english ?? "" }
         return said.compactMap { $0 }.joined(separator: "; ")
     }
@@ -94,7 +94,7 @@ extension PanelText {
     func why(_ reasons: [FindingsDocument.Reason]?) -> String? {
         if let i = instruction(reasons) { return Self.capitalized(i.text) }
         guard let reasons, let first = reasons.first else { return nil }
-        let said = reasons.compactMap(say)
+        let said = reasons.compactMap { say($0) }
         guard said.count == reasons.count else { return nil }
         guard first.code.hasPrefix("fix_"), first.code != "fix_not_comparable" else {
             return l("detail.no_command", said.joined(separator: "; "))
@@ -111,8 +111,15 @@ extension PanelText {
         return s.prefix(1).uppercased() + s.dropFirst()
     }
 
-    private func say(_ r: FindingsDocument.Reason) -> String? {
-        let key = "why.\(r.code)"
+    /// Why HeedGuard thinks something is not used, told to Claude: the
+    /// panel's sentence is for the user. nil with a code newer than the app.
+    func claudeFact(_ reasons: [FindingsDocument.Reason]) -> String? {
+        let said = reasons.compactMap { say($0, in: "claude.unused") }
+        return said.isEmpty || said.count != reasons.count ? nil : said.joined(separator: " ")
+    }
+
+    private func say(_ r: FindingsDocument.Reason, in table: String = "why") -> String? {
+        let key = "\(table).\(r.code)"
         let text = l(key)
         guard text != key else { return nil }
         var out = "", rest = text[...]
